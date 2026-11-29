@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-dc-plant-efficiency-load-sharing-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3e915ddfda6a-0bbde5737ffc";
+const CACHE = "nel-dc-plant-efficiency-load-sharing-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3e915ddfda6a-a645e9fbe3d5";
 const CORE = [
   "./",
   "./index.html",
@@ -7,14 +7,14 @@ const CORE = [
   "./manifest.webmanifest",
   "./css/style.css?v=8b049c2c3e73",
   "./js/engine.js",
-  "./js/app.js?v=0302e9c2adab",
+  "./js/app.js?v=d2c9d29f3d17",
   "./js/pwa.js",
   "../../assets/css/tool-layout.css?v=c4aecb2c24ab",
   "../../assets/images/logo.svg",
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "./js/engine.js?v=652da9ca50de",
-  "../../assets/js/id-launch-runtime.js?v=43fa8dc95d54",
-  "../../assets/js/pt-br-launch-runtime.js?v=b0227701aae1",
+  "../../assets/js/id-launch-runtime.js?v=e5363e1f1f16",
+  "../../assets/js/pt-br-launch-runtime.js?v=ceb7e3971d0e",
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
   "../../data/locales.js?v=1f0499166b32",
   "../../data/site-config.js?v=b5072ad7fa47",

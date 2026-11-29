@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-fiber-loss-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3e915ddfda6a-ea18a8985471";
+const CACHE = "nel-fiber-loss-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3e915ddfda6a-017e0a40d568";
 const CORE = [
   "./index.html",
   "./",
@@ -24,8 +24,8 @@ const CORE = [
   "./js/scenarios.js",
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "./js/engine.js?v=817a8e83f755",
-  "../../assets/js/id-launch-runtime.js?v=43fa8dc95d54",
-  "../../assets/js/pt-br-launch-runtime.js?v=b0227701aae1",
+  "../../assets/js/id-launch-runtime.js?v=e5363e1f1f16",
+  "../../assets/js/pt-br-launch-runtime.js?v=ceb7e3971d0e",
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
   "../../data/locales.js?v=1f0499166b32",
   "../../data/site-config.js?v=b5072ad7fa47",

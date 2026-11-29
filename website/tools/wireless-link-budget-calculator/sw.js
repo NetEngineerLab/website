@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-wireless-link-budget-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3e915ddfda6a-94592d974d5d";
+const CACHE = "nel-wireless-link-budget-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3e915ddfda6a-067238400ca0";
 const CORE = [
   "./index.html",
   "./",
@@ -16,8 +16,8 @@ const CORE = [
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "./js/engine.js?v=1.9.9-04",
   "./js/engine.js?v=35040fc47783",
-  "../../assets/js/id-launch-runtime.js?v=43fa8dc95d54",
-  "../../assets/js/pt-br-launch-runtime.js?v=b0227701aae1",
+  "../../assets/js/id-launch-runtime.js?v=e5363e1f1f16",
+  "../../assets/js/pt-br-launch-runtime.js?v=ceb7e3971d0e",
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
   "../../data/locales.js?v=1f0499166b32",
   "../../data/site-config.js?v=b5072ad7fa47",

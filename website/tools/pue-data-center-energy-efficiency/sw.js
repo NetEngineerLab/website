@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-pue-data-center-energy-efficiency-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3e915ddfda6a-d4345f08d3ff";
+"use strict";const CACHE = "nel-pue-data-center-energy-efficiency-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3e915ddfda6a-f0adc14e7227";
 const CORE = [
   "./",
   "./index.html",
@@ -16,8 +16,8 @@ const CORE = [
   "./js/engine.js?v=bb55f104d257",
   "./js/deep-workflow.js?v=20261106-bw4g",
   "./zh/js/deep-workflow.js?v=20261106-bw4g",
-  "../../assets/js/id-launch-runtime.js?v=43fa8dc95d54",
-  "../../assets/js/pt-br-launch-runtime.js?v=b0227701aae1",
+  "../../assets/js/id-launch-runtime.js?v=e5363e1f1f16",
+  "../../assets/js/pt-br-launch-runtime.js?v=ceb7e3971d0e",
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
   "../../data/locales.js?v=1f0499166b32",
   "../../data/site-config.js?v=b5072ad7fa47",

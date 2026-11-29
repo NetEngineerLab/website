@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-ups-capacity-battery-runtime-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3e915ddfda6a-e2287e358cb9";
+"use strict";const CACHE = "nel-ups-capacity-battery-runtime-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3e915ddfda6a-daabefd935e5";
 const CORE = [
   "./",
   "./index.html",
@@ -6,7 +6,7 @@ const CORE = [
   "./manifest.webmanifest",
   "./css/style.css?v=a922b38678b2",
   "./js/engine.js?v=2.0.0",
-  "./js/app.js?v=bc5fc114a8e6",
+  "./js/app.js?v=fae4a40c27a7",
   "./js/deep-workflow.js?v=20261108-ups-bw6",
   "./zh/js/deep-workflow.js?v=20261108-ups-bw6",
   "./js/pwa.js",
@@ -15,8 +15,8 @@ const CORE = [
   "./js/engine.js",
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "./js/engine.js?v=05ea510195c5",
-  "../../assets/js/id-launch-runtime.js?v=43fa8dc95d54",
-  "../../assets/js/pt-br-launch-runtime.js?v=b0227701aae1",
+  "../../assets/js/id-launch-runtime.js?v=e5363e1f1f16",
+  "../../assets/js/pt-br-launch-runtime.js?v=ceb7e3971d0e",
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
   "../../data/locales.js?v=1f0499166b32",
   "../../data/site-config.js?v=b5072ad7fa47",
