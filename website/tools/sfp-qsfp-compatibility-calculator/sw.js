@@ -1,6 +1,6 @@
 "use strict";
 // t316: tool-isolated exact-version fallback; online documents/styles/scripts always refresh.
-const CACHE = "nel-sfp-qsfp-compatibility-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-06344d20de94-3c81898ab3e6";
+const CACHE = "nel-sfp-qsfp-compatibility-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3e915ddfda6a-3827cabc63ac";
 const CORE = [
   "./",
   "./index.html",
@@ -46,10 +46,10 @@ const CORE = [
   "./js/app.js?v=fc8a33fc2ba0",
   "./js/pwa.js?v=20261108-sfp-bw6",
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
-  "../../assets/js/id-launch-runtime.js?v=a8ea8ba717cf",
-  "../../assets/js/pt-br-launch-runtime.js?v=dc56e78b12bd",
+  "../../assets/js/id-launch-runtime.js?v=43fa8dc95d54",
+  "../../assets/js/pt-br-launch-runtime.js?v=b0227701aae1",
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
-  "../../data/locales.js?v=c02cfbf85360",
+  "../../data/locales.js?v=1f0499166b32",
   "../../data/site-config.js?v=b5072ad7fa47",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=10e842cd32cf",

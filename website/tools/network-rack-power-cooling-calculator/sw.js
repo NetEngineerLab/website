@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-network-rack-power-cooling-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-06344d20de94-8277f3914ff0";
+const CACHE = "nel-network-rack-power-cooling-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3e915ddfda6a-40cd77cb333c";
 const CORE = [
   "./index.html",
   "./",
@@ -7,7 +7,7 @@ const CORE = [
   "./manifest.webmanifest",
   "./css/style.css?v=52fc8dd5ee9e",
   "./js/engine.js?v=rackdeep01",
-  "./js/app.js?v=1b103dab8773",
+  "./js/app.js?v=4b1b54c32d3c",
   "./images/logo.svg",
   "../../favicon.ico?v=1.9.8",
   "../../assets/css/tool-layout.css?v=c4aecb2c24ab",
@@ -18,9 +18,10 @@ const CORE = [
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "./js/engine.js?v=3e1846a2946b",
   "./js/deep-workflow.js?v=20261107-rack-bw2",
-  "../../assets/js/id-launch-runtime.js?v=a8ea8ba717cf",
-  "../../assets/js/pt-br-launch-runtime.js?v=dc56e78b12bd",
-  "../../data/locales.js?v=c02cfbf85360",
+  "../../assets/js/id-launch-runtime.js?v=43fa8dc95d54",
+  "../../assets/js/pt-br-launch-runtime.js?v=b0227701aae1",
+  "../../assets/css/pilot-locale-toc.css?v=20261124toc",
+  "../../data/locales.js?v=1f0499166b32",
   "../../data/site-config.js?v=b5072ad7fa47",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=10e842cd32cf",
@@ -49,7 +50,13 @@ const CORE = [
   "./manifest-zh.webmanifest",
   "./es/",
   "./es/index.html",
-  "./manifest-es.webmanifest"
+  "./manifest-es.webmanifest",
+  "./id/",
+  "./id/index.html",
+  "./manifest-id.webmanifest",
+  "./pt-br/",
+  "./pt-br/index.html",
+  "./manifest-pt-br.webmanifest"
 ];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));

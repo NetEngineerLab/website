@@ -37,7 +37,12 @@ const tools = [
   "vlan-ip-capacity-planner",
   "telecom-ac-dc-breaker-sizing",
   "data-center-cooling-load-calculator",
-  "sfp-qsfp-compatibility-calculator"
+  "sfp-qsfp-compatibility-calculator",
+  "network-rack-power-cooling-calculator",
+  "dc-plant-efficiency-load-sharing",
+  "telecom-solar-battery-sizing-calculator",
+  "ups-capacity-battery-runtime-calculator",
+  "data-center-airflow-containment-planner"
 ];
 const sheet = fs.readFileSync(path.join(root, "website/assets/css/pilot-locale-toc.css"), "utf8");
 assert.match(sheet, /html:is\(:lang\(id\), :lang\(pt-BR\)\)/);
