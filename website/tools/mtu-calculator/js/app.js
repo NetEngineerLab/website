@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-const LANG=document.documentElement.lang.toLowerCase().startsWith("zh")?"zh":(document.documentElement.lang.toLowerCase().startsWith("es")?"es":"en");
+const LANG=document.documentElement.lang.toLowerCase().startsWith("zh")?"zh":(document.documentElement.lang.toLowerCase().startsWith("es")?"es":(document.documentElement.lang.toLowerCase().startsWith("id")?"id":(document.documentElement.lang.toLowerCase().startsWith("pt")?"pt":"en")));
 const LIB=window.NEL_MTU_LIBRARY;
 const ENGINE=window.MTUEngine;
 let layers=[];
@@ -37,8 +37,10 @@ const T={
  }
 };
 T.es={healthy:"✓ Configuración válida",warning:"⚠ Revisar",failed:"✕ Riesgo de fragmentación",layer:"Capa de encapsulación",bytes:"Bytes por capa",count:"Cantidad",total:"Total",remove:"Eliminar",copied:"Resultado copiado",saved:"Registro guardado",csv:"CSV exportado",empty:"No hay registros guardados.",clearHistory:"¿Borrar todo el historial guardado?",warnings:{headers_exceed_mtu:"La MTU efectiva no admite las cabeceras configuradas.",desired_exceeds_effective:"La MTU interna objetivo supera la MTU efectiva y puede fragmentarse o descartarse.",ipv6_below_1280:"La MTU IPv6 efectiva es inferior a 1280 bytes; revisa el diseño.",ipv4_below_576:"La MTU IPv4 efectiva es inferior a 576 bytes.",low_headroom:"La MTU objetivo está a menos de 40 bytes del límite efectivo.",plain_path:"No se ha configurado encapsulación adicional."}};
+T.id={healthy:"✓ Konfigurasi lolos",warning:"⚠ Perlu ditinjau",failed:"✕ Risiko fragmentasi",layer:"Lapisan enkapsulasi",bytes:"Byte per lapisan",count:"Jumlah",total:"Total",remove:"Hapus",copied:"Hasil disalin",saved:"Catatan disimpan",csv:"CSV diekspor",empty:"Belum ada catatan tersimpan.",clearHistory:"Hapus semua riwayat tersimpan?",warnings:{headers_exceed_mtu:"MTU efektif tidak dapat memuat header protokol yang diatur.",desired_exceeds_effective:"MTU dalam yang dituju melebihi MTU efektif dan dapat terfragmentasi atau dibuang.",ipv6_below_1280:"MTU IPv6 efektif di bawah 1280 byte; tinjau desain terowongan dan jalur.",ipv4_below_576:"MTU IPv4 efektif di bawah 576 byte dan risiko kompatibilitasnya lebih tinggi.",low_headroom:"MTU target berada dalam 40 byte dari batas efektif; sisakan cadangan lebih besar.",plain_path:"Tidak ada enkapsulasi tambahan yang diatur."}};
+T.pt={healthy:"✓ Configuração aceita",warning:"⚠ Revisão necessária",failed:"✕ Risco de fragmentação",layer:"Camada de encapsulamento",bytes:"Bytes por camada",count:"Quantidade",total:"Total",remove:"Remover",copied:"Resultado copiado",saved:"Registro salvo",csv:"CSV exportado",empty:"Não há registros salvos.",clearHistory:"Limpar todo o histórico salvo?",warnings:{headers_exceed_mtu:"A MTU efetiva não comporta os cabeçalhos de protocolo configurados.",desired_exceeds_effective:"A MTU interna alvo excede a MTU efetiva e pode fragmentar ou descartar.",ipv6_below_1280:"A MTU IPv6 efetiva está abaixo de 1280 bytes; revise o túnel e o caminho.",ipv4_below_576:"A MTU IPv4 efetiva está abaixo de 576 bytes e o risco de compatibilidade é maior.",low_headroom:"A MTU alvo está a menos de 40 bytes do limite efetivo; deixe mais folga.",plain_path:"Nenhum encapsulamento adicional está configurado."}};
 
-const DEFAULT_PROJECT=LANG==="es"?"Sin título":"Untitled"; function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+const DEFAULT_PROJECT=LANG==="es"?"Sin título":LANG==="id"?"Tanpa judul":LANG==="pt"?"Sem título":"Untitled"; function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function num(id){return Number.parseFloat($(id).value)}
 const ES_LAYERS={pppoe:"Cabecera de sesión PPPoE + campo de protocolo PPP",mpls:"Etiqueta MPLS individual",ipip4:"Cabecera IPv4 exterior IP-in-IP",ipip6:"Cabecera IPv6 exterior IP-in-IP",gre4:"IPv4 exterior + GRE básico",gre4key:"IPv4 exterior + clave GRE",gre4keyseq:"IPv4 exterior + clave GRE + secuencia",gre6:"IPv6 exterior + GRE básico",vxlan4:"IPv4 exterior + UDP + VXLAN + Ethernet interior",vxlan6:"IPv6 exterior + UDP + VXLAN + Ethernet interior",esp4:"Estimación IPv4 ESP AES-GCM",esp4natt:"Estimación IPv4 ESP AES-GCM + NAT-T",esp6:"Estimación IPv6 ESP AES-GCM",esp6natt:"Estimación IPv6 ESP AES-GCM + NAT-T",wireguard4:"Sobrecarga de transporte IPv4 + UDP + WireGuard",wireguard6:"Sobrecarga de transporte IPv6 + UDP + WireGuard",custom:"Sobrecarga personalizada"};
 function layerLabel(id){return LANG==="es"?(ES_LAYERS[id]||id):(LIB.layers[id]?.[LANG]||id)}
@@ -68,7 +70,7 @@ function typeOptions(selected){
 function renderLayers(){
  const body=$("layerBody");
  if(!layers.length){
-  body.innerHTML=`<tr><td colspan="5" class="empty-row">${LANG==="zh"?"未添加额外封装层。":(LANG==="es"?"No hay capas de encapsulación adicionales.":"No additional encapsulation layers.")}</td></tr>`;
+  body.innerHTML=`<tr><td colspan="5" class="empty-row">${LANG==="zh"?"未添加额外封装层。":(LANG==="es"?"No hay capas de encapsulación adicionales.":(LANG==="id"?"Belum ada lapisan enkapsulasi tambahan.":(LANG==="pt"?"Não há camadas de encapsulamento adicionais.":"No additional encapsulation layers.")))}</td></tr>`;
   return;
  }
  body.innerHTML=layers.map(layer=>`<tr>
@@ -169,29 +171,29 @@ function renderResult(r){
  $("mtuBar").style.width=Math.max(0,Math.min(100,r.effectiveInnerMtu/Math.max(1,r.underlayMtu)*100))+"%";
 
  $("warningList").innerHTML=r.warnings.map(code=>`<li>${esc(T[LANG].warnings[code]||code)}</li>`).join("");
- if(!r.warnings.length)$("warningList").innerHTML=`<li>${LANG==="zh"?"当前参数未发现明显风险。":(LANG==="es"?"No se detectó riesgo material con las entradas actuales.":"No material risk was found with the current inputs.")}</li>`;
+ if(!r.warnings.length)$("warningList").innerHTML=`<li>${LANG==="zh"?"当前参数未发现明显风险。":(LANG==="es"?"No se detectó riesgo material con las entradas actuales.":(LANG==="id"?"Tidak ada risiko berarti pada masukan saat ini.":(LANG==="pt"?"Não há risco relevante nas entradas atuais.":"No material risk was found with the current inputs.")))}</li>`;
 
  $("breakdownBody").innerHTML=[
-  [LANG==="zh"?"基础Underlay MTU":(LANG==="es"?"MTU base subyacente":"Base underlay MTU"),r.underlayMtu],
-  [LANG==="zh"?"严格VLAN扣减":(LANG==="es"?"Deducción VLAN estricta":"Strict VLAN deduction"),r.strictVlan?r.vlanBytes:0],
+  [LANG==="zh"?"基础Underlay MTU":(LANG==="es"?"MTU base subyacente":(LANG==="id"?"MTU dasar underlay":(LANG==="pt"?"MTU base do underlay":"Base underlay MTU"))),r.underlayMtu],
+  [LANG==="zh"?"严格VLAN扣减":(LANG==="es"?"Deducción VLAN estricta":(LANG==="id"?"Pengurangan VLAN ketat":(LANG==="pt"?"Dedução VLAN rígida":"Strict VLAN deduction"))),r.strictVlan?r.vlanBytes:0],
   ...r.layers.map(layer=>[`${esc(layer.label)} × ${layer.count}`,layer.bytes*layer.count]),
-  [LANG==="zh"?"总封装开销":(LANG==="es"?"Sobrecarga total de encapsulación":"Total encapsulation overhead"),r.totalLayerOverhead],
-  [LANG==="zh"?"有效内层MTU":(LANG==="es"?"MTU interna efectiva":"Effective inner MTU"),r.effectiveInnerMtu]
+  [LANG==="zh"?"总封装开销":(LANG==="es"?"Sobrecarga total de encapsulación":(LANG==="id"?"Total overhead enkapsulasi":(LANG==="pt"?"Sobrecarga total de encapsulamento":"Total encapsulation overhead"))),r.totalLayerOverhead],
+  [LANG==="zh"?"有效内层MTU":(LANG==="es"?"MTU interna efectiva":(LANG==="id"?"MTU dalam efektif":(LANG==="pt"?"MTU interna efetiva":"Effective inner MTU"))),r.effectiveInnerMtu]
  ].map(([name,bytes],index)=>`<tr class="${index>=r.layers.length+2?"total-row":""}"><td>${name}</td><td>${bytes} B</td></tr>`).join("");
 
  renderStack(r);
 }
 function renderStack(r){
  const items=[
-  {name:LANG==="zh"?"物理链路":(LANG==="es"?"Enlace físico":"Physical link"),bytes:r.underlayMtu},
+  {name:LANG==="zh"?"物理链路":(LANG==="es"?"Enlace físico":(LANG==="id"?"Tautan fisik":(LANG==="pt"?"Link físico":"Physical link"))),bytes:r.underlayMtu},
   ...(r.strictVlan&&r.vlanBytes?[{name:`VLAN × ${r.outerVlanTags}`,bytes:r.vlanBytes}]:[]),
   ...r.layers.map(layer=>({name:layer.label,bytes:layer.bytes*layer.count})),
-  {name:LANG==="zh"?"有效内层IP":(LANG==="es"?"IP interna efectiva":"Effective inner IP"),bytes:r.effectiveInnerMtu}
+  {name:LANG==="zh"?"有效内层IP":(LANG==="es"?"IP interna efectiva":(LANG==="id"?"IP dalam efektif":(LANG==="pt"?"IP interno efetivo":"Effective inner IP"))),bytes:r.effectiveInnerMtu}
  ];
  $("stackDiagram").innerHTML=items.map((item,index)=>`<div class="stack-item ${index===items.length-1?"inner":""}"><strong>${esc(item.name)}</strong><span>${item.bytes} B</span></div>`).join('<span class="stack-arrow">→</span>');
 }
 function resetAll(){
- $("preset").value="plain";$("projectName").value="MTU and MSS Design";
+ $("preset").value="plain";$("projectName").value=LANG==="id"?"Desain MTU dan MSS":(LANG==="pt"?"Projeto de MTU e MSS":"MTU and MSS Design");
  $("underlayMtu").value=1500;$("desiredInnerMtu").value=1500;$("outerVlanTags").value=0;$("vlanMode").value="expand";
  $("innerIp").value="ipv4";$("ipExtraBytes").value=0;$("tcpOptionsBytes").value=0;
  layers=[];sequence=0;renderLayers();calculate();
@@ -200,15 +202,15 @@ function reportText(){
  if(!last)calculate();
  return [
   "NetEngineerLab - MTU & MSS Calculator",
-  `${LANG==="zh"?"工程":(LANG==="es"?"Proyecto":"Project")}: ${$("projectName").value.trim()||DEFAULT_PROJECT}`,
-  `${LANG==="zh"?"基础Underlay MTU":(LANG==="es"?"MTU base subyacente":"Base underlay MTU")}: ${last.underlayMtu} B`,
-  `${LANG==="zh"?"总封装开销":(LANG==="es"?"Sobrecarga total":"Total overhead")}: ${last.totalLayerOverhead} B`,
-  `${LANG==="zh"?"有效内层MTU":(LANG==="es"?"MTU interna efectiva":"Effective inner MTU")}: ${last.effectiveInnerMtu} B`,
-  `${LANG==="zh"?"推荐TCP MSS":(LANG==="es"?"MSS TCP recomendado":"Recommended TCP MSS")}: ${last.advertisedMss} B`,
-  `${LANG==="zh"?"实际TCP数据":(LANG==="es"?"Datos TCP reales":"Actual TCP data")}: ${last.actualTcpData} B`,
-  `${LANG==="zh"?"ICMP测试载荷":(LANG==="es"?"Carga de prueba ICMP":"ICMP test payload")}: ${last.icmpPayload} B`,
-  `${LANG==="zh"?"所需Underlay MTU":(LANG==="es"?"MTU subyacente requerida":"Required underlay MTU")}: ${last.requiredBaseMtu} B`,
-  `${LANG==="zh"?"状态":(LANG==="es"?"Estado":"Status")}: ${T[LANG][last.status]}`
+  `${LANG==="zh"?"工程":(LANG==="es"?"Proyecto":(LANG==="id"?"Proyek":(LANG==="pt"?"Projeto":"Project")))}: ${$("projectName").value.trim()||DEFAULT_PROJECT}`,
+  `${LANG==="zh"?"基础Underlay MTU":(LANG==="es"?"MTU base subyacente":(LANG==="id"?"MTU dasar underlay":(LANG==="pt"?"MTU base do underlay":"Base underlay MTU")))}: ${last.underlayMtu} B`,
+  `${LANG==="zh"?"总封装开销":(LANG==="es"?"Sobrecarga total":(LANG==="id"?"Total overhead":(LANG==="pt"?"Sobrecarga total":"Total overhead")))}: ${last.totalLayerOverhead} B`,
+  `${LANG==="zh"?"有效内层MTU":(LANG==="es"?"MTU interna efectiva":(LANG==="id"?"MTU dalam efektif":(LANG==="pt"?"MTU interna efetiva":"Effective inner MTU")))}: ${last.effectiveInnerMtu} B`,
+  `${LANG==="zh"?"推荐TCP MSS":(LANG==="es"?"MSS TCP recomendado":(LANG==="id"?"TCP MSS yang disarankan":(LANG==="pt"?"MSS de TCP recomendado":"Recommended TCP MSS")))}: ${last.advertisedMss} B`,
+  `${LANG==="zh"?"实际TCP数据":(LANG==="es"?"Datos TCP reales":(LANG==="id"?"Data TCP aktual":(LANG==="pt"?"Dados TCP reais":"Actual TCP data")))}: ${last.actualTcpData} B`,
+  `${LANG==="zh"?"ICMP测试载荷":(LANG==="es"?"Carga de prueba ICMP":(LANG==="id"?"Muatan uji ICMP":(LANG==="pt"?"Carga de teste ICMP":"ICMP test payload")))}: ${last.icmpPayload} B`,
+  `${LANG==="zh"?"所需Underlay MTU":(LANG==="es"?"MTU subyacente requerida":(LANG==="id"?"MTU underlay yang diperlukan":(LANG==="pt"?"MTU de underlay necessária":"Required underlay MTU")))}: ${last.requiredBaseMtu} B`,
+  `${LANG==="zh"?"状态":(LANG==="es"?"Estado":(LANG==="id"?"Status":(LANG==="pt"?"Estado":"Status")))}: ${T[LANG][last.status]}`
  ].join("\n");
 }
 async function copyResult(){

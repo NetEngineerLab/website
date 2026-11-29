@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-onu-rx-power-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3e915ddfda6a-8534bcae8154";
+"use strict";const CACHE = "nel-onu-rx-power-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1fb24bb0b91a-7b79854ea79a";
 const CORE = [
   "./index.html",
   "./",
@@ -7,7 +7,7 @@ const CORE = [
   "./css/style.css?v=10afbbf09ca3",
   "../../assets/css/tool-layout.css?v=c4aecb2c24ab",
   "../../assets/css/fieldbook.css?v=a3bb21511014",
-  "./js/app.js?v=b9993b3762a0",
+  "./js/app.js?v=a0c9e8784b2d",
   "./js/engine.js",
   "./images/logo.svg",
   "../../assets/css/mobile-branding.css?v=345784b6b020",
@@ -25,7 +25,8 @@ const CORE = [
   "./js/engine.js?v=872ecd6d2578",
   "../../assets/js/id-launch-runtime.js?v=e5363e1f1f16",
   "../../assets/js/pt-br-launch-runtime.js?v=ceb7e3971d0e",
-  "../../data/locales.js?v=1f0499166b32",
+  "../../assets/css/pilot-locale-toc.css?v=20261124toc",
+  "../../data/locales.js?v=90b356f6fb3b",
   "../../data/site-config.js?v=b5072ad7fa47",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=10e842cd32cf",
@@ -54,7 +55,13 @@ const CORE = [
   "./manifest-zh.webmanifest",
   "./es/",
   "./es/index.html",
-  "./manifest-es.webmanifest"
+  "./manifest-es.webmanifest",
+  "./id/",
+  "./id/index.html",
+  "./manifest-id.webmanifest",
+  "./pt-br/",
+  "./pt-br/index.html",
+  "./manifest-pt-br.webmanifest"
 ];self.addEventListener("install", (event) => {  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));  self.skipWaiting();});self.addEventListener("activate", (event) => {  event.waitUntil(caches.keys().then((keys) => Promise.all(    keys.filter((key) => key.startsWith("nel-onu-rx-power-") && key !== CACHE).map((key) => caches.delete(key))  )));  self.clients.claim();});self.addEventListener("fetch", (event) => {  const request = event.request;  const url = new URL(request.url);  if (request.method !== "GET" || url.origin !== location.origin) return;  if (request.mode === "navigate") {    event.respondWith(fetch(request).then((response) => {      const copy = response.clone();      caches.open(CACHE).then((cache) => cache.put(request, copy));      return response;    }).catch(() => nelScopedCacheMatch(request, { ignoreSearch: true }).then(      (cached) => cached || nelScopedCacheMatch("./offline.html")    )));    return;  }  event.respondWith(nelScopedCacheMatch(request, { ignoreSearch: true }).then((cached) => cached || fetch(request).then((response) => {    if (response.ok) {      const copy = response.clone();      caches.open(CACHE).then((cache) => cache.put(request, copy));    }    return response;  })));});
 /* NEL_SCOPED_CACHE_START */
 // A different tool may retain another version of a shared asset. Never search

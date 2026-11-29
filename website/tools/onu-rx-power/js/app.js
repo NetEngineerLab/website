@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-const LANG=(document.documentElement.lang||"en").toLowerCase().startsWith("zh")?"zh":"en";
+const LANG=(document.documentElement.lang||"en").toLowerCase().startsWith("zh")?"zh":((document.documentElement.lang||"en").toLowerCase().startsWith("id")?"id":((document.documentElement.lang||"en").toLowerCase().startsWith("pt")?"pt":"en"));
 const T={
  zh:{
   healthy:"✓ 正常",warning:"⚠ 弱光预警",failed:"✕ 严重弱光",overload:"⚡ 光功率过高",nosignal:"○ 疑似无光",
@@ -32,6 +32,38 @@ const T={
   causesFailed:["Use OTDR to locate excess loss or breaks","Inspect feeder, distribution and drop sections","Verify split ratio against design","Check OLT transmit power and ONU threshold"],
   causesOverload:["Verify optical module class compatibility","Avoid high-power short direct connections","Add a suitable attenuator when required","Confirm measurement point and meter range"],
   causesNoSignal:["Confirm that the OLT port is transmitting","Verify patching and port mapping","Inspect breaks, disconnections and severe bends","Use a VFL or OTDR for sectional testing"]
+ },
+ id:{
+  healthy:"✓ Kondisi normal",warning:"⚠ Peringatan cahaya lemah",failed:"✕ Cahaya lemah kritis",overload:"⚡ Kelebihan beban optik",nosignal:"○ Kemungkinan tanpa sinyal",
+  invalid:"Periksa masukan. Jumlah harus bilangan bulat nonnegatif; redaman harus positif; rugi splitter harus didukung; ambang tanpa sinyal harus di bawah sensitivitas, dan sensitivitas di bawah kelebihan beban.",
+  invalidBadge:"Masukan tidak valid",
+  copied:"Hasil disalin",saved:"Catatan disimpan",csv:"CSV diekspor",empty:"Belum ada catatan tersimpan.",confirm:"Hapus semua catatan tersimpan?",
+  healthyText:"Daya terima yang terukur berada di dalam jendela penerima dengan margin yang cukup. Jika layanan tetap tidak normal, periksa registrasi ONU, galat, optik, dan konfigurasi layanan.",
+  warningText:"Daya yang terukur masih di atas sensitivitas, tetapi marginnya terbatas. Jadwalkan pemeliharaan dan periksa konektor, tekukan, kaskade splitter, serta sambungan.",
+  failedText:"Daya yang terukur berada di bawah sensitivitas penerima dan dapat menyebabkan putus, gagal registrasi, atau galat. Temukan rugi berlebih atau masalah desain splitter segera.",
+  overloadText:"Daya yang terukur melebihi ambang kelebihan beban penerima dan dapat menjenuhkan penerima. Periksa kelas optik, tautan langsung jarak pendek, dan kebutuhan redaman.",
+  nosignalText:"Nilai yang terukur mencapai ambang kemungkinan tanpa sinyal. Periksa serat putus, konektor terlepas, port yang salah, gangguan laser OLT, tekukan parah, atau kegagalan splitter.",
+  causesHealthy:["Periksa ONU yang beroperasi dan log registrasi","Periksa galat, kehilangan paket, dan pengaturan layanan","Pastikan daya yang terukur stabil"],
+  causesWarning:["Bersihkan konektor dan adapter SC/APC","Periksa tekukan atau himpitan kabel drop","Tinjau kaskade dan port splitter","Uji ulang sambungan dan patch cord"],
+  causesFailed:["Pakai OTDR untuk menemukan rugi berlebih atau putus","Periksa bagian feeder, distribusi, dan drop","Cocokkan rasio split dengan desain","Periksa daya pancar OLT dan ambang ONU"],
+  causesOverload:["Periksa kesesuaian kelas modul optik","Hindari sambungan langsung pendek berdaya tinggi","Tambahkan attenuator yang sesuai bila perlu","Pastikan titik pembacaan dan rentang meter"],
+  causesNoSignal:["Pastikan port OLT memancarkan","Periksa patching dan pemetaan port","Periksa putus, konektor terlepas, dan tekukan parah","Pakai VFL atau OTDR untuk uji per bagian"]
+ },
+ pt:{
+  healthy:"✓ Condição normal",warning:"⚠ Alerta de luz fraca",failed:"✕ Luz fraca crítica",overload:"⚡ Sobrecarga óptica",nosignal:"○ Possível ausência de sinal",
+  invalid:"Verifique as entradas. As quantidades devem ser inteiros não negativos; a atenuação deve ser positiva; a perda do splitter deve ser suportada; a ausência de sinal deve ficar abaixo da sensibilidade, e a sensibilidade abaixo da sobrecarga.",
+  invalidBadge:"Entrada inválida",
+  copied:"Resultado copiado",saved:"Registro salvo",csv:"CSV exportado",empty:"Ainda não há registros salvos.",confirm:"Limpar todos os registros salvos?",
+  healthyText:"A potência de recepção medida está dentro da janela do receptor com margem adequada. Se o serviço continuar anormal, verifique o registro da ONU, erros, óptica e a configuração do serviço.",
+  warningText:"A potência medida continua acima da sensibilidade, mas a margem é limitada. Programe manutenção e inspecione conectores, curvatura, cascata do splitter e emendas.",
+  failedText:"A potência medida está abaixo da sensibilidade do receptor e pode causar quedas, falha de registro ou erros. Localize a perda excedente ou problemas de projeto do splitter sem demora.",
+  overloadText:"A potência medida excede o limiar de sobrecarga do receptor e pode saturá-lo. Verifique a classe óptica, enlaces diretos curtos e a necessidade de atenuação.",
+  nosignalText:"O valor medido atinge o limiar de possível ausência de sinal. Verifique fibra rompida, conectores soltos, portas erradas, falha do laser da OLT, curvatura severa ou falha do splitter.",
+  causesHealthy:["Verifique a ONU em serviço e os registros de registro","Verifique erros, perda de pacotes e ajustes de serviço","Confirme que a potência medida está estável"],
+  causesWarning:["Limpe conectores e adaptadores SC/APC","Inspecione curvatura ou esmagamento do cabo drop","Revise a cascata e as portas do splitter","Meça de novo emendas e cordões"],
+  causesFailed:["Use OTDR para localizar perda excedente ou rompimento","Inspecione feeder, distribuição e drop","Confira a razão de divisão com o projeto","Verifique a potência de transmissão da OLT e o limiar da ONU"],
+  causesOverload:["Verifique a compatibilidade da classe do módulo óptico","Evite ligações diretas curtas de alta potência","Adicione um atenuador adequado quando necessário","Confirme o ponto de medição e a faixa do medidor"],
+  causesNoSignal:["Confirme que a porta da OLT está transmitindo","Verifique o patching e o mapeamento de portas","Inspecione rompimentos, desconexões e curvaturas severas","Use VFL ou OTDR para ensaio por trecho"]
  }
 };
 const attenuationMap={"1310":0.35,"1490":0.30,"1550":0.20};

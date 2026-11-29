@@ -7,9 +7,9 @@ window.NELToolInputController={calculate:function(){calc();},managesValidation:t
 
   const $=id=>document.getElementById(id);
   const htmlLang=(document.documentElement.lang||"en").toLowerCase();
-  const lang=htmlLang.startsWith("zh")?"zh":htmlLang.startsWith("es")?"es":"en";
+  const lang=htmlLang.startsWith("zh")?"zh":htmlLang.startsWith("es")?"es":htmlLang.startsWith("id")?"id":htmlLang.startsWith("pt")?"pt":"en";
   const num=id=>Number($(id)?.value||0);
-  const fmt=(v,d=2)=>Number(v).toLocaleString(lang==="zh"?"zh-CN":lang==="es"?"es-ES":"en-US",{maximumFractionDigits:d});
+  const fmt=(v,d=2)=>Number(v).toLocaleString(lang==="zh"?"zh-CN":lang==="es"?"es-ES":lang==="id"?"id-ID":lang==="pt"?"pt-BR":"en-US",{maximumFractionDigits:d});
   const copy={
     en:{
       gates:"Engineering gates & scenario comparison",
@@ -73,6 +73,48 @@ window.NELToolInputController={calculate:function(){calc();},managesValidation:t
       n1fail:"La comprobación de capacidad N-1 no se cumple.",
       levels:{critical:"crítico",high:"alto",medium:"medio",low:"bajo",info:"informativo"},
       scenarios:{baseline:"referencia",peak:"pico",conservative:"conservador",derated:"reducido"}
+    },
+    id:{
+      gates:"Gerbang rekayasa dan perbandingan skenario",
+      risk:"Tingkat risiko",
+      n1:"Kapasitas tersedia N-1",
+      pass:"LULUS",
+      fail:"GAGAL",
+      derate:"Derating lingkungan",
+      wet:"Risiko wet stacking",
+      baFuel:"Bahan bakar sebelum / sesudah",
+      baN1:"Kapasitas N-1 sebelum / sesudah",
+      baRun:"Waktu operasi sebelum / sesudah",
+      baMissing:"Masukkan rencana sebelum / sesudah yang valid untuk menampilkan selisih.",
+      json:"Unduh laporan JSON",
+      csv:"Unduh lembar periksa CSV",
+      perDay:"L/hari",
+      overload:"Satu atau lebih periode melebihi beban nominal.",
+      lowLoad:"Periode beban rendah dapat menimbulkan risiko wet stacking.",
+      n1fail:"Pemeriksaan kapasitas N-1 gagal.",
+      levels:{critical:"kritis",high:"tinggi",medium:"sedang",low:"rendah",info:"info"},
+      scenarios:{baseline:"dasar",peak:"puncak",conservative:"konservatif",derated:"terderating"}
+    },
+    pt:{
+      gates:"Portões de engenharia e comparação de cenários",
+      risk:"Nível de risco",
+      n1:"Capacidade disponível N-1",
+      pass:"APROVADO",
+      fail:"REPROVADO",
+      derate:"Redução ambiental",
+      wet:"Risco de wet stacking",
+      baFuel:"Combustível antes / depois",
+      baN1:"Capacidade N-1 antes / depois",
+      baRun:"Autonomia antes / depois",
+      baMissing:"Informe planos válidos de antes / depois para mostrar a diferença.",
+      json:"Baixar relatório JSON",
+      csv:"Baixar folha de verificação CSV",
+      perDay:"L/dia",
+      overload:"Um ou mais períodos excedem a carga nominal.",
+      lowLoad:"Períodos de carga baixa podem criar risco de wet stacking.",
+      n1fail:"A verificação de capacidade N-1 falhou.",
+      levels:{critical:"crítico",high:"alto",medium:"médio",low:"baixo",info:"info"},
+      scenarios:{baseline:"base",peak:"pico",conservative:"conservador",derated:"reduzido"}
     }
   }[lang];
   const level=value=>copy.levels[value]||copy.levels.low;
@@ -143,4 +185,4 @@ window.NELToolInputController={calculate:function(){calc();},managesValidation:t
   calc();
 })();
 
-(function(){const b=document.getElementById("calculate");if(!b)return;const label=b.innerHTML;let timer;b.addEventListener("click",()=>{clearTimeout(timer);b.setAttribute("aria-live","polite");b.textContent=document.documentElement.lang.startsWith("zh")?"已重新计算":document.documentElement.lang.startsWith("es")?"Recalculado":"Recalculated";timer=setTimeout(()=>b.innerHTML=label,1100);});})();
+(function(){const b=document.getElementById("calculate");if(!b)return;const label=b.innerHTML;let timer;b.addEventListener("click",()=>{clearTimeout(timer);b.setAttribute("aria-live","polite");b.textContent=document.documentElement.lang.startsWith("zh")?"已重新计算":document.documentElement.lang.startsWith("es")?"Recalculado":document.documentElement.lang.startsWith("id")?"Dihitung ulang":document.documentElement.lang.startsWith("pt")?"Recalculado":"Recalculated";timer=setTimeout(()=>b.innerHTML=label,1100);});})();

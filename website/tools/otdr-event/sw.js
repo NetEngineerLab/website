@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-otdr-event-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3e915ddfda6a-9db49ca43d7d";
+const CACHE = "nel-otdr-event-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1fb24bb0b91a-5bccfa2c6538";
 const CORE = [
   "./index.html",
   "./",
@@ -25,7 +25,7 @@ const CORE = [
   "./js/engine.js?v=0f998b9b15d9",
   "../../assets/js/id-launch-runtime.js?v=e5363e1f1f16",
   "../../assets/js/pt-br-launch-runtime.js?v=ceb7e3971d0e",
-  "../../data/locales.js?v=1f0499166b32",
+  "../../data/locales.js?v=90b356f6fb3b",
   "../../data/site-config.js?v=b5072ad7fa47",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=10e842cd32cf",

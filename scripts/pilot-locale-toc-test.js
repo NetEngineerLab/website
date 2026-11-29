@@ -42,7 +42,12 @@ const tools = [
   "dc-plant-efficiency-load-sharing",
   "telecom-solar-battery-sizing-calculator",
   "ups-capacity-battery-runtime-calculator",
-  "data-center-airflow-containment-planner"
+  "data-center-airflow-containment-planner",
+  "mtu-calculator",
+  "onu-rx-power",
+  "48v-battery-runtime",
+  "generator-fuel-runtime-calculator",
+  "all-reduce-traffic-estimator"
 ];
 const sheet = fs.readFileSync(path.join(root, "website/assets/css/pilot-locale-toc.css"), "utf8");
 assert.match(sheet, /html:is\(:lang\(id\), :lang\(pt-BR\)\)/);

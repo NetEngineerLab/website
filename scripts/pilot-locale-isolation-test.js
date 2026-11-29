@@ -7,7 +7,7 @@ const path = require("path");
 const root = path.resolve(__dirname, "..");
 const site = path.join(root, "website");
 const drafts = path.join(root, "drafts", "locale-rollout", "website");
-const pilots = new Set(["bandwidth-calculator", "subnet-calculator", "fiber-latency-calculator", "ethernet-serialization-delay-calculator", "stp-path-cost-calculator", "chromatic-dispersion-calculator", "copper-propagation-delay-calculator", "shannon-capacity-calculator", "tcp-mathis-throughput-estimator", "mm1-queue-delay-calculator", "ethernet-line-coding-calculator", "dc-feeder-voltage-drop-calculator", "itu-dwdm-grid-calculator", "edfa-ase-osnr-estimator", "path-availability-calculator", "fiber-loss", "pmd-budget-calculator", "pon-splitter-loss", "pon-distance", "poe-power-budget-calculator", "poe-voltage-drop-calculator", "pathway-fill-calculator", "ospf-cost-calculator", "route-summarization-calculator", "wireless-link-budget-calculator", "pue-data-center-energy-efficiency", "dns-ttl-propagation-calculator", "switch-uplink-oversubscription-calculator", "vlan-ip-capacity-planner", "telecom-ac-dc-breaker-sizing", "data-center-cooling-load-calculator", "sfp-qsfp-compatibility-calculator", "network-rack-power-cooling-calculator", "dc-plant-efficiency-load-sharing", "telecom-solar-battery-sizing-calculator", "ups-capacity-battery-runtime-calculator", "data-center-airflow-containment-planner"]);
+const pilots = new Set(["bandwidth-calculator", "subnet-calculator", "fiber-latency-calculator", "ethernet-serialization-delay-calculator", "stp-path-cost-calculator", "chromatic-dispersion-calculator", "copper-propagation-delay-calculator", "shannon-capacity-calculator", "tcp-mathis-throughput-estimator", "mm1-queue-delay-calculator", "ethernet-line-coding-calculator", "dc-feeder-voltage-drop-calculator", "itu-dwdm-grid-calculator", "edfa-ase-osnr-estimator", "path-availability-calculator", "fiber-loss", "pmd-budget-calculator", "pon-splitter-loss", "pon-distance", "poe-power-budget-calculator", "poe-voltage-drop-calculator", "pathway-fill-calculator", "ospf-cost-calculator", "route-summarization-calculator", "wireless-link-budget-calculator", "pue-data-center-energy-efficiency", "dns-ttl-propagation-calculator", "switch-uplink-oversubscription-calculator", "vlan-ip-capacity-planner", "telecom-ac-dc-breaker-sizing", "data-center-cooling-load-calculator", "sfp-qsfp-compatibility-calculator", "network-rack-power-cooling-calculator", "dc-plant-efficiency-load-sharing", "telecom-solar-battery-sizing-calculator", "ups-capacity-battery-runtime-calculator", "data-center-airflow-containment-planner", "mtu-calculator", "onu-rx-power", "48v-battery-runtime", "generator-fuel-runtime-calculator", "all-reduce-traffic-estimator"]);
 const locales = new Set(["id", "pt-br"]);
 
 assert.ok(fs.existsSync(path.join(drafts, "id", "index.html")), "Indonesian home draft must stay outside website/");
@@ -39,7 +39,7 @@ for (const file of walk(site)) {
   assert.ok(allowedShell.has(shell) || pilots.has(tool), `unpublished locale file is still in the publish directory: ${path.relative(root, file)}`);
   published.push(path.relative(root, file));
 }
-assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 86);
+assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 96);
 
 const sitemap = fs.readFileSync(path.join(site, "sitemap.xml"), "utf8");
 for (const url of [
@@ -106,7 +106,17 @@ for (const url of [
   "https://netengineerlab.com/tools/ups-capacity-battery-runtime-calculator/id/",
   "https://netengineerlab.com/tools/ups-capacity-battery-runtime-calculator/pt-br/",
   "https://netengineerlab.com/tools/data-center-airflow-containment-planner/id/",
-  "https://netengineerlab.com/tools/data-center-airflow-containment-planner/pt-br/"
+  "https://netengineerlab.com/tools/data-center-airflow-containment-planner/pt-br/",
+  "https://netengineerlab.com/tools/mtu-calculator/id/",
+  "https://netengineerlab.com/tools/mtu-calculator/pt-br/",
+  "https://netengineerlab.com/tools/onu-rx-power/id/",
+  "https://netengineerlab.com/tools/onu-rx-power/pt-br/",
+  "https://netengineerlab.com/tools/48v-battery-runtime/id/",
+  "https://netengineerlab.com/tools/48v-battery-runtime/pt-br/",
+  "https://netengineerlab.com/tools/generator-fuel-runtime-calculator/id/",
+  "https://netengineerlab.com/tools/generator-fuel-runtime-calculator/pt-br/",
+  "https://netengineerlab.com/tools/all-reduce-traffic-estimator/id/",
+  "https://netengineerlab.com/tools/all-reduce-traffic-estimator/pt-br/"
 ]) assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
 for (const url of [
   "https://netengineerlab.com/id/",

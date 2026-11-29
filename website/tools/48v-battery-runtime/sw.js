@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-48v-battery-runtime-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3e915ddfda6a-d0952dfc3203";
+const CACHE = "nel-48v-battery-runtime-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1fb24bb0b91a-e396ce91c13c";
 const CORE = [
   "./index.html",
   "./",
@@ -8,7 +8,7 @@ const CORE = [
   "./data/battery-presets.js",
   "./css/style.css?v=ce44ff2890b6",
   "./js/engine.js",
-  "./js/app.js?v=010cedd7fa88",
+  "./js/app.js?v=f912bf1c7208",
   "./images/logo.svg",
   "../../assets/css/mobile-branding.css?v=345784b6b020",
   "../../data/seo-config.js",
@@ -24,7 +24,8 @@ const CORE = [
   "./js/engine.js?v=9241db0b9030",
   "../../assets/js/id-launch-runtime.js?v=e5363e1f1f16",
   "../../assets/js/pt-br-launch-runtime.js?v=ceb7e3971d0e",
-  "../../data/locales.js?v=1f0499166b32",
+  "../../assets/css/pilot-locale-toc.css?v=20261124toc",
+  "../../data/locales.js?v=90b356f6fb3b",
   "../../data/site-config.js?v=b5072ad7fa47",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=10e842cd32cf",
@@ -53,7 +54,13 @@ const CORE = [
   "./manifest-zh.webmanifest",
   "./es/",
   "./es/index.html",
-  "./manifest-es.webmanifest"
+  "./manifest-es.webmanifest",
+  "./id/",
+  "./id/index.html",
+  "./manifest-id.webmanifest",
+  "./pt-br/",
+  "./pt-br/index.html",
+  "./manifest-pt-br.webmanifest"
 ];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));

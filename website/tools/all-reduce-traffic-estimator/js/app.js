@@ -6,7 +6,9 @@ const CONFIG = {
  "projectDefault": {
   "en": "7B data-parallel job",
   "zh": "7B 数据并行任务",
-  "es": "Trabajo paralelo de datos 7B"
+  "es": "Trabajo paralelo de datos 7B",
+  "id": "Tugas data-paralel 7 miliar",
+  "pt": "Trabalho paralelo em dados de 7 bilhões"
  },
  "inputs": [
   {
@@ -248,12 +250,84 @@ const CONFIG = {
      "Ancho de banda de bus (NCCL)"
     ]
    ]
+  },
+  "id": {
+   "validation": "Periksa data yang ditandai: nilainya harus angka dalam rentang yang diizinkan.",
+   "validationField": "Periksa {fields}: masukkan angka dalam rentang yang diizinkan.",
+   "listSeparator": ", ",
+   "fieldLabels": {
+    "ranks": "GPU dalam ring (N)",
+    "paramsBillion": "Elemen gradien (miliar)",
+    "bytesPerParam": "Tipe data gradien",
+    "linkGbps": "Bandwidth jaringan per GPU",
+    "efficiencyPct": "Efisiensi tautan yang dapat dicapai",
+    "latencyUs": "Latensi per langkah α"
+   },
+   "notes": {},
+   "copied": "Hasil disalin",
+   "saved": "Catatan disimpan",
+   "noHistory": "Belum ada perhitungan tersimpan. Hitung, lalu tekan “Simpan catatan”.",
+   "confirmClear": "Hapus semua riwayat tersimpan?",
+   "project": "Proyek",
+   "toolName": "Estimator lalu lintas all-reduce",
+   "status": {
+    "healthy": "✓ Dalam batas",
+    "warning": "! Mendekati batas",
+    "failed": "✕ Melebihi batas"
+   },
+   "outputLabels": [
+    ["perRank", "Data terkirim per GPU"],
+    ["totalTime", "Perkiraan waktu all-reduce"],
+    ["bufferSize", "Buffer gradien S"],
+    ["busFactor", "Faktor ring 2(N−1)/N"],
+    ["fabricTraffic", "Trafik fabric total"],
+    ["bwTime", "Suku bandwidth"],
+    ["latTime", "Suku latensi"],
+    ["algBw", "Bandwidth algoritma S/t"],
+    ["busBw", "Bus bandwidth (NCCL)"]
+   ]
+  },
+  "pt": {
+   "validation": "Verifique os dados destacados: devem ser números dentro da faixa permitida.",
+   "validationField": "Verifique {fields}: informe um número dentro da faixa permitida.",
+   "listSeparator": ", ",
+   "fieldLabels": {
+    "ranks": "GPUs no anel (N)",
+    "paramsBillion": "Elementos do gradiente (bilhões)",
+    "bytesPerParam": "Tipo de dado do gradiente",
+    "linkGbps": "Largura de banda de rede por GPU",
+    "efficiencyPct": "Eficiência alcançável do enlace",
+    "latencyUs": "Latência por passo α"
+   },
+   "notes": {},
+   "copied": "Resultado copiado",
+   "saved": "Registro salvo",
+   "noHistory": "Ainda não há cálculos salvos. Calcule e pressione “Salvar registro”.",
+   "confirmClear": "Limpar todo o histórico salvo?",
+   "project": "Projeto",
+   "toolName": "Estimador de tráfego all-reduce",
+   "status": {
+    "healthy": "✓ Dentro do limite",
+    "warning": "! Perto do limite",
+    "failed": "✕ Acima do limite"
+   },
+   "outputLabels": [
+    ["perRank", "Dados enviados por GPU"],
+    ["totalTime", "Tempo estimado do all-reduce"],
+    ["bufferSize", "Buffer de gradiente S"],
+    ["busFactor", "Fator do anel 2(N−1)/N"],
+    ["fabricTraffic", "Tráfego total da malha"],
+    ["bwTime", "Termo de largura de banda"],
+    ["latTime", "Termo de latência"],
+    ["algBw", "Largura de banda do algoritmo S/t"],
+    ["busBw", "Bus bandwidth (NCCL)"]
+   ]
   }
  }
 };
 const $ = (id) => document.getElementById(id);
 const locale = (document.documentElement.dataset.nelLocale || document.documentElement.lang || "en").toLowerCase();
-const currentLang = locale.startsWith("zh") ? "zh" : locale.startsWith("es") ? "es" : "en";
+const currentLang = locale.startsWith("zh") ? "zh" : locale.startsWith("es") ? "es" : locale.startsWith("id") ? "id" : locale.startsWith("pt") ? "pt" : "en";
 const text = CONFIG.text[currentLang];
 const engine = window[CONFIG.engineGlobal];
 let lastResult = null;
@@ -487,7 +561,7 @@ function renderHistory(){
     container.innerHTML = `<div class="history-empty">${text.noHistory}</div>`;
     return;
   }
-  const localeName = currentLang === "zh" ? "zh-CN" : currentLang === "es" ? "es" : "en-US";
+  const localeName = currentLang === "zh" ? "zh-CN" : currentLang === "es" ? "es" : currentLang === "id" ? "id-ID" : currentLang === "pt" ? "pt-BR" : "en-US";
   const [firstId, firstLabel] = text.outputLabels[0];
   const [secondId, secondLabel] = text.outputLabels[1];
   container.innerHTML = history.slice(0, 6).map((item) => `<article class="history-item">
@@ -546,4 +620,4 @@ renderHistory();
 // The shared shell owns result-only DOM clearing and action gates.
 window.NELToolInputController={calculate,managesValidation:true,isValid:()=>Boolean(lastResult),invalidate:()=>{lastResult=null;},allowStepMismatchInputs:"#linkGbps",resultActions:"#copyBtn,#saveBtn,#printBtn",resultValues:()=>CONFIG.outputs.map(id=>document.getElementById(id)).filter(Boolean),resultStatus:CONFIG.hasStatus?"#healthBadge":"",validation:"#validationMessage",inputControls:"#projectName,.fields input,.fields select,.fields textarea"};
 
-(function(){const b=document.getElementById("calculateBtn");if(!b)return;const label=b.innerHTML;let timer;b.addEventListener("click",()=>{clearTimeout(timer);b.setAttribute("aria-live","polite");b.textContent=document.documentElement.lang.startsWith("zh")?"已重新计算":document.documentElement.lang.startsWith("es")?"Recalculado":"Recalculated";timer=setTimeout(()=>b.innerHTML=label,1100);});})();
+(function(){const b=document.getElementById("calculateBtn");if(!b)return;const label=b.innerHTML;let timer;b.addEventListener("click",()=>{clearTimeout(timer);b.setAttribute("aria-live","polite");b.textContent=document.documentElement.lang.startsWith("zh")?"已重新计算":document.documentElement.lang.startsWith("es")?"Recalculado":document.documentElement.lang.startsWith("id")?"Dihitung ulang":document.documentElement.lang.startsWith("pt")?"Recalculado":"Recalculated";timer=setTimeout(()=>b.innerHTML=label,1100);});})();
