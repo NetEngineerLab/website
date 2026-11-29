@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-48v-battery-runtime-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1fb24bb0b91a-e396ce91c13c";
+const CACHE = "nel-48v-battery-runtime-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1fb24bb0b91a-28fbfca0ecaa";
 const CORE = [
   "./index.html",
   "./",

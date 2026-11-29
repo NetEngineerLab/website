@@ -544,5 +544,5 @@ assert.match(read("website/tools/mtu-calculator/js/app.js"), /Konfigurasi lolos/
 assert.match(read("website/tools/onu-rx-power/js/app.js"), /Masukan tidak valid/);
 assert.match(read("website/tools/48v-battery-runtime/js/app.js"), /yang dapat digunakan/);
 assert.match(read("website/tools/generator-fuel-runtime-calculator/js/app.js"), /LULUS/);
-assert.match(read("website/tools/all-reduce-traffic-estimator/js/app.js"), /Estimator lalu lintas all-reduce/);
+assert.match(read("website/tools/all-reduce-traffic-estimator/js/app.js"), /Perkiraan lalu lintas all-reduce/);
 console.log(`Pilot locale literal PASS. Unpublished drafts with the same damage markers: ${draftHits.length}. They stay outside website/.`);

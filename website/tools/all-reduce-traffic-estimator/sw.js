@@ -1,12 +1,12 @@
 "use strict";
-const CACHE = "nel-all-reduce-traffic-estimator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1fb24bb0b91a-634fc930d198";
+const CACHE = "nel-all-reduce-traffic-estimator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1fb24bb0b91a-a0fbb61557fb";
 const CORE = [
   "./index.html",
   "./",
   "./offline.html",
   "./manifest.webmanifest",
   "./css/style.css?v=e555d018ba04",
-  "./js/app.js?v=84774c235366",
+  "./js/app.js?v=9c17b07ea037",
   "./js/engine.js",
   "./images/logo.svg",
   "../../assets/css/tool-layout.css?v=c4aecb2c24ab",

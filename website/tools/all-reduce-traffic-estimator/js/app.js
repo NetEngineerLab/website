@@ -269,7 +269,7 @@ const CONFIG = {
    "noHistory": "Belum ada perhitungan tersimpan. Hitung, lalu tekan “Simpan catatan”.",
    "confirmClear": "Hapus semua riwayat tersimpan?",
    "project": "Proyek",
-   "toolName": "Estimator lalu lintas all-reduce",
+   "toolName": "Perkiraan lalu lintas all-reduce",
    "status": {
     "healthy": "✓ Dalam batas",
     "warning": "! Mendekati batas",
