@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="id" dir="ltr" data-nel-locale="id" data-nel-route="topics/pon-optical/">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pusat desain dan diagnosis jaringan optik PON | NetEngineerLab</title>
+<meta name="description" content="Pisahkan rugi split ideal 10 log10(N) dari rugi sisipan perencanaan, lalu teruskan rugi serat, konektor, dan sambungan ke anggaran daya dan pemeriksaan daya terima ONU.">
+<meta name="robots" content="index,follow">
+
+<link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=6d83ae5e791f"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Pusat desain dan diagnosis jaringan optik PON","url":"https://netengineerlab.com/id/topics/pon-optical/","description":"Rancang tautan PON dan isolasi daya terima ONU yang lemah dengan rugi, anggaran, dan bukti lapangan.","inLanguage":"id","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/guides/pon-splitter-loss-guide"},{"@type":"WebApplication","url":"https://netengineerlab.com/tools/onu-rx-power/id/"},{"@type":"WebApplication","url":"https://netengineerlab.com/tools/otdr-event/id/"}]}</script>
+<meta property="og:url" content="https://netengineerlab.com/id/topics/pon-optical/">
+<meta property="og:title" content="Pusat desain dan diagnosis jaringan optik PON | NetEngineerLab">
+<meta property="og:description" content="Pisahkan rugi split ideal 10 log10(N) dari rugi sisipan perencanaan, lalu teruskan rugi serat, konektor, dan sambungan ke anggaran daya dan pemeriksaan daya terima ONU.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pusat desain dan diagnosis jaringan optik PON | NetEngineerLab">
+<meta name="twitter:description" content="Rancang tautan PON dan isolasi daya terima ONU yang lemah dengan pemeriksaan splitter, rugi serat, dan anggaran optik, bukti OTDR, serta pengujian ulang di lapangan.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Topik","item":"https://netengineerlab.com/id/topics/"},{"@type":"ListItem","position":3,"name":"Desain dan diagnosis jaringan optik PON","item":"https://netengineerlab.com/id/topics/pon-optical/"}]}</script>
+
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/content-design-system-v1.css?v=20261105-c1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261123-align2">
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Pusat desain dan diagnosis jaringan optik PON | NetEngineerLab","url":"https://netengineerlab.com/id/topics/pon-optical/","description":"Pisahkan rugi split ideal 10 log10(N) dari rugi sisipan perencanaan, lalu teruskan rugi serat, konektor, dan sambungan ke anggaran daya dan pemeriksaan daya terima ONU.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="topics/pon-optical/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/id/topics/pon-optical/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/pon-optical/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/pon-optical/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/pon-optical/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/pon-optical/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/pon-optical/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/pon-optical/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah pembacaan RX ONU menunjukkan lokasi gangguan?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Angka itu menunjukkan kondisi terima di ONU. Konfirmasi dengan power meter optik yang sudah dikalibrasi, bandingkan dengan anggaran, lalu gunakan bukti OTDR dan catatan rute untuk mempersempit lokasi gangguan."}},{"@type":"Question","name":"Apakah OTDR dapat menggantikan power meter optik?","acceptedAnswer":{"@type":"Answer","text":"Tidak. OTDR memperkirakan rugi terdistribusi dan rugi peristiwa dari sinyal uji yang dipantulkan. Pengukuran daya ujung ke ujung memeriksa level optik yang diterima pada susunan pengukuran itu."}},{"@type":"Question","name":"Apakah anggaran GPON dan XGS-PON dapat saling ditukar?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Pakai teknologi yang terpasang, kelas optik, panjang gelombang, dan lembar data OLT/ONU. Kalkulator meminta masukan yang ditulis sendiri, bukan prasetel XGS-PON yang berlaku untuk semua kasus."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=10e842cd32cf">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=84bd44f241e5"></script>
+<script defer src="../../../data/site-config.js?v=b5072ad7fa47"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=f075c80ccc75"></script>
+<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+</head>
+<body class="topic-hub-page nel-content-v1 hub-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../">Beranda</a>
+      <a href="../../../tools/id/">Alat</a>
+      <a href="../../../guides/">Panduan</a>
+      <a href="../" aria-current="page">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/pon-optical/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/zh/topics/pon-optical/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/es/topics/pon-optical/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/id/topics/pon-optical/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/pon-optical/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Jejak navigasi"><a href="../../">Beranda</a><span aria-hidden="true">›</span><a href="../">Topik</a><span aria-hidden="true">›</span><span aria-current="page">Desain dan diagnosis jaringan optik PON</span></nav>
+<main id="main">
+<h1>Desain dan diagnosis jaringan optik PON</h1>
+<p>Rencanakan distribusi optik pasif dan telusuri rugi di lapangan dengan menghubungkan anggaran desain ke daya terima ONU yang tercatat serta peristiwa OTDR. Penerimaan memakai spesifikasi OLT/ONU yang sebenarnya dan hasil lapangan.</p>
+<section id="nel-split-ratio"><h2>Rugi split 1:2 sampai 1:64 yang dapat dihitung ulang</h2><p>Rugi split rata yang ideal adalah 10 log10(N). Identitas itu hanya menyatakan bahwa daya masukan dibagi N. Angka itu bukan rugi sisipan perangkat dan bukan hasil penerimaan. Situs ini menyimpan rugi sisipan perencanaan yang terpisah untuk setiap rasio. Rugi lebih di halaman ini berarti rugi sisipan perencanaan dikurangi 10 log10(N). Ganti nilai perencanaan dengan lembar data splitter sebelum desain disetujui. ITU-T G.671 memperlakukan rugi sisipan sebagai parameter komponen pencabang yang ditetapkan; rekomendasi itu tidak menerbitkan angka perencanaan ini.</p><ul><li>1:2: ideal 3.010 dB, rugi sisipan perencanaan 3.7 dB, rugi lebih 0.690 dB.</li><li>1:4: ideal 6.021 dB, rugi sisipan perencanaan 7.2 dB, rugi lebih 1.179 dB.</li><li>1:8: ideal 9.031 dB, rugi sisipan perencanaan 10.5 dB, rugi lebih 1.469 dB.</li><li>1:16: ideal 12.041 dB, rugi sisipan perencanaan 13.8 dB, rugi lebih 1.759 dB.</li><li>1:32: ideal 15.051 dB, rugi sisipan perencanaan 17.0 dB, rugi lebih 1.949 dB.</li><li>1:64: ideal 18.062 dB, rugi sisipan perencanaan 20.5 dB, rugi lebih 2.438 dB.</li></ul><p>Satu tingkat 1:32 memakai rugi sisipan perencanaan 17.0 dB. Pada 10 km dan 0.25 dB/km, seratnya 2.5 dB. Empat pasang konektor pada 0.3 dB menjadi 1.2 dB, dan enam sambungan pada 0.1 dB menjadi 0.6 dB. Rugi fisik adalah 17.0 + 2.5 + 1.2 + 0.6 = 21.3 dB. Perkiraan daya terima pada daya pancar minimum +3 dBm adalah +3 - 21.3 = -18.3 dBm. Angka 0.25 dB/km, 0.3 dB, dan 0.1 dB adalah asumsi perencanaan yang dapat diubah dan sudah dipakai kalkulator, bukan batas ITU-T G.652 dan bukan hasil lapangan. Jumlah unit dan kelas optik tetap berasal dari batas pemancar serta ONU yang dimasukkan.</p><p>Lanjutkan dengan asumsi yang sama: <a href="../../../tools/pon-splitter-loss/id/#nel-split-ratio">kalkulator rugi splitter PON</a> · <a href="/tools/optical-power-budget/">kalkulator anggaran daya optik (English)</a> · <a href="../../../tools/onu-rx-power/id/">pemeriksaan daya terima ONU</a> · <a href="/tools/pon-fiber-calculators/">kalkulator PON dan serat (English)</a> · <a href="/guides/pon-splitter-loss-guide/#nel-split-ratio">panduan rugi splitter (English)</a>.</p></section><h2>Mulai dari sini</h2><p><a href="/guides/pon-splitter-loss-guide/">Panduan rugi splitter PON dan margin ODN (English)</a> menjelaskan model rugi dan contoh hitung 1:8 × 1:8. Untuk rugi serat umum dan anggaran tautan, lanjutkan ke <a href="/guides/fiber-link-budget-guide/">panduan anggaran tautan serat (English)</a>.</p>
+
+<!-- NEL_WORKED_EXAMPLE_START -->
+<section class="nel-worked-example" id="worked-example" aria-labelledby="worked-example-title">
+<h2 id="worked-example-title">Contoh hitung: ODN GPON C+ dengan 1:8 × 1:8</h2>
+<p>Masukkan lagi nilai ini di <a href="/tools/optical-power-budget/">kalkulator anggaran daya optik (English)</a>. Angkanya selaras dengan catatan bawaan GPON C+ pada alat itu.</p>
+<h3>1. Masukan dan asumsi</h3>
+<table>
+<thead><tr><th>Masukan</th><th>Nilai</th><th>Asumsi</th></tr></thead>
+<tbody>
+<tr><td>Tx min / maks OLT</td><td>+3 / +7 dBm</td><td>Nilai perencanaan kelas GPON C+</td></tr>
+<tr><td>Sensitivitas / overload ONU</td><td>−30 / −8 dBm</td><td>Jendela terima hilir</td></tr>
+<tr><td>Penalti jalur optik</td><td>1 dB</td><td>Suku anggaran, bukan rugi fisik instalasi</td></tr>
+<tr><td>Serat</td><td>10 km @ 0.30 dB/km (1490 nm)</td><td>3.0 dB serat</td></tr>
+<tr><td>Split</td><td>1:8 + 1:8</td><td>rugi splitter sekitar 21.0 dB</td></tr>
+<tr><td>Konektor / sambungan</td><td>4 × 0.3 dB / 6 × 0.1 dB</td><td>1.2 dB + 0.6 dB</td></tr>
+<tr><td>Margin rekayasa</td><td>3 dB</td><td>Penuaan, suhu, pemeliharaan</td></tr>
+</tbody>
+</table>
+<h3>2. Rumus dan satuan</h3>
+<div class="nel-worked-formula">
+<p><strong>Anggaran ODN standar (dB)</strong> = P<sub>Tx,min</sub> − P<sub>sensitivitas</sub> − OPP</p>
+<p><strong>Rugi ODN fisik (dB)</strong> = serat + splitter + konektor + sambungan (+ lain)</p>
+<p><strong>Rugi ODN desain (dB)</strong> = rugi fisik + margin rekayasa</p>
+<p><strong>Sisa (dB)</strong> = anggaran standar − rugi desain</p>
+</div>
+<h3>3. Perhitungan</h3>
+<table>
+<thead><tr><th>Langkah</th><th>Perhitungan</th><th>Hasil</th></tr></thead>
+<tbody>
+<tr><td>Anggaran standar</td><td>+3 − (−30) − 1</td><td class="nel-worked-result">32.0 dB</td></tr>
+<tr><td>Rugi fisik</td><td>3.0 + 21.0 + 1.2 + 0.6</td><td class="nel-worked-result">25.8 dB</td></tr>
+<tr><td>Rugi desain</td><td>25.8 + 3.0</td><td class="nel-worked-result">28.8 dB</td></tr>
+<tr><td>Sisa</td><td>32.0 − 28.8</td><td class="nel-worked-result">3.2 dB (sekitar 90% anggaran)</td></tr>
+<tr><td>Perkiraan RX pada Tx min</td><td>+3 − 25.8</td><td class="nel-worked-result">−22.8 dBm (7.2 dB di atas sensitivitas)</td></tr>
+</tbody>
+</table>
+<h3>4. Hasil dan batas</h3>
+<p class="nel-worked-result">Kaskade ini masuk kelas perencanaan C+ 32 dB dengan sisa 3.2 dB; instalasi yang sama berada di atas kelas B+ 28 dB. Konfirmasi Tx/Rx pada lembar data, panjang gelombang, dan kelas ODN sebelum penerimaan.</p>
+<p><strong>Batas:</strong> prasetel adalah kelas referensi, bukan jaminan untuk setiap pasangan OLT/ONU. Ini bukan pengganti penerimaan dengan power meter atau OTDR. Lanjutkan ke alat <a href="../../../tools/pon-splitter-loss/id/">rugi splitter</a>, <a href="../../../tools/onu-rx-power/id/">diagnosis RX ONU</a>, dan <a href="../../../tools/otdr-event/id/">peristiwa OTDR</a>.</p>
+</section>
+<!-- NEL_WORKED_EXAMPLE_END -->
+<section id="budget-reach">
+<h2>Anggaran dan jangkauan</h2>
+<p>Rugi, margin, dan jarak maksimum untuk serat titik ke titik ada di <a href="/guides/fiber-link-budget-guide/">panduan anggaran tautan serat (English)</a>. Panduan itu memuat dua kasus yang dapat dihitung ulang: 10 km pada rugi desain 7.9 dB dengan anggaran kelas 14 dB, dan 40 km pada rugi desain 12.8 dB dengan anggaran kelas 30 dB. Anggaran jangkauan pendek 12 dB tidak lolos pada jalur 40 km. Rugi kaskade splitter tetap di <a href="/guides/pon-splitter-loss-guide/">panduan splitter PON (English)</a>, bukan di kedua kasus itu.</p><p>Koefisien redaman, dalam dB/km, dihitung terpisah di <a href="/guides/fiber-loss-per-kilometer/">rugi serat per kilometer (English)</a>. Pembacaan ONU yang rendah atau berubah-ubah ditelusuri di <a href="/guides/onu-rx-power-troubleshooting/">diagnosis daya terima ONU (English)</a>. Kedua halaman itu tidak menggantikan perbandingan splitter di atas.</p>
+</section>
+<section id="worked-cases"><h2>Contoh anggaran lain</h2><p>Kasus 10 km dan 40 km tetap di atas. Tiga contoh berikut mencakup anggaran pendek pusat data, jalur multimode 300 m, dan jalur kampus 2 km dengan banyak konektor.</p><ul><li><a href="/guides/data-center-fiber-6db-connector-budget/">Apakah anggaran pusat data 6 dB masih cukup untuk empat pasang konektor? (English)</a></li><li><a href="/guides/om4-300m-multimode-link-budget/">Apakah jalur OM4 300 m masih lolos setelah dua panel patch tambahan? (English)</a></li><li><a href="/guides/campus-fiber-six-connector-pairs/">Berapa pasang konektor yang dapat dibawa tautan serat kampus 2 km? (English)</a></li></ul></section><h2>Pilih tugas</h2>
+<ul>
+<li><strong>Merancang tautan PON baru:</strong> perkirakan rugi serat dan komponen, pilih tingkat split, bandingkan batas terima, lalu periksa jangkauan.</li>
+<li><strong>Menelusuri cahaya ONU yang lemah:</strong> catat RX ONU, periksa dengan power meter optik terkalibrasi di titik referensi yang sesuai, cari peristiwa yang tidak normal dengan OTDR, bandingkan dengan anggaran desain, lalu ulangi pengukuran setelah perbaikan.</li>
+<li><strong>Merencanakan sumber daya ODN:</strong> selaraskan port ODF, serat feeder/distribusi, dan alokasi splitter sebelum ekspansi.</li>
+</ul>
+<h2>Alat desain dan perhitungan</h2>
+<ul>
+<li><a href="../../../tools/pon-splitter-loss/id/">Kalkulator rugi splitter PON</a>: rasio split, kaskade, dan perkiraan rugi sisipan.</li>
+<li><a href="../../../tools/fiber-loss/id/">Kalkulator rugi serat</a>: redaman, konektor, sambungan, dan rincian rugi pasif.</li>
+<li><a href="/tools/optical-power-budget/">Kalkulator anggaran daya optik (English)</a>: pemancar, sensitivitas, overload, rugi jalur, dan perbandingan margin.</li>
+<li><a href="../../../tools/pon-distance/id/">Kalkulator jarak maksimum PON</a>: perkiraan jangkauan terhadap rugi dan batas sistem yang dimasukkan.</li>
+<li><a href="../../../tools/odf-odn-resource-planner/id/">Perencana sumber daya ODF/ODN</a>: catat alokasi port dan serat untuk perencanaan.</li>
+</ul>
+<h2>Jalur isolasi gangguan</h2>
+<ol>
+<li>Catat level terima yang dilaporkan ONU, waktu, panjang gelombang atau konteks, dan status alarm; bandingkan dengan rentang penerima ONU tersebut.</li>
+<li>Periksa bacaan dengan power meter optik terkalibrasi di titik yang benar. Bersihkan dan periksa konektor sebelum mengganggu instalasi.</li>
+<li>Setelah rugi terkonfirmasi, pakai OTDR dari titik uji yang sesuai dan pada panjang gelombang yang sesuai, dengan serat peluncur dan serat penerima bila diperlukan. Cocokkan jarak peristiwa dengan catatan rute; jejak OTDR sendiri tidak mengidentifikasi setiap akar masalah.</li>
+<li>Selaraskan rugi ujung ke ujung yang tercatat dengan splitter, serat, konektor, sambungan, dan margin desain di dalam anggaran. Perbaiki segmen yang ditemukan, lalu ulangi pemeriksaan daya dan rugi serta simpan hasil sebelum dan sesudah perbaikan.</li>
+</ol>
+<ul>
+<li><a href="../../../tools/onu-rx-power/id/">Diagnosis daya RX ONU</a>: klasifikasikan daya terima yang tercatat terhadap batas yang dimasukkan.</li>
+<li><a href="../../../tools/otdr-event/id/">Analisis peristiwa OTDR</a>: periksa rugi peristiwa, reflektansi, dan jarak yang diamati.</li>
+</ul>
+
+<h2>Standar dan batas rekayasa</h2>
+<p>Spesifikasi media fisik GPON ada di <a href="https://www.itu.int/rec/T-REC-G.984.2/en" rel="external">ITU-T G.984.2</a>; spesifikasi media fisik XGS-PON ada di <a href="https://www.itu.int/rec/T-REC-G.9807.1/en" rel="external">ITU-T G.9807.1</a>. Rentang kelas optik dan jendela penerima bergantung pada edisi, kelas, optik, dan perangkat yang terpasang. Pusat ini tidak menetapkan nilai pemancar, sensitivitas, overload, atau splitter yang berlaku umum. Jangan memindahkan batas GPON B+/C+ ke XGS-PON.</p>
+<h2>Pertanyaan</h2>
+<details><summary>Apakah pembacaan RX ONU menunjukkan lokasi gangguan?</summary><p>Tidak. Angka itu menunjukkan kondisi terima di ONU. Konfirmasi dengan power meter optik yang sudah dikalibrasi, bandingkan dengan anggaran, lalu gunakan bukti OTDR dan catatan rute untuk mempersempit lokasi gangguan.</p></details>
+<details><summary>Apakah OTDR dapat menggantikan power meter optik?</summary><p>Tidak. OTDR memperkirakan rugi terdistribusi dan rugi peristiwa dari sinyal uji yang dipantulkan. Pengukuran daya ujung ke ujung memeriksa level optik yang diterima pada susunan pengukuran itu.</p></details>
+<details><summary>Apakah anggaran GPON dan XGS-PON dapat saling ditukar?</summary><p>Tidak. Pakai teknologi yang terpasang, kelas optik, panjang gelombang, dan lembar data OLT/ONU. Kalkulator meminta masukan yang ditulis sendiri, bukan prasetel XGS-PON yang berlaku untuk semua kasus.</p></details>
+<section id="topic-questions"><h2>Pertanyaan yang dijawab topik ini</h2><p>Tiga pertanyaan sering datang bersama, dan ketiganya bukan satu pengukuran. Rugi split menanyakan seberapa besar 10 log10(N), lalu seberapa besar rugi sisipan perencanaan: 17.0 dB untuk satu tingkat 1:32 di halaman ini, bukan nilai ideal 15.051 dB. Rugi serat per kilometer menanyakan α × L: 12 km pada maksimum G.652.D sebesar 0.30 dB/km di 1550 nm adalah 3.60 dB serat, sebelum konektor. Pembacaan ONU menanyakan level hilir di ONU. Itu bukan level terima OLT, bukan laser ONU, dan bukan gangguan yang sudah terlokasi. Jika model ONU tidak diketahui, ambangnya UNKNOWN.</p></section>
+<section id="topic-method"><h2>Metode</h2><p>Rugi fisik menjumlahkan suku serat α × L, rugi sisipan splitter, pasang konektor, dan sambungan. Perkiraan daya terima mengurangi rugi fisik itu dari daya pancar minimum. Margin rekayasa adalah cadangan desain, bukan bagian dari jalur yang ada sekarang. Jalur 1:32 di bagian atas adalah 21.3 dB fisik dan −18.3 dBm dari +3 dBm. Contoh 1:8 × 1:8 di bawah adalah instalasi yang lain: 25.8 dB fisik dan −22.8 dBm. Jangan mencampur kedua jumlah itu.</p></section>
+<section id="topic-guides"><h2>Panduan inti dan artikel khusus</h2><p><a href="/guides/pon-splitter-loss-guide/">Panduan rugi splitter (English)</a> adalah catatan inti untuk rugi split ideal dibanding rugi sisipan perencanaan. <a href="/guides/fiber-link-budget-guide/">Panduan anggaran tautan serat (English)</a> adalah catatan inti untuk margin dan jangkauan pada jalur titik ke titik. <a href="/guides/fiber-loss-per-kilometer/">Artikel per kilometer (English)</a> memisahkan koefisien dan menunjukkan mengapa 4.90 dB sepanjang 12 km bukan 0.30 dB/km. <a href="/guides/onu-rx-power-troubleshooting/">Artikel diagnosis (English)</a> memisahkan daya terima ONU, daya terima OLT, dan laser ONU. <a href="/guides/onu-receive-level-warning-margin/">Artikel margin peringatan (English)</a> mengklasifikasi satu pembacaan yang dimasukkan dan tidak melokalisasi gangguan. Artikel pusat data, OM4, dan kampus di bawah adalah kasus anggaran konektor. Ketiganya tidak memuat split PON.</p></section>
+<section id="topic-related"><h2>Topik terkait</h2><p>Kelangsungan daya situs termasuk dalam <a href="../telecom-power-energy/">daya dan energi telekomunikasi</a>. Topik itu tidak menetapkan ambang terima optik. Kapasitas pendinginan dan oversubscription switch membahas instalasi yang lain, jadi perhitungan optik ini tidak menautkannya.</p></section>
+<h2>Sumber topik saat ini</h2><ul>
+<li><a href="/guides/pon-splitter-loss-guide/">Panduan rugi splitter PON dan margin ODN (English)</a></li><li><a href="/guides/pon-splitter-loss-guide/">Catatan rugi split PON dan margin ODN (English)</a></li><li><a href="/guides/fiber-link-budget-guide/">Panduan anggaran tautan serat (English)</a></li>
+<li><a href="../../../tools/pon-splitter-loss/id/">Rugi splitter PON</a> · <a href="../../../tools/fiber-loss/id/">Rugi serat</a> · <a href="/tools/optical-power-budget/">Anggaran optik (English)</a> · <a href="../../../tools/pon-distance/id/">Jarak PON</a> · <a href="../../../tools/onu-rx-power/id/">RX ONU</a> · <a href="../../../tools/otdr-event/id/">OTDR</a> · <a href="../../../tools/odf-odn-resource-planner/id/">Sumber daya ODF/ODN</a></li>
+
+</ul>
+<p>Ranah terkait: <a href="../telecom-power-energy/">daya dan energi telekomunikasi</a> menopang kelangsungan daya situs; topik itu tidak menggantikan anggaran lapisan optik atau isolasi gangguan.</p>
+<p>Level terima yang tercatat, terpisah dari contoh anggaran konektor: <a href="/guides/onu-receive-level-warning-margin/">1 dB di atas sensitivitas adalah peringatan bila margin peringatannya 3 dB (English)</a>.</p><p class="hub-return" data-nel-cluster-link><a href="/tools/pon-fiber-calculators/">Untuk menjalankan kalkulator splitter, anggaran daya, jarak, latensi, dan OTDR sebagai satu set, buka pusat kalkulator PON dan serat (English)</a></p>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../about/">Tentang</a><a href="../../contact/">Kontak</a><a href="../../privacy/">Privasi</a><a href="../../terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>
