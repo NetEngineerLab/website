@@ -4,8 +4,9 @@
 const E=window.NELWiFiPlannerEngine;
 const P=window.NEL_WIFI_PRESETS;
 const $=id=>document.getElementById(id);
-const lang=(document.documentElement.lang||"en").toLowerCase().startsWith("zh")?"zh":"en";
-const locale=lang==="zh"?"zh-CN":"en-US";
+const htmlLang=(document.documentElement.lang||"en").toLowerCase();
+const lang=htmlLang.startsWith("zh")?"zh":htmlLang.startsWith("id")?"id":htmlLang.startsWith("pt")?"pt-BR":"en";
+const locale=lang==="zh"?"zh-CN":lang==="id"?"id-ID":lang==="pt-BR"?"pt-BR":"en-US";
 const state={activeTab:"coverage",coverage:null,capacity:null,combined:null,channel:null};
 const outputContracts={"coverage":{"resultValues":"#coverageApCount,#designRadius,#rfRadius,#downlinkRadius,#uplinkRadius,#apEirp,#clientEirp,#downlinkBudget,#uplinkBudget,#obstacleLoss,#fspl1m,#effectiveArea,#apsPerFloor,#areaPerFloor","resultDetails":"#coverageWarnings","resultMeters":"","resultStatus":"","validation":"#coverageError"},"capacity":{"resultValues":"#capacityApCount,#phyRate,#autoPhyRate,#effectiveThroughput,#totalDemand,#activeUsers,#throughputApCount,#clientApCount,#associatedUsersPerAp,#activeUsersPerAp,#demandPerAp,#throughputHeadroom","resultDetails":"#capacityWarnings","resultMeters":"#capacityHeadroomBar","resultStatus":"","validation":"#capacityError"},"channel":{"resultValues":"#reusableChannels,#apsPerChannel,#channelReuseLoad,#channelWidthResult,#channelInventory","resultDetails":"#channelPlanBody,#channelWarnings","resultMeters":"#channelBar","resultStatus":"#channelRisk","validation":"#channelError"},"summary":{"resultValues":"#finalApCount,#summaryBottleneck,#summaryCoverageAps,#summaryCapacityAps,#summaryThroughputAps,#summaryClientAps,#summaryAssociatedPerAp,#summaryActivePerAp,#summaryDemandPerAp,#summaryThroughputUtilization,#summaryThroughputUtilizationBarLabel,#summaryFloorAllocation","resultDetails":"#summaryWarnings","resultMeters":"#summaryUtilBar","resultStatus":"","validation":"#coverageError,#capacityError"}};
 function syncActiveContract(){Object.assign(window.NELToolInputController,outputContracts[state.activeTab]);window.NELToolInputController.sync?.();}
@@ -80,8 +81,77 @@ const T={
   noHistory:"暂无已保存的Wi-Fi规划项目。",load:"载入",delete:"删除",
   confirmClear:"确认清空全部Wi-Fi规划记录？",
   engineering:"结果属于工程估算，最终AP方案需完成法规核对、厂家参数校核以及现场预测/主动勘测。"
+ },
+ id:{
+  errors:{
+   invalidCoverage:"Periksa luas cakupan, parameter RF, eksponen rugi lintasan, dan batas radius desain.",
+   invalidCapacity:"Periksa masukan pengguna, throughput, dan laju PHY.",
+   invalidStandardBand:"Generasi Wi-Fi yang dipilih tidak mendukung pita desain ini.",
+   invalidChannelWidth:"Lebar kanal yang dipilih tidak tersedia untuk generasi Wi-Fi ini.",
+   invalid320MHz:"Kanal perencanaan 320 MHz membutuhkan Wi-Fi 7 pada pita 6 GHz.",
+   incompletePlan:"Hasil cakupan dan kapasitas diperlukan sebelum rencana gabungan."
+  },
+  warnings:{
+   uplinkLimited:"Tautan naik dari klien ke AP menjadi batas cakupan. Daya pancar klien sering membatasi tepi sel yang praktis.",
+   radiusCapped:"Radius model RF melebihi batas radius desain; batas itu yang mengatur jarak antar AP.",
+   highObstacleLoss:"Rugi halangan yang diisi cukup tinggi. Periksa asumsi dinding dan lantai dengan survei lokasi.",
+   pathLossExponent:"Eksponen rugi lintasan berada di luar rentang perencanaan dalam ruangan yang umum; periksa model lingkungan.",
+   smallCell:"Radius sel yang dihitung di bawah 5 m. Periksa RSSI target, halangan, dan daya pancar.",
+   highActiveRatio:"Rasio pengguna aktif pada jam sibuk tinggi; periksa dengan data konkurensi yang terukur.",
+   lowThroughputHeadroom:"Cadangan throughput per AP di bawah 15%. Tambah kapasitas atau turunkan target pemakaian kanal.",
+   clientCountNearLimit:"Pengguna terhubung per AP mendekati batas rekayasa yang diatur.",
+   wideChannelDense:"Kanal yang sangat lebar dapat mengurangi pilihan pemakaian ulang di lokasi yang padat.",
+   customPhy:"Laju PHY kustom dipakai sebagai pengganti tabel referensi bawaan.",
+   highFinalUtilization:"Rencana gabungan menyisakan pemanfaatan throughput yang tinggi per AP.",
+   coverageBottleneck:"Cakupan membutuhkan jumlah AP yang lebih besar daripada kapasitas.",
+   capacityBottleneck:"Kapasitas membutuhkan lebih banyak AP daripada cakupan RF.",
+   highReusePressure:"Beberapa AP harus memakai ulang setiap kelompok kanal; risiko persaingan pada kanal yang sama tinggi.",
+   fewWideChannels:"Kanal lebar yang dipilih menyisakan kurang dari tiga kelompok kanal yang dapat digunakan ulang.",
+   regulatoryChannels:"Kanal yang tersedia dapat diubah. Petakan kelompok kanal ke kanal yang diizinkan setempat, aturan DFS, kelas daya dalam atau luar ruang, dan persyaratan AFC."
+  },
+  risk:{low:"Rendah",medium:"Sedang",high:"Tinggi",critical:"Kritis"},
+  bottleneck:{coverage:"Cakupan",capacity:"Kapasitas",balanced:"Seimbang"},
+  copied:"Hasil disalin.",csv:"CSV diekspor.",saved:"Proyek disimpan.",cleared:"Riwayat dihapus.",
+  noHistory:"Belum ada proyek perencanaan Wi-Fi yang disimpan.",load:"Muat",delete:"Hapus",
+  confirmClear:"Hapus semua proyek perencanaan Wi-Fi yang disimpan?",
+  engineering:"Hasil ini perkiraan rekayasa. Desain AP akhir membutuhkan tinjauan regulasi, data pabrikan, dan survei prediktif atau aktif di lokasi."
+ },
+ "pt-BR":{
+  errors:{
+   invalidCoverage:"Confira a área de cobertura, os parâmetros de RF, o expoente de perda de percurso e o limite do raio de projeto.",
+   invalidCapacity:"Confira as entradas de usuários, throughput e taxa PHY.",
+   invalidStandardBand:"A geração de Wi-Fi selecionada não oferece suporte a esta faixa de projeto.",
+   invalidChannelWidth:"A largura de canal selecionada não está disponível para esta geração de Wi-Fi.",
+   invalid320MHz:"Um canal de planejamento de 320 MHz exige Wi-Fi 7 na faixa de 6 GHz.",
+   incompletePlan:"Os resultados de cobertura e capacidade são necessários antes do plano combinado."
+  },
+  warnings:{
+   uplinkLimited:"O enlace de subida do cliente para o AP é o limite da cobertura. A potência de transmissão do cliente costuma limitar a borda prática da célula.",
+   radiusCapped:"O raio do modelo de RF ultrapassa o limite do raio de projeto; esse limite controla o espaçamento dos APs.",
+   highObstacleLoss:"A perda de obstáculos informada está alta. Confira as premissas de parede e laje com um levantamento no local.",
+   pathLossExponent:"O expoente de perda de percurso está fora da faixa comum de planejamento interno; confira o modelo do ambiente.",
+   smallCell:"O raio de célula calculado fica abaixo de 5 m. Confira o RSSI alvo, os obstáculos e as potências de transmissão.",
+   highActiveRatio:"A proporção de usuários ativos no horário de pico está alta; confirme com a concorrência medida.",
+   lowThroughputHeadroom:"A folga de throughput por AP está abaixo de 15%. Aumente a capacidade ou reduza a utilização alvo do canal.",
+   clientCountNearLimit:"Os usuários associados por AP estão perto do limite de engenharia configurado.",
+   wideChannelDense:"Canais muito largos podem reduzir as opções de reúso em implantações densas.",
+   customPhy:"Uma taxa PHY personalizada está em uso no lugar da tabela de referência interna.",
+   highFinalUtilization:"O plano combinado deixa uma utilização alta de throughput por AP.",
+   coverageBottleneck:"A cobertura exige uma quantidade de APs maior do que a capacidade.",
+   capacityBottleneck:"A capacidade exige mais APs do que a cobertura de RF.",
+   highReusePressure:"Vários APs precisam reutilizar cada grupo de canais; o risco de contenção no mesmo canal é alto.",
+   fewWideChannels:"O canal largo selecionado deixa menos de três grupos de canais reutilizáveis.",
+   regulatoryChannels:"Os canais disponíveis são editáveis. Mapeie os grupos para canais permitidos no local, regras de DFS, classe de potência interna ou externa e requisitos de AFC."
+  },
+  risk:{low:"Baixo",medium:"Médio",high:"Alto",critical:"Crítico"},
+  bottleneck:{coverage:"Cobertura",capacity:"Capacidade",balanced:"Equilibrado"},
+  copied:"Resultado copiado.",csv:"CSV exportado.",saved:"Projeto salvo.",cleared:"Lista limpa.",
+  noHistory:"Nenhum projeto de planejamento Wi-Fi salvo.",load:"Carregar",delete:"Excluir",
+  confirmClear:"Limpar todos os projetos de planejamento Wi-Fi salvos?",
+  engineering:"Os resultados são estimativas de engenharia. O projeto final de AP exige revisão regulatória, dados do fabricante e um levantamento preditivo ou ativo no local."
  }
 }[lang];
+function tx(en,idText,ptText){return lang==="id"?idText:lang==="pt-BR"?ptText:en}
 
 const allInputIds=[
  "profilePreset","standard","band","channelWidth","spatialStreams","radiosPerAp",
@@ -329,41 +399,41 @@ function activeRows(){
  if(tab==="coverage"&&state.coverage?.ok){
   const r=state.coverage;
   return[
-   ["Coverage AP count",r.coverageApCount],["Design radius m",r.designRadiusM],
-   ["RF radius m",r.rfRadiusM],["Downlink radius m",r.downlinkRadiusM],
-   ["Uplink radius m",r.uplinkRadiusM],["AP EIRP dBm",r.apEirpDbm],
-   ["Client EIRP dBm",r.clientEirpDbm],["Obstacle loss dB",r.obstacleLossDb],
-   ["Effective area/AP m2",r.effectiveAreaPerApM2],["APs/floor",r.apsPerFloor]
+   [tx("Coverage AP count","Jumlah AP cakupan","Quantidade de APs de cobertura"),r.coverageApCount],[tx("Design radius m","Radius desain m","Raio de projeto m"),r.designRadiusM],
+   [tx("RF radius m","Radius RF m","Raio de RF m"),r.rfRadiusM],[tx("Downlink radius m","Radius tautan turun m","Raio de descida m"),r.downlinkRadiusM],
+   [tx("Uplink radius m","Radius tautan naik m","Raio de subida m"),r.uplinkRadiusM],[tx("AP EIRP dBm","EIRP AP dBm","EIRP do AP dBm"),r.apEirpDbm],
+   [tx("Client EIRP dBm","EIRP klien dBm","EIRP do cliente dBm"),r.clientEirpDbm],[tx("Obstacle loss dB","Rugi halangan dB","Perda de obstáculos dB"),r.obstacleLossDb],
+   [tx("Effective area/AP m2","Luas efektif/AP m2","Área efetiva/AP m2"),r.effectiveAreaPerApM2],[tx("APs/floor","AP/lantai","APs/andar"),r.apsPerFloor]
   ];
  }
  if(tab==="capacity"&&state.capacity?.ok){
   const r=state.capacity;
   return[
-   ["Capacity AP count",r.capacityApCount],["Reference PHY Mbps",r.phyRateMbps],
-   ["Effective throughput/AP Mbps",r.effectiveThroughputMbps],["Total demand Mbps",r.totalDemandMbps],
-   ["Throughput AP count",r.throughputApCount],["Client-count AP count",r.associatedUserApCount],
-   ["Associated users/AP",r.associatedUsersPerAp],["Active users/AP",r.activeUsersPerAp],
-   ["Throughput headroom %",r.throughputHeadroomPct]
+   [tx("Capacity AP count","Jumlah AP kapasitas","Quantidade de APs de capacidade"),r.capacityApCount],[tx("Reference PHY Mbps","PHY referensi Mbps","PHY de referência Mbps"),r.phyRateMbps],
+   [tx("Effective throughput/AP Mbps","Throughput efektif/AP Mbps","Throughput efetivo/AP Mbps"),r.effectiveThroughputMbps],[tx("Total demand Mbps","Total permintaan Mbps","Demanda total Mbps"),r.totalDemandMbps],
+   [tx("Throughput AP count","Jumlah AP throughput","Quantidade de APs por throughput"),r.throughputApCount],[tx("Client-count AP count","Jumlah AP menurut klien","Quantidade de APs pela contagem de clientes"),r.associatedUserApCount],
+   [tx("Associated users/AP","Pengguna terhubung/AP","Usuários associados/AP"),r.associatedUsersPerAp],[tx("Active users/AP","Pengguna aktif/AP","Usuários ativos/AP"),r.activeUsersPerAp],
+   [tx("Throughput headroom %","Cadangan throughput %","Folga de throughput %"),r.throughputHeadroomPct]
   ];
  }
  if(tab==="channel"&&state.channel?.ok){
   const r=state.channel;
   return[
-   ["Final AP count",r.finalApCount],["Available 20 MHz channels",r.available20MHzChannels],
-   ["Channel width MHz",r.channelWidth],["Reusable channel groups",r.reusableChannels],
-   ["APs/channel group",r.apsPerChannel],["Reuse risk",T.risk[r.risk]]
+   [tx("Final AP count","Jumlah AP akhir","Quantidade final de APs"),r.finalApCount],[tx("Available 20 MHz channels","Kanal 20 MHz tersedia","Canais de 20 MHz disponíveis"),r.available20MHzChannels],
+   [tx("Channel width MHz","Lebar kanal MHz","Largura do canal MHz"),r.channelWidth],[tx("Reusable channel groups","Kelompok kanal yang dapat digunakan ulang","Grupos de canais reutilizáveis"),r.reusableChannels],
+   [tx("APs/channel group","AP/kelompok kanal","APs/grupo de canais"),r.apsPerChannel],[tx("Reuse risk","Risiko pemakaian ulang","Risco de reúso"),T.risk[r.risk]]
   ];
  }
  if(tab==="summary"&&state.combined?.ok){
   const r=state.combined;
   return[
-   ["Final AP count",r.finalApCount],["Bottleneck",T.bottleneck[r.bottleneck]],
-   ["Coverage AP count",r.coverageApCount],["Capacity AP count",r.capacityApCount],
-   ["Associated users/final AP",r.associatedUsersPerFinalAp],
-   ["Active users/final AP",r.activeUsersPerFinalAp],
-   ["Demand/final AP Mbps",r.demandPerFinalApMbps],
-   ["Throughput utilization %",r.throughputUtilizationPct],
-   ["Floor allocation",r.apsByFloor.map((count,index)=>`F${index+1}:${count}`).join(" ")]
+   [tx("Final AP count","Jumlah AP akhir","Quantidade final de APs"),r.finalApCount],[tx("Bottleneck","Batasan","Restrição"),T.bottleneck[r.bottleneck]],
+   [tx("Coverage AP count","Jumlah AP cakupan","Quantidade de APs de cobertura"),r.coverageApCount],[tx("Capacity AP count","Jumlah AP kapasitas","Quantidade de APs de capacidade"),r.capacityApCount],
+   [tx("Associated users/final AP","Pengguna terhubung/AP akhir","Usuários associados/AP final"),r.associatedUsersPerFinalAp],
+   [tx("Active users/final AP","Pengguna aktif/AP akhir","Usuários ativos/AP final"),r.activeUsersPerFinalAp],
+   [tx("Demand/final AP Mbps","Permintaan/AP akhir Mbps","Demanda/AP final Mbps"),r.demandPerFinalApMbps],
+   [tx("Throughput utilization %","Pemanfaatan throughput %","Utilização de throughput %"),r.throughputUtilizationPct],
+   [tx("Floor allocation","Alokasi lantai","Alocação por andar"),r.apsByFloor.map((count,index)=>`F${index+1}:${count}`).join(" ")]
   ];
  }
  return[];
@@ -372,8 +442,8 @@ function activeRows(){
 function copyActive(){
  const rows=activeRows();if(!rows.length)return;
  const text=[
-  "NetEngineerLab Wi-Fi Coverage & Capacity Planner",
-  `${lang==="zh"?"工程名称":"Project"}: ${$("projectName").value}`,
+  tx("NetEngineerLab Wi-Fi Coverage & Capacity Planner","NetEngineerLab Perencana cakupan dan kapasitas Wi-Fi","NetEngineerLab Planejador de cobertura e capacidade Wi-Fi"),
+  `${lang==="zh"?"工程名称":lang==="id"?"Nama proyek":lang==="pt-BR"?"Nome do projeto":"Project"}: ${$("projectName").value}`,
   ...rows.map(row=>`${row[0]}: ${row[1]}`),
   T.engineering
  ].join("\n");
@@ -381,7 +451,7 @@ function copyActive(){
 }
 function csvActive(){
  const rows=activeRows();if(!rows.length)return;
- downloadCsv([["Field","Value"],...rows],"netengineerlab-wifi-planning.csv");
+ downloadCsv([[tx("Field","Bidang","Campo"),tx("Value","Nilai","Valor")],...rows],"netengineerlab-wifi-planning.csv");
 }
 function collectInputs(){
  const result={};
@@ -395,7 +465,7 @@ function saveProject(){
  const list=JSON.parse(localStorage.getItem("nelWifiPlannerHistory")||"[]");
  list.unshift({
   time:new Date().toISOString(),
-  name:$("projectName").value.trim()||"Wi-Fi Planning Project",
+  name:$("projectName").value.trim()||(lang==="id"?"Proyek perencanaan Wi-Fi":lang==="pt-BR"?"Projeto de planejamento Wi-Fi":"Wi-Fi Planning Project"),
   activeTab:state.activeTab,
   inputs:collectInputs()
  });
@@ -407,7 +477,7 @@ function loadProject(item){
   const el=$(id);if(!el)return;
   if(el.type==="checkbox")el.checked=Boolean(value);else el.value=value;
  });
- $("projectName").value=item.name||"Wi-Fi Planning Project";
+ $("projectName").value=item.name||(lang==="id"?"Proyek perencanaan Wi-Fi":lang==="pt-BR"?"Projeto de planejamento Wi-Fi":"Wi-Fi Planning Project");
  updateBandAndWidthOptions(false);activateTab(item.activeTab||"coverage");calculateAll();
  scrollTo({top:0,behavior:"smooth"});
 }
@@ -417,7 +487,7 @@ function renderHistory(){
  if(!list.length){root.innerHTML=`<div class="empty">${T.noHistory}</div>`;return}
  root.innerHTML=list.map((item,index)=>`<article class="history-item">
   <div><strong>${escapeHtml(item.name)}</strong><small>${new Date(item.time).toLocaleString(locale)}</small></div>
-  <span>${escapeHtml(item.activeTab)}</span>
+  <span>${escapeHtml(lang==="id"?({coverage:"Cakupan RF",capacity:"Kapasitas",channel:"Kanal",summary:"Gabungan"}[item.activeTab]||item.activeTab):lang==="pt-BR"?({coverage:"Cobertura RF",capacity:"Capacidade",channel:"Canais",summary:"Combinado"}[item.activeTab]||item.activeTab):item.activeTab)}</span>
   <button data-load="${index}">${T.load}</button>
   <button class="danger-button" data-delete="${index}">${T.delete}</button>
  </article>`).join("");

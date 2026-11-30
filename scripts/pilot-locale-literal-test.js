@@ -623,4 +623,40 @@ assert.match(read("website/tools/olt-dual-uplink-transport-mse-planner/js/app.js
 assert.match(read("website/tools/network-risk-hidden-hazard-assessment-generator/js/app.js"), /belum diverifikasi/);
 assert.match(read("website/tools/telecom-rectifier-dc-power-sizing/js/app.js"), /penyearah/);
 assert.match(read("website/tools/engineering-report-batch-export-center/js/app.js"), /hasil ditambahkan/);
+
+const batch9Tools = [
+  "ipv6-nat-planner",
+  "wifi-coverage-capacity-planner",
+  "acl-generator-validator",
+  "network-change-planner-mop-generator"
+];
+const batch9Kept = {
+  "ipv6-nat-planner": ["IPv6", "NAT64", "RFC 6052"],
+  "wifi-coverage-capacity-planner": ["Wi-Fi", "RSSI", "GHz"],
+  "acl-generator-validator": ["ACL", "Cisco IOS"],
+  "network-change-planner-mop-generator": ["MOP", "VLAN"]
+};
+for (const tool of batch9Tools) {
+  for (const locale of ["id", "pt-br"]) {
+    const rel = `website/tools/${tool}/${locale}/index.html`;
+    const html = read(rel);
+    for (const phrase of residue) assert.ok(!html.includes(phrase), `${rel} still contains ${phrase}`);
+    assert.match(html, locale === "id" ? /Jejak/ : /Trilha/, `${rel} breadcrumb label`);
+    assert.match(html, /pilot-locale-toc\.css/, `${rel} locale directory style`);
+    for (const literal of batch9Kept[tool]) assert.ok(html.includes(literal), `${rel} lost technical literal ${literal}`);
+    for (const card of html.matchAll(/<a class="nel-tool-graph-card" href="(\/tools\/[^"]+)">([\s\S]*?)<\/a>/g)) {
+      if (card[1].includes(`/${locale}/`)) assert.doesNotMatch(card[2], /\(English\)/, `${rel} locale ${card[1]} marked English`);
+      else assert.match(card[2], /\(English\)/, `${rel} unpublished ${card[1]} is not marked English`);
+    }
+    assert.doesNotMatch(read(`website/tools/${tool}/js/engine.js`), /Masukkan|Informe um valor|Langkah|Etapa/, `${tool} engine locale text`);
+  }
+  assert.match(read(`website/tools/${tool}/index.html`), /lang="en"/, `${tool} English page`);
+  assert.match(read(`website/tools/${tool}/es/index.html`), /lang="es"/, `${tool} Spanish page`);
+  assert.match(read(`website/tools/${tool}/zh/index.html`), /lang="zh-CN"/, `${tool} Chinese page`);
+  assert.doesNotMatch(read(`website/tools/${tool}/index.html`), /pilot-locale-toc\.css/, `${tool} English page linked the locale directory style`);
+}
+assert.match(read("website/tools/ipv6-nat-planner/js/app.js"), /Masukkan alamat IPv6/);
+assert.match(read("website/tools/wifi-coverage-capacity-planner/js/app.js"), /jumlah AP/);
+assert.match(read("website/tools/acl-generator-validator/js/app.js"), /aturan yang diurai/);
+assert.match(read("website/tools/network-change-planner-mop-generator/js/app.js"), /rencana perubahan/);
 console.log(`Pilot locale literal PASS. Unpublished drafts with the same damage markers: ${draftHits.length}. They stay outside website/.`);
