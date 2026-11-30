@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-olt-dual-uplink-transport-mse-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-027a682c2f53-5e3679ab00ad";
+const CACHE = "nel-olt-dual-uplink-transport-mse-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-5624e76b461a-384d1c9bc486";
 const CORE = [
   "./",
   "./index.html",
@@ -16,7 +16,7 @@ const CORE = [
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
-  "../../data/locales.js?v=84bd44f241e5",
+  "../../data/locales.js?v=37209b2e3f98",
   "../../data/site-config.js?v=b5072ad7fa47",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=10e842cd32cf",

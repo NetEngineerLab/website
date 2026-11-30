@@ -36,10 +36,11 @@ for (const file of walk(site)) {
     "pt-br/about/index.html", "pt-br/contact/index.html", "pt-br/privacy/index.html", "pt-br/terms/index.html"
   ]);
   const tool = rel[0] === "tools" ? rel[1] : "";
-  assert.ok(allowedShell.has(shell) || pilots.has(tool), `unpublished locale file is still in the publish directory: ${path.relative(root, file)}`);
+  const topicShell = /^(id|pt-br)\/topics\/(?:[a-z0-9-]+\/)?index\.html$/.test(shell);
+  assert.ok(allowedShell.has(shell) || pilots.has(tool) || topicShell, `unpublished locale file is still in the publish directory: ${path.relative(root, file)}`);
   published.push(path.relative(root, file));
 }
-assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 124);
+assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 140);
 
 const sitemap = fs.readFileSync(path.join(site, "sitemap.xml"), "utf8");
 for (const url of [
@@ -144,7 +145,23 @@ for (const url of [
   "https://netengineerlab.com/tools/acl-generator-validator/id/",
   "https://netengineerlab.com/tools/acl-generator-validator/pt-br/",
   "https://netengineerlab.com/tools/network-change-planner-mop-generator/id/",
-  "https://netengineerlab.com/tools/network-change-planner-mop-generator/pt-br/"
+  "https://netengineerlab.com/tools/network-change-planner-mop-generator/pt-br/",
+  "https://netengineerlab.com/id/topics/",
+  "https://netengineerlab.com/pt-br/topics/",
+  "https://netengineerlab.com/id/topics/data-center-capacity/",
+  "https://netengineerlab.com/pt-br/topics/data-center-capacity/",
+  "https://netengineerlab.com/id/topics/data-center-cooling-capacity/",
+  "https://netengineerlab.com/pt-br/topics/data-center-cooling-capacity/",
+  "https://netengineerlab.com/id/topics/ip-camera-network-bandwidth-poe/",
+  "https://netengineerlab.com/pt-br/topics/ip-camera-network-bandwidth-poe/",
+  "https://netengineerlab.com/id/topics/network-monitoring-observability/",
+  "https://netengineerlab.com/pt-br/topics/network-monitoring-observability/",
+  "https://netengineerlab.com/id/topics/pon-optical/",
+  "https://netengineerlab.com/pt-br/topics/pon-optical/",
+  "https://netengineerlab.com/id/topics/switch-oversubscription/",
+  "https://netengineerlab.com/pt-br/topics/switch-oversubscription/",
+  "https://netengineerlab.com/id/topics/telecom-power-energy/",
+  "https://netengineerlab.com/pt-br/topics/telecom-power-energy/"
 ]) assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
 for (const url of [
   "https://netengineerlab.com/id/",

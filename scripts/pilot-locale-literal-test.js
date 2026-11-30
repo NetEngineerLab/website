@@ -94,8 +94,10 @@ for (const locale of ["id", "pt-br"]) {
   for (const route of ["about/", "contact/", "privacy/", "terms/"]) {
     assert.equal(fs.existsSync(path.join(root, "website", locale, route, "index.html")), true, `${locale} ${route}`);
   }
-  for (const route of ["guides/", "topics/"]) {
-    assert.equal(fs.existsSync(path.join(root, "website", locale, route, "index.html")), false, `${locale} ${route} stays unpublished`);
+  assert.equal(fs.existsSync(path.join(root, "website", locale, "guides", "index.html")), false, `${locale} guides stay unpublished`);
+  assert.equal(fs.existsSync(path.join(root, "website", locale, "topics", "index.html")), true, `${locale} topic directory`);
+  for (const slug of ["data-center-capacity", "data-center-cooling-capacity", "ip-camera-network-bandwidth-poe", "network-monitoring-observability", "pon-optical", "switch-oversubscription", "telecom-power-energy"]) {
+    assert.equal(fs.existsSync(path.join(root, "website", locale, "topics", slug, "index.html")), true, `${locale} topic ${slug}`);
   }
 }
 for (const [tool, locale] of [["subnet-calculator", "id"], ["subnet-calculator", "pt-br"], ["bandwidth-calculator", "id"], ["bandwidth-calculator", "pt-br"]]) {
@@ -104,7 +106,7 @@ for (const [tool, locale] of [["subnet-calculator", "id"], ["subnet-calculator",
   for (const href of html.match(/href="([^"]+)"/g).map(item => item.slice(6, -1))) {
     if (/^(https?:|mailto:|#|\?)/.test(href)) continue;
     const pathName = new URL(href, pageUrl).pathname;
-    assert.doesNotMatch(pathName, /^\/guides\/(id|pt-br)\/|^\/topics\/(id|pt-br)\/|^\/(id|pt-br)\/(guides|topics)\//, `${tool}/${locale} must not link to an unpublished shell: ${pathName}`);
+    assert.doesNotMatch(pathName, /^\/guides\/(id|pt-br)\/|^\/topics\/(id|pt-br)\/|^\/(id|pt-br)\/guides\//, `${tool}/${locale} must not link to an unpublished shell: ${pathName}`);
   }
   const footer = html.match(/<nav\b[^>]*\bsite-shell-footer-links\b[^>]*>[\s\S]*?<\/nav>/i)[0];
   const footerHrefs = [...footer.matchAll(/\bhref\s*=\s*["']([^"']+)["']/g)].map(match => resolveHref(pageUrl, match[1]));
