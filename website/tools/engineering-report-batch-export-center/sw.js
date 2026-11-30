@@ -1,12 +1,12 @@
 "use strict";
-const CACHE = "nel-engineering-report-batch-export-center-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-51d5f5cf4dce-53f13f1d433e";
+const CACHE = "nel-engineering-report-batch-export-center-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-f16b78a6e067-d21405629111";
 const CORE = [
   "./index.html",
   "./",
   "./offline.html",
   "./manifest.webmanifest",
   "./js/engine.js",
-  "./js/app.js?v=588f49d02422",
+  "./js/app.js?v=553e5356010e",
   "./js/pwa.js",
   "../../assets/css/tool-layout.css?v=c4aecb2c24ab",
   "../../assets/images/logo.svg",
@@ -17,7 +17,8 @@ const CORE = [
   "./js/bw-page-adapter.js",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
-  "../../data/locales.js?v=ddfdd0e5419d",
+  "../../assets/css/pilot-locale-toc.css?v=20261124toc",
+  "../../data/locales.js?v=34280fbad0a9",
   "../../data/site-config.js?v=b5072ad7fa47",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=10e842cd32cf",
@@ -47,6 +48,12 @@ const CORE = [
   "./es/",
   "./es/index.html",
   "./manifest-es.webmanifest",
+  "./id/",
+  "./id/index.html",
+  "./manifest-id.webmanifest",
+  "./pt-br/",
+  "./pt-br/index.html",
+  "./manifest-pt-br.webmanifest",
   "./css/style.css?v=20261108-erc-bw1"
 ];
 self.addEventListener("install", (event) => {

@@ -52,7 +52,12 @@ const tools = [
   "generator-ups-transfer-ride-through-planner",
   "data-center-network-convergence-fabric-capacity-planner",
   "odf-odn-resource-planner",
-  "network-capacity-forecast-planner"
+  "network-capacity-forecast-planner",
+  "otdr-event",
+  "olt-dual-uplink-transport-mse-planner",
+  "network-risk-hidden-hazard-assessment-generator",
+  "telecom-rectifier-dc-power-sizing",
+  "engineering-report-batch-export-center"
 ];
 const sheet = fs.readFileSync(path.join(root, "website/assets/css/pilot-locale-toc.css"), "utf8");
 assert.match(sheet, /html:is\(:lang\(id\), :lang\(pt-BR\)\)/);

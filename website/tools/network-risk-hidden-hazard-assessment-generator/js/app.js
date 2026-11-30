@@ -1,3 +1,47 @@
+
+;(function(){
+  var __packs={"id":{"Abnormal":"Abnormal","Critical":"Kritis","Normal":"Normal","Path diversity":"Keberagaman jalur","Unverified items remain":"Masih ada butir yang belum diverifikasi","Completion":"Kelengkapan","Unverified":"Belum diverifikasi","Risk reduction":"Penurunan risiko","Verified: no open abnormal item":"Terverifikasi: tidak ada butir abnormal yang terbuka","Critical hazard present":"Ada bahaya kritis","Remediation required":"Perlu perbaikan","Report copied":"Laporan disalin","Draft saved locally":"Draf tersimpan di perangkat ini","Local draft loaded":"Draf lokal dimuat","Website":"Situs","Room temperature, humidity and leaks":"Suhu ruang, kelembapan, dan kebocoran","Fire access and penetrations":"Akses kebakaran dan penembusan","Distribution protection and grounding":"Proteksi distribusi dan pembumian","Exposed energized-part protection":"Pelindung bagian bertegangan yang terbuka","ODF labels and bend radius":"Label ODF dan radius bengkokan","Fiber connector cleanliness":"Kebersihan konektor serat","Port alarms and error counters":"Alarm port dan penghitung kesalahan","Unused ports and dust protection":"Port yang tidak dipakai dan pelindung debu","Path diversity and single points of failure":"Keberagaman jalur dan titik gagal tunggal","Monitoring, alerting and notification closure":"Pemantauan, alarm, dan penutupan notifikasi","Assessment item name":"Nama butir penilaian","Before status":"Status sebelum","Likelihood 1–5":"Kemungkinan 1–5","Impact 1–5":"Dampak 1–5","Exposure %":"Paparan %","Control effectiveness %":"Keefektifan kendali %","Assessment certainty %":"Kepastian penilaian %","After status":"Status sesudah","After likelihood":"Kemungkinan sesudah","After impact":"Dampak sesudah","Owner":"Penanggung jawab","Due date":"Tanggal jatuh tempo","Review date":"Tanggal tinjauan","Remediation status":"Status perbaikan","Open":"Terbuka","In progress":"Sedang dikerjakan","Closed":"Ditutup","Critical rule ID (hard rules only)":"ID aturan kritis (hanya aturan keras)","Visible trigger condition":"Kondisi pemicu yang terlihat","Accessible energized conductor or missing guard":"Konduktor bertegangan yang dapat disentuh atau pelindung yang hilang","No abnormal item. Unverified items still cannot be declared safe.":"Tidak ada butir abnormal. Butir yang belum diverifikasi tetap tidak boleh dinyatakan aman.","Network Hidden-Hazard Assessment Report":"Laporan penilaian bahaya tersembunyi jaringan","Before/After risk":"Risiko sebelum/sesudah","Top risks":"Risiko utama","Review":"Tinjauan","Boundary: This tool supports traceable engineering screening and does not prove automatic compliance. Applicability must be reviewed against local law, site conditions and qualified professional judgment.":"Batas: alat ini mendukung penyaringan rekayasa yang dapat ditelusuri dan tidak membuktikan kepatuhan otomatis. Keberlakuan harus ditinjau terhadap hukum setempat, kondisi lokasi, dan penilaian profesional yang kompeten.","Engine":"Mesin hitung","Tool":"Alat","Status":"Status","Action":"Tindakan","Added N result(s).":"N hasil ditambahkan."},"pt":{"Abnormal":"Anormal","Critical":"Crítico","Normal":"Normal","Path diversity":"Diversidade de caminho","Unverified items remain":"Ainda há itens não verificados","Completion":"Conclusão","Unverified":"Não verificado","Risk reduction":"Redução de risco","Verified: no open abnormal item":"Verificado: nenhum item anormal em aberto","Critical hazard present":"Há perigo crítico","Remediation required":"Correção necessária","Report copied":"Relatório copiado","Draft saved locally":"Rascunho salvo neste dispositivo","Local draft loaded":"Rascunho local carregado","Website":"Site","Room temperature, humidity and leaks":"Temperatura da sala, umidade e vazamentos","Fire access and penetrations":"Acesso de incêndio e penetrações","Distribution protection and grounding":"Proteção da distribuição e aterramento","Exposed energized-part protection":"Proteção de partes energizadas expostas","ODF labels and bend radius":"Etiquetas do ODF e raio de curvatura","Fiber connector cleanliness":"Limpeza do conector de fibra","Port alarms and error counters":"Alarmes de porta e contadores de erro","Unused ports and dust protection":"Portas sem uso e proteção contra poeira","Path diversity and single points of failure":"Diversidade de caminho e pontos únicos de falha","Monitoring, alerting and notification closure":"Monitoração, alarme e fechamento da notificação","Assessment item name":"Nome do item de avaliação","Before status":"Status anterior","Likelihood 1–5":"Probabilidade 1–5","Impact 1–5":"Impacto 1–5","Exposure %":"Exposição %","Control effectiveness %":"Eficácia do controle %","Assessment certainty %":"Certeza da avaliação %","After status":"Status posterior","After likelihood":"Probabilidade posterior","After impact":"Impacto posterior","Owner":"Responsável","Due date":"Data limite","Review date":"Data de revisão","Remediation status":"Status da correção","Open":"Aberto","In progress":"Em andamento","Closed":"Fechado","Critical rule ID (hard rules only)":"ID da regra crítica (só regras rígidas)","Visible trigger condition":"Condição de gatilho visível","Accessible energized conductor or missing guard":"Condutor energizado acessível ou proteção ausente","No abnormal item. Unverified items still cannot be declared safe.":"Não há item anormal. Itens não verificados ainda não podem ser declarados seguros.","Network Hidden-Hazard Assessment Report":"Relatório de avaliação de perigos ocultos da rede","Before/After risk":"Risco antes/depois","Top risks":"Principais riscos","Review":"Revisão","Boundary: This tool supports traceable engineering screening and does not prove automatic compliance. Applicability must be reviewed against local law, site conditions and qualified professional judgment.":"Limite: esta ferramenta apoia uma triagem de engenharia rastreável e não prova conformidade automática. A aplicabilidade deve ser revista segundo a lei local, as condições do site e o julgamento de profissionais qualificados.","Engine":"Motor de cálculo","Tool":"Ferramenta","Status":"Estado","Action":"Ação","Added N result(s).":"N resultado(s) adicionado(s)."}};
+  var __lang=(document.documentElement.lang||"").toLowerCase();
+  var __map=__lang.indexOf("id")===0?__packs.id:__lang.indexOf("pt")===0?__packs.pt:null;
+  if(!__map)return;
+  window.__NEL_HAZ_TR=__map;
+  function __skip(node){
+    var parent=node.parentNode, tag=parent&&parent.tagName;
+    return tag==="SCRIPT"||tag==="STYLE"||tag==="CODE"||tag==="PRE"||tag==="TEXTAREA";
+  }
+  function __apply(node){
+    if(!node)return;
+    if(node.nodeType===3){
+      if(__skip(node))return;
+      var raw=node.nodeValue, t=raw.trim(), next=__map[t];
+      if(next&&next!==t){var i=raw.indexOf(t);node.nodeValue=raw.slice(0,i)+next+raw.slice(i+t.length);}
+      return;
+    }
+    if(node.nodeType!==1)return;
+    var tag=node.tagName;
+    if(tag==="SCRIPT"||tag==="STYLE"||tag==="CODE"||tag==="PRE")return;
+    if(node.hasAttribute&&node.hasAttribute("data-nel-locale-value"))return;
+    ["aria-label","title","placeholder"].forEach(function(attr){
+      if(tag==="INPUT"&&attr==="title")return;
+      var v=node.getAttribute&&node.getAttribute(attr);
+      if(v&&__map[v]&&__map[v]!==v)node.setAttribute(attr,__map[v]);
+    });
+    if(tag==="INPUT"||tag==="TEXTAREA")return;
+    for(var c=node.firstChild;c;c=c.nextSibling)__apply(c);
+  }
+  function __arm(){
+    if(!document.body)return;
+    __apply(document.body);
+    new MutationObserver(function(list){
+      list.forEach(function(rec){
+        if(rec.type==="characterData")__apply(rec.target);
+        if(rec.addedNodes)rec.addedNodes.forEach(__apply);
+      });
+    }).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["aria-label","title","placeholder"]});
+  }
+  if(document.body)__arm(); else document.addEventListener("DOMContentLoaded",__arm);
+})();
+
 (()=>{'use strict';
 var nelCurrentValid=false;
 window.NELToolInputController={calculate:function(){calculate();},managesValidation:true,isValid:function(){return nelCurrentValid;},invalidate:function(){nelCurrentValid=false;window.lastHazardResult=null;},resultActions:"#copyReport,#exportJson,#exportCsv,#printReport",resultValues:"#overall,#completion,#openCount,#unknownCount,#reduction",resultDetails:"#topRisks",validation:"#empty",inputControls:"#assessment input,#assessment select,#assessment textarea"};
@@ -5,7 +49,7 @@ window.NELToolInputController={calculate:function(){calculate();},managesValidat
 
 
 const zh=document.documentElement.lang.startsWith('zh'),es=document.documentElement.lang.startsWith('es'),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const L=zh?{normal:'正常',abnormal:'异常',na:'不适用',unverified:'未核验',safe:'已核验，无未关闭异常',critical:'存在关键隐患',action:'需要整改',verify:'仍有未核验项',empty:'请至少添加一个检查项',copied:'报告已复制',saved:'草稿已保存在本机',loaded:'已载入本机草稿',site:'网站地址'}:es?{"normal":"Normal","abnormal":"Anómalo","na":"N/A","unverified":"Sin verificar","safe":"Verificado: no hay elementos anómalos pendientes","critical":"Hay un peligro crítico","action":"Se requiere corrección","verify":"Quedan elementos sin verificar","empty":"Añada al menos un elemento de evaluación","copied":"Informe copiado","saved":"Borrador guardado localmente","loaded":"Borrador local cargado","site":"Sitio web"}:{normal:'Normal',abnormal:'Abnormal',na:'N/A',unverified:'Unverified',safe:'Verified: no open abnormal item',critical:'Critical hazard present',action:'Remediation required',verify:'Unverified items remain',empty:'Add at least one assessment item',copied:'Report copied',saved:'Draft saved locally',loaded:'Local draft loaded',site:'Website'};
+const L=zh?{normal:'正常',abnormal:'异常',na:'不适用',unverified:'未核验',safe:'已核验，无未关闭异常',critical:'存在关键隐患',action:'需要整改',verify:'仍有未核验项',empty:'请至少添加一个检查项',copied:'报告已复制',saved:'草稿已保存在本机',loaded:'已载入本机草稿',site:'网站地址'}:es?{"normal":"Normal","abnormal":"Anómalo","na":"N/A","unverified":"Sin verificar","safe":"Verificado: no hay elementos anómalos pendientes","critical":"Hay un peligro crítico","action":"Se requiere corrección","verify":"Quedan elementos sin verificar","empty":"Añada al menos un elemento de evaluación","copied":"Informe copiado","saved":"Borrador guardado localmente","loaded":"Borrador local cargado","site":"Sitio web"}:{normal:'Normal',abnormal:'Abnormal',na:'N/A',unverified:'Unverified',safe:'Verified: no open abnormal item',critical:'Critical hazard present',action:'Remediation required',verify:'Unverified items remain',empty:'Add at least one assessment item',copied:'Report copied',saved:'Draft saved locally',loaded:'Local draft loaded',site:'Website'};if(window.__NEL_HAZ_TR){Object.keys(L).forEach(function(k){if(window.__NEL_HAZ_TR[L[k]])L[k]=window.__NEL_HAZ_TR[L[k]];});}
 const presets={
  environment:zh?['机房温湿度与漏水','消防通道与封堵']:['Room temperature, humidity and leaks','Fire access and penetrations'],
  power:zh?['配电保护与接地','裸露带电部件防护']:['Distribution protection and grounding','Exposed energized-part protection'],
