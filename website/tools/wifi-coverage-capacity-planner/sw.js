@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-wifi-coverage-capacity-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-027a682c2f53-6794db89dd9b";
+const CACHE = "nel-wifi-coverage-capacity-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-027a682c2f53-c0ad00d3c48d";
 const CORE = [
   "./index.html",
   "./",
