@@ -1,4 +1,4 @@
-const CACHE = "nel-odf-odn-resource-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1fb24bb0b91a-e33111320fb5";
+const CACHE = "nel-odf-odn-resource-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-51d5f5cf4dce-d32cb4089884";
 const CORE = [
   "./index.html",
   "./",
@@ -6,7 +6,7 @@ const CORE = [
   "./manifest.webmanifest",
   "./css/style.css?v=2c711a5d041e",
   "./js/engine.js",
-  "./js/app.js?v=9a95f9d0f484",
+  "./js/app.js?v=a02f450b8446",
   "./js/pwa.js",
   "../../assets/css/tool-layout.css?v=c4aecb2c24ab",
   "../../assets/images/logo.svg",
@@ -14,7 +14,8 @@ const CORE = [
   "./js/engine.js?v=a1549e894769",
   "../../assets/js/id-launch-runtime.js?v=e5363e1f1f16",
   "../../assets/js/pt-br-launch-runtime.js?v=ceb7e3971d0e",
-  "../../data/locales.js?v=90b356f6fb3b",
+  "../../assets/css/pilot-locale-toc.css?v=20261124toc",
+  "../../data/locales.js?v=ddfdd0e5419d",
   "../../data/site-config.js?v=b5072ad7fa47",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=10e842cd32cf",
@@ -43,7 +44,13 @@ const CORE = [
   "./manifest-zh.webmanifest",
   "./es/",
   "./es/index.html",
-  "./manifest-es.webmanifest"
+  "./manifest-es.webmanifest",
+  "./id/",
+  "./id/index.html",
+  "./manifest-id.webmanifest",
+  "./pt-br/",
+  "./pt-br/index.html",
+  "./manifest-pt-br.webmanifest"
 ];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE).then(()=>self.skipWaiting()))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("nel-odf-odn-resource-planner-")&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(nelScopedCacheMatch(e.request).then(r=>r||fetch(e.request).then(x=>{const y=x.clone();caches.open(CACHE).then(c=>c.put(e.request,y));return x}).catch(()=>nelScopedCacheMatch('./offline.html'))))});
 /* NEL_SCOPED_CACHE_START */
 // A different tool may retain another version of a shared asset. Never search

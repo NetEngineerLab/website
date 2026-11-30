@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-telecom-rectifier-dc-power-sizing-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1fb24bb0b91a-b9b48758dc9f";
+"use strict";const CACHE = "nel-telecom-rectifier-dc-power-sizing-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-51d5f5cf4dce-37c644fc7e9d";
 const CORE = [
   "./",
   "./index.html",
@@ -15,7 +15,7 @@ const CORE = [
   "./js/engine.js?v=437956c2e4f9",
   "../../assets/js/id-launch-runtime.js?v=e5363e1f1f16",
   "../../assets/js/pt-br-launch-runtime.js?v=ceb7e3971d0e",
-  "../../data/locales.js?v=90b356f6fb3b",
+  "../../data/locales.js?v=ddfdd0e5419d",
   "../../data/site-config.js?v=b5072ad7fa47",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=10e842cd32cf",

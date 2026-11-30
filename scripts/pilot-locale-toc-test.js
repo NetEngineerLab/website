@@ -47,7 +47,12 @@ const tools = [
   "onu-rx-power",
   "48v-battery-runtime",
   "generator-fuel-runtime-calculator",
-  "all-reduce-traffic-estimator"
+  "all-reduce-traffic-estimator",
+  "transmission-ring-optimization-risk-analyzer",
+  "generator-ups-transfer-ride-through-planner",
+  "data-center-network-convergence-fabric-capacity-planner",
+  "odf-odn-resource-planner",
+  "network-capacity-forecast-planner"
 ];
 const sheet = fs.readFileSync(path.join(root, "website/assets/css/pilot-locale-toc.css"), "utf8");
 assert.match(sheet, /html:is\(:lang\(id\), :lang\(pt-BR\)\)/);
