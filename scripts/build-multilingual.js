@@ -556,6 +556,14 @@ function rewriteInternalAnchors(html,currentRel,currentInfo,groups){
   const explicitOther=targetInfo.localeId!==currentLocale.id;
   const pilotEnglishRetarget=(currentLocale.id==="id"||currentLocale.id==="pt-BR")&&targetInfo.localeId===defaultLocale.id&&targetHas(currentLocale.id);
   if(explicitOther&&targetHas(targetInfo.localeId)&&!pilotEnglishRetarget)return whole;
+  // An absolute or deeper href that already opens this locale's real file stays
+  // as written. Shortening /zh/topics/... to ../../topics/... drops the locale
+  // path the PON SEO check looks for.
+  if(targetInfo.localeId===currentLocale.id&&targetHas(currentLocale.id)){
+   const expected=fileForRoute(targetInfo.route,currentLocale).replace(/\/+$/,"").replace(/\/index\.html$/,"");
+   const actual=targetRel.replace(/\/index\.html$/,"").replace(/\/+$/,"");
+   if(actual===expected)return whole;
+  }
   if(!targetHas(currentLocale.id)){
    if(currentLocale.id!==defaultLocale.id&&targetHas(defaultLocale.id)){
     const english=relativeUrl(currentUrl,urlForRoute(targetInfo.route,defaultLocale))+suffix;
