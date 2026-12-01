@@ -1,12 +1,12 @@
 "use strict";
-const CACHE = "nel-optical-power-budget-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-5624e76b461a-585d8b976525";
+const CACHE = "nel-optical-power-budget-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-2ab62a497f9a-3773f3315eab";
 const CORE = [
   "./index.html",
   "./",
   "./offline.html",
   "./manifest.webmanifest",
   "./css/style.css?v=c128d02623c2",
-  "./js/app.js?v=1fa80f0b6cda",
+  "./js/app.js?v=4450628765b4",
   "./js/engine.js",
   "./images/logo.svg",
   "../../assets/css/mobile-branding.css?v=345784b6b020",
@@ -29,7 +29,7 @@ const CORE = [
   "./css/fb-v3.css?v=718e11ad9233-bw1f",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
-  "../../data/locales.js?v=37209b2e3f98",
+  "../../data/locales.js?v=bd7726d9b5e8",
   "../../data/site-config.js?v=b5072ad7fa47",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=10e842cd32cf",
@@ -58,7 +58,13 @@ const CORE = [
   "./manifest-zh.webmanifest",
   "./es/",
   "./es/index.html",
-  "./manifest-es.webmanifest"
+  "./manifest-es.webmanifest",
+  "./id/",
+  "./id/index.html",
+  "./manifest-id.webmanifest",
+  "./pt-br/",
+  "./pt-br/index.html",
+  "./manifest-pt-br.webmanifest"
 ];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));

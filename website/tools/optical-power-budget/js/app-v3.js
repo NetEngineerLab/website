@@ -173,6 +173,146 @@
       csvField: "Campo",
       csvValue: "Valor",
       csvNames: ["Proyecto", "Modo", "Potencia Tx mínima dBm", "Potencia Tx máxima dBm", "Sensibilidad del receptor dBm", "Umbral de sobrecarga dBm", "Penalización de trayecto dB", "Margen de ingeniería dB", "Distancia de fibra km", "Atenuación de fibra dB/km", "Longitud de onda nm", "Presupuesto ODN estándar dB", "Pérdida física dB", "Pérdida de diseño dB", "Presupuesto restante dB", "Rx mínima estimada dBm", "Rx máxima estimada dBm", "Margen de sensibilidad dB", "Margen de sobrecarga dB", "Distancia máxima km", "Estado"]
+    },
+    id: {
+      pass: "Lolos",
+      marginal: "Marginal",
+      fail: "Gagal",
+      invalid: "Tidak valid",
+      invalidInput: "Masukan tidak valid",
+      invalidMsg: "Jumlah harus bilangan bulat nonnegatif; rugi dan jarak harus hingga dan ≥ 0; redaman > 0; Tx maks ≥ Tx min; beban lebih di atas sensitivitas.",
+      cannotCompute: "Tidak dapat dihitung",
+      remainLbl: "Sisa terhadap anggaran kelas",
+      sensLbl: "Margin sensitivitas penerima",
+      overLbl: "Margin beban lebih",
+      allOk: "Ketiga pemeriksaan ≥ 3 dB.",
+      warnReason: "Sedikitnya satu pemeriksaan berada pada 0 ≤ x < 3 dB.",
+      failReason: "Sedikitnya satu pemeriksaan di bawah 0 dB.",
+      modeVerify: "Periksa apakah tautan yang ada memenuhi anggaran daya peralatan.",
+      modeDistance: "Perkirakan jarak serat maksimum dari anggaran peralatan dan rugi tetap.",
+      copied: "Disalin",
+      copyFailed: "Gagal menyalin",
+      saved: "Tersimpan",
+      csv: "CSV diekspor",
+      recordSaved: "Catatan disimpan",
+      fixFirst: "Perbaiki masukan dulu",
+      emptyHist: "Belum ada catatan. Hitung, lalu klik Simpan.",
+      clearHist: "Hapus semua catatan tersimpan?",
+      tightestIs: "Yang paling ketat adalah ",
+      tightestAt: " pada ",
+      tightestLbl: "Margin terkecil · ",
+      maxDistReason: "Jangkauan maksimum perkiraan adalah ",
+      maxDistReasonTail: " km untuk rugi tetap dan margin saat ini.",
+      maxDistLbl: "Jarak maksimum perkiraan",
+      budgetUsed: "Pemakaian anggaran ",
+      fiberLbl: "Serat ",
+      splittersLbl: "Splitter",
+      connectorsLbl: "Konektor ",
+      splicesLbl: "Sambungan ",
+      eqnVerify: "= kelas {standard} − desain {design} · sisa {remain} · sens {sens} · beban lebih {over}",
+      eqnDistance: "= (kelas {standard} − margin {margin} − tetap {fixed}) / redaman {atten} · jarak masukan {distance} km",
+      eqnRx: "= Tx min {tx} − fisik {physical}",
+      eqnWindow: "= Tx min…maks − fisik (min {rx} · maks {rxMax})",
+      eqnPhysical: "serat + sambungan + konektor + splitter + lain",
+      eqnDesign: "= fisik {physical} + margin {margin} (penalti dikurangi dari anggaran)",
+      eqnSens: "= Rx {rx} − sensitivitas {sens}",
+      eqnOver: "= beban lebih {over} − (Tx maks {txMax} − fisik)",
+      reportTitle: "NetEngineerLab — Kalkulator anggaran daya optik",
+      reportMode: "Mode: ",
+      reportModeVerify: "Verifikasi anggaran tautan",
+      reportModeDistance: "Estimasi jarak maksimum",
+      reportStatus: "Status: ",
+      reportClass: "Anggaran kelas: ",
+      reportPhysical: "Rugi fisik: ",
+      reportDesign: "Rugi desain: ",
+      reportRemain: "Sisa: ",
+      reportRx: "Perkiraan Rx: ",
+      reportRxJoin: " hingga ",
+      reportSens: "Margin sensitivitas: ",
+      reportOver: "Margin beban lebih: ",
+      reportMax: "Jarak maksimum perkiraan: ",
+      reportWave: "Panjang gelombang: ",
+      csvField: "Bidang",
+      csvValue: "Nilai",
+      csvNames: ["Proyek", "Mode", "Daya kirim minimum dBm", "Daya kirim maksimum dBm", "Sensitivitas penerima dBm", "Ambang beban lebih dBm", "Penalti jalur optik dB", "Margin rekayasa dB", "Jarak serat km", "Redaman serat dB/km", "Panjang gelombang nm", "Anggaran ODN standar dB", "Rugi fisik dB", "Rugi desain dB", "Sisa anggaran dB", "Daya terima minimum perkiraan dBm", "Daya terima maksimum perkiraan dBm", "Margin sensitivitas dB", "Margin beban lebih dB", "Jarak maksimum km", "Status"],
+      resetDone: "Selesai diatur ulang",
+      linkCopied: "Tautan disalin",
+      urlUpdated: "URL diperbarui — salin bilah alamat",
+      histRemain: "sisa",
+      histRx: "Rx",
+      untitled: "Tanpa judul",
+      untitledProject: "Proyek tanpa judul",
+      showWorkflow: "Tampilkan alur lengkap"
+    },
+    "pt-BR": {
+      pass: "Aprovado",
+      marginal: "Marginal",
+      fail: "Reprovado",
+      invalid: "Inválido",
+      invalidInput: "Entrada inválida",
+      invalidMsg: "As contagens devem ser inteiros não negativos; perdas e distância finitas e ≥ 0; atenuação > 0; Tx máx ≥ Tx mín; sobrecarga acima da sensibilidade.",
+      cannotCompute: "Não é possível calcular",
+      remainLbl: "Restante frente ao orçamento de classe",
+      sensLbl: "Margem de sensibilidade do receptor",
+      overLbl: "Margem de sobrecarga",
+      allOk: "As três verificações são ≥ 3 dB.",
+      warnReason: "Pelo menos uma verificação está em 0 ≤ x < 3 dB.",
+      failReason: "Pelo menos uma verificação está abaixo de 0 dB.",
+      modeVerify: "Verifique se o enlace existente atende ao orçamento de potência do equipamento.",
+      modeDistance: "Estime a distância máxima da fibra a partir do orçamento do equipamento e das perdas fixas.",
+      copied: "Copiado",
+      copyFailed: "Falha ao copiar",
+      saved: "Salvo",
+      csv: "CSV exportado",
+      recordSaved: "Registro salvo",
+      fixFirst: "Corrija as entradas primeiro",
+      emptyHist: "Ainda não há registros. Calcule e clique em Salvar.",
+      clearHist: "Limpar todos os registros salvos?",
+      tightestIs: "A mais apertada é ",
+      tightestAt: " em ",
+      tightestLbl: "Margem mais apertada · ",
+      maxDistReason: "O alcance máximo estimado é ",
+      maxDistReasonTail: " km para as perdas fixas e margens atuais.",
+      maxDistLbl: "Distância máxima estimada",
+      budgetUsed: "Uso do orçamento ",
+      fiberLbl: "Fibra ",
+      splittersLbl: "Divisores",
+      connectorsLbl: "Conectores ",
+      splicesLbl: "Emendas ",
+      eqnVerify: "= classe {standard} − projeto {design} · restante {remain} · sens {sens} · sobrecarga {over}",
+      eqnDistance: "= (classe {standard} − margem {margin} − fixos {fixed}) / atenuação {atten} · distância informada {distance} km",
+      eqnRx: "= Tx mín {tx} − física {physical}",
+      eqnWindow: "= Tx mín…máx − física (mín {rx} · máx {rxMax})",
+      eqnPhysical: "fibra + emendas + conectores + divisores + outras",
+      eqnDesign: "= física {physical} + margem {margin} (a penalidade sai do orçamento)",
+      eqnSens: "= Rx {rx} − sensibilidade {sens}",
+      eqnOver: "= sobrecarga {over} − (Tx máx {txMax} − física)",
+      reportTitle: "NetEngineerLab — Calculadora de orçamento de potência óptica",
+      reportMode: "Modo: ",
+      reportModeVerify: "Verificação do orçamento do enlace",
+      reportModeDistance: "Estimativa de distância máxima",
+      reportStatus: "Status: ",
+      reportClass: "Orçamento de classe: ",
+      reportPhysical: "Perda física: ",
+      reportDesign: "Perda de projeto: ",
+      reportRemain: "Restante: ",
+      reportRx: "Rx est.: ",
+      reportRxJoin: " a ",
+      reportSens: "Margem de sensibilidade: ",
+      reportOver: "Margem de sobrecarga: ",
+      reportMax: "Distância máxima estimada: ",
+      reportWave: "Comprimento de onda: ",
+      csvField: "Campo",
+      csvValue: "Valor",
+      csvNames: ["Projeto", "Modo", "Potência Tx mínima dBm", "Potência Tx máxima dBm", "Sensibilidade do receptor dBm", "Limiar de sobrecarga dBm", "Penalidade de percurso óptico dB", "Margem de engenharia dB", "Distância da fibra km", "Atenuação da fibra dB/km", "Comprimento de onda nm", "Orçamento ODN padrão dB", "Perda física dB", "Perda de projeto dB", "Orçamento restante dB", "Rx mínima estimada dBm", "Rx máxima estimada dBm", "Margem de sensibilidade dB", "Margem de sobrecarga dB", "Distância máxima km", "Estado"],
+      resetDone: "Redefinição concluída",
+      linkCopied: "Endereço copiado",
+      urlUpdated: "URL atualizado — copie a barra de endereço",
+      histRemain: "restante",
+      histRx: "Rx",
+      untitled: "Sem título",
+      untitledProject: "Projeto sem título",
+      showWorkflow: "Mostrar fluxo completo"
     }
   };
   const T = I18N[LOCALE] || I18N.en;
@@ -212,6 +352,20 @@
       "gpon-b": "Referencia GPON B+: Tx mín <b>+1.5 dBm</b>, sensibilidad <b>−27 dBm</b>, sobrecarga <b>−8 dBm</b>, penalización <b>0.5 dB</b>, presupuesto de clase <b>28 dB</b>. Confirme con la hoja de datos.",
       epon: "Ventana de planificación EPON. Confirme la hoja de datos OLT/ONU antes de firmar el diseño.",
       datacenter: "Ventana de corto alcance tipo centro de datos (demo de planificación). Confirme la hoja del transceptor."
+    },
+    id: {
+      custom: "Nilai kustom — ubah bidang apa pun. Cocokkan dengan lembar data peralatan sebelum menyetujui desain.",
+      "gpon-c": "Referensi GPON C+: Tx min <b>+3 dBm</b>, sensitivitas <b>−30 dBm</b>, beban lebih <b>−8 dBm</b>, penalti jalur <b>1 dB</b>, anggaran kelas <b>32 dB</b>. Cocokkan dengan lembar data.",
+      "gpon-b": "Referensi GPON B+: Tx min <b>+1.5 dBm</b>, sensitivitas <b>−27 dBm</b>, beban lebih <b>−8 dBm</b>, penalti jalur <b>0.5 dB</b>, anggaran kelas <b>28 dB</b>. Cocokkan dengan lembar data.",
+      epon: "Jendela perencanaan EPON. Cocokkan lembar data OLT/ONU sebelum menyetujui desain.",
+      datacenter: "Jendela jarak pendek gaya pusat data (contoh perencanaan). Cocokkan lembar data transceiver."
+    },
+    "pt-BR": {
+      custom: "Valores personalizados — edite qualquer campo. Confira a folha de dados do equipamento antes de aprovar o projeto.",
+      "gpon-c": "Referência GPON C+: Tx mín <b>+3 dBm</b>, sensibilidade <b>−30 dBm</b>, sobrecarga <b>−8 dBm</b>, penalidade de percurso <b>1 dB</b>, orçamento de classe <b>32 dB</b>. Confira a folha de dados.",
+      "gpon-b": "Referência GPON B+: Tx mín <b>+1.5 dBm</b>, sensibilidade <b>−27 dBm</b>, sobrecarga <b>−8 dBm</b>, penalidade de percurso <b>0.5 dB</b>, orçamento de classe <b>28 dB</b>. Confira a folha de dados.",
+      epon: "Janela de planejamento EPON. Confira a folha de dados da OLT/ONU antes de aprovar o projeto.",
+      datacenter: "Janela de curto alcance no estilo de centro de dados (demonstração de planejamento). Confira a folha do transceptor."
     }
   };
   const DESC_L = DESC[LOCALE] || DESC.en;
@@ -247,7 +401,7 @@
 
   function readValues() {
     return {
-      project: ($("projectName") && $("projectName").value.trim()) || "Untitled project",
+      project: ($("projectName") && $("projectName").value.trim()) || T.untitledProject || "Untitled project",
       tx: num("txPower"),
       txMax: num("txMaxPower"),
       sens: num("rxSensitivity"),
@@ -591,7 +745,7 @@
   function reset() {
     setMode("verify");
     applyPreset("gpon-c");
-    flash($("resetBtn"), "Reset done");
+    flash($("resetBtn"), T.resetDone || "Reset done");
   }
 
   function flash(el, msg) {
@@ -676,8 +830,8 @@
     const btn = $("btn-share");
     history.replaceState(null, "", url);
     const ok = await copyText(absolute);
-    if (ok) flash(btn, "Link copied");
-    else flash(btn, "URL updated — copy address bar");
+    if (ok) flash(btn, T.linkCopied || "Link copied");
+    else flash(btn, T.urlUpdated || "URL updated — copy address bar");
   }
 
   
@@ -692,7 +846,7 @@
     list.innerHTML = h
       .map((row, idx) => {
         const when = row.savedAt ? new Date(row.savedAt).toLocaleString() : "";
-        const title = (row.project || "Untitled").replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
+        const title = (row.project || T.untitled || "Untitled").replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
         const st = statusMeta(row.st || "pass").label;
         return (
           '<button type="button" class="history-item" data-history-idx="' +
@@ -702,9 +856,9 @@
           title +
           "</b><span>" +
           st +
-          " · remain " +
+          " · " + (T.histRemain || "remain") + " " +
           fmt(row.remain) +
-          " dB · Rx " +
+          " dB · " + (T.histRx || "Rx") + " " +
           fmt(row.rx) +
           " dBm</span></div>" +
           '<div class="history-meta">' +
@@ -720,7 +874,7 @@
     const row = h[idx];
     if (!row) return;
     setFields({
-      project: row.project || "Untitled project",
+      project: row.project || T.untitledProject || "Untitled project",
       tx: row.tx,
       txMax: row.txMax,
       sens: row.sens,
@@ -992,7 +1146,7 @@
     details.className = "nel-wf-fold";
     const sum = document.createElement("summary");
     sum.textContent =
-      LOCALE === "zh" ? "展开完整流程" : LOCALE === "es" ? "Mostrar flujo completo" : "Show full workflow";
+      LOCALE === "zh" ? "展开完整流程" : LOCALE === "es" ? "Mostrar flujo completo" : (T.showWorkflow || "Show full workflow");
     const wrap = document.createElement("div");
     wrap.className = "nel-wf-extra";
     const parent = sub.parentNode;

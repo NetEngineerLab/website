@@ -7,7 +7,7 @@ const path = require("path");
 const root = path.resolve(__dirname, "..");
 const site = path.join(root, "website");
 const drafts = path.join(root, "drafts", "locale-rollout", "website");
-const pilots = new Set(["bandwidth-calculator", "subnet-calculator", "fiber-latency-calculator", "ethernet-serialization-delay-calculator", "stp-path-cost-calculator", "chromatic-dispersion-calculator", "copper-propagation-delay-calculator", "shannon-capacity-calculator", "tcp-mathis-throughput-estimator", "mm1-queue-delay-calculator", "ethernet-line-coding-calculator", "dc-feeder-voltage-drop-calculator", "itu-dwdm-grid-calculator", "edfa-ase-osnr-estimator", "path-availability-calculator", "fiber-loss", "pmd-budget-calculator", "pon-splitter-loss", "pon-distance", "poe-power-budget-calculator", "poe-voltage-drop-calculator", "pathway-fill-calculator", "ospf-cost-calculator", "route-summarization-calculator", "wireless-link-budget-calculator", "pue-data-center-energy-efficiency", "dns-ttl-propagation-calculator", "switch-uplink-oversubscription-calculator", "vlan-ip-capacity-planner", "telecom-ac-dc-breaker-sizing", "data-center-cooling-load-calculator", "sfp-qsfp-compatibility-calculator", "network-rack-power-cooling-calculator", "dc-plant-efficiency-load-sharing", "telecom-solar-battery-sizing-calculator", "ups-capacity-battery-runtime-calculator", "data-center-airflow-containment-planner", "mtu-calculator", "onu-rx-power", "48v-battery-runtime", "generator-fuel-runtime-calculator", "all-reduce-traffic-estimator", "transmission-ring-optimization-risk-analyzer", "generator-ups-transfer-ride-through-planner", "data-center-network-convergence-fabric-capacity-planner", "odf-odn-resource-planner", "network-capacity-forecast-planner", "otdr-event", "olt-dual-uplink-transport-mse-planner", "network-risk-hidden-hazard-assessment-generator", "telecom-rectifier-dc-power-sizing", "engineering-report-batch-export-center", "ipv6-nat-planner", "wifi-coverage-capacity-planner", "acl-generator-validator", "network-change-planner-mop-generator"]);
+const pilots = new Set(["bandwidth-calculator", "subnet-calculator", "fiber-latency-calculator", "ethernet-serialization-delay-calculator", "stp-path-cost-calculator", "chromatic-dispersion-calculator", "copper-propagation-delay-calculator", "shannon-capacity-calculator", "tcp-mathis-throughput-estimator", "mm1-queue-delay-calculator", "ethernet-line-coding-calculator", "dc-feeder-voltage-drop-calculator", "itu-dwdm-grid-calculator", "edfa-ase-osnr-estimator", "path-availability-calculator", "fiber-loss", "pmd-budget-calculator", "pon-splitter-loss", "pon-distance", "poe-power-budget-calculator", "poe-voltage-drop-calculator", "pathway-fill-calculator", "ospf-cost-calculator", "route-summarization-calculator", "wireless-link-budget-calculator", "pue-data-center-energy-efficiency", "dns-ttl-propagation-calculator", "switch-uplink-oversubscription-calculator", "vlan-ip-capacity-planner", "telecom-ac-dc-breaker-sizing", "data-center-cooling-load-calculator", "sfp-qsfp-compatibility-calculator", "network-rack-power-cooling-calculator", "dc-plant-efficiency-load-sharing", "telecom-solar-battery-sizing-calculator", "ups-capacity-battery-runtime-calculator", "data-center-airflow-containment-planner", "mtu-calculator", "onu-rx-power", "48v-battery-runtime", "generator-fuel-runtime-calculator", "all-reduce-traffic-estimator", "transmission-ring-optimization-risk-analyzer", "generator-ups-transfer-ride-through-planner", "data-center-network-convergence-fabric-capacity-planner", "odf-odn-resource-planner", "network-capacity-forecast-planner", "otdr-event", "olt-dual-uplink-transport-mse-planner", "network-risk-hidden-hazard-assessment-generator", "telecom-rectifier-dc-power-sizing", "engineering-report-batch-export-center", "ipv6-nat-planner", "wifi-coverage-capacity-planner", "acl-generator-validator", "network-change-planner-mop-generator", "application-bandwidth-analyzer", "ip-camera-network-planner", "network-asset-lifecycle-tracker", "optical-power-budget", "datacenter-power-calculators", "pon-fiber-calculators", "switching-bandwidth-calculators", "data-center-architecture-decision-workshop", "oob-network-design-planner"]);
 const locales = new Set(["id", "pt-br"]);
 
 assert.ok(fs.existsSync(path.join(drafts, "id", "index.html")), "Indonesian home draft must stay outside website/");
@@ -37,10 +37,11 @@ for (const file of walk(site)) {
   ]);
   const tool = rel[0] === "tools" ? rel[1] : "";
   const topicShell = /^(id|pt-br)\/topics\/(?:[a-z0-9-]+\/)?index\.html$/.test(shell);
-  assert.ok(allowedShell.has(shell) || pilots.has(tool) || topicShell, `unpublished locale file is still in the publish directory: ${path.relative(root, file)}`);
+  const caseShell = /^(id|pt-br)\/(?:cases|troubleshoot)\/[a-z0-9-]+\/index\.html$/.test(shell);
+  assert.ok(allowedShell.has(shell) || pilots.has(tool) || topicShell || caseShell, `unpublished locale file is still in the publish directory: ${path.relative(root, file)}`);
   published.push(path.relative(root, file));
 }
-assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 140);
+assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 162);
 
 const sitemap = fs.readFileSync(path.join(site, "sitemap.xml"), "utf8");
 for (const url of [
@@ -146,6 +147,28 @@ for (const url of [
   "https://netengineerlab.com/tools/acl-generator-validator/pt-br/",
   "https://netengineerlab.com/tools/network-change-planner-mop-generator/id/",
   "https://netengineerlab.com/tools/network-change-planner-mop-generator/pt-br/",
+  "https://netengineerlab.com/tools/application-bandwidth-analyzer/id/",
+  "https://netengineerlab.com/tools/application-bandwidth-analyzer/pt-br/",
+  "https://netengineerlab.com/tools/ip-camera-network-planner/id/",
+  "https://netengineerlab.com/tools/ip-camera-network-planner/pt-br/",
+  "https://netengineerlab.com/tools/network-asset-lifecycle-tracker/id/",
+  "https://netengineerlab.com/tools/network-asset-lifecycle-tracker/pt-br/",
+  "https://netengineerlab.com/tools/optical-power-budget/id/",
+  "https://netengineerlab.com/tools/optical-power-budget/pt-br/",
+  "https://netengineerlab.com/tools/datacenter-power-calculators/id/",
+  "https://netengineerlab.com/tools/datacenter-power-calculators/pt-br/",
+  "https://netengineerlab.com/tools/pon-fiber-calculators/id/",
+  "https://netengineerlab.com/tools/pon-fiber-calculators/pt-br/",
+  "https://netengineerlab.com/tools/switching-bandwidth-calculators/id/",
+  "https://netengineerlab.com/tools/switching-bandwidth-calculators/pt-br/",
+  "https://netengineerlab.com/tools/data-center-architecture-decision-workshop/id/",
+  "https://netengineerlab.com/tools/data-center-architecture-decision-workshop/pt-br/",
+  "https://netengineerlab.com/tools/oob-network-design-planner/id/",
+  "https://netengineerlab.com/tools/oob-network-design-planner/pt-br/",
+  "https://netengineerlab.com/id/cases/evpn-ce-ping-failure/",
+  "https://netengineerlab.com/pt-br/cases/evpn-ce-ping-failure/",
+  "https://netengineerlab.com/id/troubleshoot/evpn-control-plane-up-data-plane-down/",
+  "https://netengineerlab.com/pt-br/troubleshoot/evpn-control-plane-up-data-plane-down/",
   "https://netengineerlab.com/id/topics/",
   "https://netengineerlab.com/pt-br/topics/",
   "https://netengineerlab.com/id/topics/data-center-capacity/",
@@ -177,7 +200,7 @@ for (const url of [
   "https://netengineerlab.com/pt-br/privacy/",
   "https://netengineerlab.com/pt-br/terms/"
 ]) assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
-for (const blocked of ["https://netengineerlab.com/guides/id/", "https://netengineerlab.com/topics/id/", "https://netengineerlab.com/tools/optical-power-budget/id/"]) {
+for (const blocked of ["https://netengineerlab.com/guides/id/", "https://netengineerlab.com/topics/id/", "https://netengineerlab.com/id/guides/", "https://netengineerlab.com/pt-br/guides/", "https://netengineerlab.com/es/topics/network-monitoring-observability/"]) {
   assert.ok(!sitemap.includes(`<loc>${blocked}</loc>`), blocked);
 }
 

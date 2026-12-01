@@ -95,6 +95,12 @@ for (const locale of ["id", "pt-br"]) {
     assert.equal(fs.existsSync(path.join(root, "website", locale, route, "index.html")), true, `${locale} ${route}`);
   }
   assert.equal(fs.existsSync(path.join(root, "website", locale, "guides", "index.html")), false, `${locale} guides stay unpublished`);
+  for (const slug of ["application-bandwidth-analyzer", "ip-camera-network-planner", "network-asset-lifecycle-tracker", "optical-power-budget", "datacenter-power-calculators", "pon-fiber-calculators", "switching-bandwidth-calculators", "data-center-architecture-decision-workshop", "oob-network-design-planner"]) {
+    assert.equal(fs.existsSync(path.join(root, "website", "tools", slug, locale, "index.html")), true, `${locale} ${slug}`);
+  }
+  assert.equal(fs.existsSync(path.join(root, "website", locale, "cases", "evpn-ce-ping-failure", "index.html")), true, `${locale} evpn case`);
+  assert.equal(fs.existsSync(path.join(root, "website", locale, "troubleshoot", "evpn-control-plane-up-data-plane-down", "index.html")), true, `${locale} evpn troubleshoot`);
+  assert.equal(fs.existsSync(path.join(root, "website", "tools", "oob-network-design-planner", "es", "index.html")), false, "Spanish OOB workshop stays unpublished");
   assert.equal(fs.existsSync(path.join(root, "website", locale, "topics", "index.html")), true, `${locale} topic directory`);
   for (const slug of ["data-center-capacity", "data-center-cooling-capacity", "ip-camera-network-bandwidth-poe", "network-monitoring-observability", "pon-optical", "switch-oversubscription", "telecom-power-energy"]) {
     assert.equal(fs.existsSync(path.join(root, "website", locale, "topics", slug, "index.html")), true, `${locale} topic ${slug}`);

@@ -567,12 +567,12 @@ const CLUSTER_LINKS = [
     calculators: "tools/pon-fiber-calculators/",
     topics: ["topics/pon-optical/"],
     calc: {
-      en: "These calculators are the measurement checklist. For design method, loss budgets and field troubleshooting, continue in the PON optical topic.", id: "Kalkulator ini adalah daftar pengukuran. Untuk metode desain, anggaran kerugian dan lapangan merosot, lanjutkan dalam topik stalPON optik.", "pt-BR": "Estas calculadoras são a lista de verificação de medição. Para o método de projeto, orçamentos de perda e solução de problemas de campo, continue no tópico óptico PON.",
+      en: "These calculators are the measurement checklist. For design method, loss budgets and field troubleshooting, continue in the PON optical topic.", id: "Kalkulator ini adalah daftar pengukuran. Metode desain, anggaran rugi, dan penelusuran lapangan ada di topik optik PON.", "pt-BR": "Estas calculadoras são a lista de medições. O método de projeto, os orçamentos de perda e o diagnóstico de campo ficam no tópico de óptica PON.",
       zh: "本页是计算器清单。设计方法、损耗预算和现场排障请继续阅读 PON 光网络专题。",
       es: "Esta página es la lista de calculadoras. El método de diseño, el presupuesto de pérdidas y el diagnóstico de campo están en el tema de PON óptico."
     },
     topic: {
-      en: "To run the splitter, power-budget, distance, latency and OTDR calculators as a set, open the PON and fiber calculators hub.", id: "Untuk menjalankan kalkulator splitter, anggaran daya, jarak, latensi, dan OTDR sebagai satu rangkaian, buka pusat kalkulator PON dan serat (English).", "pt-BR": "Para executar juntas as calculadoras de splitter, orçamento de potência óptica, distância, latência e OTDR, abra a central de calculadoras PON e de fibra (English).",
+      en: "To run the splitter, power-budget, distance, latency and OTDR calculators as a set, open the PON and fiber calculators hub.", id: "Untuk menjalankan kalkulator splitter, anggaran daya, jarak, latensi, dan OTDR sebagai satu rangkaian, buka pusat kalkulator PON dan serat.", "pt-BR": "Para executar juntas as calculadoras de splitter, orçamento de potência óptica, distância, latência e OTDR, abra a central de calculadoras PON e de fibra.",
       zh: "若要成套使用分光、光功率预算、距离、时延和 OTDR 计算器，请打开 PON 与光纤计算器入口。",
       es: "Para usar juntas las calculadoras de divisor, presupuesto, distancia, latencia y OTDR, abra el hub de calculadoras PON y de fibra."
     }
@@ -581,12 +581,12 @@ const CLUSTER_LINKS = [
     calculators: "tools/switching-bandwidth-calculators/",
     topics: ["topics/switch-oversubscription/"],
     calc: {
-      en: "This hub is the calculator list for uplink, bandwidth and addressing math. Worked examples, LAG behavior and N-1 method live in the switch oversubscription topic.", id: "Pusat ini adalah daftar kalkulator untuk uplink, bandwidth dan pengalamatan matematika. Bekerja sebagai contoh, perilaku LAG dan metode N-1 hidup dalam topik switch oversubscription.", "pt-BR": "Este hub é a lista de calculadoras para uplink, largura de banda e matemática de endereçamento. Exemplos trabalhados, o comportamento LAG e o método N-1 vivem no tópico sobre-assinatura do switch.",
+      en: "This hub is the calculator list for uplink, bandwidth and addressing math. Worked examples, LAG behavior and N-1 method live in the switch oversubscription topic.", id: "Pusat ini memuat kalkulator uplink, bandwidth, dan pengalamatan. Contoh hitung, perilaku LAG, dan metode N-1 ada di topik oversubscription switch.", "pt-BR": "Esta central lista as calculadoras de uplink, largura de banda e endereçamento. Os exemplos, o comportamento do LAG e o método N-1 ficam no tópico de sobressubscrição de switch.",
       zh: "本页汇总上联、带宽和编址计算。案例、LAG 行为与 N-1 方法在交换机超售比专题。",
       es: "Este hub lista las calculadoras de uplink, ancho de banda y direccionamiento. Los ejemplos, LAG y el método N-1 están en el tema de sobresuscripción."
     },
     topic: {
-      en: "For the calculator checklist — oversubscription, bandwidth, subnet, VLAN and fabric capacity — open the switching and bandwidth calculators hub.", id: "Untuk daftar periksa kalkulator — oversubscription, bandwidth, subnet, VLAN, dan kapasitas fabric — buka pusat kalkulator switching dan bandwidth (English).", "pt-BR": "Para a lista de calculadoras — sobressubscrição, largura de banda, sub-rede, VLAN e capacidade de fabric — abra a central de calculadoras de comutação e largura de banda (English).",
+      en: "For the calculator checklist — oversubscription, bandwidth, subnet, VLAN and fabric capacity — open the switching and bandwidth calculators hub.", id: "Untuk daftar periksa kalkulator — oversubscription, bandwidth, subnet, VLAN, dan kapasitas fabric — buka pusat kalkulator switching dan bandwidth.", "pt-BR": "Para a lista de calculadoras — sobressubscrição, largura de banda, sub-rede, VLAN e capacidade de fabric — abra a central de calculadoras de comutação e largura de banda.",
       zh: "超售比、带宽、子网、VLAN 和织物容量计算器清单见交换与带宽计算器入口。",
       es: "La lista de calculadoras de sobresuscripción, ancho de banda, subred, VLAN y fabric está en el hub de conmutación y ancho de banda."
     }
@@ -595,18 +595,18 @@ const CLUSTER_LINKS = [
     calculators: "tools/datacenter-power-calculators/",
     topics: ["topics/data-center-capacity/", "topics/data-center-cooling-capacity/"],
     calc: {
-      en: "This page lists the power and cooling calculators. Capacity tradeoffs across IT load, space and uplinks are in the data center capacity topic; cooling formulas and N+1 checks are in the cooling capacity topic.", id: "Halaman ini daftar daya dan kalkulator pendingin. Tra平Kapasitas di seluruh beban IT, ruang dan uplinks berada dalam topik kapasitas pusat data; formula pendingin dan pemeriksaan N+1 berada dalam topik pendinginan.", "pt-BR": "Esta página lista as calculadoras de energia e refrigeração. Tradeoffs de capacidade em carga, espaço e uplinks de TI estão no tópico de capacidade de data center; fórmulas de resfriamento e verificações N+1 estão no tópico de capacidade de resfriamento.",
+      en: "This page lists the power and cooling calculators. Capacity tradeoffs across IT load, space and uplinks are in the data center capacity topic; cooling formulas and N+1 checks are in the cooling capacity topic.", id: "Halaman ini memuat kalkulator daya dan pendinginan. Pertukaran kapasitas beban IT, ruang, dan uplink ada di topik kapasitas pusat data; rumus pendinginan dan pemeriksaan N+1 ada di topik kapasitas pendinginan.", "pt-BR": "Esta página lista as calculadoras de energia e refrigeração. As trocas entre carga de TI, espaço e uplinks ficam no tópico de capacidade de data center; as fórmulas de resfriamento e as verificações N+1 ficam no tópico de capacidade de resfriamento.",
       zh: "本页列出电源与制冷计算器。IT 负荷、空间与上联的容量取舍见数据中心容量专题；制冷公式和 N+1 校核见制冷容量专题。",
       es: "Esta página lista las calculadoras de energía y refrigeración. Las compensaciones de carga, espacio y uplinks están en el tema de capacidad del centro de datos; las fórmulas y N+1, en el tema de refrigeración."
     },
     topic: {
       "topics/data-center-capacity/": {
-        en: "The matching calculator list — PoE, rack power, UPS, generator, rectifier and PUE — is the data center power and cooling calculators hub, separate from this planning topic.", id: "Daftar kalkulator yang sesuai — PoE, daya rak, UPS, generator, penyearah, dan PUE — ada di pusat kalkulator daya dan pendinginan pusat data (English), terpisah dari topik perencanaan ini.", "pt-BR": "A lista de calculadoras correspondentes — PoE, potência de rack, UPS, gerador, retificador e PUE — fica na central de calculadoras de energia e refrigeração de data center (English), separada deste tópico de planejamento.",
+        en: "The matching calculator list — PoE, rack power, UPS, generator, rectifier and PUE — is the data center power and cooling calculators hub, separate from this planning topic.", id: "Daftar kalkulator yang sesuai — PoE, daya rak, UPS, generator, penyearah, dan PUE — ada di pusat kalkulator daya dan pendinginan pusat data, terpisah dari topik perencanaan ini.", "pt-BR": "A lista de calculadoras correspondentes — PoE, potência de rack, UPS, gerador, retificador e PUE — fica na central de calculadoras de energia e refrigeração de data center, separada deste tópico de planejamento.",
         zh: "对应的计算器清单（PoE、机柜功率、UPS、油机、整流器与 PUE）在数据中心电源与制冷计算器入口，与本规划专题分工不同。",
         es: "La lista de calculadoras (PoE, rack, UPS, generador, rectificador y PUE) está en el hub de energía y refrigeración, con un propósito distinto de este tema."
       },
       "topics/data-center-cooling-capacity/": {
-        en: "Run the cooling-load, airflow, rack and PUE calculators from the data center power and cooling calculators hub. This topic keeps the method and examples.", id: "Jalankan kalkulator beban pendinginan, aliran udara, rak, dan PUE dari pusat kalkulator daya dan pendinginan pusat data (English). Topik ini menyimpan metode dan contoh.", "pt-BR": "Execute as calculadoras de carga de refrigeração, fluxo de ar, rack e PUE a partir da central de calculadoras de energia e refrigeração de data center (English). Este tópico guarda o método e os exemplos.",
+        en: "Run the cooling-load, airflow, rack and PUE calculators from the data center power and cooling calculators hub. This topic keeps the method and examples.", id: "Jalankan kalkulator beban pendinginan, aliran udara, rak, dan PUE dari pusat kalkulator daya dan pendinginan pusat data. Topik ini menyimpan metode dan contoh.", "pt-BR": "Execute as calculadoras de carga de refrigeração, fluxo de ar, rack e PUE a partir da central de calculadoras de energia e refrigeração de data center. Este tópico guarda o método e os exemplos.",
         zh: "制冷负荷、气流、机柜和 PUE 计算请从数据中心电源与制冷计算器入口进入。本专题保留方法与案例。",
         es: "Ejecute las calculadoras de carga térmica, caudal, rack y PUE desde el hub de energía y refrigeración. Este tema conserva el método y los ejemplos."
       }
@@ -664,14 +664,14 @@ const EDITORIAL_LINKS = [
   { source: "topics/switch-oversubscription/", target: "guides/10g-vs-25g-uplinks/", en: "When to move a 10G uplink to 25G", id: "Ketika untuk memindahkan 10G uplink ke 25G", "pt-BR": "Quando mover uma ligação 10G para 25G", zh: "何时把 10G 上联升到 25G", es: "Cuándo pasar un uplink de 10G a 25G" },
   { source: "tools/switching-bandwidth-calculators/", target: "guides/10g-vs-25g-uplinks/", en: "10G versus 25G uplink guide", id: "10G versus 25G panduan uplink", "pt-BR": "10G versus guia de ligação ascendente 25G", zh: "10G 与 25G 上联指南", es: "Guía de uplinks de 10G y 25G" },
   { source: "tools/switching-bandwidth-calculators/", target: "guides/lacp-member-congestion/", en: "Why one LACP member is congested", id: "Mengapa salah satu anggota LACP sesak", "pt-BR": "- Por que um? - Por quê?", zh: "为什么一条 LACP 成员链路拥塞", es: "Por qué se congestiona un miembro LACP" },
-  { source: "topics/network-monitoring-observability/", target: "troubleshoot/evpn-control-plane-up-data-plane-down/", en: "EVPN control plane up, data plane down", id: "EVPN kontrol pesawat atas, data pesawat bawah", "pt-BR": "EVPN controle plano para cima, dados plano para baixo", zh: "EVPN 控制面正常而数据面中断" },
-  { source: "topics/network-monitoring-observability/", target: "cases/evpn-ce-ping-failure/", en: "EVPN CE ping failure case", id: "EVPN CE ping kegagalan case", "pt-BR": "Falha de ping EVPN CE case", zh: "EVPN CE ping 失败案例" },
-  { source: "topics/data-center-capacity/", target: "tools/engineering-report-batch-export-center/", en: "Batch engineering report export", id: "ekspor laporan rekayasa batch", "pt-BR": "Exportação do relatório de engenharia em lote", zh: "工程报告批量导出" },
+  { source: "topics/network-monitoring-observability/", target: "troubleshoot/evpn-control-plane-up-data-plane-down/", en: "EVPN control plane up, data plane down", id: "EVPN: bidang kendali naik, bidang data turun", "pt-BR": "EVPN: plano de controle ativo e plano de dados inativo", zh: "EVPN 控制面正常而数据面中断" },
+  { source: "topics/network-monitoring-observability/", target: "cases/evpn-ce-ping-failure/", en: "EVPN CE ping failure case", id: "Kasus gagal ping CE pada EVPN", "pt-BR": "Caso de falha de ping do CE em EVPN", zh: "EVPN CE ping 失败案例" },
+  { source: "topics/data-center-capacity/", target: "tools/engineering-report-batch-export-center/", en: "Batch engineering report export", id: "Ekspor laporan rekayasa sekaligus", "pt-BR": "Exportação de relatórios de engenharia em lote", zh: "工程报告批量导出" },
   { source: "tools/fiber-loss/", target: "guides/fiber-link-budget-guide/", en: "Fiber link budget method", id: "Metode sambungan fiber anggaran", "pt-BR": "Método de orçamento da ligação de fibra", zh: "光纤链路预算方法" },
   { source: "tools/optical-power-budget/", target: "guides/fiber-link-budget-guide/", en: "Fiber link budget method: loss, margin and maximum distance", id: "Metode anggaran link fiber: kehilangan, margin dan jarak maksimum", "pt-BR": "Método de orçamento da ligação de fibra: perda, margem e distância máxima", zh: "光纤链路预算方法：损耗、余量与最大距离" },
   { source: "guides/fiber-link-budget-guide/", target: "tools/optical-power-budget/", en: "Check the full power window with the Optical Power Budget Calculator", id: "Periksa kekuatan penuh jendela dengan Kalkulator anggaran daya optik", "pt-BR": "Verifique a janela de potência completa com o Calculadora de orçamento de potência óptica", zh: "用光功率预算计算器核对完整收发功率窗口" },
-  { source: "topics/telecom-power-energy/", target: "tools/network-asset-lifecycle-tracker/", en: "Network asset lifecycle tracker", id: "Pelacak aset jaringan lifecycle", "pt-BR": "Ativo de rede lifecycle trackermpaper", zh: "网络资产生命周期跟踪" },
-  { source: "topics/telecom-power-energy/", target: "tools/oob-network-design-planner/", en: "Out-of-band network design workshop", id: "Out- of -band lokakarya desain jaringan", "pt-BR": "- Mais--de-de-- Recursos--- mais-- mais-- mais-- mais-- mais-- mais-- mais- MAR-- mais mais-- mais-- mais mais--- mais mais mais-- mais mais mais-- mais mais mais-- mais mais mais-- mais-- mais- mais mais mais mais-- mais mais mais--- mais---- mais-- mais--- mais mais mais mais mais mais---- mais-- mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais-- mais credenciais- mais mais mais mais mais mais mais mais mais mais--- mais-- mais-- mais--- mais mais-- mais mais--- mais-- mais--- mais mais mais- mais- mais mais mais mais mais mais mais mais mais mais----- mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais- mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais mais", zh: "带外网络设计工作坊" },
+  { source: "topics/telecom-power-energy/", target: "tools/network-asset-lifecycle-tracker/", en: "Network asset lifecycle tracker", id: "Pelacak daur hidup aset jaringan", "pt-BR": "Rastreador de ciclo de vida de ativos de rede", zh: "网络资产生命周期跟踪" },
+  { source: "topics/telecom-power-energy/", target: "tools/oob-network-design-planner/", en: "Out-of-band network design workshop", id: "Lokakarya desain jaringan out-of-band", "pt-BR": "Oficina de projeto de rede fora de banda", zh: "带外网络设计工作坊" },
   { source: "tools/engineering-report-batch-export-center/", target: "tools/network-capacity-forecast-planner/", en: "Capacity forecast planner", id: "Perencana ramalan kapasitas", "pt-BR": "Planeador de previsão de capacidade", zh: "容量预测规划", es: "Planificador de previsión de capacidad" }
 ];
 
@@ -713,7 +713,7 @@ function renderLlmsTxt({ siteUrl, toolCatalog, routes, activeLocales }) {
   const lines = [
     "# NetEngineerLab",
     "",
-    "> Free network engineering calculators, topic hubs and guides for fiber, PON, switching, data-center power and telecom planning. Published in English, Chinese (zh-CN) and Spanish. Indonesian and Brazilian Portuguese currently cover a home page, a short tool directory, 52 calculators, and the about, contact, privacy and terms pages.",
+    "> Free network engineering calculators, topic hubs and guides for fiber, PON, switching, data-center power and telecom planning. Published in English, Chinese (zh-CN) and Spanish. Indonesian and Brazilian Portuguese cover the home page, the tool directory, the pilot calculators including the optical power budget, the application bandwidth, IP camera and asset tools, three calculator hubs, two workshops, the topic hubs, the EVPN case and lab, and the about, contact, privacy and terms pages. Guide articles stay in English.",
     "",
     `[Canonical site](${siteUrl}/)`,
     `[Chinese homepage](${siteUrl}/zh/)`,
@@ -726,7 +726,7 @@ function renderLlmsTxt({ siteUrl, toolCatalog, routes, activeLocales }) {
     "",
     "## Languages",
     "",
-    "Active locales are English (`en`), Chinese (`zh-CN`) and Spanish (`es`). `x-default` is English. Indonesian (`id`) and Brazilian Portuguese (`pt-BR`) are published for the home page, the short tool directory, 52 calculators, and the about, contact, privacy and terms pages. A page has an hreflang alternate only when that locale page exists.",
+    "Active locales are English (`en`), Chinese (`zh-CN`) and Spanish (`es`). `x-default` is English. Indonesian (`id`) and Brazilian Portuguese (`pt-BR`) are published for the home page, the tool directory, the pilot calculators including the optical power budget, the application bandwidth, IP camera and asset tools, three calculator hubs, two workshops, the topic hubs, the EVPN case and lab, and the about, contact, privacy and terms pages. Guide articles stay in English. A page has an hreflang alternate only when that locale page exists.",
     "An English tool page is `/tools/{slug}/`. Its Chinese page is `/tools/{slug}/zh/` and its Spanish page is `/tools/{slug}/es/`.",
     "",
     "## Tools",
