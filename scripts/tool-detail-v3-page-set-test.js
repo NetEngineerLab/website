@@ -23,9 +23,11 @@ const ten = [
 ];
 
 const live = loadPageSet();
-const activeFolders = JSON.parse(fs.readFileSync(path.join(root, "website/data/locales.json"), "utf8")).locales.filter(locale => locale.status === "active").map(locale => locale.folder ? locale.folder + "/" : "");
-assert.equal(live.preserved, activeFolders.length);
-assert.equal(live.migrated, live.pages.length - activeFolders.length);
+const localeDoc = JSON.parse(fs.readFileSync(path.join(root, "website/data/locales.json"), "utf8"));
+const activeFolders = localeDoc.locales.filter(locale => locale.status === "active").map(locale => locale.folder ? locale.folder + "/" : "");
+const preservedLocales = localeDoc.locales.filter(locale => locale.status === "active" || (locale.status === "pilot" && (locale.pilotRoutes || []).includes("tools/optical-power-budget/")));
+assert.equal(live.preserved, preservedLocales.length);
+assert.equal(live.migrated, live.pages.length - live.preserved);
 const urls = new Set(live.pages.map(page => page.url));
 for (const id of ten) for (const folder of activeFolders) {
   assert(urls.has("https://netengineerlab.com/tools/" + id + "/" + folder), id + " " + folder);

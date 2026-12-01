@@ -43,7 +43,7 @@ function loadPageSet(options = {}) {
     pages.push({ slug, locale: locale.id, url, file: rel, supplemental: supplementalPage });
   }
   for (const tool of active) for (const locale of localesFor(tool.id)) add(tool.id, locale, false);
-  for (const slug of supplemental) for (const locale of locales) add(slug, locale, true);
+  for (const slug of supplemental) for (const locale of localesFor(slug)) add(slug, locale, true);
   const urls = pages.map(page => page.url);
   if (new Set(urls).size !== urls.length) throw new Error("duplicate-page-url");
   const hubSlugs = new Set((sitemapRoutes.routes || []).filter(record => record.pageType === "hub").map(record => String(record.route || "").split("/")[1]).filter(Boolean));
