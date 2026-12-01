@@ -203,9 +203,9 @@ const pageRegistry=loadPageRegistry();
 const expectedSitemap=new Set(pageRegistry.pages.filter(page=>page.sitemapEligible).map(page=>page.url));
 // Published planners stay outside the Tool Registry (workflow coverage is required
 // there) but remain indexable sitemap URLs. See supplemental-tool-slugs.js.
-const supplementalSlugs=require("./lib/supplemental-tool-slugs");
+const {supplementalSlugs,localesForPublishedTool}=require("./lib/expected-sitemap");
 for(const slug of supplementalSlugs){
-  for(const locale of activeLocales){
+  for(const locale of localesForPublishedTool(localeConfig,slug)){
     const folder=locale.folder?`${locale.folder}/`:"";
     if(fs.existsSync(path.join(site,"tools",slug,folder,"index.html")))expectedSitemap.add(publicUrl(`tools/${slug}/`,locale));
   }

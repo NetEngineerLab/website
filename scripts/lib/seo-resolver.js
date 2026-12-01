@@ -288,7 +288,7 @@ function stripFaqNodes(node) {
 
 // Explanation folds are document navigation, never FAQ questions. Reject the
 // outer fold start so nested authored FAQ details can still match normally.
-const DETAILS_RE = /<details\b(?![^>]*\bclass\s*=\s*["'][^"']*\bfb-fold\b)[^>]*>[\s\S]*?<summary\b[^>]*>([\s\S]*?)<\/summary>[\s\S]*?<p\b[^>]*>([\s\S]*?)<\/p>[\s\S]*?<\/details>/gi;
+const DETAILS_RE = /<details\b(?![^>]*\bclass\s*=\s*["'][^"']*\b(?:fb-fold|adv)\b)[^>]*>[\s\S]*?<summary\b[^>]*>([\s\S]*?)<\/summary>[\s\S]*?<p\b[^>]*>([\s\S]*?)<\/p>[\s\S]*?<\/details>/gi;
 const FAQ_HEADING_SOURCE = "<h([1-3])\\b[^>]*>\\s*(Frequently asked questions|常见问题|Preguntas frecuentes)(?:\\s+[^<]{0,40})?\\s*<\\/h\\1>";
 const INJECTED_FAQ_RE = /<section\b[^>]*\bdata-nel-faq\s*=\s*["']visible["'][^>]*>[\s\S]*?<\/section>\s*/gi;
 
@@ -304,7 +304,7 @@ function visibleFaq(html) {
   while ((match = pattern.exec(html))) {
     const bounds=elementBounds(html,'details',pattern.lastIndex);if(!bounds)continue;
     const node=dom.parse(html.slice(match.index,bounds.end)).children.find(n=>typeof n!=='string'&&n.tag==='details');
-    if(!node||dom.has(node,'fb-fold'))continue;
+    if(!node||dom.has(node,'fb-fold')||dom.has(node,'adv'))continue;
     const summary=node.children.find(n=>typeof n!=='string'&&n.tag==='summary');
     if(!summary)continue;
     const paragraph=dom.all(node,n=>n.tag==='p')[0];if(!paragraph)continue;
@@ -483,6 +483,7 @@ function syncVisibleFaq(html, localeId) {
   const dropped = dropInjectedFaq(dedupeFaqId(html));
   html = dedupeFaqId(dropped.html);
   const droppedNames = new Set(dropped.droppedQuestions.map(item => item.name));
+  const advancedNames = new Set([...html.matchAll(/<details\b[^>]*\bclass\s*=\s*["'][^"']*\badv\b[^"']*["'][^>]*>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>/gi)].map(match => browserText(match[1])));
   const unwrapped = unwrapSupplementalFaq(html);
   html = unwrapped.html;
   const supplemental = unwrapped.removed;
@@ -503,7 +504,7 @@ function syncVisibleFaq(html, localeId) {
   const additions = [];
   for (const question of fromSchema) {
     if (!question.name || !question.answer) continue;
-    if (droppedNames.has(question.name)) continue;
+    if (droppedNames.has(question.name) || advancedNames.has(question.name)) continue;
     if (visible.some(item => item.name === question.name || faqSimilar(item.name, question.name) >= 0.6)) continue;
     if (supplemental.some(item => item.name === question.name || faqSimilar(item.name, question.name) >= 0.6)) continue;
     if (additions.some(item => item.name === question.name || faqSimilar(item.name, question.name) >= 0.6)) continue;

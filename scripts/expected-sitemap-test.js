@@ -37,5 +37,15 @@ assert.equal(expected.has("/tools/application-bandwidth-analyzer/es/"), true);
 assert.equal(expected.has("/tools/data-center-architecture-decision-workshop/es/"), true);
 assert.equal(expected.has("/tools/network-asset-lifecycle-tracker/es/"), true);
 assert.equal(expected.has("/tools/oob-network-design-planner/es/"), false);
+assert.equal(expected.has("/tools/ip-camera-network-planner/id/"), true);
+assert.equal(expected.has("/tools/ip-camera-network-planner/pt-br/"), true);
+assert.equal(expected.has("/tools/application-bandwidth-analyzer/id/"), true);
+assert.equal(expected.has("/tools/application-bandwidth-analyzer/pt-br/"), true);
+assert.equal(expected.has("/tools/data-center-architecture-decision-workshop/id/"), true);
+assert.equal(expected.has("/tools/data-center-architecture-decision-workshop/pt-br/"), true);
+assert.equal(expected.has("/tools/network-asset-lifecycle-tracker/id/"), true);
+assert.equal(expected.has("/tools/network-asset-lifecycle-tracker/pt-br/"), true);
+assert.equal(expected.has("/tools/oob-network-design-planner/id/"), true);
+assert.equal(expected.has("/tools/oob-network-design-planner/pt-br/"), true);
 
 console.log(`Expected sitemap set PASS (${expected.size} URLs match website/sitemap.xml).`);

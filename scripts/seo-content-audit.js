@@ -57,9 +57,9 @@ const expectedRecords=pageRegistry.pages.filter(page=>page.sitemapEligible).map(
   expectedHreflang:page.hreflang
 }));
 const expectedByUrl=new Map(expectedRecords.map(record=>[record.url,record]));
-const supplementalSlugs=require("./lib/supplemental-tool-slugs");
+const {supplementalSlugs,localesForPublishedTool}=require("./lib/expected-sitemap");
 for(const slug of supplementalSlugs){
-  for(const locale of activeLocales){
+  for(const locale of localesForPublishedTool(localeConfig,slug)){
     const folder=locale.folder?`${locale.folder}/`:"";
     if(!fs.existsSync(path.join(site,"tools",slug,folder,"index.html")))continue;
     const url=locale.folder?`${origin}/tools/${slug}/${locale.folder}/`:`${origin}/tools/${slug}/`;

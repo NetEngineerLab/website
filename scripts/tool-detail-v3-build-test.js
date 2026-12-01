@@ -11,6 +11,7 @@ assert.equal(withoutVersion('../js/engine.js?mode=strict&amp;v=abcdef123456&amp;
 // A migrated explanation summary must never become a FAQ/schema question.
 const fixture='<html><head></head><body><main id="calculator"><details id="methodology" class="fb-fold blk"><summary class="fb-fold-sum">How calculated</summary><p>Domain method.</p></details><div class="blk faq" id="faq"><h2>Frequently asked questions</h2><details><summary>Can I use my own measurements?</summary><p>Yes, use comparable measurements.</p></details></div></main></body></html>';
 assert.deepEqual(visibleFaq(fixture).map(q=>q.name),['Can I use my own measurements?']);
+assert.deepEqual(visibleFaq(fixture.replace('fb-fold blk','adv')).map(q=>q.name),['Can I use my own measurements?'],'advanced input folds are form controls, not FAQ questions');
 assert.deepEqual(visibleFaq('<details><p>Non-question content without summary.</p></details>'+fixture).map(q=>q.name),['Can I use my own measurements?'],'FAQ matching cannot cross one details boundary to another summary');
 const synced=syncVisibleFaq(fixture,'en');
 const faq=D.all(D.parse(synced),n=>n.tag==='script').map(n=>JSON.parse(n.children.join(''))).find(n=>n['@type']==='FAQPage');

@@ -12,6 +12,10 @@ function toolPathname(slug, locale) {
   return locale && locale.folder ? `/tools/${slug}/${locale.folder}/` : `/tools/${slug}/`;
 }
 
+function localesForPublishedTool(localeConfig, slug) {
+  return localeConfig.locales.filter(locale => locale.status === "active" || (locale.status === "pilot" && (locale.pilotRoutes || []).includes(`tools/${slug}/`)));
+}
+
 /**
  * Pathnames the multilingual build writes into sitemap.xml.
  *
@@ -25,12 +29,11 @@ function toolPathname(slug, locale) {
 function expectedSitemapPathnames({siteRoot = defaultSiteRoot, pageRegistry, localeConfig} = {}) {
   const registry = pageRegistry || loadPageRegistry();
   const locales = localeConfig || JSON.parse(fs.readFileSync(path.join(siteRoot, "data", "locales.json"), "utf8"));
-  const activeLocales = locales.locales.filter(locale => locale.status === "active");
   const paths = new Set(
     registry.pages.filter(page => page.sitemapEligible).map(page => page.pathname)
   );
   for (const slug of supplementalSlugs) {
-    for (const locale of activeLocales) {
+    for (const locale of localesForPublishedTool(locales, slug)) {
       const folder = locale.folder ? `${locale.folder}/` : "";
       if (!fs.existsSync(path.join(siteRoot, "tools", slug, folder, "index.html"))) continue;
       paths.add(toolPathname(slug, locale));
@@ -47,5 +50,6 @@ module.exports = {
   expectedSitemapPathnames,
   sitemapPathnamesFromXml,
   supplementalSlugs,
-  toolPathname
+  toolPathname,
+  localesForPublishedTool
 };
