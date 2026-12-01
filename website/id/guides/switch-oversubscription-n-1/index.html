@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="id" dir="ltr" data-nel-locale="id" data-nel-route="guides/switch-oversubscription-n-1/"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kapasitas uplink switch N-1 dan N+1 | NetEngineerLab</title><meta name="description" content="Kehilangan satu tautan penerusan hanya menghilangkan laju tautan itu. Tiga anggota 10G aktif pada 48×1G berubah dari 1.6:1 menjadi 2.4:1. Rasio itu bukan kemacetan.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Kapasitas uplink switch N-1 dan N+1 | NetEngineerLab"><meta property="og:description" content="Kehilangan satu tautan penerusan hanya menghilangkan laju tautan itu. Tiga anggota 10G aktif pada 48×1G berubah dari 1.6:1 menjadi 2.4:1. Rasio itu bukan kemacetan.">
+<meta property="og:url" content="https://netengineerlab.com/id/guides/switch-oversubscription-n-1/"><meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=6d83ae5e791f">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://netengineerlab.com/guides/switch-oversubscription-n-1/#webpage","name":"Cara menghitung kapasitas uplink switch saat kegagalan N-1","description":"Kehilangan satu tautan penerusan hanya menghilangkan laju tautan itu. Tiga anggota 10G aktif pada 48×1G berubah dari 1.6:1 menjadi 2.4:1. Rasio itu bukan kemacetan.","url":"https://netengineerlab.com/id/guides/switch-oversubscription-n-1","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}},{"@type":"Article","@id":"https://netengineerlab.com/guides/switch-oversubscription-n-1/#article","headline":"Cara menghitung kapasitas uplink switch saat kegagalan N-1","description":"Kehilangan satu tautan penerusan hanya menghilangkan laju tautan itu. Tiga anggota 10G aktif pada 48×1G berubah dari 1.6:1 menjadi 2.4:1. Rasio itu bukan kemacetan.","url":"https://netengineerlab.com/id/guides/switch-oversubscription-n-1","inLanguage":"id","mainEntityOfPage":{"@id":"https://netengineerlab.com/guides/switch-oversubscription-n-1/#webpage"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/id/assets/images/logo.svg"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Cara menghitung kapasitas uplink switch saat kegagalan N-1","item":"https://netengineerlab.com/id/guides/switch-oversubscription-n-1/"}]}]}</script>
+
+<meta name="twitter:title" content="Kapasitas uplink switch N-1 dan N+1 | NetEngineerLab">
+<meta name="twitter:description" content="Kehilangan satu tautan penerusan hanya menghilangkan laju tautan itu. Tiga anggota 10G aktif pada 48×1G berubah dari 1.6:1 menjadi 2.4:1. Rasio itu bukan kemacetan.">
+
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261123-align2">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=10e842cd32cf">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Kapasitas uplink switch N-1 dan N+1 | NetEngineerLab","url":"https://netengineerlab.com/id/guides/switch-oversubscription-n-1/","description":"Kehilangan satu tautan penerusan hanya menghilangkan laju tautan itu. Tiga anggota 10G aktif pada 48×1G berubah dari 1.6:1 menjadi 2.4:1. Rasio itu bukan kemacetan.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mengapa jaringan dapat lolos pemeriksaan keadaan normal tetapi gagal pada N-1?","acceptedAnswer":{"@type":"Answer","text":"Karena permintaan lalu lintas yang sama harus dibawa oleh kapasitas tersisa yang lebih kecil setelah kegagalan."}},{"@type":"Question","name":"Apakah N-1 selalu berarti satu tautan fisik?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Artinya satu komponen yang wajib tidak tersedia. Komponen yang tepat bergantung pada arsitektur dan syarat ketahanan."}},{"@type":"Question","name":"Haruskah N-1 dirancang untuk 100% bandwidth akses teoretis?","acceptedAnswer":{"@type":"Answer","text":"Tidak harus. Gunakan sasaran layanan dan permintaan jam sibuk yang realistis, tetapi tetap tampilkan rasio teoretis maksimum sebagai konteks."}},{"@type":"Question","name":"Apakah N-1 4.8:1 secara otomatis tidak dapat diterima?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Rasio hanyalah satu indikator. Bandingkan dengan permintaan aktual, sensitivitas aplikasi, dan tingkat layanan yang disyaratkan selama kegagalan."}}]}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="guides/switch-oversubscription-n-1/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/id/guides/switch-oversubscription-n-1/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/switch-oversubscription-n-1/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/switch-oversubscription-n-1/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/switch-oversubscription-n-1/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/switch-oversubscription-n-1/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/switch-oversubscription-n-1/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/switch-oversubscription-n-1/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=4de3e0ffc174"></script>
+<script defer src="../../../data/site-config.js?v=b5072ad7fa47"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=f075c80ccc75"></script>
+<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+</head><body class="guide-page guide-fresh"><!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../">Beranda</a>
+      <a href="../../../tools/id/">Alat</a>
+      <a href="../" aria-current="page">Panduan</a>
+      <a href="../../topics/">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/switch-oversubscription-n-1/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/zh/guides/switch-oversubscription-n-1/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/es/guides/switch-oversubscription-n-1/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/id/guides/switch-oversubscription-n-1/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/switch-oversubscription-n-1/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="guide-breadcrumb" aria-label="Jejak navigasi"><a href="../../">Beranda</a> / <a href="../">Panduan</a> / <span aria-current="page">Oversubscription N-1</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+<p class="eyebrow">PANDUAN KAPASITAS SAAT GAGAL</p>
+<h1>Cara menghitung kapasitas uplink switch saat kegagalan N-1</h1>
+<p class="guide-lead">Desain switch tidak boleh disetujui hanya pada keadaan normal. Analisis N-1 menanyakan apakah kapasitas uplink yang tersisa masih dapat membawa lalu lintas yang diharapkan setelah satu komponen yang wajib gagal.</p>
+<div class="guide-meta"><span>N-1</span><span>Kapasitas saat gagal</span><span>Oversubscription</span><span>Cadangan</span></div>
+</section>
+
+<div class="guide-tool-link"><strong>Alat rekayasa terkait</strong><p>Beralih dari artikel ke pemeriksaan kapasitas yang nyata dengan kalkulator NetEngineerLab.</p><a href="../../../tools/switch-uplink-oversubscription-calculator/id/">Buka kalkulator uplink →</a></div><div class="guide-layout"><article class="guide-article">
+
+<h2 id="quick-answer">Jawaban singkat</h2>
+<p>Mulailah dari rumus keadaan normal:</p>
+<div class="guide-formula"><strong>Rasio oversubscription = total kapasitas downlink ÷ total kapasitas uplink</strong></div>
+<p>Untuk uplink dengan laju yang sama, kapasitas normal adalah <strong>C<sub>normal</sub> = N × R</strong>; setelah satu anggota gagal, <strong>C<sub>N-1</sub> = (N − 1) × R</strong>. Hitung setiap rasio laju saluran sebagai laju saluran akses ÷ kapasitas uplink, dan hitung cadangan sebagai kapasitas yang tersisa − permintaan jam sibuk.</p>
+<div class="guide-example">
+<p>Akses 48 × 1G = <strong>48 Gbps</strong></p>
+<p>Uplink normal: 2 × 10G = <strong>20 Gbps</strong> → <strong>2.4:1</strong></p>
+<p>Uplink N-1: 1 × 10G = <strong>10 Gbps</strong> → <strong>4.8:1</strong></p>
+</div>
+
+<div class="guide-cta"><strong>Modelkan kapasitas normal dan N-1</strong><p>Gunakan kalkulator NetEngineerLab dengan jumlah port dan desain uplink Anda yang sebenarnya.</p><a href="../../../tools/switch-uplink-oversubscription-calculator/id/">Buka kalkulator →</a></div>
+
+<h2 id="what-n1">Apa arti N-1?</h2>
+<p>N-1 berarti jaringan dinilai dengan satu kejadian kegagalan yang ditentukan. Sebutkan domain kegagalan sebelum menghitung kapasitas: satu kabel/optik/anggota, satu line card, satu switch hulu, atau satu jalur lengkap adalah skenario yang berbeda. Kegagalan satu anggota menghilangkan laju anggota itu; kegagalan perangkat menghilangkan setiap tautan dan sumber daya penerusan yang melekat pada perangkat itu.</p>
+<p>Tujuannya adalah memahami kapasitas yang tersisa dan memutuskan apakah hasil itu memenuhi kebutuhan bisnis. Setiap kegagalan tidak harus mempertahankan kinerja penuh.</p>
+
+<h2 id="normal-vs-failure">Oversubscription normal vs. N-1</h2>
+<table>
+<thead><tr><th>Keadaan</th><th>Kapasitas downlink</th><th>Kapasitas uplink</th><th>Rasio</th></tr></thead>
+<tbody>
+<tr><td>Normal</td><td>48 Gbps</td><td>20 Gbps</td><td>2.4:1</td></tr>
+<tr><td>N-1</td><td>48 Gbps</td><td>10 Gbps</td><td>4.8:1</td></tr>
+</tbody></table>
+<p>Gunakan pembilang sisi akses yang sama pada kedua keadaan; hanya hitung tautan yang dapat meneruskan lalu lintas pada keadaan yang dimodelkan. Rasio laju saluran bukan prakiraan lalu lintas dan tidak menjanjikan throughput per aliran.</p>
+<h2 id="n-plus-one">N+1 dan laju satu tautan yang hilang</h2>
+<p>N+1 berarti himpunan penerusan punya satu tautan lebih banyak daripada himpunan minimum yang dipakai untuk beban. Ini pilihan penyediaan yang eksplisit, bukan aturan universal. Pada akses 48 × 1 Gbps, tiga anggota 10 Gbps yang aktif adalah 30 Gbps. Rasio tepatnya 48 ÷ 30 = <strong>1.6:1</strong>, dan kalkulator menampilkan 1.6:1. Jika satu anggota berhenti meneruskan, kapasitas yang hilang adalah 10 Gbps dan sisanya 20 Gbps, atau <strong>2.4:1</strong>, hanya selama dua anggota lainnya masih meneruskan.</p>
+<p>Tautan siaga yang tidak meneruskan tidak masuk penyebut normal. Jangan menghitungnya sebagai sudah aktif lalu menguranginya lagi. Satu aliran tetap berada pada satu anggota pada distribusi LACP yang lazim, jadi tiga anggota 10 Gbps tidak memberi satu aliran 30 Gbps. Full duplex tidak mengubah 10 Gbps yang hilang menjadi 20 Gbps: laju antarmuka dihitung sekali, pada arah yang ditinjau. Beban yang ditawarkan, lonjakan, laju paket, dan batas perangkat keras tetap menentukan apakah tautan yang tersisa mengalami kemacetan. Lanjutkan di <a href="../lacp-member-congestion/">Kemacetan anggota LACP</a>, <a href="../switch-oversubscription-ratio/">panduan rasio</a> dan <a href="../10g-vs-25g-uplinks/">uplink 10G versus 25G</a>.</p>
+
+<h2 id="traffic">Tiga contoh jam sibuk yang dihitung</h2>
+<p>Pada setiap contoh, permintaan adalah masukan perencanaan yang eksplisit. Cadangan sama dengan kapasitas yang tersisa dikurangi permintaan; hasil negatif adalah kekurangan yang dimodelkan. Contoh ini ilustrasi aritmetika, bukan standar utilisasi industri.</p>
+<h3>Contoh 1: 2×10G melayani akses 48×1G</h3>
+<p>Rasio teoretis hanyalah langkah pertama. Bandingkan uplink yang tersisa dengan lalu lintas jam sibuk yang diharapkan.</p>
+<div class="guide-example">
+<p>Asumsi perencanaan: 40 dari 48 port akses aktif pada jam sibuk yang dimodelkan; 40 × 1 Gbps × 30% utilisasi = <strong>12 Gbps permintaan yang dimodelkan</strong>.</p>
+<p>Kapasitas normal = <strong>20 Gbps</strong> → cadangan = <strong>8 Gbps</strong></p>
+<p>Kapasitas N-1 = <strong>10 Gbps</strong> → cadangan = <strong>-2 Gbps</strong></p>
+</div>
+<p>Hasil: cadangan normal adalah 8 Gbps; setelah satu anggota gagal, tautan 10 Gbps yang tersisa berada 2 Gbps di bawah permintaan yang dimodelkan. Desain ini tidak memenuhi sasaran keadaan gagal 12 Gbps tanpa kemacetan.</p>
+<h3>Contoh 2: 2×25G dengan kebutuhan jam sibuk 20 Gbps</h3>
+<div class="guide-example"><p>Kapasitas normal = 2 × 25 = <strong>50 Gbps</strong>; rasio = 48 ÷ 50 = <strong>0.96:1</strong>.</p><p>Satu anggota gagal: 1 × 25 = <strong>25 Gbps</strong>; rasio N-1 = 48 ÷ 25 = <strong>1.92:1</strong>.</p><p>Cadangan keadaan gagal = 25 − 20 = <strong>5 Gbps</strong>.</p></div>
+<p>Ini memenuhi model 20 Gbps yang dinyatakan sebelum cadangan rekayasa, kelonggaran lonjakan, atau leher botol peralatan yang dipilih terpisah.</p>
+<h3>Contoh 3: 4×10G dengan pertumbuhan dan cadangan kapasitas 25%</h3>
+<div class="guide-example"><p>Permintaan perencanaan terukur = 20 Gbps; prakiraan pertumbuhan = 20%; permintaan N-1 mendatang D = 20 × 1.20 = <strong>24 Gbps</strong>.</p><p>Setelah satu anggota gagal, kapasitas nominal yang tersisa = 3 × 10 = <strong>30 Gbps</strong>; rasio N-1 untuk akses 48×1G = 48 ÷ 30 = <strong>1.6:1</strong>.</p><p>Untuk cadangan kapasitas r = 0.25, syaratnya D / C ≤ 1 − r = 0.75, dengan C sebagai kapasitas terpakai yang tersisa. Kapasitas terpakai yang diperlukan C ≥ D / 0.75 = 24 / 0.75 = <strong>32 Gbps</strong>.</p><p>Meskipun kapasitas terpakai mencapai batas nominal 30 Gbps, utilisasi adalah 24 / 30 = <strong>80%</strong>, sehingga tersisa hanya <strong>cadangan kapasitas 20%</strong>; kapasitas dikurangi permintaan adalah <strong>6 Gbps</strong>, tetapi kekurangan terhadap kebutuhan desain 32 Gbps adalah <strong>2 Gbps</strong>.</p></div>
+<p>Pertumbuhan 20% dan cadangan kapasitas 25% adalah masukan skenario, bukan standar yang ditetapkan. Prakiraan terpisah dari utilisasi terukur adalah <a href="../../../tools/network-capacity-forecast-planner/id/">prakiraan kapasitas jaringan</a>. Ia tidak menggantikan rasio N-1. <a href="../../topics/switch-oversubscription/">Kembali ke topik oversubscription switch</a>. Desain ini gagal memenuhi syarat cadangan 25% yang dipilih bahkan pada kapasitas nominal. Verifikasi kapasitas terpakai yang sebenarnya pada platform yang tersisa; throughput efektif yang lebih rendah tidak dapat memperbaiki hasil ini. Cadangan kapasitas adalah pecahan dari kapasitas, bukan persentase yang ditambahkan pada permintaan.</p>
+
+<h2 id="good-design">Apa yang membuat hasil N-1 dapat diterima?</h2>
+<p>Tidak ada rasio yang universal. Keadaan gagal yang dapat diterima bergantung pada:</p>
+<ul>
+<li>seberapa banyak lalu lintas jam sibuk yang harus berlanjut selama kegagalan;</li>
+<li>apakah kemacetan sementara dapat diterima;</li>
+<li>sensitivitas terhadap latensi dan kehilangan paket;</li>
+<li>seberapa cepat jalur yang gagal dapat dipulihkan;</li>
+<li>seberapa besar pertumbuhan lalu lintas yang diharapkan;</li>
+<li>apakah jaringan dirancang untuk degradasi yang terkendali atau kesinambungan layanan penuh.</li>
+</ul>
+
+<h2 id="lag">N-1 dengan LAG</h2>
+<p>Jika semua anggota meneruskan dan membawa laju nominal yang sama, laju saluran agregat yang tersisa adalah jumlah anggota yang tersisa. LAG 10 Gbps dua anggota dengan demikian punya 10 Gbps setelah satu anggota gagal; LAG 10 Gbps empat anggota punya 30 Gbps setelah satu anggota gagal. Ini mengasumsikan perangkat lawan, control plane, anggota yang tersisa, dan jalur hulu tetap tersedia.</p>
+<p>Kapasitas LAG dibagi antaraliran menurut hash platform. Satu aliran umumnya terbatas pada laju satu anggota, dan distribusi hash yang baru dapat membuat sebagian anggota lebih sibuk daripada yang lain. Validasi hashing, konvergensi, buffer, dan utilisasi terukur pada perangkat yang sebenarnya; jangan perlakukan laju saluran agregat sebagai throughput aplikasi yang dijamin.</p>
+<table>
+<thead><tr><th>Desain</th><th>Kapasitas normal</th><th>Kapasitas N-1</th><th>Rasio N-1 48×1G</th></tr></thead>
+<tbody>
+<tr><td>2×10G</td><td>20 Gbps</td><td>10 Gbps</td><td>4.8:1</td></tr>
+<tr><td>4×10G</td><td>40 Gbps</td><td>30 Gbps</td><td>1.6:1</td></tr>
+<tr><td>2×25G</td><td>50 Gbps</td><td>25 Gbps</td><td>1.92:1</td></tr>
+</tbody></table>
+
+<h2 id="growth">Permintaan jam sibuk dan risiko kegagalan</h2>
+<p>Misalkan permintaan jam sibuk saat ini 10 Gbps dan lalu lintas diperkirakan tumbuh 30%.</p>
+<div class="guide-example">
+<p>Permintaan mendatang = 10 × 1.30 = <strong>13 Gbps</strong></p>
+<p>Kapasitas normal 2×10G = 20 Gbps → <strong>cadangan 7 Gbps</strong></p>
+<p>Kapasitas N-1 2×10G = 10 Gbps → <strong>defisit 3 Gbps</strong></p>
+</div>
+<p>Dengan demikian, sebuah desain dapat lolos pemeriksaan keadaan normal hari ini dan tetap gagal pada kebutuhan N-1 di masa depan.</p>
+
+<h2 id="upgrade">Bandingkan opsi peningkatan N-1</h2>
+<table>
+<thead><tr><th>Desain</th><th>Normal</th><th>N-1</th><th>Kasus pemakaian</th></tr></thead>
+<tbody>
+<tr><td>2×10G</td><td>20 Gbps</td><td>10 Gbps</td><td>Permintaan akses sedang</td></tr>
+<tr><td>4×10G</td><td>40 Gbps</td><td>30 Gbps</td><td>Redundansi yang lebih terperinci</td></tr>
+<tr><td>2×25G</td><td>50 Gbps</td><td>25 Gbps</td><td>Desain dual-uplink berkapasitas lebih tinggi</td></tr>
+</tbody></table>
+
+<h2 id="design-recommendations">Rekomendasi desain rekayasa</h2>
+<ul><li>Tetapkan satu kejadian kegagalan pada satu waktu dan petakan setiap tautan, perangkat, dan jalur bersama yang dapat dihilangkannya.</li><li>Periksa apakah tautan berbagi perangkat, sumber daya, rute kabel, jalur transport, atau domain kegagalan kritis lainnya; satu kejadian dapat memutus beberapa tautan, jadi jumlah tautan saja tidak membuktikan redundansi yang independen.</li><li>Gunakan persentil jam sibuk yang terukur dan sasaran layanan aplikasi; dokumentasikan asumsi lonjakan dan pertumbuhan secara terpisah.</li><li>Setelah perhitungan kapasitas lolos, validasi throughput efektif jalur yang tersisa, latensi, kehilangan paket, distribusi lalu lintas, dan konvergensi failover terhadap sasaran layanan yang disyaratkan.</li><li>Periksa cadangan setelah kegagalan yang dimodelkan, lalu uji lalu lintas yang berkorelasi, beban per anggota, dan batas penerusan perangkat.</li><li>Jika permintaan melebihi kapasitas yang tersisa, perkirakan antrean, drop, atau throughput yang menurun sampai failover atau perbaikan; putuskan apakah degradasi yang terkendali memenuhi sasaran layanan.</li><li>Naikkan laju tautan atau jumlah anggota hanya setelah memeriksa keragaman perangkat, daya, optik, dukungan LAG, dan domain kegagalan tingkat perangkat berikutnya.</li></ul>
+<h2 id="workflow">Alur perencanaan kapasitas N-1</h2>
+<ol>
+<li>Hitung kapasitas downlink terpasang.</li>
+<li>Ukur lalu lintas jam sibuk yang aktif.</li>
+<li>Hitung kapasitas uplink keadaan normal.</li>
+<li>Lepaskan satu komponen kegagalan yang wajib.</li>
+<li>Verifikasi apakah kejadian itu juga dapat menghilangkan tautan lewat perangkat berisiko bersama, sumber daya, rute kabel, atau jalur transport.</li>
+<li>Hitung kapasitas uplink yang tersisa.</li>
+<li>Hitung ulang oversubscription.</li>
+<li>Bandingkan kapasitas yang tersisa dengan permintaan jam sibuk.</li>
+<li>Validasi throughput, latensi, kehilangan paket, distribusi lalu lintas, dan konvergensi terhadap sasaran layanan keadaan gagal.</li>
+<li>Tambahkan pertumbuhan mendatang.</li>
+<li>Putuskan apakah kemacetan selama kegagalan dapat diterima.</li>
+<li>Bandingkan opsi peningkatan jika keadaan gagal tidak memadai.</li>
+</ol>
+
+<h2 id="faq">Tanya jawab</h2>
+<h3>Mengapa jaringan dapat lolos pemeriksaan keadaan normal tetapi gagal pada N-1?</h3><p>Karena permintaan lalu lintas yang sama harus dibawa oleh kapasitas tersisa yang lebih kecil setelah kegagalan.</p>
+<h3>Apakah N-1 selalu berarti satu tautan fisik?</h3><p>Tidak. Artinya satu komponen yang wajib tidak tersedia. Komponen yang tepat bergantung pada arsitektur dan syarat ketahanan.</p>
+<h3>Haruskah N-1 dirancang untuk 100% bandwidth akses teoretis?</h3><p>Tidak harus. Gunakan sasaran layanan dan permintaan jam sibuk yang realistis, tetapi tetap tampilkan rasio teoretis maksimum sebagai konteks.</p>
+<h3>Apakah N-1 4.8:1 secara otomatis tidak dapat diterima?</h3><p>Tidak. Rasio hanyalah satu indikator. Bandingkan dengan permintaan aktual, sensitivitas aplikasi, dan tingkat layanan yang disyaratkan selama kegagalan.</p>
+
+<section class="guide-related"><h2>Lanjutkan topik</h2><div class="guide-related-grid">
+<a href="../../topics/switch-oversubscription/"><strong>Hub topik oversubscription switch</strong><br>Lihat struktur topik yang lengkap.</a>
+<a href="../switch-oversubscription-ratio/"><strong>Panduan utama oversubscription</strong><br>Rumus, utilisasi, dan dasar desain.</a>
+<a href="../48-port-switch-oversubscription/"><strong>Contoh hitungan switch 48 port</strong><br>Bandingkan opsi uplink yang praktis.</a>
+<a href="../48-port-switch-2x10g-enough/"><strong>Apakah 2×10G cukup?</strong><br>Fokus pada keputusan desain 2×10G untuk 48 port.</a>
+<a href="../lacp-member-congestion/"><strong>Kemacetan anggota LACP</strong><br>Anggota yang hilang dan aliran hasil hash adalah batas yang berbeda.</a>
+<a href="../10g-vs-25g-uplinks/"><strong>Uplink 10G dan 25G</strong><br>Bandingkan laju nominal tanpa memperlakukannya sebagai kemacetan.</a>
+</div></section>
+
+<section class="guide-cross-links"><h2>Lanjutkan membaca</h2><div class="guide-related-grid"><a href="../switch-oversubscription-ratio/"><strong>Rasio oversubscription switch</strong><br>Tinjau rumus utama dan rencana kapasitas.</a><a href="./"><strong>Pemeriksaan kegagalan N-1</strong><br>Verifikasi kapasitas yang tersisa setelah kegagalan.</a><a href="../../topics/switch-oversubscription/"><strong>Hub topik oversubscription switch</strong><br>Jelajahi rangkaian topik yang lengkap.</a></div></section></article>
+<aside class="guide-toc guide-related-side" aria-label="Di halaman ini"><strong>Di halaman ini</strong>
+<a href="#quick-answer">Jawaban singkat</a><a href="#what-n1">Apa itu N-1?</a><a href="#normal-vs-failure">Normal vs N-1</a><a href="#n-plus-one">Hilang satu tautan N+1</a><a href="#traffic">Permintaan lalu lintas</a><a href="#lag">LAG</a><a href="#growth">Pertumbuhan</a><a href="#workflow">Alur kerja</a><a href="#faq">Tanya jawab</a>
+</aside></div><section class="content-section faq-section" data-nel-faq="visible"><h2>Tanya jawab</h2><div class="faq-grid"><details><summary>Mengapa jaringan dapat lolos pemeriksaan keadaan normal tetapi gagal pada N-1?</summary><p>Karena permintaan lalu lintas yang sama harus dibawa oleh kapasitas tersisa yang lebih kecil setelah kegagalan.</p></details><details><summary>Apakah N-1 selalu berarti satu tautan fisik?</summary><p>Tidak. Artinya satu komponen yang wajib tidak tersedia. Komponen yang tepat bergantung pada arsitektur dan syarat ketahanan.</p></details><details><summary>Haruskah N-1 dirancang untuk 100% bandwidth akses teoretis?</summary><p>Tidak harus. Gunakan sasaran layanan dan permintaan jam sibuk yang realistis, tetapi tetap tampilkan rasio teoretis maksimum sebagai konteks.</p></details><details><summary>Apakah N-1 4.8:1 secara otomatis tidak dapat diterima?</summary><p>Tidak. Rasio hanyalah satu indikator. Bandingkan dengan permintaan aktual, sensitivitas aplikasi, dan tingkat layanan yang disyaratkan selama kegagalan.</p></details></div></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../about/">Tentang</a><a href="../../contact/">Kontak</a><a href="../../privacy/">Privasi</a><a href="../../terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END --><script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script></body></html>
+
+
+
+

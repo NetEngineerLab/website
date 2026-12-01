@@ -369,9 +369,9 @@ async function httpAudit(sitemapUrls){
   // locale does not imply that every page family is translated/published in that locale.
   const pageRegistry=loadPageRegistry();
   const expectedSitemap=new Set(pageRegistry.pages.filter(page=>page.sitemapEligible).map(page=>page.url));
-  const supplementalSlugs=require("./lib/supplemental-tool-slugs");
+  const {supplementalSlugs,localesForPublishedTool}=require("./lib/expected-sitemap");
   for(const slug of supplementalSlugs){
-    for(const locale of activeLocales){
+    for(const locale of localesForPublishedTool(localeConfig,slug)){
       const folder=locale.folder?`${locale.folder}/`:"";
       if(fs.existsSync(path.join(site,"tools",slug,folder,"index.html"))){
         expectedSitemap.add(locale.folder?`${expectedOrigin}/tools/${slug}/${locale.folder}/`:`${expectedOrigin}/tools/${slug}/`);

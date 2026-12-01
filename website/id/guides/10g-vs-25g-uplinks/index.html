@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-nel-locale="id" data-nel-route="guides/10g-vs-25g-uplinks/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Uplink switch 10G vs 25G: keputusan upgrade | NetEngineerLab</title>
+  <meta name="description" content="Bandingkan laju uplink nominal 10G, 25G, 40G, dan 100G dengan permintaan terukur. Rasio nominal bukan throughput terpakai atau kemacetan.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NetEngineerLab">
+  <meta property="og:title" content="Uplink switch 10G vs 25G: keputusan upgrade | NetEngineerLab">
+  <meta property="og:description" content="Bandingkan laju uplink nominal 10G, 25G, 40G, dan 100G dengan permintaan terukur. Rasio nominal bukan throughput terpakai atau kemacetan.">
+  <meta property="og:url" content="https://netengineerlab.com/id/guides/10g-vs-25g-uplinks/">
+  <meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+  <link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/guide.css?v=6d83ae5e791f">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://netengineerlab.com/guides/10g-vs-25g-uplinks/#webpage","url":"https://netengineerlab.com/id/guides/10g-vs-25g-uplinks","name":"Uplink switch 10G vs 25G: kapan perlu upgrade?","description":"Bandingkan laju uplink nominal 10G, 25G, 40G, dan 100G dengan permintaan terukur. Rasio nominal bukan throughput terpakai atau kemacetan.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}},{"@type":"Article","@id":"https://netengineerlab.com/guides/10g-vs-25g-uplinks/#article","headline":"Uplink switch 10G vs 25G: kapan perlu upgrade?","description":"Bandingkan laju uplink nominal 10G, 25G, 40G, dan 100G dengan permintaan terukur. Rasio nominal bukan throughput terpakai atau kemacetan.","url":"https://netengineerlab.com/id/guides/10g-vs-25g-uplinks","inLanguage":"id","mainEntityOfPage":{"@id":"https://netengineerlab.com/guides/10g-vs-25g-uplinks/#webpage"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/id/assets/images/logo.svg"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Topik","item":"https://netengineerlab.com/id/topics/switch-oversubscription/"},{"@type":"ListItem","position":3,"name":"Uplink switch 10G vs 25G","item":"https://netengineerlab.com/id/guides/10g-vs-25g-uplinks/"}]}]}</script>
+  
+  <meta name="twitter:title" content="Uplink switch 10G vs 25G: keputusan upgrade | NetEngineerLab">
+<meta name="twitter:description" content="Bandingkan laju uplink nominal 10G, 25G, 40G, dan 100G dengan permintaan terukur. Rasio nominal bukan throughput terpakai atau kemacetan.">
+
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261123-align2">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=10e842cd32cf">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Uplink switch 10G vs 25G: keputusan upgrade | NetEngineerLab","url":"https://netengineerlab.com/id/guides/10g-vs-25g-uplinks/","description":"Bandingkan laju uplink nominal 10G, 25G, 40G, dan 100G dengan permintaan terukur. Rasio nominal bukan throughput terpakai atau kemacetan.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kapan saya perlu meng-upgrade uplink 10G ke 25G?","acceptedAnswer":{"@type":"Answer","text":"Nilai 25G ketika permintaan terukur dan prakiraan tidak lagi muat pada kapasitas 10G terpakai yang sudah diverifikasi, dengan cadangan yang layanan Anda butuhkan, dan desain 25G yang kompatibel lulus pemeriksaan yang sama. Tidak ada ambang utilisasi yang universal."}},{"@type":"Question","name":"Apakah uplink 25G menyediakan 25 Gbps throughput aplikasi?","acceptedAnswer":{"@type":"Answer","text":"25 Gbps adalah laju saluran nominal. Throughput terpakai yang nyata bergantung pada kedua ujung, jalur penerusan, campuran paket, overhead protokol, antrean, dan konfigurasi yang diuji."}},{"@type":"Question","name":"Bisakah dua anggota LAG 25G membawa satu aliran 50 Gbps?","acceptedAnswer":{"@type":"Answer","text":"Jangan berasumsi begitu. Agregat nominal adalah 50 Gbps per arah, tetapi satu aliran biasanya dipetakan ke satu anggota. Pastikan metode distribusi platform dan uji aliran yang mewakili."}},{"@type":"Question","name":"Apakah 4×10G selalu lebih murah daripada 2×25G?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Bandingkan port, line card, modul, kabel, daya, lisensi, dukungan, migrasi, dan kapasitas terpakai yang sudah divalidasi untuk perangkat yang persis. Laju port nominal yang lebih rendah tidak menentukan total biaya siklus hidup."}},{"@type":"Question","name":"Bisakah pemeriksa kompatibilitas menyetujui optik khusus vendor?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Ia dapat menyaring masukan fisik dan optik yang dipilih, tetapi dukungan host yang persis, coding, firmware, FEC, breakout, dan persetujuan nomor komponen harus berasal dari dokumentasi peralatan."}},{"@type":"Question","name":"Apakah uplink 25G membawa 2.5 kali lalu lintas nyata dari uplink 10G?","acceptedAnswer":{"@type":"Answer","text":"25 Gbps adalah laju saluran nominal. Throughput aplikasi yang terpakai bergantung pada platform, jalur penerusan, overhead protokol, campuran lalu lintas, antrean, dan konfigurasi tautan yang diuji."}},{"@type":"Question","name":"Bisakah port SFP28 memakai modul SFP+?","acceptedAnswer":{"@type":"Answer","text":"Hanya jika port host, perangkat lunak, modul, laju yang dikonfigurasi, dan peer yang persis didokumentasikan mendukung kombinasi itu. Cage yang cocok saja tidak membuktikan kompatibilitas."}}]}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="guides/10g-vs-25g-uplinks/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/id/guides/10g-vs-25g-uplinks/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/10g-vs-25g-uplinks/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/10g-vs-25g-uplinks/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/10g-vs-25g-uplinks/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/10g-vs-25g-uplinks/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/10g-vs-25g-uplinks/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/10g-vs-25g-uplinks/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=4de3e0ffc174"></script>
+<script defer src="../../../data/site-config.js?v=b5072ad7fa47"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=f075c80ccc75"></script>
+<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+</head>
+<body class="guide-page guide-fresh">
+  <!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../">Beranda</a>
+      <a href="../../../tools/id/">Alat</a>
+      <a href="../" aria-current="page">Panduan</a>
+      <a href="../../topics/">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/10g-vs-25g-uplinks/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/zh/guides/10g-vs-25g-uplinks/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/es/guides/10g-vs-25g-uplinks/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/id/guides/10g-vs-25g-uplinks/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/10g-vs-25g-uplinks/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+  <nav class="guide-breadcrumb" aria-label="Jejak navigasi">
+    <a href="../../">Beranda</a> / <a href="../../topics/switch-oversubscription/">Oversubscription switch</a> / <span aria-current="page">Uplink switch 10G vs 25G</span>
+  </nav>
+  <main class="guide-shell" id="main">
+    <section class="guide-hero">
+      <p class="eyebrow">PERENCANAAN UPGRADE UPLINK</p>
+      <h1>Uplink switch 10G vs 25G: kapan perlu upgrade?</h1>
+      <p class="guide-lead">Upgrade ketika permintaan terukur dan prakiraan tidak lagi muat pada kapasitas dan cadangan yang sudah diverifikasi dari desain saat ini. Bandingkan opsi 10G dan 25G terhadap lalu lintas, kompatibilitas, dan asumsi biaya siklus hidup yang sama.</p>
+      <div class="guide-meta"><span>10GbE vs 25GbE</span><span>Permintaan jam sibuk</span><span>Perencanaan kapasitas</span><span>Kompatibilitas platform</span></div>
+    </section>
+
+    <div class="guide-layout">
+      <article class="guide-article">
+        <section id="upgrade-trigger">
+          <h2>Kapan uplink 10G perlu di-upgrade?</h2>
+          <p>Laju saluran yang lebih tinggi layak dievaluasi ketika kebutuhan lalu lintas, bukan rasio generik, mengatakan desain saat ini kehabisan ruang. Bandingkan permintaan pada arah yang sama dan pada batas jaringan yang sama dengan uplink. Periksa pengukuran jam sibuk yang mewakili, pertumbuhan yang diproyeksikan, cadangan yang ingin Anda pertahankan, dan kapasitas terpakai yang sudah terbukti untuk platform sasaran.</p>
+          <p>Grafik utilisasi yang naik adalah sinyal untuk menyelidiki, bukan ambang upgrade yang universal. Drop antrean, latensi, durasi kemacetan, kelas lalu lintas, dan tujuan aplikasi dapat membuat utilisasi rata-rata yang lebih rendah tidak dapat diterima; satu lonjakan singkat saja mungkin tidak membenarkan penggantian perangkat keras. Putuskan dengan tujuan layanan lokal dan telemetri.</p>
+          <p>Pisahkan pertanyaannya: laju nominal menggambarkan desain tautan, kapasitas terpakai yang terukur menggambarkan platform dan jalur lalu lintas yang sudah diuji, dan kinerja aplikasi harus divalidasi dengan beban kerja yang nyata.</p>
+        </section>
+
+        <section id="measure-demand">
+          <h2>Ukur permintaan jam sibuk sebelum membandingkan kecepatan</h2>
+          <p>Kumpulkan penghitung antarmuka per arah dari setiap anggota uplink yang aktif dan dari agregat atau leher botol yang relevan. Catat interval sampel, jendela waktu, tanggal, cakupan lalu lintas, dan apakah data mencakup periode sibuk yang mewakili, kejadian terencana, cadangan, dan puncak musiman. Misalnya, sebuah tim dapat memilih sampel lima menit selama periode operasi 30 hari yang mewakili; itu rencana pengukuran, bukan standar universal.</p>
+          <p>Jika Anda merangkum sampel jam sibuk yang dipilih dengan persentil ke-95, sebut itu <strong>permintaan P95 jam sibuk</strong>. P95 bukan maksimum atau puncak. Simpan maksimum yang singkat, penghitung drop, kedalaman antrean, latensi, dan batas khusus aplikasi sebagai bukti terpisah. Jangan menjumlahkan ingress dan egress pada tautan dupleks penuh; bandingkan setiap arah dengan kapasitas yang sesuai.</p>
+          <p>Untuk LAG, kumpulkan penghitung agregat dan per anggota. Distribusi berbasis hash dapat membuat satu anggota sibuk sementara bundel masih punya cadangan agregat. Agregat nominal tidak menjanjikan bahwa satu aliran dapat memakai seluruh bundel.</p>
+        </section>
+
+        <section id="forecast">
+          <h2>Prakiraan kebutuhan dan tetapkan cadangan kapasitas</h2>
+          <p>Gunakan asumsi pertumbuhan yang transparan dan horizon perencanaan yang dinyatakan:</p>
+          <p><code>D<sub>depan</sub> = D<sub>acuan</sub> × (1 + g)<sup>t</sup></code></p>
+          <p>Di sini, <code>D<sub>baseline</sub></code> adalah permintaan terukur dalam Gbps, <code>g</code> adalah laju pertumbuhan tahunan yang dinyatakan secara eksplisit, dan <code>t</code> adalah jumlah tahun. Model pertumbuhan majemuk ini adalah skenario perencanaan, bukan prediksi, kecuali masukan didukung riwayat lokal atau prakiraan yang disetujui.</p>
+          <p>Definisikan <code>r</code> sebagai pecahan kapasitas terpakai yang sudah diverifikasi yang sengaja disisihkan sebagai cadangan. Batasan utilisasi yang direncanakan adalah:</p>
+          <p><code>D<sub>depan</sub> / C<sub>terpakai</sub> ≤ 1 − r</code></p>
+          <p>Maka:</p>
+          <p><code>C<sub>perlu</sub> = D<sub>depan</sub> / (1 − r)</code></p>
+          <p>Untuk setiap opsi, laporkan utilisasi masa depan <code>D<sub>future</sub> / C<sub>usable</sub></code> dan cadangan tersisa <code>C<sub>usable</sub> − D<sub>future</sub></code>. Cadangan adalah pilihan perencanaan yang eksplisit; ia bukan ambang industri yang universal.</p>
+        </section>
+
+        <section id="compare-designs">
+          <h2>Bandingkan desain 2×10G, 4×10G, dan 2×25G</h2>
+          <p>Untuk satu arah lalu lintas, kapasitas nominal anggota yang aktif adalah jumlah laju tautan yang meneruskan:</p>
+          <p><code>C<sub>nominal</sub> = Σ(laju penerusan anggota yang aktif)</code></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Contoh desain</th><th>Agregat nominal, per arah</th><th>Yang harus diverifikasi</th></tr></thead>
+              <tbody>
+                <tr><td>2×10G</td><td>20 Gbps</td><td>Kedua tautan meneruskan pada keadaan yang dievaluasi; platform dan LAG mendukung konfigurasi yang dimaksud.</td></tr>
+                <tr><td>4×10G</td><td>40 Gbps</td><td>Empat port yang dapat dipakai, jumlah anggota yang didukung, kapasitas peer, perilaku hashing, dan lisensi yang diperlukan.</td></tr>
+                <tr><td>2×25G</td><td>50 Gbps</td><td>Kedua ujung mendukung kombinasi persis mode port 25G, optik, media, FEC, dan perangkat lunak.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Ini adalah total laju saluran aritmetika, bukan throughput aplikasi yang terukur atau jaminan bahwa switch tertentu mendukung topologi itu. Tentukan <code>C<sub>usable</sub></code> dari pengujian atau kapasitas yang terdokumentasi untuk model, line card, perangkat lunak, jalur penerusan, dan profil lalu lintas yang persis. Perhitungkan overhead protokol, batas platform, antrean, dan distribusi LAG jika berlaku. Jangan menyimpulkan kapasitas terpakai dengan mengalikan laju nominal dengan faktor efisiensi yang tidak terdokumentasi.</p>
+          <p>LAG dapat mengagregasi kapasitas anggota lintas aliran, tetapi satu aliran dapat ditetapkan ke satu anggota oleh hash platform. Verifikasi beban anggota dan uji lalu lintas yang mewakili. Jika 4×10G membutuhkan port, optik, kabel, daya, atau line card baru tambahan, masukkan ketergantungan itu ke dalam perbandingan.</p>
+        </section>
+
+        <section id="worked-cases">
+          <h2>Tiga kasus kapasitas dengan asumsi yang eksplisit</h2>
+          <p>Semua nilai di bawah adalah masukan perencanaan yang ilustratif, bukan standar, hasil produk yang terukur, atau ambang upgrade yang universal. Setiap nilai <code>C<sub>usable</sub></code> yang diasumsikan membutuhkan bukti dari peralatan sasaran yang nyata sebelum keputusan desain.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Kasus</th><th>Prakiraan permintaan</th><th>Cadangan</th><th>Kapasitas terpakai minimum</th><th>Kapasitas terpakai terverifikasi yang ilustratif</th><th>Utilisasi / cadangan</th></tr></thead>
+              <tbody>
+                <tr><td>A: mempertahankan opsi 2×10G</td><td>12 Gbps</td><td>20%</td><td>12 ÷ 0,80 = 15 Gbps</td><td>18 Gbps untuk platform 2×10G teruji yang diasumsikan</td><td>12 ÷ 18 = 66,7%; 18 − 12 = 6 Gbps</td></tr>
+                <tr><td>B: pertimbangkan menambah anggota 10G</td><td>27 Gbps</td><td>20%</td><td>27 ÷ 0,80 = 33,75 Gbps</td><td>36 Gbps untuk platform 4×10G teruji yang diasumsikan</td><td>27 ÷ 36 = 75%; 36 − 27 = 9 Gbps</td></tr>
+                <tr><td>C: evaluasi opsi 2×25G</td><td>35 Gbps</td><td>20%</td><td>35 ÷ 0,80 = 43,75 Gbps</td><td>46 Gbps untuk platform 2×25G teruji yang diasumsikan</td><td>35 ÷ 46 ≈ 76,1%; 46 − 35 = 11 Gbps</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Kasus A secara numerik berada di dalam cadangan yang dinyatakan hanya jika masukan kapasitas terpakai 18 Gbps yang khusus platform itu divalidasi; total nominal 20 Gbps saja tidak membuktikannya. Kasus B mensyaratkan topologi 4×10G dan kapasitas terpakai 36 Gbps yang diasumsikan didukung dan diuji; total nominal 40 Gbps bukan bukti yang cukup dengan sendirinya. Pada Kasus C, 4×10G hanya punya kapasitas nominal 40 Gbps, di bawah kebutuhan 43.75 Gbps, sementara hasil kapasitas terpakai 2×25G yang hipotetis akan memenuhinya jika diverifikasi. Total nominal 50 Gbps saja tidak menetapkan hasil itu.</p>
+          <p>Untuk contoh pertumbuhan, baseline 9 Gbps yang tumbuh pada asumsi 12% per tahun selama tiga tahun menghasilkan <code>9 × 1.12<sup>3</sup> ≈ 12.64 Gbps</code>. Ganti laju dan horizon yang diasumsikan dengan prakiraan lokal yang terdokumentasi sebelum pengadaan.</p>
+        </section>
+
+        <section id="compatibility">
+          <h2>Periksa kompatibilitas perangkat dan optik menurut model yang persis</h2>
+          <p>Jangan menyetujui desain 25G dari bentuk cage atau label SFP28 yang generik. Periksa pengenal produk dan versi perangkat lunak yang persis di kedua ujung terhadap dokumentasi pabrikan dan matriks dukungan.</p>
+          <ul>
+            <li><strong>Switch dan line card:</strong> chassis, line card, port, dan versi perangkat lunak yang persis; mode kecepatan yang didukung, kelompok port, lisensi, dan batas penerusan.</li>
+            <li><strong>Kedua ujung:</strong> nomor komponen modul yang persis, kebijakan coding host, laju yang didukung, dan kompatibilitas perangkat peer.</li>
+            <li><strong>Media optik atau tembaga:</strong> standar modul, jenis serat, konektor, panjang gelombang, jangkauan, anggaran tautan, dan kualitas jalur yang terpasang.</li>
+            <li><strong>Pengaturan lapisan fisik:</strong> mode FEC, encoding, negosiasi kecepatan atau konfigurasi laju tetap, dan pengaturan yang cocok di setiap ujung.</li>
+            <li><strong>Breakout dan agregasi:</strong> peta breakout yang didukung, penempatan lane, batasan kelompok port, jumlah anggota LAG, hashing, dan perilaku satu aliran.</li>
+            <li><strong>Kesesuaian operasional:</strong> anggaran daya dan pendinginan, rentang suhu yang didukung, pemantauan, ketersediaan suku cadang, dan prosedur pemeliharaan.</li>
+          </ul>
+          <p><a href="../../../tools/sfp-qsfp-compatibility-calculator/id/">Pemeriksa Kompatibilitas SFP &amp; QSFP</a> dapat membantu menyaring masukan laju, lane, serat, panjang gelombang, dan anggaran optik. Ia tidak menanyakan basis data modul setiap vendor atau membuktikan coding host, firmware, FEC, breakout, atau dukungan platform. Pastikan nomor komponen yang persis dengan dokumentasi perangkat.</p>
+        </section>
+
+        <section id="lifecycle-cost">
+          <h2>Bandingkan biaya siklus hidup pada dasar yang sama</h2>
+          <p>Tetapkan satu periode evaluasi <code>T</code> dalam tahun, satu mata uang, dan batas biaya yang sama untuk setiap alternatif. Perlakukan peralatan, modul, kabel, dan migrasi sebagai biaya sekali dalam mata uang itu; nyatakan daya, pendinginan, lisensi, dan dukungan sebagai biaya tahunan berulang dalam mata uang yang sama. Perbandingan sederhana tanpa diskonto adalah:</p>
+          <p><code>TCO(T tahun) = peralatan satu kali + modul + pengkabelan + migrasi + T × (daya tahunan + pendinginan tahunan + lisensi tahunan + dukungan tahunan)</code></p>
+          <p>Sertakan perubahan switch atau line card, port yang baru dibutuhkan, optik, pekerjaan serat, daya dan pendinginan, lisensi perangkat lunak, dukungan, tenaga rekayasa, biaya pemadaman atau migrasi, dan suku cadang. Ubah pemakaian energi dan tarif menjadi biaya tahunan sebelum menerapkan rumus. Jika memakai nilai kini, diskonto semua biaya berulang dengan suku dan waktu yang sama yang dinyatakan. Pisahkan biaya peralatan yang sudah terlanjur dari belanja baru dan tunjukkan apa yang tetap dapat dipakai pada setiap opsi.</p>
+          <p>Jika belum ada penawaran yang mutakhir dan sebanding, biarkan biaya sebagai variabel seperti <code>K<sub>switch</sub></code>, <code>K<sub>optic</sub></code>, dan <code>K<sub>migration</sub></code>; jangan mengarang harga pasar. Perbandingan lokal yang berguna adalah biaya siklus hidup inkremental dibagi kapasitas terpakai inkremental yang sudah divalidasi, asalkan kedua opsi memenuhi permintaan, cadangan, kompatibilitas, dan persyaratan layanan yang sama. Tidak ada ambang balik modal atau ROI yang universal.</p>
+        </section>
+
+        <section id="n-minus-one-note">
+          <h2>Jaga kapasitas kegagalan sebagai pemeriksaan terpisah</h2>
+          <p>Kapasitas keadaan normal tidak membuktikan desain akan memenuhi permintaan setelah anggota, jalur, atau perangkat gagal. Evaluasi skenario kegagalan yang terpisah itu dengan <a href="../switch-oversubscription-n-1/">panduan kapasitas uplink N-1</a>; perbandingan upgrade ini tidak menghitung kapasitas yang masih hidup.</p>
+        </section>
+
+        <section id="upgrade-checklist">
+          <h2>Daftar keputusan upgrade</h2>
+          <ol>
+            <li>Tetapkan batas lalu lintas dan bandingkan setiap arah secara terpisah.</li>
+            <li>Catat tanggal pengukuran, interval sampel, statistik jam sibuk, cakupan lalu lintas, drop, antrean, dan tujuan aplikasi.</li>
+            <li>Dokumentasikan permintaan baseline, bukti pertumbuhan, horizon prakiraan, definisi cadangan, dan kapasitas terpakai yang dibutuhkan.</li>
+            <li>Dapatkan bukti kapasitas terpakai yang khusus platform untuk setiap topologi kandidat; pisahkan laju nominal.</li>
+            <li>Verifikasi port, modul, media, FEC, perangkat lunak, breakout, dan dukungan peer yang persis dari dokumentasi peralatan.</li>
+            <li>Bandingkan alternatif dengan periode siklus hidup, mata uang, dan batas biaya yang sama.</li>
+            <li>Periksa beban anggota LAG dan batas satu aliran, lalu tinjau kasus kegagalan yang dibutuhkan secara terpisah.</li>
+            <li>Catat opsi yang dipilih, asumsi yang belum terselesaikan, ukuran penerimaan, dan rencana rollback.</li>
+          </ol>
+        </section>
+
+        <section id="faq">
+          <h2>Pertanyaan yang sering diajukan</h2>
+          <details><summary>Kapan saya perlu meng-upgrade uplink 10G ke 25G?</summary><p>Nilai 25G ketika permintaan terukur dan prakiraan tidak lagi muat pada kapasitas 10G terpakai yang sudah diverifikasi, dengan cadangan yang layanan Anda butuhkan, dan desain 25G yang kompatibel lulus pemeriksaan yang sama. Tidak ada ambang utilisasi yang universal.</p></details>
+          <details><summary>Apakah uplink 25G menyediakan 25 Gbps throughput aplikasi?</summary><p>25 Gbps adalah laju saluran nominal. Throughput terpakai yang nyata bergantung pada kedua ujung, jalur penerusan, campuran paket, overhead protokol, antrean, dan konfigurasi yang diuji.</p></details>
+          <details><summary>Bisakah dua anggota LAG 25G membawa satu aliran 50 Gbps?</summary><p>Jangan berasumsi begitu. Agregat nominal adalah 50 Gbps per arah, tetapi satu aliran biasanya dipetakan ke satu anggota. Pastikan metode distribusi platform dan uji aliran yang mewakili.</p></details>
+          <details><summary>Apakah 4×10G selalu lebih murah daripada 2×25G?</summary><p>Tidak. Bandingkan port, line card, modul, kabel, daya, lisensi, dukungan, migrasi, dan kapasitas terpakai yang sudah divalidasi untuk perangkat yang persis. Laju port nominal yang lebih rendah tidak menentukan total biaya siklus hidup.</p></details>
+          <details><summary>Bisakah pemeriksa kompatibilitas menyetujui optik khusus vendor?</summary><p>Tidak. Ia dapat menyaring masukan fisik dan optik yang dipilih, tetapi dukungan host yang persis, coding, firmware, FEC, breakout, dan persetujuan nomor komponen harus berasal dari dokumentasi peralatan.</p></details><details><summary>Apakah uplink 25G membawa 2.5 kali lalu lintas nyata dari uplink 10G?</summary><p>25 Gbps adalah laju saluran nominal. Throughput aplikasi yang terpakai bergantung pada platform, jalur penerusan, overhead protokol, campuran lalu lintas, antrean, dan konfigurasi tautan yang diuji.</p></details><details><summary>Bisakah port SFP28 memakai modul SFP+?</summary><p>Hanya jika port host, perangkat lunak, modul, laju yang dikonfigurasi, dan peer yang persis didokumentasikan mendukung kombinasi itu. Cage yang cocok saja tidak membuktikan kompatibilitas.</p></details>
+        </section>
+
+        <section id="speeds-40-100">
+          <h2>Di mana 40G dan 100G berada dalam aritmetika yang sama</h2>
+          <p>Untuk satu arah, kapasitas nominal tetap jumlah laju antarmuka yang meneruskan. Pada akses 48 × 1 Gbps, yaitu 48 Gbps, rasio laju saluran yang persis adalah 1×10G = 4.8:1, 2×10G = 2.4:1, 1×25G = 1.92:1, 2×25G = 0.96:1, 1×40G = 1.2:1 dan 1×100G = 0.48:1. Kalkulator membulatkan ke satu desimal, jadi 1.92:1 tampil sebagai 1.9:1, 0.96:1 tampil sebagai 1:1, dan 0.48:1 tampil sebagai 0.5:1. Pada akses 48 × 10 Gbps, yaitu 480 Gbps, 4×100G adalah 480 ÷ 400 = 1.2:1. Dupleks penuh tidak menggandakan angka ini: setiap laju antarmuka dihitung sekali pada arah yang dibandingkan.</p>
+          <p>Baris-baris ini aritmetika. Mereka bukan aturan upgrade vendor, dan bukan kemacetan yang terukur. Uplink nominal 100G tetap dapat macet jika beban yang ditawarkan pada arah itu, lonjakan, laju paket, atau batas penerusan port dan perangkat keras adalah leher botol. LAG 25G juga dapat memacetkan satu anggota sementara rata-rata bundel tampak dapat diterima. Hitung ulang rasio di <a href="../switch-oversubscription-ratio/">panduan rasio oversubscription</a> dan kasus anggota di <a href="../lacp-member-congestion/">kemacetan anggota LACP</a>.</p>
+        </section>
+        <section class="content-section" id="related-resources">
+          <h2>Sumber rekayasa terkait</h2>
+          <ul>
+            <li><a href="../../../tools/switch-uplink-oversubscription-calculator/id/">Kalkulator bandwidth uplink dan oversubscription switch</a></li>
+            <li><a href="../../../tools/sfp-qsfp-compatibility-calculator/id/">Pemeriksa kompatibilitas SFP &amp; QSFP</a></li>
+            <li><a href="../48-port-switch-2x10g-enough/">Kandidat 1: Apakah 2×10G cukup untuk switch Gigabit 48 port?</a></li>
+            <li><a href="../switch-oversubscription-n-1/">Kandidat 2: kapasitas uplink N-1 dan perencanaan kegagalan</a></li>
+            <li><a href="../switch-oversubscription-ratio/">Cara menghitung rasio oversubscription</a></li>
+            <li><a href="../lacp-member-congestion/">Kemacetan anggota LACP</a></li>
+            <li><a href="../../topics/switch-oversubscription/">Pusat topik oversubscription switch dan kapasitas uplink</a></li>
+          </ul>
+        </section>
+      </article>
+      <aside class="guide-toc guide-related-side" aria-label="Di halaman ini">
+        <strong>Di halaman ini</strong>
+        <a href="#upgrade-trigger">Pemicu upgrade</a>
+        <a href="#measure-demand">Ukur permintaan</a>
+        <a href="#forecast">Prakiraan dan cadangan</a>
+        <a href="#compare-designs">Bandingkan desain</a>
+        <a href="#worked-cases">Contoh hitung</a>
+        <a href="#compatibility">Kompatibilitas</a>
+        <a href="#lifecycle-cost">Biaya siklus hidup</a>
+        <a href="#upgrade-checklist">Daftar keputusan</a>
+        <a href="#speeds-40-100">40G dan 100G</a>
+        <a href="#faq">Tanya jawab</a>
+      </aside>
+    </div>
+  </main>
+  <!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../about/">Tentang</a><a href="../../contact/">Kontak</a><a href="../../privacy/">Privasi</a><a href="../../terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+  <script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

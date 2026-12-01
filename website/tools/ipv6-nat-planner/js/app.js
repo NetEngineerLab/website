@@ -3,8 +3,8 @@
 const E=window.NELIPv6NATEngine;
 const P=window.NEL_IPV6_NAT_PRESETS;
 const $=id=>document.getElementById(id);
-const rawLang=(document.documentElement.lang||"en").toLowerCase(); const lang=rawLang.startsWith("zh")?"zh":(rawLang.startsWith("es")?"es":"en");
-const locale=lang==="zh"?"zh-CN":(lang==="es"?"es-ES":"en-US");
+const rawLang=(document.documentElement.lang||"en").toLowerCase(); const lang=rawLang.startsWith("zh")?"zh":(rawLang.startsWith("es")?"es":(rawLang.startsWith("id")?"id":(rawLang.startsWith("pt")?"pt":"en")));
+const locale=lang==="zh"?"zh-CN":(lang==="es"?"es-ES":(lang==="id"?"id-ID":(lang==="pt"?"pt-BR":"en-US")));
 const state={last:{},activeTab:"ipv6"};
 const outputContracts={"ipv6":{"resultValues":"#v6Canonical,#v6Expanded,#v6Type,#v6TypeBadge,#v6ParentNetwork,#v6ParentLast,#v6ChildCount,#v6AddressesPerChild,#v6Containing,#v6ContainingIndex,#v6Previous,#v6Next","resultDetails":"#v6PreviewBody","resultMeters":"","resultStatus":"","validation":"#v6Error"},"nat44":{"resultValues":"#n44RawPorts,#n44UsablePorts,#n44Protocols,#n44MappingsPerIp,#n44TotalMappings,#n44RequiredMappings,#n44DemandLabel,#n44RequiredPublicIps,#n44MaxSubscribers,#n44SharingRatio,#n44MappingsPerSubscriber,#n44Usage,#n44NamespaceNote","resultDetails":"","resultMeters":"#n44Bar","resultStatus":"#n44Risk","validation":"#n44Error"},"cgn":{"resultValues":"#cgnUsablePorts,#cgnBlocksPerIp,#cgnSupportedSubscribers,#cgnRequiredPublicIps,#cgnSpareSubscribers,#cgnUnusedPorts,#cgnSharingRatio,#cgnCapacityPct,#cgnTcpPeak,#cgnUdpPeak,#cgnBlockUsage,#cgnActiveSubscribers,#cgnActiveMappings,#cgnDailyEvents,#cgnDailyLogs,#cgnRetentionLogs,#cgnDeterministicNote","resultDetails":"","resultMeters":"#cgnCapacityBar,#cgnPortBar","resultStatus":"#cgnSubscriberRisk,#cgnPortRisk","validation":"#cgnError"},"nat64":{"resultValues":"#n64PrefixResult,#n64Ipv4Result,#n64Ipv4Type,#n64Ipv6Result,#n64Expanded","resultDetails":"#n64Warnings","resultMeters":"","resultStatus":"","validation":"#n64Error"}};
 function syncActiveContract(){Object.assign(window.NELToolInputController,outputContracts[state.activeTab]);window.NELToolInputController.sync?.();}
@@ -81,7 +81,90 @@ const T={
  }
 };
 T.es={...T.en,errors:{invalidIPv6:"Introduzca una dirección o prefijo IPv6 válido.",invalidPrefix:"El prefijo hijo debe ser igual o más largo que el prefijo padre.",invalidIndex:"El índice inicial está fuera del prefijo padre.",invalidIPv4:"Introduzca una dirección IPv4 válida.",invalidNAT:"Revise IPv4 pública, puertos y sesiones.",invalidCGN:"Revise suscriptores, IPv4 pública y puertos.",blockTooLarge:"El bloque de puertos supera el rango utilizable.",unsupportedNAT64Prefix:"RFC 6052 admite /32, /40, /48, /56, /64 o /96.",invalidUOctet:"Los bits 64–71 deben ser cero para este prefijo /96.",prefixMismatch:"La dirección IPv6 no pertenece al prefijo seleccionado.",invalidNAT64:"Revise el prefijo y la dirección NAT64."},types:{unspecified:"No especificada",loopback:"Bucle local",multicast:"Multidifusión","link-local":"Enlace local","unique-local":"Local única",documentation:"Documentación","ipv4-mapped":"IPv4 mapeada","nat64-wkp":"Prefijo conocido NAT64","nat64-local-use":"Prefijo NAT64 de uso local","global-unicast":"Unidifusión global",other:"Otra",global:"IPv4 global",private:"IPv4 privada","shared-cgn":"Espacio CGN compartido",reserved:"Reservada",benchmark:"Benchmark","ietf-protocol":"Asignación IETF","this-network":"Esta red"},risk:{low:"Bajo",medium:"Medio",high:"Alto",critical:"Crítico"},copied:"Resultado copiado.",csv:"CSV exportado.",saved:"Proyecto guardado.",cleared:"Historial borrado.",noHistory:"No hay proyectos guardados.",load:"Cargar",delete:"Eliminar",confirmClear:"¿Borrar todos los proyectos guardados?",wkpWarning:"El prefijo conocido RFC 6052 no debe representar IPv4 no global.",localUseNote:"Prefijo de uso local para traducción IPv4/IPv6 dentro del dominio.",portNamespace:"TCP y UDP tienen espacios de puertos independientes.",deterministicNote:"El bloque determinista se reserva por separado para cada protocolo.",engineering:"Estimación de ingeniería editable; no es garantía del proveedor."};
+T.id={
+ errors:{
+  invalidIPv6:"Masukkan alamat IPv6 yang valid atau prefiksnya.",
+  invalidPrefix:"Prefiks anak harus sama atau lebih panjang daripada prefiks induk.",
+  invalidIndex:"Indeks awal pratinjau berada di luar prefiks induk.",
+  invalidIPv4:"Masukkan alamat IPv4 yang valid.",
+  invalidNAT:"Periksa IPv4 publik, rentang port, dan masukan sesi.",
+  invalidCGN:"Periksa jumlah pelanggan, IPv4 publik, dan rentang port.",
+  blockTooLarge:"Blok port deterministik yang dipilih lebih besar daripada rentang port yang dapat dipakai.",
+  unsupportedNAT64Prefix:"Pemetaan RFC 6052 mendukung /32, /40, /48, /56, /64, atau /96.",
+  invalidUOctet:"Untuk prefiks /96 khusus jaringan, bit 64–71 (oktet u) harus nol.",
+  prefixMismatch:"Alamat IPv6 tidak termasuk dalam prefiks translasi yang dipilih.",
+  invalidNAT64:"Periksa prefiks dan alamat NAT64."
+ },
+ types:{
+  unspecified:"Tidak ditentukan",loopback:"Loopback",multicast:"Multicast",
+  "link-local":"Tautan lokal","unique-local":"Lokal unik",documentation:"Dokumentasi",
+  "ipv4-mapped":"IPv4 terpetakan","nat64-wkp":"Prefiks terkenal NAT64",
+  "nat64-local-use":"Prefiks NAT64 pemakaian lokal","global-unicast":"Unicast global",other:"Lainnya",
+  global:"IPv4 global",private:"IPv4 privat","shared-cgn":"Ruang CGN bersama",
+  reserved:"Dicadangkan",benchmark:"Benchmark",
+  "ietf-protocol":"Alokasi protokol IETF","this-network":"Jaringan ini"
+ },
+ risk:{low:"Rendah",medium:"Sedang",high:"Tinggi",critical:"Kritis"},
+ copied:"Hasil disalin.",csv:"CSV diekspor.",saved:"Proyek disimpan.",cleared:"Riwayat dihapus.",
+ noHistory:"Belum ada proyek perencanaan tersimpan.",load:"Muat",delete:"Hapus",
+ confirmClear:"Hapus semua proyek tersimpan?",
+ wkpWarning:"Prefiks terkenal RFC 6052 tidak boleh dipakai untuk mewakili alamat IPv4 non-global.",
+ localUseNote:"64:ff9b:1::/48 dicadangkan untuk translasi IPv4/IPv6 pemakaian lokal di dalam domain.",
+ portNamespace:"TCP dan UDP memiliki ruang nama port yang terpisah; protokol yang aktif dihitung sendiri-sendiri.",
+ deterministicNote:"Blok deterministik biasanya mencadangkan blok angka yang sama secara terpisah untuk setiap protokol transpor yang aktif.",
+ engineering:"Perkiraan rekayasa yang dapat diubah, bukan jaminan kapasitas pemasok atau persetujuan penerapan."
+};
+T.pt={
+ errors:{
+  invalidIPv6:"Informe um endereço IPv6 válido ou um prefixo.",
+  invalidPrefix:"O prefixo filho deve ser igual ou mais longo que o prefixo pai.",
+  invalidIndex:"O índice inicial da prévia está fora do prefixo pai.",
+  invalidIPv4:"Informe um endereço IPv4 válido.",
+  invalidNAT:"Confira o IPv4 público, a faixa de portas e as sessões.",
+  invalidCGN:"Confira os assinantes, o IPv4 público e a faixa de portas.",
+  blockTooLarge:"O bloco de portas determinístico selecionado é maior que a faixa de portas utilizável.",
+  unsupportedNAT64Prefix:"O mapeamento do RFC 6052 aceita /32, /40, /48, /56, /64 ou /96.",
+  invalidUOctet:"Em um prefixo /96 específico da rede, os bits 64–71 (o octeto u) devem ser zero.",
+  prefixMismatch:"O endereço IPv6 não pertence ao prefixo de tradução selecionado.",
+  invalidNAT64:"Confira o prefixo e o endereço NAT64."
+ },
+ types:{
+  unspecified:"Não especificado",loopback:"Loopback",multicast:"Multicast",
+  "link-local":"Link local","unique-local":"Local único",documentation:"Documentação",
+  "ipv4-mapped":"IPv4 mapeado","nat64-wkp":"Prefixo conhecido NAT64",
+  "nat64-local-use":"Prefixo NAT64 de uso local","global-unicast":"Unicast global",other:"Outro",
+  global:"IPv4 global",private:"IPv4 privado","shared-cgn":"Espaço CGN compartilhado",
+  reserved:"Reservado",benchmark:"Benchmark",
+  "ietf-protocol":"Atribuição de protocolo IETF","this-network":"Esta rede"
+ },
+ risk:{low:"Baixo",medium:"Médio",high:"Alto",critical:"Crítico"},
+ copied:"Resultado copiado.",csv:"CSV exportado.",saved:"Projeto salvo.",cleared:"Lista limpa.",
+ noHistory:"Não há projetos de planejamento salvos.",load:"Carregar",delete:"Excluir",
+ confirmClear:"Limpar todos os projetos salvos?",
+ wkpWarning:"O prefixo conhecido do RFC 6052 não deve representar endereços IPv4 não globais.",
+ localUseNote:"64:ff9b:1::/48 é reservado para tradução IPv4/IPv6 de uso local dentro de um domínio.",
+ portNamespace:"TCP e UDP têm espaços de portas independentes; os protocolos ativos são contados separadamente.",
+ deterministicNote:"Um bloco determinístico normalmente reserva o mesmo bloco numérico de forma independente para cada protocolo de transporte ativo.",
+ engineering:"Estimativa de engenharia editável, não uma garantia de capacidade do fabricante nem uma aprovação de implantação."
+};
 Object.assign(T,T[lang]||T.en);
+const defaultProject=lang==="id"?"Proyek perencanaan IPv6 dan NAT":(lang==="pt"?"Projeto de planejamento IPv6 e NAT":"IPv6 & NAT Planning Project");
+const fallbackProject=lang==="id"?"Perencanaan IPv6 dan NAT":(lang==="pt"?"Planejamento IPv6 e NAT":"IPv6 & NAT Planning");
+const RID={
+ "Canonical IPv6":"IPv6 kanonis","Expanded IPv6":"IPv6 diperluas","Type":"Jenis","Parent network":"Jaringan induk","Parent last":"Akhir induk","Child prefix count":"Jumlah prefiks anak","Addresses per child":"Alamat per anak","Containing child":"Anak yang memuat","Containing index":"Indeks pemuat","Previous":"Sebelumnya","Next":"Berikutnya",
+ "Public IPv4":"IPv4 publik","Subscribers":"Pelanggan","Raw ports/protocol":"Port mentah/protokol","Usable ports/protocol/IP":"Port yang dapat dipakai/protokol/IP","Enabled protocol pools":"Kumpulan protokol aktif","Mappings/public IPv4":"Pemetaan/IPv4 publik","Total mapping capacity":"Kapasitas pemetaan total","Required mappings":"Pemetaan yang diperlukan","Required public IPv4":"IPv4 publik yang diperlukan","Maximum subscribers":"Pelanggan maksimum","Sharing ratio":"Rasio berbagi","Capacity usage %":"Pemakaian kapasitas %","Risk":"Risiko",
+ "Usable ports/IP":"Port yang dapat dipakai/IP","Port block size":"Blok port","Blocks/public IPv4":"Blok/IPv4 publik","Supported subscribers":"Pelanggan yang tertampung","Spare subscribers":"Cadangan pelanggan","Subscriber capacity %":"Kapasitas pelanggan %","TCP peak mappings/subscriber":"Pemetaan puncak TCP/pelanggan","UDP peak mappings/subscriber":"Pemetaan puncak UDP/pelanggan","Port block usage %":"Pemakaian blok port %","Active mappings":"Pemetaan aktif","Daily log events":"Peristiwa log harian","Daily log volume":"Volume log harian","Retention volume":"Volume simpan",
+ "Translation prefix":"Prefiks translasi","Prefix length":"Panjang prefiks","IPv4":"IPv4","IPv4 type":"Jenis IPv4","Synthesized IPv6":"IPv6 hasil sintesis","WKP":"WKP","Local-use prefix":"Prefiks pemakaian lokal",
+ "Field":"Bidang","Value":"Nilai"
+};
+const RPT={
+ "Canonical IPv6":"IPv6 canônico","Expanded IPv6":"IPv6 expandido","Type":"Tipo","Parent network":"Rede pai","Parent last":"Fim do pai","Child prefix count":"Quantidade de prefixos filhos","Addresses per child":"Endereços por filho","Containing child":"Filho que contém","Containing index":"Índice que contém","Previous":"Anterior","Next":"Seguinte",
+ "Public IPv4":"IPv4 público","Subscribers":"Assinantes","Raw ports/protocol":"Portas brutas/protocolo","Usable ports/protocol/IP":"Portas utilizáveis/protocolo/IP","Enabled protocol pools":"Pools de protocolos ativos","Mappings/public IPv4":"Mapeamentos/IPv4 público","Total mapping capacity":"Capacidade total de mapeamento","Required mappings":"Mapeamentos exigidos","Required public IPv4":"IPv4 público necessário","Maximum subscribers":"Máximo de assinantes","Sharing ratio":"Taxa de compartilhamento","Capacity usage %":"Uso da capacidade %","Risk":"Risco",
+ "Usable ports/IP":"Portas utilizáveis/IP","Port block size":"Bloco de portas","Blocks/public IPv4":"Blocos/IPv4 público","Supported subscribers":"Assinantes atendidos","Spare subscribers":"Folga de assinantes","Subscriber capacity %":"Capacidade de assinantes %","TCP peak mappings/subscriber":"Mapeamentos de pico TCP/assinante","UDP peak mappings/subscriber":"Mapeamentos de pico UDP/assinante","Port block usage %":"Uso do bloco de portas %","Active mappings":"Mapeamentos ativos","Daily log events":"Eventos de log por dia","Daily log volume":"Volume diário de logs","Retention volume":"Volume da guarda",
+ "Translation prefix":"Prefixo de tradução","Prefix length":"Comprimento do prefixo","IPv4":"IPv4","IPv4 type":"Tipo de IPv4","Synthesized IPv6":"IPv6 sintetizado","WKP":"WKP","Local-use prefix":"Prefixo de uso local",
+ "Field":"Campo","Value":"Valor"
+};
+function field(en){if(lang==="id")return RID[en]||en;if(lang==="pt")return RPT[en]||en;return en}
 
 function format(n,d=2){
  const v=Number(n);
@@ -182,11 +265,11 @@ function calculateIPv6(){try{delete state.last.ipv6;
 }finally{syncActiveContract();}}
 function ipv6Report(r){
  return[
-  ["Canonical IPv6",r.input],["Expanded IPv6",r.expanded],["Type",T.types[r.type]||r.type],
-  ["Parent network",r.parentNetwork],["Parent last",r.parentLast],
-  ["Child prefix count",r.childCount],["Addresses per child",r.addressesPerChild],
-  ["Containing child",r.containingCidr],["Containing index",r.containingIndex],
-  ["Previous",r.previous||""],["Next",r.next||""]
+  [field("Canonical IPv6"),r.input],[field("Expanded IPv6"),r.expanded],[field("Type"),T.types[r.type]||r.type],
+  [field("Parent network"),r.parentNetwork],[field("Parent last"),r.parentLast],
+  [field("Child prefix count"),r.childCount],[field("Addresses per child"),r.addressesPerChild],
+  [field("Containing child"),r.containingCidr],[field("Containing index"),r.containingIndex],
+  [field("Previous"),r.previous||""],[field("Next"),r.next||""]
  ];
 }
 
@@ -224,12 +307,12 @@ function calculateNat44(){try{delete state.last.nat44;
 }finally{syncActiveContract();}}
 function nat44Report(r){
  return[
-  ["Public IPv4",r.publicIps],["Subscribers",r.subscribers],["Raw ports/protocol",r.rawPorts],
-  ["Usable ports/protocol/IP",r.usablePerProtocol],["Enabled protocol pools",r.protocols],
-  ["Mappings/public IPv4",r.mappingsPerIp],["Total mapping capacity",r.totalMappings],
-  ["Required mappings",r.requiredMappings],["Required public IPv4",r.requiredPublicIps],
-  ["Maximum subscribers",r.maxSubscribers],["Sharing ratio",r.sharingRatio],
-  ["Capacity usage %",r.usagePct],["Risk",T.risk[r.risk]]
+  [field("Public IPv4"),r.publicIps],[field("Subscribers"),r.subscribers],[field("Raw ports/protocol"),r.rawPorts],
+  [field("Usable ports/protocol/IP"),r.usablePerProtocol],[field("Enabled protocol pools"),r.protocols],
+  [field("Mappings/public IPv4"),r.mappingsPerIp],[field("Total mapping capacity"),r.totalMappings],
+  [field("Required mappings"),r.requiredMappings],[field("Required public IPv4"),r.requiredPublicIps],
+  [field("Maximum subscribers"),r.maxSubscribers],[field("Sharing ratio"),r.sharingRatio],
+  [field("Capacity usage %"),r.usagePct],[field("Risk"),T.risk[r.risk]]
  ];
 }
 
@@ -277,14 +360,14 @@ function calculateCgn(){try{delete state.last.cgnat;
 }finally{syncActiveContract();}}
 function cgnReport(r){
  return[
-  ["Subscribers",r.subscribers],["Public IPv4",r.publicIps],["Usable ports/IP",r.usablePorts],
-  ["Port block size",r.blockSize],["Blocks/public IPv4",r.blocksPerIp],
-  ["Supported subscribers",r.supportedSubscribers],["Required public IPv4",r.requiredPublicIps],
-  ["Spare subscribers",r.spareSubscribers],["Sharing ratio",r.sharingRatio],
-  ["Subscriber capacity %",r.capacityPct],["TCP peak mappings/subscriber",r.tcpPeak],
-  ["UDP peak mappings/subscriber",r.udpPeak],["Port block usage %",r.blockUsagePct],
-  ["Active mappings",r.activeMappings],["Daily log events",r.dailyEvents],
-  ["Daily log volume",E.formatBytes(r.dailyLogBytes)],["Retention volume",E.formatBytes(r.retentionBytes)]
+  [field("Subscribers"),r.subscribers],[field("Public IPv4"),r.publicIps],[field("Usable ports/IP"),r.usablePorts],
+  [field("Port block size"),r.blockSize],[field("Blocks/public IPv4"),r.blocksPerIp],
+  [field("Supported subscribers"),r.supportedSubscribers],[field("Required public IPv4"),r.requiredPublicIps],
+  [field("Spare subscribers"),r.spareSubscribers],[field("Sharing ratio"),r.sharingRatio],
+  [field("Subscriber capacity %"),r.capacityPct],[field("TCP peak mappings/subscriber"),r.tcpPeak],
+  [field("UDP peak mappings/subscriber"),r.udpPeak],[field("Port block usage %"),r.blockUsagePct],
+  [field("Active mappings"),r.activeMappings],[field("Daily log events"),r.dailyEvents],
+  [field("Daily log volume"),E.formatBytes(r.dailyLogBytes)],[field("Retention volume"),E.formatBytes(r.retentionBytes)]
  ];
 }
 
@@ -321,9 +404,9 @@ function calculateNat64Reverse(){
 }
 function nat64Report(r){
  return[
-  ["Translation prefix",r.prefix],["Prefix length",r.prefixLength],["IPv4",r.ipv4],
-  ["IPv4 type",T.types[r.ipv4Type]||r.ipv4Type],["Synthesized IPv6",r.ipv6],
-  ["Expanded IPv6",r.expanded],["WKP",r.isWkp],["Local-use prefix",r.isLocalUse]
+  [field("Translation prefix"),r.prefix],[field("Prefix length"),r.prefixLength],[field("IPv4"),r.ipv4],
+  [field("IPv4 type"),T.types[r.ipv4Type]||r.ipv4Type],[field("Synthesized IPv6"),r.ipv6],
+  [field("Expanded IPv6"),r.expanded],[field("WKP"),r.isWkp],[field("Local-use prefix"),r.isLocalUse]
  ];
 }
 
@@ -347,7 +430,7 @@ function copyActive(){
 function csvActive(){
  const rows=activeReport();
  if(!rows.length)return;
- downloadCsv([["Field","Value"],...rows],"netengineerlab-ipv6-nat-planning.csv");
+ downloadCsv([[field("Field"),field("Value")],...rows],"netengineerlab-ipv6-nat-planning.csv");
 }
 function collectInputs(){
  const values={};
@@ -361,7 +444,7 @@ function collectInputs(){
 function saveProject(){
  const history=JSON.parse(localStorage.getItem("nelIpv6NatHistory")||"[]");
  history.unshift({
-  id:Date.now(),time:new Date().toISOString(),name:$("projectName").value.trim()||"IPv6 & NAT Planning",
+  id:Date.now(),time:new Date().toISOString(),name:$("projectName").value.trim()||fallbackProject,
   activeTab:state.activeTab,inputs:collectInputs()
  });
  localStorage.setItem("nelIpv6NatHistory",JSON.stringify(history.slice(0,12)));
@@ -372,7 +455,7 @@ function loadProject(item){
   const el=$(id);if(!el)return;
   if(el.type==="checkbox")el.checked=Boolean(value);else el.value=value;
  });
- $("projectName").value=item.name||"IPv6 & NAT Planning";
+ $("projectName").value=item.name||fallbackProject;
  activateTab(item.activeTab||"ipv6");
  calculateAll();
  scrollTo({top:0,behavior:"smooth"});
@@ -395,7 +478,7 @@ function renderHistory(){
 function escapeHtml(text){return String(text).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function calculateAll(){calculateIPv6();calculateNat44();calculateCgn();calculateNat64()}
 function resetAll(){
- $("projectName").value="IPv6 & NAT Planning Project";
+ $("projectName").value=defaultProject;
  $("v6Preset").value="enterprise";applyIPv6Preset("enterprise");
  $("n44Preset").value="smallEnterprise";applyNat44Preset("smallEnterprise");
  $("cgnPreset").value="deterministic1024";applyCgnPreset("deterministic1024");

@@ -1,3 +1,47 @@
+
+;(function(){
+  var __packs={"id":{"Normal":"Normal","Transport channels":"Kanal transport","MSE ports":"Port MSE","OLT count":"Jumlah OLT","PASS":"LULUS","FAIL":"GAGAL","Per-OLT traffic exceeds one uplink rate; review the uplink model.":"Trafik per OLT melebihi laju satu uplink; tinjau kembali model uplink.","The two uplinks are not fully separated by physical route, ring and transport system; common-mode failure risk remains.":"Kedua uplink belum sepenuhnya terpisah pada rute fisik, ring, dan sistem transport; risiko gagal bersama masih ada.","Failure-state channel utilization is tight; add channel headroom.":"Utilisasi kanal pada keadaan gagal sudah ketat; tambahkan cadangan kanal.","Failure-state MSE port utilization is tight; add port headroom.":"Utilisasi port MSE pada keadaan gagal sudah ketat; tambahkan cadangan port.","LOW RISK":"RISIKO RENDAH","CAUTION":"PERHATIAN","HIGH RISK":"RISIKO TINGGI","CRITICAL":"KRITIS","Check OLT count and capacity inputs: every value must be positive and planning limits must be 1–100%.":"Periksa jumlah OLT dan masukan kapasitas: setiap nilai harus positif dan batas perencanaan harus 1–100%.","Dual-uplink, channel and MSE failure-state capacity updated.":"Kapasitas uplink ganda, kanal, dan keadaan gagal MSE telah diperbarui.","Path diversity":"Keberagaman jalur","No major capacity or common-mode failure warning under the entered assumptions.":"Tidak ada peringatan kapasitas atau gagal bersama yang utama pada asumsi yang dimasukkan."," OLTs":" OLT","Plan":"Rencana","Utilization":"Utilisasi","Engine":"Mesin hitung","Tool":"Alat","Status":"Status","Action":"Tindakan","Added N result(s).":"N hasil ditambahkan."},"pt":{"Normal":"Normal","Transport channels":"Canais de transporte","MSE ports":"Portas MSE","OLT count":"Quantidade de OLT","PASS":"APROVADO","FAIL":"REPROVADO","Per-OLT traffic exceeds one uplink rate; review the uplink model.":"O tráfego por OLT excede a taxa de um uplink; revise o modelo de uplink.","The two uplinks are not fully separated by physical route, ring and transport system; common-mode failure risk remains.":"Os dois uplinks não estão totalmente separados por rota física, anel e sistema de transporte; o risco de falha comum permanece.","Failure-state channel utilization is tight; add channel headroom.":"A utilização do canal no estado de falha está apertada; acrescente folga de canal.","Failure-state MSE port utilization is tight; add port headroom.":"A utilização das portas MSE no estado de falha está apertada; acrescente folga de porta.","LOW RISK":"RISCO BAIXO","CAUTION":"ATENÇÃO","HIGH RISK":"RISCO ALTO","CRITICAL":"CRÍTICO","Check OLT count and capacity inputs: every value must be positive and planning limits must be 1–100%.":"Confira a quantidade de OLT e as entradas de capacidade: todo valor deve ser positivo e os limites de planejamento devem ficar entre 1 e 100%.","Dual-uplink, channel and MSE failure-state capacity updated.":"Capacidade de uplink duplo, canal e estado de falha da MSE atualizada.","Path diversity":"Diversidade de caminho","No major capacity or common-mode failure warning under the entered assumptions.":"Não há alerta relevante de capacidade ou de falha comum com as premissas informadas."," OLTs":" OLT","Plan":"Plano","Utilization":"Utilização","Engine":"Motor de cálculo","Tool":"Ferramenta","Status":"Estado","Action":"Ação","Added N result(s).":"N resultado(s) adicionado(s)."}};
+  var __lang=(document.documentElement.lang||"").toLowerCase();
+  var __map=__lang.indexOf("id")===0?__packs.id:__lang.indexOf("pt")===0?__packs.pt:null;
+  if(!__map)return;
+  window.__NEL_OLT_TR=__map;
+  function __skip(node){
+    var parent=node.parentNode, tag=parent&&parent.tagName;
+    return tag==="SCRIPT"||tag==="STYLE"||tag==="CODE"||tag==="PRE"||tag==="TEXTAREA";
+  }
+  function __apply(node){
+    if(!node)return;
+    if(node.nodeType===3){
+      if(__skip(node))return;
+      var raw=node.nodeValue, t=raw.trim(), next=__map[t];
+      if(next&&next!==t){var i=raw.indexOf(t);node.nodeValue=raw.slice(0,i)+next+raw.slice(i+t.length);}
+      return;
+    }
+    if(node.nodeType!==1)return;
+    var tag=node.tagName;
+    if(tag==="SCRIPT"||tag==="STYLE"||tag==="CODE"||tag==="PRE")return;
+    if(node.hasAttribute&&node.hasAttribute("data-nel-locale-value"))return;
+    ["aria-label","title","placeholder"].forEach(function(attr){
+      if(tag==="INPUT"&&attr==="title")return;
+      var v=node.getAttribute&&node.getAttribute(attr);
+      if(v&&__map[v]&&__map[v]!==v)node.setAttribute(attr,__map[v]);
+    });
+    if(tag==="INPUT"||tag==="TEXTAREA")return;
+    for(var c=node.firstChild;c;c=c.nextSibling)__apply(c);
+  }
+  function __arm(){
+    if(!document.body)return;
+    __apply(document.body);
+    new MutationObserver(function(list){
+      list.forEach(function(rec){
+        if(rec.type==="characterData")__apply(rec.target);
+        if(rec.addedNodes)rec.addedNodes.forEach(__apply);
+      });
+    }).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["aria-label","title","placeholder"]});
+  }
+  if(document.body)__arm(); else document.addEventListener("DOMContentLoaded",__arm);
+})();
+
 /** NetEngineerLab OLT Dual-Uplink Planner V1.2 UI | Modified 2026-09-12 00:20:00 */
 (function(){
 'use strict';

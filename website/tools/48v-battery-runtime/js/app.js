@@ -6,7 +6,7 @@ window.NELToolInputController={calculate:function(){calculate();},managesValidat
 
 
 const $=id=>document.getElementById(id);
-const lang=(document.documentElement.lang||"en").toLowerCase().startsWith("zh")?"zh":"en";
+const lang=(document.documentElement.lang||"en").toLowerCase().startsWith("zh")?"zh":((document.documentElement.lang||"en").toLowerCase().startsWith("id")?"id":((document.documentElement.lang||"en").toLowerCase().startsWith("pt")?"pt":"en"));
 const T={
  en:{
   waiting:"Enter parameters and calculate.",invalid:"Please check the highlighted input fields.",
@@ -49,6 +49,48 @@ const T={
    manufacturerCurve:"最终选型必须按目标终止电压和温度，使用电池厂家放电表校核。",
    noPowerFactor:"-48V直流负载不存在交流功率因数。请输入直流功率或直流电流；路径效率仅表示直流侧损耗。"
   }
+ },
+ id:{
+  waiting:"Masukkan parameter dan hitung.",invalid:"Periksa bidang masukan yang ditandai.",
+  hours:"jam",days:"hari",meets:"Target terpenuhi",notMet:"Target belum terpenuhi",
+  healthy:"Perkiraan waktu cadangan",modelSimple:"Model Ah/energi yang disederhanakan",modelPeukert:"Perkiraan dengan koreksi Peukert",
+  copied:"Hasil disalin.",saved:"Catatan disimpan.",cleared:"Riwayat dihapus.",noHistory:"Belum ada catatan proyek tersimpan.",
+  confirmClear:"Hapus semua catatan tersimpan?",equipment:"Peralatan",quantity:"Jml",unitCurrent:"Arus satuan",totalCurrent:"Arus total",remove:"Hapus",
+  warnings:{
+   highRate:"Laju pelepasan per rangkaian tinggi. Tabel pelepasan daya konstan atau arus konstan dari pabrikan wajib dipakai.",
+   mediumRate:"Laju pelepasan di atas laju siaga ringan; periksa tabel pelepasan baterai yang dipilih.",
+   targetNotMet:"Perkiraan waktu cadangan lebih pendek daripada target.",
+   currentRise:"Pada beban daya konstan, arus baterai naik secara nyata saat bus mendekati tegangan akhir.",
+   manyParallel:"Lima rangkaian paralel atau lebih memerlukan desain pembagian arus, proteksi, kabel, dan pemeliharaan yang cermat.",
+   agedBattery:"Faktor kapasitas tersisa di bawah 70%; risiko penggantian perlu ditinjau.",
+   lowTemperature:"Faktor suhu mengurangi kapasitas yang tersedia secara nyata.",
+   leadAcidDeepDischarge:"Kedalaman yang dapat digunakan pada prasetel timbal-asam melebihi 80%. Pastikan umur siklus dan syarat tegangan akhir.",
+   lithiumBms:"Untuk sistem litium, periksa cutoff BMS, batas paralel modul, pembagian arus, dan data waktu cadangan vendor.",
+   peukertApproximation:"Koreksi Peukert adalah perkiraan rekayasa. Beban ICT berdaya konstan dan kurva pelepasan nyata dapat berbeda.",
+   manufacturerCurve:"Penentuan kapasitas akhir harus dicek terhadap data pelepasan pabrikan pada tegangan akhir dan suhu yang diperlukan.",
+   noPowerFactor:"Beban DC −48 V tidak memiliki masukan faktor daya AC. Pakai watt atau ampere DC; efisiensi jalur menyatakan rugi DC."
+  }
+ },
+ pt:{
+  waiting:"Informe os parâmetros e calcule.",invalid:"Verifique os campos de entrada destacados.",
+  hours:"horas",days:"dias",meets:"Meta atingida",notMet:"Meta não atingida",
+  healthy:"Autonomia estimada",modelSimple:"Modelo simplificado de Ah/energia",modelPeukert:"Estimativa ajustada por Peukert",
+  copied:"Resultado copiado.",saved:"Registro salvo.",cleared:"Histórico limpo.",noHistory:"Não há registros de projeto salvos.",
+  confirmClear:"Limpar todos os registros salvos?",equipment:"Equipamento",quantity:"Qtd",unitCurrent:"Corrente unitária",totalCurrent:"Corrente total",remove:"Remover",
+  warnings:{
+   highRate:"A taxa de descarga por string está alta. As tabelas de descarga de potência ou corrente constante do fabricante são indispensáveis.",
+   mediumRate:"A taxa de descarga está acima de uma taxa leve de espera; verifique a tabela publicada da bateria selecionada.",
+   targetNotMet:"A autonomia estimada é menor que a autonomia alvo.",
+   currentRise:"Em carga de potência constante, a corrente da bateria sobe de forma relevante quando o barramento se aproxima da tensão final.",
+   manyParallel:"Cinco ou mais strings em paralelo exigem projeto cuidadoso de divisão de corrente, proteção, cabeamento e manutenção.",
+   agedBattery:"O fator de capacidade restante está abaixo de 70%; o risco de substituição deve ser revisto.",
+   lowTemperature:"O fator de temperatura reduz de forma relevante a capacidade disponível.",
+   leadAcidDeepDischarge:"A profundidade utilizável do preset de chumbo-ácido passa de 80%. Confirme a vida em ciclos e a tensão final.",
+   lithiumBms:"Em sistemas de lítio, verifique o corte do BMS, os limites de paralelo dos módulos, a divisão de corrente e os dados de autonomia do fabricante.",
+   peukertApproximation:"A correção de Peukert é uma estimativa de engenharia. Cargas de TIC de potência constante e curvas reais de descarga podem diferir.",
+   manufacturerCurve:"O dimensionamento final deve ser conferido com os dados de descarga do fabricante na tensão final e na temperatura exigidas.",
+   noPowerFactor:"Uma carga CC de −48 V não tem entrada de fator de potência CA. Use watts ou ampères CC; a eficiência do caminho representa perdas CC."
+  }
  }
 }[lang];
 
@@ -56,7 +98,7 @@ const state={rows:[],last:null};
 const fieldIds=["projectName","batteryPreset","model","nominalCellV","floatCellV","startCellV","cutoffCellV","seriesCells","parallelStrings","capacityAh","ratedHours","peukertExponent","loadMode","loadPowerW","loadCurrentA","loadMarginPct","pathEfficiencyPct","dodPct","agePct","tempPct","curvePct","targetRuntimeH"];
 
 function val(id){return Number($(id).value)}
-function format(n,d=2){return Number(n).toLocaleString(lang==="zh"?"zh-CN":"en-US",{maximumFractionDigits:d})}
+function format(n,d=2){return Number(n).toLocaleString(lang==="zh"?"zh-CN":lang==="id"?"id-ID":lang==="pt"?"pt-BR":"en-US",{maximumFractionDigits:d})}
 function runtimeText(h){
  if(!Number.isFinite(h))return"—";
  if(h<24)return`${format(h,2)} ${T.hours}`;
@@ -68,7 +110,7 @@ function toast(message){
  setTimeout(()=>el.classList.remove("show"),1800);
 }
 function equipmentOptions(selected){
- return window.NEL_BATTERY_PRESETS.equipment.map(item=>`<option value="${item.id}" ${item.id===selected?"selected":""}>${item.label[lang]}</option>`).join("");
+ return window.NEL_BATTERY_PRESETS.equipment.map(item=>`<option value="${item.id}" ${item.id===selected?"selected":""}>${item.label[lang]||item.label.en}</option>`).join("");
 }
 function addEquipment(id="olt-chassis",qty=1,amps){
  const preset=window.NEL_BATTERY_PRESETS.equipment.find(x=>x.id===id)||window.NEL_BATTERY_PRESETS.equipment.at(-1);
@@ -185,16 +227,17 @@ function renderResult(input,r){
  $("targetBar").style.width=`${Math.max(0,pct)}%`;
  $("targetBar").className=`bar-fill ${met?"":"danger"}`;
 
+ const phrase=(zh,en,id,pt)=>lang==="zh"?zh:lang==="id"?id:lang==="pt"?pt:en;
  const breakdown=[
-  [lang==="zh"?"基础直流负载电流":"Base DC load current",`${format(r.baseLoadCurrentA,1)} A`],
-  [lang==="zh"?"基础直流负载功率（48V换算）":"Base DC load power (nominal-voltage conversion)",`${format(r.baseLoadW,0)} W`],
-  [lang==="zh"?"含余量设计电流":"Design current with margin",`${format(r.designLoadCurrentA,1)} A`],
-  [lang==="zh"?"含余量设计功率":"Design power with margin",`${format(r.designLoadW,0)} W`],
-  [lang==="zh"?"电池侧输入功率":"Battery-side power",`${format(r.batteryPowerW,0)} W`],
-  [lang==="zh"?"平均放电电压":"Average discharge voltage",`${format(r.averageV,2)} V`],
-  [lang==="zh"?"单组平均电流":"Average current per string",`${format(r.currentPerStringA,2)} A`],
-  [lang==="zh"?"铭牌总容量":"Total nameplate capacity",`${format(r.nameplateAh,0)} Ah`],
-  [lang==="zh"?"综合可用系数":"Combined usable factor",`${format(r.usableFactor,2)}%`]
+  [phrase("基础直流负载电流","Base DC load current","Arus beban DC dasar","Corrente de carga CC base"),`${format(r.baseLoadCurrentA,1)} A`],
+  [phrase("基础直流负载功率（48V换算）","Base DC load power (nominal-voltage conversion)","Daya beban DC dasar (konversi tegangan nominal)","Potência de carga CC base (conversão da tensão nominal)"),`${format(r.baseLoadW,0)} W`],
+  [phrase("含余量设计电流","Design current with margin","Arus desain dengan margin","Corrente de projeto com margem"),`${format(r.designLoadCurrentA,1)} A`],
+  [phrase("含余量设计功率","Design power with margin","Daya desain dengan margin","Potência de projeto com margem"),`${format(r.designLoadW,0)} W`],
+  [phrase("电池侧输入功率","Battery-side power","Daya sisi baterai","Potência do lado da bateria"),`${format(r.batteryPowerW,0)} W`],
+  [phrase("平均放电电压","Average discharge voltage","Tegangan pelepasan rata-rata","Tensão média de descarga"),`${format(r.averageV,2)} V`],
+  [phrase("单组平均电流","Average current per string","Arus rata-rata per rangkaian","Corrente média por string"),`${format(r.currentPerStringA,2)} A`],
+  [phrase("铭牌总容量","Total nameplate capacity","Kapasitas total pelat nama","Capacidade total de placa"),`${format(r.nameplateAh,0)} Ah`],
+  [phrase("综合可用系数","Combined usable factor","Faktor gabungan yang dapat digunakan","Fator utilizável combinado"),`${format(r.usableFactor,2)}%`]
  ];
  $("breakdownBody").innerHTML=breakdown.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join("");
  $("warningList").innerHTML=r.warnings.map(w=>`<li class="${w.severity}">${T.warnings[w.code]||w.code}</li>`).join("");
@@ -205,18 +248,18 @@ function reportText(){
  const {input:i,result:r}=state.last;
  return[
   `NetEngineerLab -48V Telecom Battery Runtime Calculator V1.1`,
-  `${lang==="zh"?"工程名称":"Project"}: ${i.projectName}`,
-  `${lang==="zh"?"计算模型":"Model"}: ${r.model}`,
-  `${lang==="zh"?"电池配置":"Battery bank"}: ${r.seriesCells}S × ${r.parallelStrings}P, ${r.capacityAh} Ah/string`,
-  `${lang==="zh"?"标称电压":"Nominal voltage"}: ${r.nominalV} V`,
-  `${lang==="zh"?"设计负载电流":"Design load current"}: ${r.designLoadCurrentA} A`,
-  `${lang==="zh"?"设计负载功率":"Design load power"}: ${r.designLoadW} W`,
-  `${lang==="zh"?"平均电流":"Average current"}: ${r.currentAverageA} A`,
-  `${lang==="zh"?"预计续航":"Estimated runtime"}: ${r.runtimeH} h`,
-  `${lang==="zh"?"可用能量":"Delivered usable energy"}: ${r.deliveredWh} Wh`,
-  `${lang==="zh"?"目标续航":"Target runtime"}: ${r.targetRuntimeH} h`,
-  `${lang==="zh"?"所需总容量":"Required total capacity"}: ${r.requiredTotalAh} Ah`,
-  `${lang==="zh"?"所需并联组数":"Required parallel strings"}: ${r.requiredParallelStrings}`,
+  `${lang==="zh"?"工程名称":lang==="id"?"Nama proyek":lang==="pt"?"Nome do projeto":"Project"}: ${i.projectName}`,
+  `${lang==="zh"?"计算模型":lang==="id"?"Model":lang==="pt"?"Modelo":"Model"}: ${r.model}`,
+  `${lang==="zh"?"电池配置":lang==="id"?"Bank baterai":lang==="pt"?"Banco de baterias":"Battery bank"}: ${r.seriesCells}S × ${r.parallelStrings}P, ${r.capacityAh} Ah/string`,
+  `${lang==="zh"?"标称电压":lang==="id"?"Tegangan nominal":lang==="pt"?"Tensão nominal":"Nominal voltage"}: ${r.nominalV} V`,
+  `${lang==="zh"?"设计负载电流":lang==="id"?"Arus beban desain":lang==="pt"?"Corrente de carga de projeto":"Design load current"}: ${r.designLoadCurrentA} A`,
+  `${lang==="zh"?"设计负载功率":lang==="id"?"Daya beban desain":lang==="pt"?"Potência de carga de projeto":"Design load power"}: ${r.designLoadW} W`,
+  `${lang==="zh"?"平均电流":lang==="id"?"Arus rata-rata":lang==="pt"?"Corrente média":"Average current"}: ${r.currentAverageA} A`,
+  `${lang==="zh"?"预计续航":lang==="id"?"Perkiraan waktu cadangan":lang==="pt"?"Autonomia estimada":"Estimated runtime"}: ${r.runtimeH} h`,
+  `${lang==="zh"?"可用能量":lang==="id"?"Energi tersalurkan yang dapat digunakan":lang==="pt"?"Energia utilizável entregue":"Delivered usable energy"}: ${r.deliveredWh} Wh`,
+  `${lang==="zh"?"目标续航":lang==="id"?"Waktu cadangan target":lang==="pt"?"Autonomia alvo":"Target runtime"}: ${r.targetRuntimeH} h`,
+  `${lang==="zh"?"所需总容量":lang==="id"?"Kapasitas total yang diperlukan":lang==="pt"?"Capacidade total necessária":"Required total capacity"}: ${r.requiredTotalAh} Ah`,
+  `${lang==="zh"?"所需并联组数":lang==="id"?"Rangkaian paralel yang diperlukan":lang==="pt"?"Strings em paralelo necessárias":"Required parallel strings"}: ${r.requiredParallelStrings}`,
   `${lang==="zh"?"说明":"Note"}: ${T.warnings.manufacturerCurve}`
  ].join("\n");
 }
@@ -275,7 +318,7 @@ function reset(){
  updateLoadMode();renderEquipment();calculate();
 }
 
-$("batteryPreset").innerHTML=Object.entries(window.NEL_BATTERY_PRESETS.batteries).map(([key,p])=>`<option value="${key}">${p.label[lang]}</option>`).join("");
+$("batteryPreset").innerHTML=Object.entries(window.NEL_BATTERY_PRESETS.batteries).map(([key,p])=>`<option value="${key}">${p.label[lang]||p.label.en}</option>`).join("");
 $("batteryPreset").addEventListener("change",e=>applyPreset(e.target.value));
 $("loadMode").addEventListener("change",()=>{updateLoadMode();calculate()});
 $("addEquipmentBtn").addEventListener("click",()=>{addEquipment("custom",1,0);calculate()});

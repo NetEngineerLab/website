@@ -6,18 +6,20 @@ window.NELToolInputController={calculate:function(){calc();},managesValidation:t
 
 const $=id=>document.getElementById(id),num=id=>Number($(id)?.value||0);
 const htmlLang=(document.documentElement.lang||"en").toLowerCase();
-const lang=htmlLang.startsWith("zh")?"zh":htmlLang.startsWith("es")?"es":"en";
-const fmt=(v,d=2)=>Number(v).toLocaleString(lang==="zh"?"zh-CN":lang==="es"?"es-ES":"en-US",{maximumFractionDigits:d});
+const lang=htmlLang.startsWith("zh")?"zh":htmlLang.startsWith("es")?"es":htmlLang.startsWith("id")?"id":htmlLang.startsWith("pt")?"pt":"en";
+const fmt=(v,d=2)=>Number(v).toLocaleString(lang==="zh"?"zh-CN":lang==="es"?"es-ES":lang==="id"?"id-ID":lang==="pt"?"pt-BR":"en-US",{maximumFractionDigits:d});
 const unit={
   en:{day:"kWh/day",yr:"kWh/yr",lyr:"L/yr",co2:"kgCO₂/yr",pay:"yr",min:"min. "},
   zh:{day:"kWh/天",yr:"kWh/年",lyr:"L/年",co2:"kgCO₂/年",pay:"年",min:"最低需求 "},
-  es:{day:"kWh/día",yr:"kWh/año",lyr:"L/año",co2:"kgCO₂/año",pay:"años",min:"mín. "}
+  es:{day:"kWh/día",yr:"kWh/año",lyr:"L/año",co2:"kgCO₂/año",pay:"años",min:"mín. "},
+  id:{day:"kWh/hari",yr:"kWh/tahun",lyr:"L/tahun",co2:"kgCO₂/tahun",pay:"tahun",min:"minimum "},
+  pt:{day:"kWh/dia",yr:"kWh/ano",lyr:"L/ano",co2:"kgCO₂/ano",pay:"anos",min:"mín. "}
 }[lang];
 function collect(){let o={};document.querySelectorAll("[data-input]").forEach(e=>o[e.id]=e.type==="number"?Number(e.value):e.value);return o}
 function set(id,v){const el=$(id);if(!el)return; const raw=String(v); const m=raw.match(/^([+\-]?[\d.,]+)\s+(.+)$/); if(m){el.innerHTML="<span>"+m[1]+"</span><small>"+m[2]+"</small>";} else el.textContent=raw;}
 function calc(){try{
   const r=window.NELSolarEngine.calculate(collect());nelCurrentValid=r.ok!==false;window.lastResult=r;
-  if(!r.ok){$("error").hidden=false;$("result").hidden=true;return}
+  if(!r.ok){$("error").hidden=false;if(lang==="id")$("error").textContent="Masukan tidak valid. Beban harian, jam matahari, daya modul, dan efisiensi harus valid.";else if(lang==="pt")$("error").textContent="Entrada inválida. A carga diária, as horas de sol, a potência do módulo e a eficiência precisam ser válidas.";$("result").hidden=true;return}
   $("error").hidden=true;$("result").hidden=false;
   set("dailyLoad",fmt(r.dailyLoad,2)+" "+unit.day);
   set("avgLoad",fmt(r.avgLoad,2)+" kW");

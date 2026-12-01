@@ -1,0 +1,339 @@
+<!doctype html><html lang="id" dir="ltr" data-nel-locale="id" data-nel-route="topics/network-monitoring-observability/"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pemantauan dan observabilitas jaringan | NetEngineerLab</title><meta name="description" content="Pilih sinyal pemantauan jaringan, bandingkan SNMP, syslog, ekspor aliran, telemetri, dan probe, lalu susun alur tanggapan berbasis sumber serta retensi data."><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="Pemantauan dan observabilitas jaringan | NetEngineerLab"><meta property="og:description" content="Pilih sinyal pemantauan jaringan, bandingkan SNMP, syslog, ekspor aliran, telemetri, dan probe, lalu susun alur tanggapan berbasis sumber serta retensi data."><meta property="og:url" content="https://netengineerlab.com/id/topics/network-monitoring-observability/"><meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pemantauan dan observabilitas jaringan | NetEngineerLab"><meta name="twitter:description" content="Pilih sinyal pemantauan jaringan, bandingkan SNMP, syslog, ekspor aliran, telemetri, dan probe, lalu susun alur tanggapan berbasis sumber serta retensi data."><meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<link rel="icon" href="/assets/icons/favicon.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/guide.css?v=6d83ae5e791f">
+<link rel="stylesheet" href="/topics/network-monitoring-observability/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Pemantauan dan observabilitas jaringan","url":"https://netengineerlab.com/id/topics/network-monitoring-observability","inLanguage":"id","description":"Pilih sinyal pemantauan jaringan, bandingkan SNMP, syslog, ekspor aliran, telemetri, dan probe, lalu susun alur tanggapan berbasis sumber serta retensi data.","hasPart":[{"@type":"WebPageElement","name":"Ikhtisar arsitektur pemantauan","url":"https://netengineerlab.com/id/topics/network-monitoring-observability#architecture"},{"@type":"WebPageElement","name":"Polling SNMP","url":"https://netengineerlab.com/id/topics/network-monitoring-observability#snmp-polling"},{"@type":"WebPageElement","name":"SNMP Trap","url":"https://netengineerlab.com/id/topics/network-monitoring-observability#snmp-traps"},{"@type":"WebPageElement","name":"Syslog","url":"https://netengineerlab.com/id/topics/network-monitoring-observability#syslog"},{"@type":"WebPageElement","name":"NetFlow","url":"https://netengineerlab.com/id/topics/network-monitoring-observability#netflow"},{"@type":"WebPageElement","name":"sFlow","url":"https://netengineerlab.com/id/topics/network-monitoring-observability#sflow"},{"@type":"WebPageElement","name":"IPFIX","url":"https://netengineerlab.com/id/topics/network-monitoring-observability#ipfix"},{"@type":"WebPageElement","name":"Telemetri streaming","url":"https://netengineerlab.com/id/topics/network-monitoring-observability#streaming-telemetry"},{"@type":"WebPageElement","name":"Pemantauan API","url":"https://netengineerlab.com/id/topics/network-monitoring-observability#api-monitoring"},{"@type":"WebPageElement","name":"ICMP / latensi","url":"https://netengineerlab.com/id/topics/network-monitoring-observability#icmp-latency"},{"@type":"WebPageElement","name":"Utilisasi antarmuka","url":"https://netengineerlab.com/id/topics/network-monitoring-observability#interface-utilization"},{"@type":"WebPageElement","name":"CPU / memori","url":"https://netengineerlab.com/id/topics/network-monitoring-observability#cpu-memory"},{"@type":"WebPageElement","name":"Pemantauan daya optik","url":"https://netengineerlab.com/id/topics/network-monitoring-observability#optical-power"},{"@type":"WebPageElement","name":"Desain alarm","url":"https://netengineerlab.com/id/topics/network-monitoring-observability#alert-design"},{"@type":"WebPageElement","name":"Retensi data pemantauan","url":"https://netengineerlab.com/id/topics/network-monitoring-observability#retention"},{"@type":"WebPageElement","name":"Alat terkait","url":"https://netengineerlab.com/id/topics/network-monitoring-observability#related-tools"},{"@type":"WebPageElement","name":"Kursus terkait","url":"https://netengineerlab.com/id/topics/network-monitoring-observability#related-courses"},{"@type":"WebPageElement","name":"Kasus penelusuran gangguan terkait","url":"https://netengineerlab.com/id/topics/network-monitoring-observability#related-troubleshooting"}]},{"@type":"WebPage","name":"Pemantauan dan observabilitas jaringan | NetEngineerLab","url":"https://netengineerlab.com/id/topics/network-monitoring-observability","inLanguage":"id","description":"Pilih sinyal pemantauan jaringan, bandingkan SNMP, syslog, ekspor aliran, telemetri, dan probe, lalu susun alur tanggapan berbasis sumber serta retensi data."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Topik","item":"https://netengineerlab.com/id/topics/"},{"@type":"ListItem","position":3,"name":"Pemantauan dan observabilitas jaringan","item":"https://netengineerlab.com/id/topics/network-monitoring-observability/"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261123-align2">
+<link rel="stylesheet" href="../../../assets/css/pilot-locale-toc.css?v=20261124toc">
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Pemantauan dan observabilitas jaringan | NetEngineerLab","url":"https://netengineerlab.com/id/topics/network-monitoring-observability/","description":"Pilih sinyal pemantauan jaringan, bandingkan SNMP, syslog, ekspor aliran, telemetri, dan probe, lalu susun alur tanggapan berbasis sumber serta retensi data.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="topics/network-monitoring-observability/">
+<meta name="nel-available-locales" content="en,zh,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/id/topics/network-monitoring-observability/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/network-monitoring-observability/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/network-monitoring-observability/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/network-monitoring-observability/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/network-monitoring-observability/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/network-monitoring-observability/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=10e842cd32cf">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=4de3e0ffc174"></script>
+<script defer src="../../../data/site-config.js?v=b5072ad7fa47"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=f075c80ccc75"></script>
+<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+</head><body class="guide-page topic-hub-page monitoring-hub guide-fresh"><a class="skip-link" href="#main">Langsung ke pusat pemantauan</a><!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../">Beranda</a>
+      <a href="../../../tools/id/">Alat</a>
+      <a href="../../guides/">Panduan</a>
+      <a href="../" aria-current="page">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/network-monitoring-observability/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/zh/topics/network-monitoring-observability/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/id/topics/network-monitoring-observability/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/network-monitoring-observability/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Jejak navigasi"><a href="../../">Beranda</a><span aria-hidden="true">›</span><a href="../">Topik</a><span aria-hidden="true">›</span><span aria-current="page">Pemantauan dan observabilitas jaringan</span></nav>
+<main class="guide-shell" id="main" tabindex="-1">
+<section class="guide-hero">
+<p class="eyebrow">PUSAT TOPIK TEKNIK</p>
+<h1>Pemantauan dan observabilitas jaringan</h1>
+<p class="guide-lead">Pilih sinyal pemantauan jaringan, bandingkan SNMP, syslog, ekspor aliran, telemetri, dan probe, lalu susun alur tanggapan berbasis sumber serta retensi data.</p>
+<p>Mulai dari pertanyaan, ikuti buktinya, lalu pilih cara mengumpulkan dan menanggapi. Tidak ada kolektor, kalkulator, atau backend yang berjalan di halaman ini.</p>
+<p>Ditinjau 2026-10-16 · <a href="./" lang="en" hreflang="en" data-language-switch>English</a></p>
+</section>
+<section id="question-entry" aria-labelledby="question-title">
+<h2 id="question-title">Apa yang perlu Anda amati?</h2>
+<div class="monitoring-grid">
+<article class="question-card" data-question-id="traffic-visibility"><h3>Perlu melihat lalu lintas?</h3><p><a href="#interface-utilization">Utilisasi antarmuka</a> <a href="#netflow">NetFlow</a> <a href="#sflow">sFlow</a> <a href="#ipfix">IPFIX</a></p></article>
+<article class="question-card" data-question-id="fault-alerts"><h3>Perlu alarm gangguan?</h3><p><a href="#snmp-traps">SNMP Trap</a> <a href="#syslog">Syslog</a> <a href="#alert-design">Desain alarm</a></p></article>
+<article class="question-card" data-question-id="interface-health"><h3>Perlu kesehatan antarmuka?</h3><p><a href="#interface-utilization">Utilisasi antarmuka</a> <a href="#optical-power">Pemantauan daya optik</a></p></article>
+<article class="question-card" data-question-id="flow-analytics"><h3>Perlu analitik aliran?</h3><p><a href="#netflow">NetFlow</a> <a href="#sflow">sFlow</a> <a href="#ipfix">IPFIX</a></p></article>
+<article class="question-card" data-question-id="telemetry"><h3>Perlu telemetri?</h3><p><a href="#streaming-telemetry">Telemetri streaming</a> <a href="#api-monitoring">Pemantauan API</a></p></article>
+<article class="question-card" data-question-id="capacity-trend"><h3>Perlu tren kapasitas jangka panjang?</h3><p><a href="#retention">Retensi data pemantauan</a> <a href="#interface-utilization">Utilisasi antarmuka</a> <a href="#related-tools">Alat terkait</a></p></article>
+</div>
+</section>
+<p id="editorial-policy" class="policy-note">Aturan baca: fakta protokol mengutip sumber primer. Rute pertanyaan, daftar periksa tinjauan, dan desain yang dihitung adalah usulan alur editorial. Selang polling, ambang alarm, batas optik, dan lama retensi mengikuti kebijakan platform atau layanan Anda; tidak ada angka universal yang diada-adakan.</p>
+<section id="method-comparison">
+<h2>Bandingkan jenis bukti sebelum memilih metode</h2>
+<p>Tabel ini merangkum bagian yang dikutip di bawah; kombinasi adalah usulan editorial, bukan peringkat protokol yang saling menyingkirkan.</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Tabel perbandingan pemantauan, dapat digeser mendatar"><table><caption>Sumbangan tiap metode</caption><thead><tr><th scope="col">Metode</th><th scope="col">Tujuan dan keluaran</th><th scope="col">Gabungkan dan periksa</th></tr></thead><tbody>
+<tr data-comparison-id="snmp-polling"><th scope="row"><a href="#snmp-polling">Polling SNMP</a></th><td>Pakai pengambilan permintaan/jawaban untuk objek manajemen yang bernama. GetBulk dapat mengambil kelompok nilai; definisi objek menentukan arti tiap nilai. Ini cocok untuk pengamatan status atau penghitung yang berulang.</td><td>Nilai yang diambil berulang; tafsirkan definisi objek.</td></tr>
+<tr data-comparison-id="snmp-traps"><th scope="row"><a href="#snmp-traps">SNMP Trap</a></th><td>Pakai notifikasi untuk mengetahui transisi yang dilaporkan tanpa menunggu pembacaan terjadwal berikutnya. SNMPv2 Trap tidak punya konfirmasi protokol; Inform meminta jawaban. Keduanya perilaku notifikasi yang berbeda.</td><td>Notifikasi peristiwa; pasangkan dengan pengamatan status kini.</td></tr>
+<tr data-comparison-id="syslog"><th scope="row"><a href="#syslog">Syslog</a></th><td>Pakai pesan peristiwa perangkat yang terstruktur untuk menjelaskan perubahan status dan aktivitas konfigurasi. RFC 5424 membawa bidang seperti severity, stempel waktu, dan data terstruktur; format pesan dan transport adalah lapisan yang terpisah.</td><td>Korelasikan dengan pengamatan lain dan periksa kesehatan pengumpulan.</td></tr>
+<tr data-comparison-id="netflow"><th scope="row"><a href="#netflow">NetFlow</a></th><td>Pakai rekaman aliran untuk mengaitkan lalu lintas yang diamati menurut kunci dan penghitung yang diekspor. NetFlow v9 memakai template untuk menggambarkan tata letak rekaman; bagian ini tentang v9, bukan setiap versi NetFlow atau perluasan vendor.</td><td>Konteks lalu lintas; simpan metadata exporter serta sampling atau model.</td></tr>
+<tr data-comparison-id="sflow"><th scope="row"><a href="#sflow">sFlow</a></th><td>sFlow menggabungkan sampling paket dengan pengamatan penghitung. Pandangan paket tersampel membantu memeriksa campuran lalu lintas, sementara sampel penghitung menggambarkan antarmuka yang dipantau; pisahkan kedua jenis bukti ini.</td><td>Konteks lalu lintas; simpan metadata exporter serta sampling atau model.</td></tr>
+<tr data-comparison-id="ipfix"><th scope="row"><a href="#ipfix">IPFIX</a></th><td>IPFIX menstandarkan pertukaran informasi aliran antara Exporting Process dan Collecting Process. Template menetapkan bidang rekaman, dan Observation Domain membatasi penafsirannya.</td><td>Konteks lalu lintas; simpan metadata exporter serta sampling atau model.</td></tr>
+<tr data-comparison-id="streaming-telemetry"><th scope="row"><a href="#streaming-telemetry">Telemetri streaming</a></th><td>Langganan dapat mengirim jalur model yang dipilih secara berulang. OpenConfig gNMIc mendokumentasikan mode STREAM sample, on-change, dan target-defined; selang sampel adalah atribut langganan yang dikonfigurasi.</td><td>Korelasikan dengan pengamatan lain dan periksa kesehatan pengumpulan.</td></tr>
+<tr data-comparison-id="api-monitoring"><th scope="row"><a href="#api-monitoring">Pemantauan API</a></th><td>Pakai API data yang terautentikasi ketika objek operasional yang relevan diekspos. RESTCONF adalah antarmuka berbasis HTTP untuk data yang didefinisikan YANG; operasi baca dan jawaban kesalahan punya semantik yang eksplisit.</td><td>Korelasikan dengan pengamatan lain dan periksa kesehatan pengumpulan.</td></tr>
+<tr data-comparison-id="icmp-latency"><th scope="row"><a href="#icmp-latency">ICMP / latensi</a></th><td>Permintaan dan jawaban ICMP Echo memberi sinyal jawaban pada lapisan IP. Lacak pengamatan pulang-pergi dari titik pengamatan yang didokumentasikan; ini menguji pertukaran itu, bukan transaksi aplikasi.</td><td>Korelasikan dengan pengamatan lain dan periksa kesehatan pengumpulan.</td></tr>
+</tbody></table></div>
+</section>
+<section id="worked-example" data-source-ids="S-EDITORIAL S-IF S-NETFLOW S-SYSLOG S-ALARM">
+<h2>Arsitektur contoh: pengguna cabang melaporkan cadangan yang lambat</h2>
+<p>Desain ilustratif, bukan diagnosis dan bukan konfigurasi penerapan.</p>
+<ol>
+<li>Pertanyaan: apakah WAN sibuk, dan lalu lintas teramati yang mana yang ikut menyumbang? Tetapkan satu antarmuka keluar, pemilik layanan, dan jendela waktu yang sama.</li>
+<li>Sinyal: kumpulkan penghitung dan status antarmuka yang sebanding; tambahkan ekspor aliran yang dikonfigurasi untuk konteks penyumbang, serta syslog atau notifikasi untuk transisi. Catat exporter, arah, satuan, jam, dan celah pengumpulan.</li>
+<li>Korelasi: sejajarkan jendela perlambatan dengan utilisasi dan penyumbang teramati yang terbesar. Periksa sebaran anggota dan kesalahan sebelum menganggap beban agregat menjelaskan gejala.</li>
+<li>Tanggapan: prosedur yang dimiliki operator meminta bukti layanan yang menguatkan, menunjuk pemilik tautan atau layanan, dan mengulang uji layanan yang sama setelah perbaikan. Tidak ada pemicu tetap yang tersirat.</li>
+<li>Asumsi retensi: simpan cukup bukti pada resolusi yang sesuai untuk tinjauan insiden dan cakrawala tren kapasitas Anda, di bawah kebijakan privasi, akses, dan penghapusan yang disetujui. Pastikan kueri tetap berlaku setelah agregasi.</li>
+<li>Tindak lanjut: salin laju yang diamati secara manual dan kompatibel ke Penganalisis bandwidth aplikasi; lalu pakai asumsi pertumbuhan yang eksplisit pada perencana prakiraan yang sudah ada. Pusat ini tidak mengumpulkan atau menghitung pengamatan itu.</li>
+</ol>
+<p class="source-list"><a href="#editorial-policy">S-EDITORIAL</a> <a href="https://www.rfc-editor.org/rfc/rfc2863" rel="noopener noreferrer">S-IF</a> <a href="https://www.rfc-editor.org/rfc/rfc3954" rel="noopener noreferrer">S-NETFLOW</a> <a href="https://www.rfc-editor.org/rfc/rfc5424" rel="noopener noreferrer">S-SYSLOG</a> <a href="https://www.rfc-editor.org/rfc/rfc8632" rel="noopener noreferrer">S-ALARM</a></p>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+<section class="monitoring-section" id="architecture" data-section-id="architecture" data-source-ids="S-SNMP S-SYSLOG S-IPFIX S-EDITORIAL" tabindex="-1">
+<h2>Ikhtisar arsitektur pemantauan</h2>
+<p>Mulai dari pertanyaan layanan dan inventaris perangkat, antarmuka, serta tim yang bertanggung jawab. Pengumpulan mengumpan normalisasi, penyimpanan deret waktu, peristiwa, dan aliran, lalu korelasi dan alur tanggapan. Ini tahap desain yang diusulkan, bukan tumpukan produk yang wajib.</p>
+<h3>Peran bukti dan arsitektur</h3>
+<p>Simpan identitas sumber, stempel waktu, arah pengamatan, dan satuan di samping setiap sinyal. Pasangkan pengamatan status atau penghitung dengan konteks peristiwa dan atribusi aliran; satu sumber saja bukan penjelasan layanan yang utuh.</p>
+<details><summary>Batasan operasional dan tinjauan</summary>
+<p>Daftar periksa operator: tetapkan penanganan data yang hilang, kepemilikan kolektor, dan batas kredensial sebelum menambah perangkat. Periksa protokol yang didukung pada platform yang sebenarnya; pusat ini tidak men-deploy kolektor.</p>
+</details>
+<p class="source-list">Sumber / kebijakan: <a href="https://www.rfc-editor.org/rfc/rfc3416" rel="noopener noreferrer">S-SNMP</a> <a href="https://www.rfc-editor.org/rfc/rfc5424" rel="noopener noreferrer">S-SYSLOG</a> <a href="https://www.rfc-editor.org/rfc/rfc7011" rel="noopener noreferrer">S-IPFIX</a> <a href="#editorial-policy">S-EDITORIAL</a></p>
+</section>
+<section class="monitoring-section" id="snmp-polling" data-section-id="snmp-polling" data-source-ids="S-SNMP S-IF S-SECURITY S-EDITORIAL" tabindex="-1">
+<h2>Polling SNMP</h2>
+<p>Pakai pengambilan permintaan/jawaban untuk objek manajemen yang bernama. GetBulk dapat mengambil kelompok nilai; definisi objek menentukan arti tiap nilai. Ini cocok untuk pengamatan status atau penghitung yang berulang.</p>
+<h3>Peran bukti dan arsitektur</h3>
+<p>Catat identitas objek, waktu jawaban, dan waktu pengamatan, bukan hanya nilai numerik. Pasangkan penghitung oktet antarmuka dengan konteks diskontinuitas sebelum memperlakukan selisih sebagai lalu lintas.</p>
+<details><summary>Batasan operasional dan tinjauan</summary>
+<p>Pilih selang dan anggaran percobaan ulang dari kapasitas perangkat serta kebutuhan operasi; tidak ada selang universal yang diberikan. Pakai kebijakan SNMPv3 terautentikasi dan privat yang didukung, lalu periksa implementasi serta pengaturan keamanan, alih-alih menganggap label versi sudah cukup.</p>
+</details>
+<p class="source-list">Sumber / kebijakan: <a href="https://www.rfc-editor.org/rfc/rfc3416" rel="noopener noreferrer">S-SNMP</a> <a href="https://www.rfc-editor.org/rfc/rfc2863" rel="noopener noreferrer">S-IF</a> <a href="https://www.rfc-editor.org/rfc/rfc3414" rel="noopener noreferrer">S-SECURITY</a> <a href="#editorial-policy">S-EDITORIAL</a></p>
+</section>
+<section class="monitoring-section" id="snmp-traps" data-section-id="snmp-traps" data-source-ids="S-SNMP S-EDITORIAL" tabindex="-1">
+<h2>SNMP Trap</h2>
+<p>Pakai notifikasi untuk mengetahui transisi yang dilaporkan tanpa menunggu pembacaan terjadwal berikutnya. SNMPv2 Trap tidak punya konfirmasi protokol; Inform meminta jawaban. Keduanya perilaku notifikasi yang berbeda.</p>
+<h3>Peran bukti dan arsitektur</h3>
+<p>Simpan identitas pengirim, objek notifikasi, dan waktu terima; lalu periksa status perangkat atau antarmuka saat ini. Notifikasi menggambarkan peristiwa yang dilaporkan, bukan kesehatan yang terus-menerus.</p>
+<details><summary>Batasan operasional dan tinjauan</summary>
+<p>Tanggapan operator: uji keterjangkauan penerima dan peristiwa gagal yang direncanakan, gabungkan pengulangan, dan selaraskan dengan polling. Diam saja tidak boleh ditafsirkan sebagai bukti bahwa tidak ada yang berubah.</p>
+</details>
+<p class="source-list">Sumber / kebijakan: <a href="https://www.rfc-editor.org/rfc/rfc3416" rel="noopener noreferrer">S-SNMP</a> <a href="#editorial-policy">S-EDITORIAL</a></p>
+</section>
+<section class="monitoring-section" id="syslog" data-section-id="syslog" data-source-ids="S-SYSLOG S-EDITORIAL" tabindex="-1">
+<h2>Syslog</h2>
+<p>Pakai pesan peristiwa perangkat yang terstruktur untuk menjelaskan perubahan status dan aktivitas konfigurasi. RFC 5424 membawa bidang seperti severity, stempel waktu, dan data terstruktur; format pesan dan transport adalah lapisan yang terpisah.</p>
+<h3>Peran bukti dan arsitektur</h3>
+<p>Korelasikan asal dan waktu peristiwa dengan status antarmuka atau perubahan aliran. Simpan pesan asli untuk investigasi sambil menormalkan bidang terpilih untuk pencarian.</p>
+<details><summary>Batasan operasional dan tinjauan</summary>
+<p>Pilihan operator: periksa mutu jam, perilaku parser, transport pengiriman, dan akses ke bidang log yang sensitif. Angka severity saja tidak menetapkan dampak layanan atau penerima panggilan.</p>
+</details>
+<p class="source-list">Sumber / kebijakan: <a href="https://www.rfc-editor.org/rfc/rfc5424" rel="noopener noreferrer">S-SYSLOG</a> <a href="#editorial-policy">S-EDITORIAL</a></p>
+</section>
+<section class="monitoring-section" id="netflow" data-section-id="netflow" data-source-ids="S-NETFLOW S-EDITORIAL" tabindex="-1">
+<h2>NetFlow</h2>
+<p>Pakai rekaman aliran untuk mengaitkan lalu lintas yang diamati menurut kunci dan penghitung yang diekspor. NetFlow v9 memakai template untuk menggambarkan tata letak rekaman; bagian ini tentang v9, bukan setiap versi NetFlow atau perluasan vendor.</p>
+<h3>Peran bukti dan arsitektur</h3>
+<p>Periksa identitas exporter, antarmuka atau arah pengamatan, ketersediaan template, dan metadata sampling sebelum membandingkan penyumbang. Catat konfigurasi exporter bersama laporannya.</p>
+<details><summary>Batasan operasional dan tinjauan</summary>
+<p>Tinjauan operator: template yang hilang atau cakupan pengamatan yang kurang dapat mengubah apa yang mampu ditafsirkan kolektor. Rekaman aliran yang diekspor bukan tangkapan paket yang lengkap dan bukan bukti semantik muatan aplikasi.</p>
+</details>
+<p class="source-list">Sumber / kebijakan: <a href="https://www.rfc-editor.org/rfc/rfc3954" rel="noopener noreferrer">S-NETFLOW</a> <a href="#editorial-policy">S-EDITORIAL</a></p>
+</section>
+<section class="monitoring-section" id="sflow" data-section-id="sflow" data-source-ids="S-SFLOW S-EDITORIAL" tabindex="-1">
+<h2>sFlow</h2>
+<p>sFlow menggabungkan sampling paket dengan pengamatan penghitung. Pandangan paket tersampel membantu memeriksa campuran lalu lintas, sementara sampel penghitung menggambarkan antarmuka yang dipantau; pisahkan kedua jenis bukti ini.</p>
+<h3>Peran bukti dan arsitektur</h3>
+<p>Simpan parameter sampling, identitas agen, dan identitas antarmuka. Beri label perkiraan lalu lintas turunan sebagai perkiraan tersampel, dan bandingkan batas pengukurannya dengan pengamatan antarmuka.</p>
+<details><summary>Batasan operasional dan tinjauan</summary>
+<p>Catatan operator: sampel yang hilang bukan bukti bahwa aliran singkat tidak pernah ada. Periksa dukungan perangkat keras dan konfigurasi sampling; jangan menyajikan himpunan sampel sebagai riwayat paket yang lengkap.</p>
+</details>
+<p class="source-list">Sumber / kebijakan: <a href="https://www.rfc-editor.org/rfc/rfc3176" rel="noopener noreferrer">S-SFLOW</a> <a href="#editorial-policy">S-EDITORIAL</a></p>
+</section>
+<section class="monitoring-section" id="ipfix" data-section-id="ipfix" data-source-ids="S-IPFIX S-EDITORIAL" tabindex="-1">
+<h2>IPFIX</h2>
+<p>IPFIX menstandarkan pertukaran informasi aliran antara Exporting Process dan Collecting Process. Template menetapkan bidang rekaman, dan Observation Domain membatasi penafsirannya.</p>
+<h3>Peran bukti dan arsitektur</h3>
+<p>Simpan identitas exporter dan Observation Domain, template, serta metadata pengamatan bersama rekaman. Periksa Information Element mana yang benar-benar didukung exporter dan kolektor Anda.</p>
+<details><summary>Batasan operasional dan tinjauan</summary>
+<p>Pemeriksaan operator: tinjau transport, urutan, dan penanganan template, plus kehilangan serta kesehatan kolektor, sebelum menyebut laporan lengkap. Ekspor berbasis standar tidak dengan sendirinya menjamin cakupan fitur platform yang identik.</p>
+</details>
+<p class="source-list">Sumber / kebijakan: <a href="https://www.rfc-editor.org/rfc/rfc7011" rel="noopener noreferrer">S-IPFIX</a> <a href="#editorial-policy">S-EDITORIAL</a></p>
+</section>
+<section class="monitoring-section" id="streaming-telemetry" data-section-id="streaming-telemetry" data-source-ids="S-GNMI S-EDITORIAL" tabindex="-1">
+<h2>Telemetri streaming</h2>
+<p>Langganan dapat mengirim jalur model yang dipilih secara berulang. OpenConfig gNMIc mendokumentasikan mode STREAM sample, on-change, dan target-defined; selang sampel adalah atribut langganan yang dikonfigurasi.</p>
+<h3>Peran bukti dan arsitektur</h3>
+<p>Simpan target, jalur, stempel waktu, dan pengaturan langganan bersama pengamatan. Tetapkan bagaimana status awal, pembaruan berikutnya, dan aliran yang basi tampil di dasbor.</p>
+<details><summary>Batasan operasional dan tinjauan</summary>
+<p>Validasi operator: negosiasikan jalur dan encoding yang didukung, lalu uji sambungan ulang, backpressure kolektor, dan pembaruan yang hilang. Streaming bukan jaminan frekuensi tanpa batas atau dukungan model yang universal.</p>
+</details>
+<p class="source-list">Sumber / kebijakan: <a href="https://gnmic.openconfig.net/user_guide/subscriptions/" rel="noopener noreferrer">S-GNMI</a> <a href="#editorial-policy">S-EDITORIAL</a></p>
+</section>
+<section class="monitoring-section" id="api-monitoring" data-section-id="api-monitoring" data-source-ids="S-API S-EDITORIAL" tabindex="-1">
+<h2>Pemantauan API</h2>
+<p>Pakai API data yang terautentikasi ketika objek operasional yang relevan diekspos. RESTCONF adalah antarmuka berbasis HTTP untuk data yang didefinisikan YANG; operasi baca dan jawaban kesalahan punya semantik yang eksplisit.</p>
+<h3>Peran bukti dan arsitektur</h3>
+<p>Simpan identitas endpoint, skema atau versi, hasil HTTP, dan kesegaran data. Bedakan himpunan data kosong yang didukung dari kesalahan otorisasi atau endpoint yang tidak tersedia.</p>
+<details><summary>Batasan operasional dan tinjauan</summary>
+<p>Kebijakan operator: pakai izin baca yang didukung, periksa identitas HTTPS, dan tangani paginasi serta batas laju seperti yang didokumentasikan API itu. Jawaban HTTP yang berhasil bukan otomatis bukti bahwa layanan yang dipantau berfungsi.</p>
+</details>
+<p class="source-list">Sumber / kebijakan: <a href="https://www.rfc-editor.org/rfc/rfc8040" rel="noopener noreferrer">S-API</a> <a href="#editorial-policy">S-EDITORIAL</a></p>
+</section>
+<section class="monitoring-section" id="icmp-latency" data-section-id="icmp-latency" data-source-ids="S-ICMP S-EDITORIAL" tabindex="-1">
+<h2>ICMP / latensi</h2>
+<p>Permintaan dan jawaban ICMP Echo memberi sinyal jawaban pada lapisan IP. Lacak pengamatan pulang-pergi dari titik pengamatan yang didokumentasikan; ini menguji pertukaran itu, bukan transaksi aplikasi.</p>
+<h3>Peran bukti dan arsitektur</h3>
+<p>Simpan target, lokasi sumber, pengaturan paket, dan stempel waktu bersama ringkasan kehilangan dan pulang-pergi. Bandingkan pengamatan sebelum dan sesudah peristiwa yang dilaporkan dengan definisi probe yang sama.</p>
+<details><summary>Batasan operasional dan tinjauan</summary>
+<p>Catatan operator: selidiki keterjangkauan probe dan kebijakan ketika jawaban hilang; kuatkan dengan pemeriksaan layanan. Satu pulang-pergi saja tidak memisahkan tundaan jalur maju dari jalur balik.</p>
+</details>
+<p class="source-list">Sumber / kebijakan: <a href="https://www.rfc-editor.org/rfc/rfc792" rel="noopener noreferrer">S-ICMP</a> <a href="#editorial-policy">S-EDITORIAL</a></p>
+</section>
+<section class="monitoring-section" id="interface-utilization" data-section-id="interface-utilization" data-source-ids="S-IF S-EDITORIAL" tabindex="-1">
+<h2>Utilisasi antarmuka</h2>
+<p>Penghitung antarmuka menggambarkan antarmuka atau sublapisan tertentu. RFC 2863 mendefinisikan penghitung oktet kapasitas tinggi dan konteks diskontinuitas; pilih pengamatan berurutan yang sebanding sebelum menurunkan laju.</p>
+<h3>Peran bukti dan arsitektur</h3>
+<p>Definisi hitung: laju bit/s = 8 × selisih oktet ÷ detik yang berlalu; utilisasi % = laju ÷ kapasitas yang didokumentasikan × 100. Tangani reset dan diskontinuitas sebelum pengurangan; simpan arah dan waktu yang benar-benar berlalu.</p>
+<details><summary>Batasan operasional dan tinjauan</summary>
+<p>Tinjauan operator: periksa kesalahan, discard, dan sebaran tingkat anggota di samping beban agregat. Rata-rata yang panjang dapat menyembunyikan perubahan yang lebih singkat; kapasitas dan lapisan pengukuran harus cocok. Tidak ada ambang utilisasi aman yang universal di sini.</p>
+</details>
+<p class="source-list">Sumber / kebijakan: <a href="https://www.rfc-editor.org/rfc/rfc2863" rel="noopener noreferrer">S-IF</a> <a href="#editorial-policy">S-EDITORIAL</a></p>
+</section>
+<section class="monitoring-section" id="cpu-memory" data-section-id="cpu-memory" data-source-ids="S-HOST S-EDITORIAL" tabindex="-1">
+<h2>CPU / memori</h2>
+<p>Tafsirkan nilai sumber daya menurut definisi objeknya. HOST-RESOURCES-MIB menetapkan beban prosesor pada selang yang dinyatakan dan entri penyimpanan dengan tipe, satuan alokasi, kapasitas, serta nilai pemakaian.</p>
+<h3>Peran bukti dan arsitektur</h3>
+<p>Catat objek atau model vendor dan jendela waktu bersama setiap deret. Bedakan pool memori dan tipe penyimpanan sebelum menyusun persentase pemakaian; jangan membandingkan penyebut yang tidak sejenis.</p>
+<details><summary>Batasan operasional dan tinjauan</summary>
+<p>Tanggapan operator: korelasikan perubahan sumber daya dengan gejolak routing, aktivitas konfigurasi, dan celah kolektor, lalu ikuti diagnostik platform. Jangan menyimpulkan persentase gangguan yang universal atau menganggap setiap perangkat mengimplementasikan MIB ini.</p>
+</details>
+<p class="source-list">Sumber / kebijakan: <a href="https://www.rfc-editor.org/rfc/rfc2790" rel="noopener noreferrer">S-HOST</a> <a href="#editorial-policy">S-EDITORIAL</a></p>
+</section>
+<section class="monitoring-section" id="optical-power" data-section-id="optical-power" data-source-ids="S-SENSOR S-OPTICS S-EDITORIAL" tabindex="-1">
+<h2>Pemantauan daya optik</h2>
+<p>Baca nilai optik beserta satuan, skala, status, dan kesegaran. Dokumentasi DOM Cisco ASR900 adalah contoh khusus vendor dan platform yang mengekspos daya kirim dan terima serta parameter transceiver lain, dengan tabel peringatan dan alarm.</p>
+<h3>Peran bukti dan arsitektur</h3>
+<p>Catat model optik, port atau lane, sensor yang didukung, dan kedua ujung jika tersedia. Identitas sensor dan konteks pembaruan membantu membedakan pembacaan yang tidak tersedia dari nilai terukur yang rendah.</p>
+<details><summary>Batasan operasional dan tinjauan</summary>
+<p>Tinjauan operator: pakai spesifikasi optik atau platform yang sebenarnya dan konteks kalibrasi, lalu korelasikan dengan kesalahan dan status tautan. Tidak ada batas dBm tetap yang dipindahkan lintas optik. Periksa dukungan DOM; platform yang dikutip punya batas operasional yang didokumentasikan.</p>
+</details>
+<p class="source-list">Sumber / kebijakan: <a href="https://www.rfc-editor.org/rfc/rfc3433" rel="noopener noreferrer">S-SENSOR</a> <a href="https://www.cisco.com/c/en/us/td/docs/routers/asr903/software/guide/chassis/17-1-1/b-config-guide-xe-17-1-1-asr900/digital_optical_monitoring_for_transceivers.html" rel="noopener noreferrer">S-OPTICS</a> <a href="#editorial-policy">S-EDITORIAL</a></p>
+</section>
+<section class="monitoring-section" id="alert-design" data-section-id="alert-design" data-source-ids="S-ALARM S-EDITORIAL" tabindex="-1">
+<h2>Desain alarm</h2>
+<p>Pisahkan tibanya peristiwa dari siklus hidup alarm yang dapat ditindaklanjuti. RFC 8632 mengidentifikasi alarm menurut sumber daya dan tipe, serta membedakan status atau severity alarm dari pengelolaan operator; pengiriman saja bukan proses tanggapan.</p>
+<h3>Peran bukti dan arsitektur</h3>
+<p>Bidang prosedur yang diusulkan: sumber daya, bukti dampak layanan, pemilik, sinyal penguat, pengakuan, pemeriksaan pemulihan, dan jalur eskalasi. Buat penekanan pemeliharaan tetap dapat diaudit, dan bedakan data yang hilang dari pemulihan.</p>
+<details><summary>Batasan operasional dan tinjauan</summary>
+<p>Kebijakan operator: pilih ambang, keteguhan, dan histeresis dari tujuan layanan serta garis dasar yang diamati, lalu uji deteksi dan pemulihan. Pusat ini tidak memberi ambang panggilan yang tetap atau skor severity otomatis.</p>
+</details>
+<p class="source-list">Sumber / kebijakan: <a href="https://www.rfc-editor.org/rfc/rfc8632" rel="noopener noreferrer">S-ALARM</a> <a href="#editorial-policy">S-EDITORIAL</a></p>
+</section>
+<section class="monitoring-section" id="retention" data-section-id="retention" data-source-ids="S-EDITORIAL S-IPFIX S-SYSLOG" tabindex="-1">
+<h2>Retensi data pemantauan</h2>
+<p>Retensi adalah keputusan operator dan tata kelola data, bukan durasi protokol yang universal. Putuskan pertanyaan mana yang membutuhkan peristiwa mentah atau rekaman aliran, dan mana yang dapat memakai tren agregat, sebelum memilih tingkat penyimpanan.</p>
+<h3>Peran bukti dan arsitektur</h3>
+<p>Lembar kerja yang diusulkan: himpunan data, pemilik, resolusi, kelompok akses, cakrawala investigasi atau pertumbuhan, aturan penghapusan, dan uji pemulihan. Simpan konteks exporter dan skema bersama rekaman yang ditahan; hindari menyimpan pengenal tanpa kebutuhan yang ditetapkan.</p>
+<details><summary>Batasan operasional dan tinjauan</summary>
+<p>Pertukaran operator: agregasi mengubah pertanyaan yang masih dapat dijawab kemudian; dokumentasikan transformasinya dan uji kueri yang mewakili. Pilih durasi dari tinjauan insiden, perencanaan kapasitas, kewajiban privasi, dan anggaran penyimpanan yang nyata; tidak ada jumlah hari yang ditetapkan.</p>
+</details>
+<p class="source-list">Sumber / kebijakan: <a href="#editorial-policy">S-EDITORIAL</a> <a href="https://www.rfc-editor.org/rfc/rfc7011" rel="noopener noreferrer">S-IPFIX</a> <a href="https://www.rfc-editor.org/rfc/rfc5424" rel="noopener noreferrer">S-SYSLOG</a></p>
+</section>
+<section class="monitoring-section" id="related-tools" data-section-id="related-tools" data-source-ids="S-INVENTORY" tabindex="-1">
+<h2>Alat terkait</h2>
+<p>Pakai Penganalisis bandwidth aplikasi untuk cuplikan manual laju aplikasi yang saling eksklusif terhadap kapasitas tautan yang diberikan. Alat itu tidak mengumpulkan NetFlow, tidak melakukan polling SNMP, dan tidak menemukan aplikasi.</p>
+<h3>Peran bukti dan arsitektur</h3>
+<p>Pakai perencana prakiraan kapasitas yang sudah ada setelah memilih pengamatan agregat yang mewakili dan asumsi pertumbuhan yang eksplisit. Perencanaan waktu transfer adalah alur lain yang sudah ada, bukan pengganti pengukuran.</p>
+<details><summary>Batasan operasional dan tinjauan</summary>
+<p>Tautan sumber di bawah adalah halaman yang sudah ada dan terverifikasi. Lima kemampuan pemantauan tambahan yang tercantum kemudian hanyalah data rencana, tanpa halaman, ID alat, atau label produksi.</p>
+</details>
+<ul>
+<li><a href="../../../tools/application-bandwidth-analyzer/id/">Penganalisis bandwidth aplikasi — cuplikan manual</a></li>
+<li><a href="../../../tools/network-capacity-forecast-planner/id/">Perencana prakiraan kapasitas jaringan — asumsi pertumbuhan yang eksplisit</a></li>
+<li><a href="../../../tools/bandwidth-calculator/id/">Kalkulator bandwidth dan waktu transfer</a></li>
+</ul>
+<p class="source-list">Sumber / kebijakan: <a href="#resource-inventory">S-INVENTORY</a></p>
+</section>
+<section class="monitoring-section" id="related-courses" data-section-id="related-courses" data-source-ids="S-INVENTORY S-EDITORIAL" tabindex="-1">
+<h2>Kursus terkait</h2>
+<p>Tidak ada kursus terbitan yang sesuai dan terverifikasi dalam inventaris repositori yang dibatasi ini. Berikut urutan belajar di dalam pusat ini, bukan pendaftaran kursus dan bukan klaim bahwa kursus itu ada.</p>
+<h3>Peran bukti dan arsitektur</h3>
+<p>Rute belajar: tetapkan pertanyaan layanan; bandingkan pengamatan SNMP dan notifikasi; tambahkan bukti peristiwa atau aliran; periksa satuan dan celah; susun prosedur alarm; lalu rencanakan retensi. Buka panduan kapasitas switching yang sudah ada untuk bacaan terkait yang konkret.</p>
+<details><summary>Batasan operasional dan tinjauan</summary>
+<p>Berlatih dengan contoh yang dihitung di halaman ini. Periksa setiap sinyal dan mode gagalnya pada perangkat uji yang diizinkan sebelum menerapkan desain pemantauan ke produksi.</p>
+</details>
+<p id="resource-inventory"><strong>Status inventaris: tidak ada kursus pemantauan terbitan yang terverifikasi.</strong></p>
+<a href="../../guides/switch-oversubscription-ratio/">Bacaan terkait: panduan perencanaan kapasitas switch</a>
+<p class="source-list">Sumber / kebijakan: <a href="#resource-inventory">S-INVENTORY</a> <a href="#editorial-policy">S-EDITORIAL</a></p>
+</section>
+<section class="monitoring-section" id="related-troubleshooting" data-section-id="related-troubleshooting" data-source-ids="S-INVENTORY S-EDITORIAL" tabindex="-1">
+<h2>Kasus penelusuran gangguan terkait</h2>
+<p>Tidak ada kasus penelusuran gangguan pemantauan yang khusus, atau lab interaktif, yang terverifikasi sebagai sumber yang sudah ada. Panduan kemacetan anggota LACP adalah panduan diagnostik terkait yang tersedia, bukan Kasus atau Lab baru.</p>
+<h3>Peran bukti dan arsitektur</h3>
+<p>Urutan pemeriksaan yang disarankan: pastikan kesegaran pengumpulan dan izin; kenali layanan atau antarmuka yang terdampak; bandingkan status kini dengan peristiwa; periksa beban dan kesalahan anggota; pakai konteks aliran untuk mempersempit penyumbang; verifikasi pemulihan dengan uji layanan semula.</p>
+<details><summary>Batasan operasional dan tinjauan</summary>
+<p>Sinyal yang hilang dapat berupa kegagalan pengumpulan. Simpan bukti dan pisahkan pengamatan dari diagnosis; pusat ini tidak menetapkan akar penyebab untuk insiden yang sedang berjalan.</p>
+</details>
+<a href="../../guides/lacp-member-congestion/">Panduan diagnostik yang tersedia: kemacetan anggota LACP</a>
+<p class="source-list">Sumber / kebijakan: <a href="#resource-inventory">S-INVENTORY</a> <a href="#editorial-policy">S-EDITORIAL</a></p>
+</section>
+</article>
+<aside class="guide-toc" aria-label="Isi topik"><strong>18 bagian pemantauan</strong><a href="#architecture">Ikhtisar arsitektur pemantauan</a><a href="#snmp-polling">Polling SNMP</a><a href="#snmp-traps">SNMP Trap</a><a href="#syslog">Syslog</a><a href="#netflow">NetFlow</a><a href="#sflow">sFlow</a><a href="#ipfix">IPFIX</a><a href="#streaming-telemetry">Telemetri streaming</a><a href="#api-monitoring">Pemantauan API</a><a href="#icmp-latency">ICMP / latensi</a><a href="#interface-utilization">Utilisasi antarmuka</a><a href="#cpu-memory">CPU / memori</a><a href="#optical-power">Pemantauan daya optik</a><a href="#alert-design">Desain alarm</a><a href="#retention">Retensi data pemantauan</a><a href="#related-tools">Alat terkait</a><a href="#related-courses">Kursus terkait</a><a href="#related-troubleshooting">Kasus penelusuran gangguan terkait</a><a href="#question-entry">Kembali ke pertanyaan</a></aside>
+</div>
+<section id="planned-capabilities">
+<h2>Peta jalan pemantauan — baru rencana</h2>
+<p>Ini gagasan masa depan yang dibatasi cakupannya, bukan alat yang bekerja. Tidak ada halaman, nomor alat, atau pendaftaran aktif yang dibuat.</p>
+<ul class="planned-list">
+<li data-planned="SNMP Polling Load Calculator"><strong>Kalkulator beban polling SNMP</strong> — Direncanakan; belum tersedia</li>
+<li data-planned="Telemetry Data Rate Calculator"><strong>Kalkulator laju data telemetri</strong> — Direncanakan; belum tersedia</li>
+<li data-planned="NetFlow Storage Estimator"><strong>Perkiraan penyimpanan NetFlow</strong> — Direncanakan; belum tersedia</li>
+<li data-planned="Monitoring Server Sizing"><strong>Penentuan kapasitas server pemantauan</strong> — Direncanakan; belum tersedia</li>
+<li data-planned="Alert Threshold Planner"><strong>Perencana ambang alarm</strong> — Direncanakan; belum tersedia</li>
+</ul>
+</section>
+<section id="sources">
+<h2>Sumber primer dan batas klaim</h2>
+<p>Diakses 2026-10-16. RFC menjelaskan semantik protokol dan data; dokumentasi vendor dan perangkat lunak dibatasi secara eksplisit pada implementasi itu. Saran editorial diberi label terpisah.</p>
+<ul class="source-register">
+<li id="source-S-SNMP"><a href="https://www.rfc-editor.org/rfc/rfc3416" rel="noopener noreferrer">RFC 3416 — operasi SNMP</a><br><small>S-SNMP · 4.2.1, 4.2.3, 4.2.6, 4.2.7</small></li>
+<li id="source-S-IF"><a href="https://www.rfc-editor.org/rfc/rfc2863" rel="noopener noreferrer">RFC 2863 — Interfaces Group MIB</a><br><small>S-IF · 3.1.6; ifHCInOctets, ifHCOutOctets, ifCounterDiscontinuityTime</small></li>
+<li id="source-S-SYSLOG"><a href="https://www.rfc-editor.org/rfc/rfc5424" rel="noopener noreferrer">RFC 5424 — Syslog</a><br><small>S-SYSLOG · 4, 6, 8</small></li>
+<li id="source-S-NETFLOW"><a href="https://www.rfc-editor.org/rfc/rfc3954" rel="noopener noreferrer">RFC 3954 — NetFlow v9</a><br><small>S-NETFLOW · 5–9</small></li>
+<li id="source-S-SFLOW"><a href="https://www.rfc-editor.org/rfc/rfc3176" rel="noopener noreferrer">RFC 3176 — sFlow</a><br><small>S-SFLOW · 2, 3</small></li>
+<li id="source-S-IPFIX"><a href="https://www.rfc-editor.org/rfc/rfc7011" rel="noopener noreferrer">RFC 7011 — IPFIX</a><br><small>S-IPFIX · 2, 3, 8, 10</small></li>
+<li id="source-S-GNMI"><a href="https://gnmic.openconfig.net/user_guide/subscriptions/" rel="noopener noreferrer">OpenConfig gNMIc — langganan</a><br><small>S-GNMI · Konfigurasi langganan dan mode stream</small></li>
+<li id="source-S-API"><a href="https://www.rfc-editor.org/rfc/rfc8040" rel="noopener noreferrer">RFC 8040 — RESTCONF</a><br><small>S-API · 1, 2, 4.3, 7</small></li>
+<li id="source-S-ICMP"><a href="https://www.rfc-editor.org/rfc/rfc792" rel="noopener noreferrer">RFC 792 — ICMP</a><br><small>S-ICMP · Echo atau pesan Echo Reply</small></li>
+<li id="source-S-HOST"><a href="https://www.rfc-editor.org/rfc/rfc2790" rel="noopener noreferrer">RFC 2790 — Host Resources MIB</a><br><small>S-HOST · hrProcessorLoad; hrStorageTable</small></li>
+<li id="source-S-SENSOR"><a href="https://www.rfc-editor.org/rfc/rfc3433" rel="noopener noreferrer">RFC 3433 — Entity Sensor MIB</a><br><small>S-SENSOR · 3: tipe sensor, skala, presisi, status, dan waktu pembaruan</small></li>
+<li id="source-S-OPTICS"><a href="https://www.cisco.com/c/en/us/td/docs/routers/asr903/software/guide/chassis/17-1-1/b-config-guide-xe-17-1-1-asr900/digital_optical_monitoring_for_transceivers.html" rel="noopener noreferrer">Cisco ASR 900 — DOM untuk transceiver</a><br><small>S-OPTICS · Digital Optical Monitoring for Transceivers</small></li>
+<li id="source-S-ALARM"><a href="https://www.rfc-editor.org/rfc/rfc8632" rel="noopener noreferrer">RFC 8632 — pengelolaan alarm</a><br><small>S-ALARM · 3, 4, 5</small></li>
+<li id="source-S-SECURITY"><a href="https://www.rfc-editor.org/rfc/rfc3414" rel="noopener noreferrer">RFC 3414 — USM SNMPv3</a><br><small>S-SECURITY · 1.4, 1.5</small></li>
+</ul>
+</section>
+<section class="content-section" data-nel-editorial-links><h2>Halaman terkait</h2><p><a href="../../troubleshoot/evpn-control-plane-up-data-plane-down/">EVPN: bidang kendali naik, bidang data turun</a> · <a href="../../cases/evpn-ce-ping-failure/">Kasus gagal ping CE pada EVPN</a></p></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../about/">Tentang</a><a href="../../contact/">Kontak</a><a href="../../privacy/">Privasi</a><a href="../../terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>

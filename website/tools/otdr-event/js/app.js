@@ -1,5 +1,51 @@
+
+;(function(){
+  var __packs={"id":{"OTDR Event Analyzer":"Analisis peristiwa OTDR","CSV import":"Impor CSV","Primary wavelength":"Panjang gelombang utama","Secondary wavelength":"Panjang gelombang kedua","Events":"Peristiwa","Abnormal":"Abnormal","Critical":"Kritis","Estimated primary loss":"Perkiraan rugi utama","Distance":"Jarak","Reflectance":"Reflektansi","Severity":"Keparahan","History":"Riwayat","Normal":"Normal","Attention":"Perhatian","Auto detect":"Deteksi otomatis","Splice event":"Peristiwa sambungan","Reflective connector":"Konektor reflektif","Mechanical / reflective fault":"Gangguan mekanis reflektif","Possible bend":"Kemungkinan bengkok","Fiber end / possible break":"Ujung serat / mungkin putus","Possible ghost":"Kemungkinan ghost","Unknown event":"Peristiwa tidak dikenal","Event type selected manually":"Jenis peristiwa dipilih manual","Near the configured link end with high loss or strong reflection":"Dekat ujung link yang diatur, dengan rugi tinggi atau pantulan kuat","Position is close to a multiple of an earlier strong reflection and event loss is small":"Posisi dekat kelipatan pantulan kuat sebelumnya dan rugi peristiwanya kecil","Secondary-wavelength loss is significantly higher than primary-wavelength loss":"Rugi panjang gelombang kedua jauh lebih tinggi daripada rugi panjang gelombang utama","Reflective event with elevated insertion loss":"Peristiwa reflektif dengan rugi sisipan yang tinggi","Reflective event detected":"Peristiwa reflektif terdeteksi","Low-loss non-reflective event":"Peristiwa nonreflektif rugi rendah","Non-reflective event above the normal splice-loss default":"Peristiwa nonreflektif di atas rugi sambungan normal","Record and monitor; immediate action is normally unnecessary.":"Catat dan pantau; tindakan segera biasanya tidak diperlukan.","Retest the event and review splice quality and bidirectional differences.":"Uji ulang peristiwa dan tinjau mutu sambungan serta selisih dua arah.","Schedule resplicing or field retest and inspect the closure and nearby bends.":"Jadwalkan penyambungan ulang atau uji ulang lapangan, lalu periksa closure dan bengkokan di sekitarnya.","Prioritize resplicing and verify with bidirectional OTDR; replace damaged fiber if required.":"Dahulukan penyambungan ulang dan verifikasi dengan OTDR dua arah; ganti serat yang rusak bila perlu.","Clean the connector and record reflectance.":"Bersihkan konektor dan catat reflektansi.","Clean the end face and inspect the adapter and ferrule match.":"Bersihkan permukaan ujung, lalu periksa adapter dan kecocokan ferrule.","Inspect contamination, damage, UPC/APC mismatch and loose connection.":"Periksa kotoran, kerusakan, ketidakcocokan UPC/APC, dan sambungan yang longgar.","Correct the strong reflection or excessive insertion loss immediately.":"Perbaiki pantulan kuat atau rugi sisipan yang berlebih secepatnya.","Review and document the mechanical joint.":"Tinjau dan catat sambungan mekanis.","Inspect the joint, index-matching material and connection stability.":"Periksa sambungan, bahan penyesuai indeks, dan kestabilan koneksi.","Rebuild the joint or replace it with a fusion splice.":"Buat ulang sambungan atau ganti dengan sambungan fusi.","Prioritize the high-loss reflective joint and retest adjacent events.":"Dahulukan sambungan reflektif rugi tinggi dan uji ulang peristiwa di sebelahnya.","Review the cable route.":"Tinjau rute kabel.","Inspect bend radius, drop cable and patch-cord routing.":"Periksa radius bengkokan, kabel drop, dan jalur patch cord.","Release bending or compression and compare 1310/1550 nm results.":"Lepaskan bengkokan atau tekanan, lalu bandingkan hasil 1310/1550 nm.","Correct the severe bend or compression point before the link deteriorates further.":"Perbaiki titik bengkokan atau tekanan yang parah sebelum link makin memburuk.","Confirm the planned link end.":"Pastikan ujung link yang direncanakan.","Verify that the event is a normal end and review end reflection.":"Pastikan peristiwa itu ujung yang normal, lalu tinjau pantulan ujung.","Check for a break, disconnection, wrong port or end connector.":"Periksa putus, lepas, port yang salah, atau konektor ujung.","Perform sectional testing with a VFL, power meter and OTDR to locate the break.":"Lakukan uji per seksi dengan VFL, power meter, dan OTDR untuk menemukan titik putus.","Reduce pulse width and retest.":"Kecilkan lebar pulsa dan uji ulang.","Inspect the strong reflector and adjust range, pulse width and averaging.":"Periksa pemantul kuat, lalu sesuaikan jangkauan, lebar pulsa, dan waktu rata-rata.","Check whether the event moves with test settings before treating it as a real fault.":"Periksa apakah peristiwa bergeser saat pengaturan uji diubah sebelum menilainya sebagai gangguan nyata.","Correct the earlier strong reflection before interpreting remote events.":"Perbaiki pantulan kuat di depan sebelum menafsirkan peristiwa yang lebih jauh.","Record the event.":"Catat peristiwa.","Adjust test settings and retest.":"Sesuaikan pengaturan uji dan uji ulang.","Use the trace, bidirectional testing and route records to identify the event.":"Gunakan jejak, uji dua arah, dan catatan rute untuk mengenali peristiwa.","Schedule field localization and verify the physical topology.":"Jadwalkan pelacakan lapangan dan cocokkan topologi fisik.","Spacing from the previous event is below the attenuation-dead-zone default; measured loss may be affected by event overlap.":"Jarak dari peristiwa sebelumnya di bawah nilai awal zona mati redaman; rugi terukur dapat terpengaruh tumpang tindih peristiwa.","Spacing from the previous event is below the event-dead-zone default; reflective events may not be fully separated.":"Jarak dari peristiwa sebelumnya di bawah nilai awal zona mati peristiwa; peristiwa reflektif mungkin tidak terpisah penuh.","Result copied":"Hasil disalin","Record saved":"Catatan disimpan","CSV exported":"CSV diekspor","Template exported":"Templat diekspor","No saved records.":"Belum ada catatan tersimpan.","CSV import complete":"Impor CSV selesai","The CSV format is invalid or contains no valid events.":"Format CSV tidak valid atau tidak berisi peristiwa yang valid.","Clear all events?":"Hapus semua peristiwa?","Clear all saved history?":"Hapus semua riwayat tersimpan?","Add at least one valid event.":"Tambah satu peristiwa valid.","No events exceed the current engineering thresholds. Confirm with the original trace, bidirectional testing and route records.":"Tidak ada peristiwa yang melewati ambang rekayasa saat ini. Konfirmasi dengan jejak asli, uji dua arah, dan catatan rute.","Review":"Tinjauan","Engine":"Mesin hitung","Tool":"Alat","Status":"Status","Action":"Tindakan","Project":"Proyek","Added N result(s).":"N hasil ditambahkan."},"pt":{"OTDR Event Analyzer":"Analisador de eventos OTDR","CSV import":"Importar CSV","Primary wavelength":"Comprimento de onda primário","Secondary wavelength":"Comprimento de onda secundário","Events":"Eventos","Abnormal":"Anormal","Critical":"Crítico","Estimated primary loss":"Perda primária estimada","Distance":"Distância","Reflectance":"Refletância","Severity":"Gravidade","History":"Histórico","Normal":"Normal","Attention":"Atenção","Auto detect":"Detecção automática","Splice event":"Evento de emenda","Reflective connector":"Conector refletivo","Mechanical / reflective fault":"Falha mecânica refletiva","Possible bend":"Possível curvatura","Fiber end / possible break":"Fim da fibra / possível ruptura","Possible ghost":"Possível fantasma","Unknown event":"Evento desconhecido","Event type selected manually":"Tipo de evento escolhido manualmente","Near the configured link end with high loss or strong reflection":"Perto do fim configurado do enlace, com perda alta ou reflexão forte","Position is close to a multiple of an earlier strong reflection and event loss is small":"A posição está perto de um múltiplo de uma reflexão forte anterior e a perda do evento é pequena","Secondary-wavelength loss is significantly higher than primary-wavelength loss":"A perda no comprimento secundário é bem maior que a perda no comprimento primário","Reflective event with elevated insertion loss":"Evento refletivo com perda de inserção elevada","Reflective event detected":"Evento refletivo detectado","Low-loss non-reflective event":"Evento não refletivo de baixa perda","Non-reflective event above the normal splice-loss default":"Evento não refletivo acima da perda normal de emenda","Record and monitor; immediate action is normally unnecessary.":"Registre e acompanhe; ação imediata em geral não é necessária.","Retest the event and review splice quality and bidirectional differences.":"Teste de novo o evento e revise a qualidade da emenda e as diferenças bidirecionais.","Schedule resplicing or field retest and inspect the closure and nearby bends.":"Programe uma nova emenda ou um reteste de campo e inspecione a caixa e as curvaturas próximas.","Prioritize resplicing and verify with bidirectional OTDR; replace damaged fiber if required.":"Priorize a nova emenda e confirme com OTDR bidirecional; substitua a fibra danificada se for preciso.","Clean the connector and record reflectance.":"Limpe o conector e registre a refletância.","Clean the end face and inspect the adapter and ferrule match.":"Limpe a face do conector e inspecione o adaptador e o casamento da ferrolha.","Inspect contamination, damage, UPC/APC mismatch and loose connection.":"Inspecione contaminação, dano, incompatibilidade UPC/APC e conexão frouxa.","Correct the strong reflection or excessive insertion loss immediately.":"Corrija de imediato a reflexão forte ou a perda de inserção excessiva.","Review and document the mechanical joint.":"Revise e documente a junta mecânica.","Inspect the joint, index-matching material and connection stability.":"Inspecione a junta, o material de casamento de índice e a estabilidade da conexão.","Rebuild the joint or replace it with a fusion splice.":"Refaça a junta ou substitua por uma emenda por fusão.","Prioritize the high-loss reflective joint and retest adjacent events.":"Priorize a junta refletiva de alta perda e reteste os eventos vizinhos.","Review the cable route.":"Revise a rota do cabo.","Inspect bend radius, drop cable and patch-cord routing.":"Inspecione o raio de curvatura, o cabo drop e o encaminhamento dos cordões.","Release bending or compression and compare 1310/1550 nm results.":"Alivie a curvatura ou a compressão e compare os resultados de 1310/1550 nm.","Correct the severe bend or compression point before the link deteriorates further.":"Corrija o ponto de curvatura ou compressão severa antes que o enlace piore.","Confirm the planned link end.":"Confirme o fim planejado do enlace.","Verify that the event is a normal end and review end reflection.":"Verifique se o evento é um fim normal e revise a reflexão de fim.","Check for a break, disconnection, wrong port or end connector.":"Verifique ruptura, desconexão, porta errada ou conector de fim.","Perform sectional testing with a VFL, power meter and OTDR to locate the break.":"Faça testes por seção com VFL, medidor de potência e OTDR para localizar a ruptura.","Reduce pulse width and retest.":"Reduza a largura de pulso e teste de novo.","Inspect the strong reflector and adjust range, pulse width and averaging.":"Inspecione o refletor forte e ajuste o alcance, a largura de pulso e a média.","Check whether the event moves with test settings before treating it as a real fault.":"Verifique se o evento se move ao mudar os ajustes do teste antes de tratá-lo como falha real.","Correct the earlier strong reflection before interpreting remote events.":"Corrija a reflexão forte anterior antes de interpretar os eventos distantes.","Record the event.":"Registre o evento.","Adjust test settings and retest.":"Ajuste os parâmetros do teste e teste de novo.","Use the trace, bidirectional testing and route records to identify the event.":"Use o traço, o teste bidirecional e os registros de rota para identificar o evento.","Schedule field localization and verify the physical topology.":"Programe a localização em campo e confira a topologia física.","Spacing from the previous event is below the attenuation-dead-zone default; measured loss may be affected by event overlap.":"O espaçamento até o evento anterior está abaixo do padrão da zona morta de atenuação; a perda medida pode sofrer sobreposição de eventos.","Spacing from the previous event is below the event-dead-zone default; reflective events may not be fully separated.":"O espaçamento até o evento anterior está abaixo do padrão da zona morta de evento; eventos refletivos podem não se separar por completo.","Result copied":"Resultado copiado","Record saved":"Registro salvo","CSV exported":"CSV exportado","Template exported":"Modelo exportado","No saved records.":"Não há registros salvos.","CSV import complete":"Importação CSV concluída","The CSV format is invalid or contains no valid events.":"O formato CSV é inválido ou não contém eventos válidos.","Clear all events?":"Limpar todos os eventos?","Clear all saved history?":"Limpar todo o histórico salvo?","Add at least one valid event.":"Adicione um evento válido.","No events exceed the current engineering thresholds. Confirm with the original trace, bidirectional testing and route records.":"Nenhum evento ultrapassa os limiares de engenharia atuais. Confirme com o traço original, o teste bidirecional e os registros de rota.","Review":"Revisão","Engine":"Motor de cálculo","Tool":"Ferramenta","Status":"Estado","Action":"Ação","Project":"Projeto","Added N result(s).":"N resultado(s) adicionado(s)."}};
+  var __lang=(document.documentElement.lang||"").toLowerCase();
+  var __map=__lang.indexOf("id")===0?__packs.id:__lang.indexOf("pt")===0?__packs.pt:null;
+  if(!__map)return;
+  window.__NEL_OTDR_TR=__map;
+  function __skip(node){
+    var parent=node.parentNode, tag=parent&&parent.tagName;
+    return tag==="SCRIPT"||tag==="STYLE"||tag==="CODE"||tag==="PRE"||tag==="TEXTAREA";
+  }
+  function __apply(node){
+    if(!node)return;
+    if(node.nodeType===3){
+      if(__skip(node))return;
+      var raw=node.nodeValue, t=raw.trim(), next=__map[t];
+      if(next&&next!==t){var i=raw.indexOf(t);node.nodeValue=raw.slice(0,i)+next+raw.slice(i+t.length);}
+      return;
+    }
+    if(node.nodeType!==1)return;
+    var tag=node.tagName;
+    if(tag==="SCRIPT"||tag==="STYLE"||tag==="CODE"||tag==="PRE")return;
+    if(node.hasAttribute&&node.hasAttribute("data-nel-locale-value"))return;
+    ["aria-label","title","placeholder"].forEach(function(attr){
+      if(tag==="INPUT"&&attr==="title")return;
+      var v=node.getAttribute&&node.getAttribute(attr);
+      if(v&&__map[v]&&__map[v]!==v)node.setAttribute(attr,__map[v]);
+    });
+    if(tag==="INPUT"||tag==="TEXTAREA")return;
+    for(var c=node.firstChild;c;c=c.nextSibling)__apply(c);
+  }
+  function __arm(){
+    if(!document.body)return;
+    __apply(document.body);
+    new MutationObserver(function(list){
+      list.forEach(function(rec){
+        if(rec.type==="characterData")__apply(rec.target);
+        if(rec.addedNodes)rec.addedNodes.forEach(__apply);
+      });
+    }).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["aria-label","title","placeholder"]});
+  }
+  if(document.body)__arm(); else document.addEventListener("DOMContentLoaded",__arm);
+})();
+
 const $=id=>document.getElementById(id);
-const LANG=(document.documentElement.lang||"en").toLowerCase().startsWith("zh")?"zh":"en";
+const LANG=(function(){var l=(document.documentElement.lang||"en").toLowerCase();return l.startsWith("zh")?"zh":l.startsWith("id")?"id":l.startsWith("pt")?"pt":"en";})();
+function L(en){var m=window.__NEL_OTDR_TR;return m&&m[en]||en;}
+function eventNote(id){var l=(document.documentElement.lang||"").toLowerCase();if(l.startsWith("zh"))return "事件 "+id+" 备注";if(l.startsWith("id"))return "Catatan peristiwa "+id;if(l.startsWith("pt"))return "Nota do evento "+id;return "Event "+id+" note";}
 const RULES=window.NEL_OTDR_RULES;
 const ENGINE=window.OTDREngine;
 let rows=[];
@@ -66,6 +112,7 @@ const TEXT={
   noEvents:"Add at least one valid event."
  }
 };
+(function(){if(LANG!=="id"&&LANG!=="pt")return;var map=window.__NEL_OTDR_TR||{};function deep(o){if(typeof o==="string")return map[o]||o;if(Array.isArray(o))return o.map(deep);if(o&&typeof o==="object"){var n={};for(var k in o)n[k]=deep(o[k]);return n;}return o;}TEXT[LANG]=deep(TEXT.en);})();
 
 const TYPE_OPTIONS=["auto","splice","connector","mechanical","bend","end","ghost","unknown"];
 
@@ -145,13 +192,13 @@ function renderEventRows(){
  }
  body.innerHTML=rows.map((row,index)=>`<tr>
   <td class="event-index">${index+1}</td>
-  <td><input id="distance-${row.id}" type="number" min="0" step="0.001" value="${escapeHtml(row.distanceKm)}" aria-label="${LANG==="zh"?"事件距离":"Event distance"}"></td>
-  <td><input id="loss-primary-${row.id}" type="number" min="0" step="0.01" value="${escapeHtml(row.lossPrimaryDb)}" aria-label="${LANG==="zh"?"主波长损耗":"Primary wavelength loss"}"></td>
-  <td><input id="loss-secondary-${row.id}" type="number" min="0" step="0.01" value="${escapeHtml(row.lossSecondaryDb)}" aria-label="${LANG==="zh"?"第二波长损耗":"Secondary wavelength loss"}"></td>
-  <td><input id="reflectance-${row.id}" type="number" step="0.1" value="${escapeHtml(row.reflectanceDb)}" aria-label="${LANG==="zh"?"反射率":"Reflectance"}"></td>
-  <td><input id="cumulative-${row.id}" type="number" min="0" step="0.01" value="${escapeHtml(row.cumulativeLossDb)}" aria-label="${LANG==="zh"?"累计损耗":"Cumulative loss"}"></td>
-  <td><select id="manual-${row.id}" aria-label="${LANG==="zh"?"手工事件类型":"Manual event type"}">${TYPE_OPTIONS.map(type=>`<option value="${type}" ${type===row.manualType?"selected":""}>${typeLabel(type)}</option>`).join("")}</select></td>
-  <td class="row-actions"><input id="note-${row.id}" type="text" value="${escapeHtml(row.note)}" placeholder="${LANG==="zh"?"备注":"Note"}" aria-label="${LANG==="zh"?`事件 ${row.id} 备注`:`Event ${row.id} note`}"><button type="button" class="delete-row btn btn-ghost btn-sm" data-delete="${row.id}" aria-label="${LANG==="zh"?"删除事件":"Delete event"}">×</button></td>
+  <td><input id="distance-${row.id}" type="number" min="0" step="0.001" value="${escapeHtml(row.distanceKm)}" aria-label="${LANG==="zh"?"事件距离":L("Event distance")}"></td>
+  <td><input id="loss-primary-${row.id}" type="number" min="0" step="0.01" value="${escapeHtml(row.lossPrimaryDb)}" aria-label="${LANG==="zh"?"主波长损耗":L("Primary wavelength loss")}"></td>
+  <td><input id="loss-secondary-${row.id}" type="number" min="0" step="0.01" value="${escapeHtml(row.lossSecondaryDb)}" aria-label="${LANG==="zh"?"第二波长损耗":L("Secondary wavelength loss")}"></td>
+  <td><input id="reflectance-${row.id}" type="number" step="0.1" value="${escapeHtml(row.reflectanceDb)}" aria-label="${LANG==="zh"?"反射率":L("Reflectance")}"></td>
+  <td><input id="cumulative-${row.id}" type="number" min="0" step="0.01" value="${escapeHtml(row.cumulativeLossDb)}" aria-label="${LANG==="zh"?"累计损耗":L("Cumulative loss")}"></td>
+  <td><select id="manual-${row.id}" aria-label="${LANG==="zh"?"手工事件类型":L("Manual event type")}">${TYPE_OPTIONS.map(type=>`<option value="${type}" ${type===row.manualType?"selected":""}>${typeLabel(type)}</option>`).join("")}</select></td>
+  <td class="row-actions"><input id="note-${row.id}" type="text" value="${escapeHtml(row.note)}" placeholder="${LANG==="zh"?"备注":L("Note")}" aria-label="${eventNote(row.id)}"><button type="button" class="delete-row btn btn-ghost btn-sm" data-delete="${row.id}" aria-label="${LANG==="zh"?"删除事件":L("Delete event")}">×</button></td>
  </tr>`).join("");
 
  body.querySelectorAll("input,select").forEach(control=>control.addEventListener("input",()=>{
@@ -312,7 +359,7 @@ function renderResultsTable(events){
 function renderDiagnostics(result){
  const issues=result.events.filter(event=>event.severity!=="normal");
  if(!issues.length){
-  $("diagnosisList").innerHTML=`<article class="diagnosis-card normal"><strong>${severityLabel("normal")}</strong><p>${LANG==="zh"?"未发现超过当前工程阈值的异常事件。仍应结合原始波形、双向测试和现场资料确认。":"No events exceed the current engineering thresholds. Confirm with the original trace, bidirectional testing and route records."}</p></article>`;
+  $("diagnosisList").innerHTML=`<article class="diagnosis-card normal"><strong>${severityLabel("normal")}</strong><p>${LANG==="zh"?"未发现超过当前工程阈值的异常事件。仍应结合原始波形、双向测试和现场资料确认。":L("No events exceed the current engineering thresholds. Confirm with the original trace, bidirectional testing and route records.")}</p></article>`;
   return;
  }
  $("diagnosisList").innerHTML=issues.map(event=>{
@@ -320,7 +367,7 @@ function renderDiagnostics(result){
   return `<article class="diagnosis-card ${event.severity}">
    <div><span>#${event.eventNumber}</span><strong>${typeLabel(event.detectedType)}</strong><em>${severityLabel(event.severity)}</em></div>
    <p>${event.distanceKm.toFixed(3)} km · ${escapeHtml(detail.reason)}</p>
-   <p><b>${LANG==="zh"?"建议":"Action"}：</b>${escapeHtml(detail.advice)}</p>
+   <p><b>${LANG==="zh"?"建议":L("Action")}：</b>${escapeHtml(detail.advice)}</p>
   </article>`;
  }).join("");
 }
@@ -466,12 +513,12 @@ function reportText(){
  const s=lastAnalysis.summary;
  const lines=[
   "NetEngineerLab - OTDR Event Analyzer",
-  `${LANG==="zh"?"工程":"Project"}: ${lastAnalysis.meta.project}`,
-  `${LANG==="zh"?"主/第二波长":"Primary / secondary wavelength"}: ${lastAnalysis.meta.primaryWavelength} / ${lastAnalysis.meta.secondaryWavelength} nm`,
-  `${LANG==="zh"?"链路长度":"Link length"}: ${lastAnalysis.meta.linkLengthKm.toFixed(3)} km`,
-  `${LANG==="zh"?"事件数量":"Event count"}: ${s.eventCount}`,
-  `${LANG==="zh"?"异常/严重":"Abnormal / critical"}: ${s.abnormalCount} / ${s.criticalCount}`,
-  `${LANG==="zh"?"预计主波长总损耗":"Estimated primary loss"}: ${s.estimatedLinkLossPrimaryDb.toFixed(2)} dB`
+  `${LANG==="zh"?"工程":L("Project")}: ${lastAnalysis.meta.project}`,
+  `${LANG==="zh"?"主/第二波长":L("Primary / secondary wavelength")}: ${lastAnalysis.meta.primaryWavelength} / ${lastAnalysis.meta.secondaryWavelength} nm`,
+  `${LANG==="zh"?"链路长度":L("Link length")}: ${lastAnalysis.meta.linkLengthKm.toFixed(3)} km`,
+  `${LANG==="zh"?"事件数量":L("Event count")}: ${s.eventCount}`,
+  `${LANG==="zh"?"异常/严重":L("Abnormal / critical")}: ${s.abnormalCount} / ${s.criticalCount}`,
+  `${LANG==="zh"?"预计主波长总损耗":L("Estimated primary loss")}: ${s.estimatedLinkLossPrimaryDb.toFixed(2)} dB`
  ];
  lastAnalysis.events.forEach(event=>{
   lines.push(`#${event.eventNumber} ${event.distanceKm.toFixed(3)} km | ${typeLabel(event.detectedType)} | ${severityLabel(event.severity)} | ${event.lossPrimaryDb.toFixed(2)} dB`);
@@ -511,9 +558,9 @@ function renderHistory(){
  const history=getHistory();
  $("historyList").innerHTML=history.length?history.slice(0,6).map(item=>`<article class="history-card">
   <strong>${escapeHtml(item.project)}</strong>
-  <span>${new Date(item.timestamp).toLocaleString(LANG==="zh"?"zh-CN":"en-US")}</span>
-  <p>${LANG==="zh"?"事件":"Events"} ${item.eventCount} · ${LANG==="zh"?"异常":"Abnormal"} ${item.abnormalCount} · ${LANG==="zh"?"严重":"Critical"} ${item.criticalCount}</p>
-  <small>${LANG==="zh"?"预计损耗":"Estimated loss"} ${Number(item.estimatedLoss).toFixed(2)} dB</small>
+  <span>${new Date(item.timestamp).toLocaleString(LANG==="zh"?"zh-CN":L("en-US"))}</span>
+  <p>${LANG==="zh"?"事件":L("Events")} ${item.eventCount} · ${LANG==="zh"?"异常":L("Abnormal")} ${item.abnormalCount} · ${LANG==="zh"?"严重":L("Critical")} ${item.criticalCount}</p>
+  <small>${LANG==="zh"?"预计损耗":L("Estimated loss")} ${Number(item.estimatedLoss).toFixed(2)} dB</small>
  </article>`).join(""):`<div class="history-empty">${TEXT[LANG].emptyHistory}</div>`;
 }
 

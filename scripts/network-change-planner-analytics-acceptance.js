@@ -33,7 +33,7 @@ const forbidden=["runningConfig:","configuration:","command:","output:","mop:","
 for(const payload of payloads){for(const token of forbidden){if(payload.includes(token))errors.push(`privacy violation in analytics payload: ${token}`)}}
 if(payloads.length<10)errors.push(`expected at least 10 analytics payload calls, found ${payloads.length}`);
 if(!app.includes('tool:"network_change_planner"'))errors.push("missing stable tool analytics dimension");
-if(!app.includes('locale:zh?"zh":"en"'))errors.push("missing locale analytics dimension");
+if(!app.includes('locale:zh?"zh":idLang?"id":ptLang?"pt-BR":"en"'))errors.push("missing locale analytics dimension");
 if(errors.length){console.error("Network Change Planner analytics acceptance: FAIL");for(const e of errors)console.error(`- ${e}`);process.exit(1)}
 console.log("Network Change Planner analytics acceptance: PASS");
 console.log(`Events: ${required.length}; funnel steps: ${steps.length}; privacy payload contract: PASS`);
