@@ -921,3 +921,38 @@ html body.nel-tool-v3 :is(#calculator, #analyzer, #planner, #assessment, #change
   align-self:center !important;
   box-sizing:border-box !important;
 }
+
+/* Desktop primary actions use the same blue as the phone bar.
+   #176ff2 on white is 4.57:1; the orange gradient was about 3.1:1. */
+html body.nel-tool-v3 :is(#calculator, main, #analyzer, #planner, #assessment) :is(#calculateBtn, button.btn-primary){
+  background:#176ff2 !important;
+  background-image:none !important;
+  color:#fff !important;
+  border-color:transparent !important;
+}
+
+/* Bare split-ratio notes sit on the page gray. The methodology fold below
+   is already a white card, so only this direct prose section gets one. */
+body.nel-tool-v3 .prose > section#nel-split-ratio{
+  background:#fff;
+  border:1px solid var(--v3-border-soft, #d8dee8);
+  border-radius:14px;
+  padding:16px 18px;
+  margin:0 0 12px;
+  box-shadow:0 1px 0 rgba(15,23,42,.03);
+}
+body.nel-tool-v3 .prose > section#nel-split-ratio h2{
+  margin-top:0;
+}
+
+html{
+  color-scheme:light;
+}
+html body .formula-card{
+  background-color:#f8faff;
+  color:#13233e;
+  --formula-card-heading:#13233e;
+}
+html body .formula-card h3{
+  color:var(--formula-card-heading);
+}

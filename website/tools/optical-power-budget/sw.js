@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-optical-power-budget-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-c19e256e490f-0dece67c7cff";
+const CACHE = "nel-optical-power-budget-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e96be1b1f564-e784fbdf1afe";
 const CORE = [
   "./index.html",
   "./",
@@ -16,10 +16,10 @@ const CORE = [
   "../../assets/icons/favicon-32x32.png?v=1.9.5-06",
   "../../favicon.ico?v=1.9.5-06",
   "../../assets/icons/apple-touch-icon.png?v=1.9.5-06",
-  "./css/fb.css?v=2a31994efa84",
-  "./css/fb-v3.css?v=52fefac6ca20",
+  "./css/fb.css?v=443516a9a3c6",
+  "./css/fb-v3.css?v=6e3b0d78f411",
   "./css/fb-v3-prod.css?v=b98ad8d877b3",
-  "../../assets/css/tool-layout.css?v=c4aecb2c24ab",
+  "../../assets/css/tool-layout.css?v=aa6372699afb",
   "../../assets/images/logo.svg",
   "./js/engine.js?v=5e03675c092d",
   "./js/pwa.js",
@@ -32,12 +32,12 @@ const CORE = [
   "../../data/locales.js?v=4de3e0ffc174",
   "../../data/site-config.js?v=b5072ad7fa47",
   "../../assets/css/locale-menu.css?v=7804394246fb",
-  "../../assets/css/design-tokens.css?v=10e842cd32cf",
+  "../../assets/css/design-tokens.css?v=e0f36c1e464e",
   "../../assets/css/site-shell.css?v=f427e2f1607b",
   "../../assets/css/tool-design-system.css?v=fbfd8fc05bdc",
   "../../assets/css/tool-workflow.css?v=8c74b394ef2c",
-  "../../assets/css/fb-v3.css?v=031fae951adb",
-  "../../assets/css/fb-v3-prod.css?v=64bd0d9f6bcb",
+  "../../assets/css/fb-v3.css?v=1cd339c20a67",
+  "../../assets/css/fb-v3-prod.css?v=3124dadd19d8",
   "../../assets/js/tool-v3-navigation.js?v=b8d825e0f678",
   "../../assets/js/tool-detail-v3.js?v=6f38212f00f3",
   "../../assets/js/analytics.js?v=1156b7864023",

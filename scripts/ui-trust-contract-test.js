@@ -90,6 +90,35 @@ for (const slug of hubs) {
 }
 assert.match(read("website/assets/css/calculator-hub.css"), /font-family:\s*var\(--nel-font-family/, "hub stylesheet sets the site font");
 
+function proseInnerEnd(html) {
+  const open = html.match(/<div\b[^>]*\bclass=["'][^"']*\bprose\b[^"']*["'][^>]*>/i);
+  if (!open) return -1;
+  const pattern = /<(\/?)div\b[^>]*>/gi;
+  pattern.lastIndex = open.index + open[0].length;
+  let depth = 1;
+  let match;
+  while ((match = pattern.exec(html))) {
+    depth += match[1] ? -1 : 1;
+    if (depth === 0) return match.index;
+  }
+  return -1;
+}
+for (const rel of [
+  "website/tools/bandwidth-calculator/index.html",
+  "website/tools/bandwidth-calculator/zh/index.html",
+  "website/tools/bandwidth-calculator/id/index.html",
+  "website/tools/bandwidth-calculator/pt-br/index.html",
+  "website/tools/subnet-calculator/zh/index.html"
+]) {
+  const html = read(rel);
+  const proseEnd = proseInnerEnd(html);
+  const graph = html.indexOf('id="nel-tool-graph"');
+  const editorial = html.indexOf("data-nel-editorial-links");
+  const mainEnd = html.indexOf("</main>");
+  assert.ok(graph !== -1 && editorial > graph && proseEnd > editorial && mainEnd > proseEnd, `${rel}: editorial links follow the tool graph inside .prose`);
+  assert.equal(html.indexOf("data-nel-editorial-links", mainEnd), -1, `${rel}: editorial links must not sit after </main>`);
+}
+
 for (const rel of [
   "website/tools/fiber-latency-calculator/index.html",
   "website/tools/fiber-latency-calculator/zh/index.html"

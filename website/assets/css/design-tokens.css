@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --nel-color-primary: #0b6ff2;
   --nel-color-primary-dark: #083d73;
   --nel-color-page: #f5f9fe;
@@ -25,4 +26,15 @@
   --nel-radius-card: 18px;
   --nel-shadow-card: 0 18px 48px rgba(8, 47, 89, 0.10);
   --nel-focus-ring: 0 0 0 3px rgba(11, 111, 242, 0.3);
+}
+
+/* Pair the formula heading with the light card so a generic h3 color
+   cannot repaint it against this background. */
+html body .formula-card{
+  background-color:#f8faff;
+  color:#13233e;
+  --formula-card-heading:#13233e;
+}
+html body .formula-card h3{
+  color:var(--formula-card-heading);
 }

@@ -68,8 +68,16 @@ function labels(locale) {
   return {aria: "Reviewed engineering links", title: "Reviewed engineering links"};
 }
 
-function block(page, locale, links) {
-  const copy = labels(locale);
+function existingHeading(html, pageId) {
+  const match = html.match(new RegExp(`<nav class="nel-content-associations"\\b[^>]*\\bdata-association-id="${pageId}"[^>]*>\\s*<h2>([^<]*)</h2>`));
+  if (!match) return null;
+  const aria = (match[0].match(/aria-label="([^"]*)"/) || [])[1];
+  if (!aria) return null;
+  return {aria, title: match[1]};
+}
+
+function block(page, locale, links, copyOverride) {
+  const copy = copyOverride || labels(locale);
   const items = links.map(link => {
     const anchor = link.anchors && link.anchors[locale];
     if (!anchor) throw new Error(`${page.id} ${locale} missing anchor for ${link.route}`);
@@ -79,14 +87,36 @@ function block(page, locale, links) {
   return `<nav class="nel-content-associations" data-association-id="${esc(page.id)}" aria-label="${esc(copy.aria)}"><h2>${esc(copy.title)}</h2><ul>${items}</ul></nav>`;
 }
 
+function elementBounds(html, tag, openEnd) {
+  const pattern = new RegExp(`<(/?)${tag}\\b[^>]*>`, "gi");
+  pattern.lastIndex = openEnd;
+  let depth = 1;
+  let match;
+  while ((match = pattern.exec(html))) {
+    depth += match[1] ? -1 : 1;
+    if (depth === 0) return {innerEnd: match.index, end: pattern.lastIndex};
+  }
+  return null;
+}
+
+function stripWrapped(html) {
+  if (!html.includes(START)) return html;
+  return html.replace(new RegExp(`\\n*${START}[\\s\\S]*?${END}\\n*`), "");
+}
+
 function insert(html, markup) {
   const wrapped = `${START}\n${markup}\n${END}`;
-  if (html.includes(START) && html.includes(END)) {
-    return html.replace(new RegExp(`${START}[\\s\\S]*?${END}`), wrapped);
+  const stripped = stripWrapped(html);
+  const article = stripped.match(/<article\b[^>]*\bclass=["'][^"']*\bguide-article\b[^"']*["'][^>]*>/i);
+  if (article) {
+    const innerStart = article.index + article[0].length;
+    const bounds = elementBounds(stripped, "article", innerStart);
+    if (!bounds) throw new Error("unclosed guide article");
+    return `${stripped.slice(0, bounds.innerEnd)}\n${wrapped}\n${stripped.slice(bounds.innerEnd)}`;
   }
-  if (html.includes(GRAPH_END)) return html.replace(GRAPH_END, `${GRAPH_END}\n${wrapped}`);
-  const main = html.lastIndexOf("</main>");
-  if (main >= 0) return `${html.slice(0, main)}${wrapped}\n${html.slice(main)}`;
+  if (stripped.includes(GRAPH_END)) return stripped.replace(GRAPH_END, `${GRAPH_END}\n${wrapped}`);
+  const main = stripped.lastIndexOf("</main>");
+  if (main >= 0) return `${stripped.slice(0, main)}${wrapped}\n${stripped.slice(main)}`;
   throw new Error("no association insertion point");
 }
 
@@ -103,11 +133,36 @@ function applyPage(page) {
     if (!fs.existsSync(file)) throw new Error(`${page.id} missing ${path.relative(root, file)}`);
     const before = fs.readFileSync(file, "utf8");
     const links = linksFor(page, locale);
-    const after = links.length ? insert(before, block(page, locale, links)) : removeBlock(before);
+    const after = links.length ? insert(before, block(page, locale, links, existingHeading(before, page.id))) : removeBlock(before);
     if (after !== before) fs.writeFileSync(file, after);
     if (page.route.startsWith("/tools/")) touchedTools.add(page.route.split("/").filter(Boolean)[1]);
   }
   return touchedTools;
+}
+
+function walkHtml(dir, files = []) {
+  for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkHtml(full, files);
+    else if (entry.name.endsWith(".html")) files.push(full);
+  }
+  return files;
+}
+
+function rehomeGuideAssociations() {
+  let moved = 0;
+  for (const file of walkHtml(site)) {
+    const before = fs.readFileSync(file, "utf8");
+    if (!before.includes(START) || !/\bguide-article\b/.test(before)) continue;
+    const nav = before.match(/<nav\b[^>]*\bclass=["'][^"']*\bnel-content-associations\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/);
+    if (!nav) continue;
+    const after = insert(before, nav[0]);
+    if (after !== before) {
+      fs.writeFileSync(file, after);
+      moved += 1;
+    }
+  }
+  return moved;
 }
 
 function main() {
@@ -116,6 +171,8 @@ function main() {
   for (const page of data.pages) {
     for (const slug of applyPage(page)) tools.add(slug);
   }
+  const rehomed = rehomeGuideAssociations();
+  if (rehomed) console.log(`Content associations moved ${rehomed} guide blocks into the article`);
   let refreshed = 0;
   for (const slug of tools) {
     const swPath = path.join(site, "tools", slug, "sw.js");

@@ -690,6 +690,19 @@ const EDITORIAL_LINKS = [
   { source: "tools/engineering-report-batch-export-center/", target: "tools/network-capacity-forecast-planner/", en: "Capacity forecast planner", id: "Perencana ramalan kapasitas", "pt-BR": "Planeador de previsão de capacidade", zh: "容量预测规划", es: "Planificador de previsión de capacidad" }
 ];
 
+/* Tool workbenches keep the related-tools cards at the end of .below > .prose.
+   The editorial list has to follow that card, or it drops out of the column. */
+function insertToolDetailProse(html, block) {
+  const below = html.match(/<div\b[^>]*\bclass=["'][^"']*\bbelow\b[^"']*["'][^>]*>/i);
+  if (!below) return null;
+  const prose = html.slice(below.index).match(/<div\b[^>]*\bclass=["'][^"']*\bprose\b[^"']*["'][^>]*>/i);
+  if (!prose) return null;
+  const innerStart = below.index + prose.index + prose[0].length;
+  const bounds = elementBounds(html, "div", innerStart);
+  if (!bounds) return null;
+  return html.slice(0, bounds.innerEnd) + block + html.slice(bounds.innerEnd);
+}
+
 function ensureEditorialLinks(html, { route, locale, urlForRoute, relativeUrl, pageExists }) {
   html = html.replace(/<section\b[^>]*\bdata-nel-editorial-links\b[^>]*>[\s\S]*?<\/section>\s*/gi, "");
   const additions = EDITORIAL_LINKS.filter(link => link.source === route && (link[locale.id] || link.en));
@@ -721,7 +734,7 @@ function ensureEditorialLinks(html, { route, locale, urlForRoute, relativeUrl, p
   if (!items.length) return html;
   const heading = locale.id === "zh" ? "相关页面" : locale.id === "es" ? "Páginas relacionadas" : locale.id === "id" ? "Halaman terkait" : locale.id === "pt-BR" ? "Páginas relacionadas" : "Related pages";
   const block = `<section class="content-section" data-nel-editorial-links><h2>${heading}</h2><p>${items.join(" · ")}</p></section>\n`;
-  return insertCalculatorHubProse(html, block) || insertInContent(html, block);
+  return insertCalculatorHubProse(html, block) || insertToolDetailProse(html, block) || insertInContent(html, block);
 }
 
 function renderLlmsTxt({ siteUrl, toolCatalog, routes, activeLocales }) {
