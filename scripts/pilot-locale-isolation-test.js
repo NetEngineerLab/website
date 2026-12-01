@@ -42,7 +42,7 @@ for (const file of walk(site)) {
   assert.ok(allowedShell.has(shell) || pilots.has(tool) || topicShell || caseShell || guideShell, `unpublished locale file is still in the publish directory: ${path.relative(root, file)}`);
   published.push(path.relative(root, file));
 }
-assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 204);
+assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 244);
 
 const sitemap = fs.readFileSync(path.join(site, "sitemap.xml"), "utf8");
 for (const url of [
@@ -201,11 +201,11 @@ for (const url of [
   "https://netengineerlab.com/pt-br/privacy/",
   "https://netengineerlab.com/pt-br/terms/"
 ]) assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
-for (const slug of ["10g-vs-25g-uplinks","24-port-2-5g-single-10g-uplink","24-port-switch-single-10g-uplink","48-port-switch-2x10g-enough","48-port-switch-40-percent-uplink-count","48-port-switch-oversubscription","48v-string-four-hour-runtime","5kw-server-closet-cooling-n-plus-one","bandwidth-transfer-time-guide","campus-fiber-six-connector-pairs","data-center-cooling-load-calculation","data-center-cooling-n-plus-one","data-center-fiber-6db-connector-budget","data-center-pue-calculation","dc-feeder-46v-floor","dns-ttl-explained","fiber-link-budget-guide","fiber-loss-per-kilometer","generator-fuel-runtime-planning","how-many-tons-of-cooling-for-server-room"]) {
+for (const slug of ["10g-vs-25g-uplinks","24-port-2-5g-single-10g-uplink","24-port-switch-single-10g-uplink","48-port-switch-2x10g-enough","48-port-switch-40-percent-uplink-count","48-port-switch-oversubscription","48v-string-four-hour-runtime","5kw-server-closet-cooling-n-plus-one","bandwidth-transfer-time-guide","campus-fiber-six-connector-pairs","data-center-cooling-load-calculation","data-center-cooling-n-plus-one","data-center-fiber-6db-connector-budget","data-center-pue-calculation","dc-feeder-46v-floor","dns-ttl-explained","fiber-link-budget-guide","fiber-loss-per-kilometer","generator-fuel-runtime-planning","how-many-tons-of-cooling-for-server-room","ip-camera-network-bandwidth-poe","lacp-member-congestion","monthly-energy-pue-not-redundancy","om4-300m-multimode-link-budget","onu-receive-level-warning-margin","onu-rx-power-troubleshooting","poe-switch-budget-16-versus-24-cameras","poe-voltage-after-90m","pon-splitter-loss-guide","rack-breaker-before-cooling","server-room-airflow-from-delta-t","server-room-extra-sensible-heat-unit-count","server-room-heat-load-calculation","stp-path-cost-explained","subnet-calculator-guide","switch-oversubscription-n-1","switch-oversubscription-ratio","switch-uplink-20-percent-growth-n-1","telecom-rectifier-dc-power-sizing","ups-battery-minutes-versus-n-plus-one"]) {
   for (const prefix of ["id", "pt-br"]) assert.ok(sitemap.includes(`<loc>https://netengineerlab.com/${prefix}/guides/${slug}/</loc>`), slug + " " + prefix);
 }
 for (const prefix of ["id", "pt-br"]) assert.ok(sitemap.includes(`<loc>https://netengineerlab.com/${prefix}/guides/</loc>`), prefix + " guides index");
-for (const blocked of ["https://netengineerlab.com/guides/id/", "https://netengineerlab.com/topics/id/", "https://netengineerlab.com/id/guides/pon-splitter-loss-guide/", "https://netengineerlab.com/pt-br/guides/pon-splitter-loss-guide/", "https://netengineerlab.com/es/topics/network-monitoring-observability/"]) {
+for (const blocked of ["https://netengineerlab.com/guides/id/", "https://netengineerlab.com/topics/id/", "https://netengineerlab.com/es/topics/network-monitoring-observability/"]) {
   assert.ok(!sitemap.includes(`<loc>${blocked}</loc>`), blocked);
 }
 

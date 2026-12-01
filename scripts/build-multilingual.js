@@ -425,7 +425,9 @@ function localizeSiteUrl(value,locale){
   const parsed=new URL(value);
   const route=routeFromSitePath(parsed.pathname);
   const suffix=parsed.search+parsed.hash;
-  const localized=localeConfig.siteUrl+urlForRoute(route,locale)+suffix;
+  let localizedPath=urlForRoute(route,locale);
+  if(parsed.pathname.endsWith("/")&&!localizedPath.endsWith("/"))localizedPath+="/";
+  const localized=localeConfig.siteUrl+localizedPath+suffix;
   const contentRoute=/^(?:guides|topics|tools|about|contact|privacy|terms)(?:\/|$)/.test(route);
   if(!contentRoute||locale.id===defaultLocale.id||localePageExists(route,locale))return localized;
   // Unpublished content routes, including id/pt-BR guides, stay on the real English URL.

@@ -108,9 +108,7 @@ const publishedGuides = [
   "fiber-link-budget-guide",
   "fiber-loss-per-kilometer",
   "generator-fuel-runtime-planning",
-  "how-many-tons-of-cooling-for-server-room"
-];
-const unpublishedGuides = [
+  "how-many-tons-of-cooling-for-server-room",
   "ip-camera-network-bandwidth-poe",
   "lacp-member-congestion",
   "monthly-energy-pue-not-redundancy",
@@ -132,6 +130,7 @@ const unpublishedGuides = [
   "telecom-rectifier-dc-power-sizing",
   "ups-battery-minutes-versus-n-plus-one"
 ];
+const unpublishedGuides = [];
 for (const locale of ["id", "pt-br"]) {
   assert.equal(fs.existsSync(path.join(root, "website", locale, "index.html")), true, `${locale} home`);
   assert.equal(fs.existsSync(path.join(root, "website", "tools", locale, "index.html")), true, `${locale} tools directory`);
