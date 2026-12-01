@@ -413,12 +413,23 @@ function routeFromSitePath(sitePath){
  if(parts.length===1&&rootDirectoryRoutes.has(`${parts[0]}/`))return`${parts[0]}/`;
  return parts.join("/");
 }
+function localePageExists(route,locale){
+ const rel=fileForRoute(route,locale).replace(/\/+$/,"");
+ const abs=path.join(siteRoot,...rel.split("/").filter(Boolean));
+ if(fs.existsSync(path.join(abs,"index.html")))return true;
+ return fs.existsSync(abs)&&fs.statSync(abs).isFile();
+}
 function localizeSiteUrl(value,locale){
  if(typeof value!=="string"||!value.startsWith(localeConfig.siteUrl))return value;
  try{
   const parsed=new URL(value);
   const route=routeFromSitePath(parsed.pathname);
-  return localeConfig.siteUrl+urlForRoute(route,locale)+parsed.search+parsed.hash;
+  const suffix=parsed.search+parsed.hash;
+  const localized=localeConfig.siteUrl+urlForRoute(route,locale)+suffix;
+  const contentRoute=/^(?:guides|topics|tools|about|contact|privacy|terms)(?:\/|$)/.test(route);
+  if(!contentRoute||locale.id===defaultLocale.id||localePageExists(route,locale))return localized;
+  // Unpublished content routes, including id/pt-BR guides, stay on the real English URL.
+  return localeConfig.siteUrl+urlForRoute(route,defaultLocale)+suffix;
  }catch{return value}
 }
 function updateJsonLd(html,locale,canonical){

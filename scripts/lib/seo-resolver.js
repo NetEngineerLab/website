@@ -572,7 +572,7 @@ const CLUSTER_LINKS = [
       es: "Esta página es la lista de calculadoras. El método de diseño, el presupuesto de pérdidas y el diagnóstico de campo están en el tema de PON óptico."
     },
     topic: {
-      en: "To run the splitter, power-budget, distance, latency and OTDR calculators as a set, open the PON and fiber calculators hub.", id: "Untuk menjalankan penyatuan, anggaran daya, jarak, latensi dan kalkulator OTDR sebagai satu set, buka pusat kalkulator PON dan serat kalkulator.", "pt-BR": "Para executar o divisor, poder-orçamento, distância, latência e calculadoras OTDR como um conjunto, abra o PON e calculadoras de fibra hub.",
+      en: "To run the splitter, power-budget, distance, latency and OTDR calculators as a set, open the PON and fiber calculators hub.", id: "Untuk menjalankan kalkulator splitter, anggaran daya, jarak, latensi, dan OTDR sebagai satu rangkaian, buka pusat kalkulator PON dan serat (English).", "pt-BR": "Para executar juntas as calculadoras de splitter, orçamento de potência óptica, distância, latência e OTDR, abra a central de calculadoras PON e de fibra (English).",
       zh: "若要成套使用分光、光功率预算、距离、时延和 OTDR 计算器，请打开 PON 与光纤计算器入口。",
       es: "Para usar juntas las calculadoras de divisor, presupuesto, distancia, latencia y OTDR, abra el hub de calculadoras PON y de fibra."
     }
@@ -586,7 +586,7 @@ const CLUSTER_LINKS = [
       es: "Este hub lista las calculadoras de uplink, ancho de banda y direccionamiento. Los ejemplos, LAG y el método N-1 están en el tema de sobresuscripción."
     },
     topic: {
-      en: "For the calculator checklist — oversubscription, bandwidth, subnet, VLAN and fabric capacity — open the switching and bandwidth calculators hub.", id: "Untuk checklist kalkulator - oversubscription, bandwidth, subnet, VLAN dan kapasitas kain - membuka switch dan bandwidth kalkulator Menekan pusat.", "pt-BR": "Para a lista de verificação da calculadora — sobre-assinatura, largura de banda, sub-rede, capacidade VLAN e tecido — abra o hub de calculadoras de comutação e largura de banda.",
+      en: "For the calculator checklist — oversubscription, bandwidth, subnet, VLAN and fabric capacity — open the switching and bandwidth calculators hub.", id: "Untuk daftar periksa kalkulator — oversubscription, bandwidth, subnet, VLAN, dan kapasitas fabric — buka pusat kalkulator switching dan bandwidth (English).", "pt-BR": "Para a lista de calculadoras — sobressubscrição, largura de banda, sub-rede, VLAN e capacidade de fabric — abra a central de calculadoras de comutação e largura de banda (English).",
       zh: "超售比、带宽、子网、VLAN 和织物容量计算器清单见交换与带宽计算器入口。",
       es: "La lista de calculadoras de sobresuscripción, ancho de banda, subred, VLAN y fabric está en el hub de conmutación y ancho de banda."
     }
@@ -601,12 +601,12 @@ const CLUSTER_LINKS = [
     },
     topic: {
       "topics/data-center-capacity/": {
-        en: "The matching calculator list — PoE, rack power, UPS, generator, rectifier and PUE — is the data center power and cooling calculators hub, separate from this planning topic.", id: "Daftar kalkulator yang cocok - PoE, daya rak, UPS Hermi, generator, refifier dan PUE - adalah tenaga pusat data dan pusat kalkulator pendingin, terpisah dari topik perencanaan ini.", "pt-BR": "A lista de calculadoras correspondentes — PoE, rack power, UPS, gerador, retificador e PUE — é o centro de dados power and refrigerating calculators hub, separado deste tópico de planejamento.",
+        en: "The matching calculator list — PoE, rack power, UPS, generator, rectifier and PUE — is the data center power and cooling calculators hub, separate from this planning topic.", id: "Daftar kalkulator yang sesuai — PoE, daya rak, UPS, generator, penyearah, dan PUE — ada di pusat kalkulator daya dan pendinginan pusat data (English), terpisah dari topik perencanaan ini.", "pt-BR": "A lista de calculadoras correspondentes — PoE, potência de rack, UPS, gerador, retificador e PUE — fica na central de calculadoras de energia e refrigeração de data center (English), separada deste tópico de planejamento.",
         zh: "对应的计算器清单（PoE、机柜功率、UPS、油机、整流器与 PUE）在数据中心电源与制冷计算器入口，与本规划专题分工不同。",
         es: "La lista de calculadoras (PoE, rack, UPS, generador, rectificador y PUE) está en el hub de energía y refrigeración, con un propósito distinto de este tema."
       },
       "topics/data-center-cooling-capacity/": {
-        en: "Run the cooling-load, airflow, rack and PUE calculators from the data center power and cooling calculators hub. This topic keeps the method and examples.", id: "Jalankan pendingin-beban, Okay. aliran udara, rak, dan kalkulator PUE dari tenaga pusat data dan pusat kalkulator pendingin. Topik ini menyimpan metode dan contoh.", "pt-BR": "Execute as calculadoras de refrigeração-carga, fluxo de ar, rack e PUE a partir do centro de dados de energia e refrigeração calculadoras hub. Este tópico mantém o método e exemplos.",
+        en: "Run the cooling-load, airflow, rack and PUE calculators from the data center power and cooling calculators hub. This topic keeps the method and examples.", id: "Jalankan kalkulator beban pendinginan, aliran udara, rak, dan PUE dari pusat kalkulator daya dan pendinginan pusat data (English). Topik ini menyimpan metode dan contoh.", "pt-BR": "Execute as calculadoras de carga de refrigeração, fluxo de ar, rack e PUE a partir da central de calculadoras de energia e refrigeração de data center (English). Este tópico guarda o método e os exemplos.",
         zh: "制冷负荷、气流、机柜和 PUE 计算请从数据中心电源与制冷计算器入口进入。本专题保留方法与案例。",
         es: "Ejecute las calculadoras de carga térmica, caudal, rack y PUE desde el hub de energía y refrigeración. Este tema conserva el método y los ejemplos."
       }
