@@ -508,6 +508,26 @@ function replaceLanguageMenu(html,menuMarkup){
 function normalizeBrandLogoAlt(html){
  return html.replace(/(<img\b[^>]*\balt\s*=\s*)(["'])NetEngineerLab\2/gi,'$1$2$2');
 }
+function markEnglishOnlyAnchors(html,currentRel,currentInfo,groups){
+ const currentLocale=localeMap.get(currentInfo.localeId);
+ if(!currentLocale||currentLocale.id===defaultLocale.id)return html;
+ return html.replace(/<a\b([^>]*?)\bhref\s*=\s*(["'])(.*?)\2([^>]*)>([\s\S]*?)<\/a>/gi,(whole,before,quote,href,after,inner)=>{
+  if(!href||/^(?:[a-z]+:|\/\/|#)/i.test(href))return whole;
+  const pathPart=(href.match(/^([^?#]*)/)||[])[1]||"";
+  if(!pathPart)return whole;
+  let targetRel=pathPart.startsWith("/")?pathPart.replace(/^\/+/,""):path.posix.normalize(path.posix.join(path.posix.dirname(currentRel),pathPart));
+  if(pathPart.endsWith("/"))targetRel=path.posix.join(targetRel,"index.html");
+  const targetInfo=identifyPage(targetRel);
+  if(!targetInfo||!String(targetInfo.route||"").startsWith("guides/"))return whole;
+  const group=groups.get(targetInfo.route);
+  const published=Boolean(group&&group.has(currentLocale.id));
+  const text=inner.replace(/<[^>]+>/g,"");
+  const marked=/\(English\)/.test(text);
+  if(published&&marked)return `<a${before}href=${quote}${href}${quote}${after}>${inner.replace(/\s*\(English\)/g,"")}</a>`;
+  if(!published&&!marked)return `<a${before}href=${quote}${href}${quote}${after}>${inner} (English)</a>`;
+  return whole;
+ });
+}
 function rewriteInternalAnchors(html,currentRel,currentInfo,groups){
  const currentLocale=localeMap.get(currentInfo.localeId);
  const currentUrl=urlForRoute(currentInfo.route,currentLocale);
@@ -527,7 +547,13 @@ function rewriteInternalAnchors(html,currentRel,currentInfo,groups){
   const targetInfo=identifyPage(targetRel);
   if(!targetInfo)return whole;
   const group=groups.get(targetInfo.route);
-  if(!group||!group.has(currentLocale.id))return whole;
+  if(!group||!group.has(currentLocale.id)){
+   if(currentLocale.id!==defaultLocale.id&&group&&group.has(defaultLocale.id)){
+    const english=relativeUrl(currentUrl,urlForRoute(targetInfo.route,defaultLocale))+suffix;
+    return `<a${before}href=${quote}${english}${quote}${after}>`;
+   }
+   return whole;
+  }
   const localized=urlForRoute(targetInfo.route,currentLocale);
   const rewritten=relativeUrl(currentUrl,localized)+suffix;
   return `<a${before}href=${quote}${rewritten}${quote}${after}>`;
@@ -1144,6 +1170,8 @@ function build(){
   html=replaceMarkdownLinks(html,{locale,urlForRoute,relativeUrl,route:record.info.route});
   html=repairMisnestedRelativeUrls(html,record.rel,record.info);
   html=repairAppBase(html,record.info);
+  html=rewriteInternalAnchors(html,record.rel,record.info,groups);
+  html=markEnglishOnlyAnchors(html,record.rel,record.info,groups);
   if(record.info.shellOnly){
    html=ensureAsset(html,record.rel,"assets/css/locale-menu.css","css");
    html=ensureAsset(html,record.rel,"assets/css/design-tokens.css","css");
@@ -1177,8 +1205,13 @@ function build(){
    if(group.has(defaultLocale.id))seo.push(`<link rel="alternate" hreflang="x-default" href="${escapeHtml(localeConfig.siteUrl+urlForRoute(record.info.route,defaultLocale))}">`);
    shell=shell.replace(/<\/head>/i,seo.join("\n")+"\n</head>");
    const htmlTag=shell.match(/<html\b[^>]*>/i)?.[0]||"";
-   if(!new RegExp(`\\blang\\s*=\\s*["']${locale.htmlLang.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}["']`,"i").test(htmlTag)){
+   const langOk=new RegExp(`\\blang\\s*=\\s*["']${locale.htmlLang.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}["']`,"i").test(htmlTag);
+   if(!langOk){
     shell=setHtmlAttributes(shell,locale,record.info.route);
+    shell=updateJsonLd(shell,locale,canonical);
+   }else if(locale.id!==defaultLocale.id){
+    // Locale guides are authored with the right lang, so the attribute check
+    // would otherwise skip URL localization. English shell pages stay as authored.
     shell=updateJsonLd(shell,locale,canonical);
    }
    shell=ensureAsset(shell,record.rel,"assets/css/locale-menu.css","css");
@@ -1198,6 +1231,7 @@ function build(){
   }
   html=removeInvalidVoidClosers(html);
   html=rewriteInternalAnchors(html,record.rel,record.info,groups);
+  html=markEnglishOnlyAnchors(html,record.rel,record.info,groups);
   html=injectSiteShell(html,record.rel,record.info);
   html=injectToolReturnNavigation(html,record.rel,record.info);
   html=repairToolHeadCrumbs(html,record.info);

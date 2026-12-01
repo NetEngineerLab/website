@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr" data-nel-locale="pt-BR" data-nel-route="guides/10g-vs-25g-uplinks/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Uplinks de switch 10G vs 25G: decisão de upgrade | NetEngineerLab</title>
+  <meta name="description" content="Compare taxas nominais de uplink 10G, 25G, 40G e 100G com a demanda medida. Uma razão nominal não é throughput utilizável nem congestionamento.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NetEngineerLab">
+  <meta property="og:title" content="Uplinks de switch 10G vs 25G: decisão de upgrade | NetEngineerLab">
+  <meta property="og:description" content="Compare taxas nominais de uplink 10G, 25G, 40G e 100G com a demanda medida. Uma razão nominal não é throughput utilizável nem congestionamento.">
+  <meta property="og:url" content="https://netengineerlab.com/pt-br/guides/10g-vs-25g-uplinks/">
+  <meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+  <link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/guide.css?v=6d83ae5e791f">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://netengineerlab.com/guides/10g-vs-25g-uplinks/#webpage","url":"https://netengineerlab.com/pt-br/guides/10g-vs-25g-uplinks","name":"Uplinks de switch 10G vs 25G: quando fazer o upgrade?","description":"Compare taxas nominais de uplink 10G, 25G, 40G e 100G com a demanda medida. Uma razão nominal não é throughput utilizável nem congestionamento.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}},{"@type":"Article","@id":"https://netengineerlab.com/guides/10g-vs-25g-uplinks/#article","headline":"Uplinks de switch 10G vs 25G: quando fazer o upgrade?","description":"Compare taxas nominais de uplink 10G, 25G, 40G e 100G com a demanda medida. Uma razão nominal não é throughput utilizável nem congestionamento.","url":"https://netengineerlab.com/pt-br/guides/10g-vs-25g-uplinks","inLanguage":"pt-BR","mainEntityOfPage":{"@id":"https://netengineerlab.com/guides/10g-vs-25g-uplinks/#webpage"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/pt-br/assets/images/logo.svg"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Tópicos","item":"https://netengineerlab.com/pt-br/topics/switch-oversubscription"},{"@type":"ListItem","position":3,"name":"Uplinks de switch 10G vs 25G","item":"https://netengineerlab.com/pt-br/guides/10g-vs-25g-uplinks"}]}]}</script>
+  
+  <meta name="twitter:title" content="Uplinks de switch 10G vs 25G: decisão de upgrade | NetEngineerLab">
+<meta name="twitter:description" content="Compare taxas nominais de uplink 10G, 25G, 40G e 100G com a demanda medida. Uma razão nominal não é throughput utilizável nem congestionamento.">
+
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261123-align2">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=10e842cd32cf">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Uplinks de switch 10G vs 25G: decisão de upgrade | NetEngineerLab","url":"https://netengineerlab.com/pt-br/guides/10g-vs-25g-uplinks/","description":"Compare taxas nominais de uplink 10G, 25G, 40G e 100G com a demanda medida. Uma razão nominal não é throughput utilizável nem congestionamento.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quando devo fazer upgrade de um uplink 10G para 25G?","acceptedAnswer":{"@type":"Answer","text":"Avalie 25G quando a demanda medida e prevista não couber mais na capacidade utilizável de 10G já verificada, com a reserva que o seu serviço exige, e um projeto 25G compatível passar nas mesmas verificações. Não há um limiar universal de utilização."}},{"@type":"Question","name":"Um uplink 25G fornece 25 Gbps de throughput de aplicação?","acceptedAnswer":{"@type":"Answer","text":"25 Gbps é a taxa de linha nominal. O throughput utilizável real depende das extremidades, do caminho de encaminhamento, da mistura de pacotes, do overhead de protocolo, das filas e da configuração testada."}},{"@type":"Question","name":"Dois membros LAG de 25G podem levar um fluxo de 50 Gbps?","acceptedAnswer":{"@type":"Answer","text":"Não presuma que sim. O agregado nominal é 50 Gbps por direção, mas um fluxo em geral cai em um membro. Confirme o método de distribuição da plataforma e teste fluxos representativos."}},{"@type":"Question","name":"4×10G é sempre uma alternativa mais barata que 2×25G?","acceptedAnswer":{"@type":"Answer","text":"Não. Compare portas, line cards, módulos, cabeamento, energia, licenças, suporte, migração e a capacidade utilizável validada do equipamento exato. A taxa nominal de porta mais baixa não determina o custo total de ciclo de vida."}},{"@type":"Question","name":"O verificador de compatibilidade pode aprovar um óptico específico de fornecedor?","acceptedAnswer":{"@type":"Answer","text":"Não. Ele pode triar entradas físicas e ópticas selecionadas, mas o suporte exato do host, a codificação, o firmware, o FEC, o breakout e a aprovação do part number têm de vir da documentação do equipamento."}},{"@type":"Question","name":"Um uplink 25G carrega 2.5 vezes o tráfego real de um uplink 10G?","acceptedAnswer":{"@type":"Answer","text":"25 Gbps é uma taxa de linha nominal. O throughput utilizável da aplicação depende da plataforma, do caminho de encaminhamento, do overhead de protocolo, da mistura de tráfego, das filas e da configuração de enlace testada."}},{"@type":"Question","name":"Uma porta SFP28 pode usar um módulo SFP+?","acceptedAnswer":{"@type":"Answer","text":"Somente quando a porta host, o software, o módulo, a taxa configurada e o par exatos estiverem documentados para essa combinação. Uma gaiola compatível, sozinha, não prova compatibilidade."}}]}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="guides/10g-vs-25g-uplinks/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/pt-br/guides/10g-vs-25g-uplinks/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/10g-vs-25g-uplinks/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/10g-vs-25g-uplinks/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/10g-vs-25g-uplinks/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/10g-vs-25g-uplinks/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/10g-vs-25g-uplinks/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/10g-vs-25g-uplinks/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=ccccadd36928"></script>
+<script defer src="../../../data/site-config.js?v=b5072ad7fa47"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=f075c80ccc75"></script>
+<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+</head>
+<body class="guide-page guide-fresh">
+  <!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../">Início</a>
+      <a href="../../../tools/pt-br/">Ferramentas</a>
+      <a href="../" aria-current="page">Guias</a>
+      <a href="../../topics/">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/10g-vs-25g-uplinks/" lang="en" hreflang="en"><span>English</span><small>Inglês</small></a><a class="language-option" role="menuitem" href="/zh/guides/10g-vs-25g-uplinks/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinês simplificado</small></a><a class="language-option" role="menuitem" href="/es/guides/10g-vs-25g-uplinks/" lang="es" hreflang="es"><span>Español</span><small>Espanhol</small></a><a class="language-option" role="menuitem" href="/id/guides/10g-vs-25g-uplinks/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonésio</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/10g-vs-25g-uplinks/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+  <nav class="guide-breadcrumb" aria-label="Trilha de navegação">
+    <a href="../../">Início</a> / <a href="../../topics/switch-oversubscription/">Sobressubscrição de switch</a> / <span aria-current="page">Uplinks de switch 10G vs 25G</span>
+  </nav>
+  <main class="guide-shell" id="main">
+    <section class="guide-hero">
+      <p class="eyebrow">PLANEJAMENTO DE UPGRADE DE UPLINK</p>
+      <h1>Uplinks de switch 10G vs 25G: quando fazer o upgrade?</h1>
+      <p class="guide-lead">Faça o upgrade quando a demanda medida e prevista não couber mais na capacidade e na reserva já verificadas do projeto atual. Compare as opções de 10G e 25G com o mesmo tráfego, a mesma compatibilidade e as mesmas premissas de custo de ciclo de vida.</p>
+      <div class="guide-meta"><span>10GbE vs 25GbE</span><span>Demanda na hora de pico</span><span>Planejamento de capacidade</span><span>Compatibilidade da plataforma</span></div>
+    </section>
+
+    <div class="guide-layout">
+      <article class="guide-article">
+        <section id="upgrade-trigger">
+          <h2>Quando um uplink 10G precisa de upgrade?</h2>
+          <p>Uma taxa de linha mais alta vale a avaliação quando o requisito de tráfego, e não uma razão genérica, diz que o projeto atual está ficando sem espaço. Compare a demanda na mesma direção e no mesmo limite da rede do uplink. Confira medições representativas da hora de pico, o crescimento projetado, a reserva que você pretende manter e a capacidade utilizável comprovada para a plataforma alvo.</p>
+          <p>Um gráfico de utilização em alta é um sinal para investigar, não um limiar universal de upgrade. Descartes de fila, latência, duração do congestionamento, classe de tráfego e objetivos da aplicação podem tornar inaceitável uma utilização média mais baixa; uma rajada curta, sozinha, pode não justificar a troca de hardware. Decida com os objetivos locais de serviço e com a telemetria.</p>
+          <p>Mantenha as perguntas separadas: a taxa nominal descreve o projeto do enlace, a capacidade utilizável medida descreve uma plataforma e um caminho de tráfego já testados, e o desempenho da aplicação precisa ser validado com a carga real.</p>
+        </section>
+
+        <section id="measure-demand">
+          <h2>Meça a demanda da hora de pico antes de comparar velocidades</h2>
+          <p>Colete contadores de interface por direção de cada membro de uplink ativo e do agregado ou gargalo relevante. Registre o intervalo de amostragem, a janela de tempo, as datas, o escopo do tráfego e se os dados incluem períodos de pico representativos, eventos planejados, backups e picos sazonais. Por exemplo, uma equipe pode escolher amostras de cinco minutos ao longo de um período operacional representativo de 30 dias; isso é um plano de medição, não um padrão universal.</p>
+          <p>Se você resumir as amostras selecionadas da hora de pico com o 95º percentil, chame isso de <strong>demanda P95 da hora de pico</strong>. P95 não é o máximo nem o pico. Guarde máximos de curta duração, contadores de descarte, profundidade de fila, latência e limites específicos da aplicação como evidência separada. Não some ingresso e egresso num enlace full duplex; compare cada direção com a capacidade correspondente.</p>
+          <p>Para um LAG, colete contadores do agregado e de cada membro. A distribuição por hash pode deixar um membro ocupado enquanto o bundle ainda tem folga agregada. Um agregado nominal não promete que um único fluxo possa usar o bundle inteiro.</p>
+        </section>
+
+        <section id="forecast">
+          <h2>Preveja o requisito e defina uma reserva de capacidade</h2>
+          <p>Use uma premissa de crescimento transparente e um horizonte de planejamento declarado:</p>
+          <p><code>D<sub>futuro</sub> = D<sub>base</sub> × (1 + g)<sup>t</sup></code></p>
+          <p>Aqui, <code>D<sub>baseline</sub></code> é a demanda medida em Gbps, <code>g</code> é uma taxa anual de crescimento declarada de forma explícita e <code>t</code> é o número de anos. Este modelo de crescimento composto é um cenário de planejamento, não uma previsão, a menos que as entradas tenham apoio do histórico local ou de uma previsão aprovada.</p>
+          <p>Defina <code>r</code> como a fração da capacidade utilizável verificada que se mantém de propósito em reserva. A restrição de utilização planejada é:</p>
+          <p><code>D<sub>futuro</sub> / C<sub>útil</sub> ≤ 1 − r</code></p>
+          <p>Portanto:</p>
+          <p><code>C<sub>exigida</sub> = D<sub>futuro</sub> / (1 − r)</code></p>
+          <p>Para cada opção, informe a utilização futura <code>D<sub>future</sub> / C<sub>usable</sub></code> e a folga restante <code>C<sub>usable</sub> − D<sub>future</sub></code>. Uma reserva é uma escolha explícita de planejamento; não é um limiar universal do setor.</p>
+        </section>
+
+        <section id="compare-designs">
+          <h2>Compare projetos 2×10G, 4×10G e 2×25G</h2>
+          <p>Para uma direção de tráfego, a capacidade nominal dos membros ativos é a soma das taxas dos enlaces que encaminham:</p>
+          <p><code>C<sub>nominal</sub> = Σ(taxas de encaminhamento dos membros ativos)</code></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Projeto de exemplo</th><th>Agregado nominal, por direção</th><th>O que precisa ser verificado</th></tr></thead>
+              <tbody>
+                <tr><td>2×10G</td><td>20 Gbps</td><td>Os dois enlaces encaminham no estado avaliado; a plataforma e o LAG suportam a configuração pretendida.</td></tr>
+                <tr><td>4×10G</td><td>40 Gbps</td><td>Quatro portas utilizáveis, quantidade de membros suportada, capacidade do par, comportamento de hash e quaisquer licenças exigidas.</td></tr>
+                <tr><td>2×25G</td><td>50 Gbps</td><td>As duas extremidades suportam a combinação exata de modo de porta 25G, óptica, mídia, FEC e software.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Estes são totais aritméticos de taxa de linha, não throughput de aplicação medido nem garantia de que um switch específico suporte a topologia. Determine <code>C<sub>usable</sub></code> a partir de testes ou da capacidade documentada para o modelo, a line card, o software, o caminho de encaminhamento e o perfil de tráfego exatos. Considere overhead de protocolo, limites da plataforma, filas e distribuição de LAG quando se aplicarem. Não infira capacidade utilizável multiplicando a taxa nominal por um fator de eficiência não documentado.</p>
+          <p>Um LAG pode agregar a capacidade dos membros entre fluxos, mas um fluxo pode ser atribuído a um membro pelo hash da plataforma. Verifique a carga dos membros e teste tráfego representativo. Se 4×10G precisar de portas, óptica, cabeamento, energia ou uma line card nova, inclua essas dependências na comparação.</p>
+        </section>
+
+        <section id="worked-cases">
+          <h2>Três casos de capacidade com premissas explícitas</h2>
+          <p>Todos os valores abaixo são entradas ilustrativas de planejamento, não normas, resultados medidos de produto ou limiares universais de upgrade. Cada valor assumido de <code>C<sub>usable</sub></code> precisaria de evidência do equipamento alvo real antes de uma decisão de projeto.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Caso</th><th>Demanda prevista</th><th>Reserva</th><th>Capacidade utilizável mínima</th><th>Capacidade utilizável verificada ilustrativa</th><th>Utilização / folga</th></tr></thead>
+              <tbody>
+                <tr><td>A: manter uma opção 2×10G</td><td>12 Gbps</td><td>20%</td><td>12 ÷ 0,80 = 15 Gbps</td><td>18 Gbps para a plataforma 2×10G testada que foi assumida</td><td>12 ÷ 18 = 66,7%; 18 − 12 = 6 Gbps</td></tr>
+                <tr><td>B: considerar acrescentar membros 10G</td><td>27 Gbps</td><td>20%</td><td>27 ÷ 0,80 = 33,75 Gbps</td><td>36 Gbps para a plataforma 4×10G testada que foi assumida</td><td>27 ÷ 36 = 75%; 36 − 27 = 9 Gbps</td></tr>
+                <tr><td>C: avaliar uma opção 2×25G</td><td>35 Gbps</td><td>20%</td><td>35 ÷ 0,80 = 43,75 Gbps</td><td>46 Gbps para a plataforma 2×25G testada que foi assumida</td><td>35 ÷ 46 ≈ 76,1%; 46 − 35 = 11 Gbps</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>O Caso A fica numericamente dentro da reserva declarada somente se a entrada de capacidade utilizável de 18 Gbps, específica da plataforma, for validada; o total nominal de 20 Gbps, sozinho, não prova isso. O Caso B exige que a topologia 4×10G e a capacidade utilizável assumida de 36 Gbps sejam suportadas e testadas; um total nominal de 40 Gbps não é evidência suficiente por si só. No Caso C, 4×10G tem apenas 40 Gbps de capacidade nominal, abaixo do requisito de 43.75 Gbps, enquanto o resultado hipotético de capacidade utilizável de 2×25G o atenderia se fosse verificado. O total nominal de 50 Gbps, sozinho, não estabelece esse resultado.</p>
+          <p>Num exemplo de crescimento, uma linha de base de 9 Gbps crescendo a 12% ao ano, assumidos, por três anos dá <code>9 × 1.12<sup>3</sup> ≈ 12.64 Gbps</code>. Substitua a taxa e o horizonte assumidos por uma previsão local documentada antes da compra.</p>
+        </section>
+
+        <section id="compatibility">
+          <h2>Confira a compatibilidade do equipamento e da óptica pelo modelo exato</h2>
+          <p>Não aprove um projeto 25G pela forma da gaiola ou por um rótulo genérico de SFP28. Confira os identificadores exatos do produto e as versões de software nas duas pontas contra a documentação do fabricante e as matrizes de suporte.</p>
+          <ul>
+            <li><strong>Switch e line card:</strong> chassis, line card, porta e versões de software exatos; modos de velocidade suportados, grupos de portas, licenças e limites de encaminhamento.</li>
+            <li><strong>As duas extremidades:</strong> part numbers exatos dos módulos, política de codificação do host, taxa suportada e compatibilidade do equipamento par.</li>
+            <li><strong>Meio óptico ou de cobre:</strong> padrão do módulo, tipo de fibra, conector, comprimento de onda, alcance, orçamento de enlace e qualidade do caminho instalado.</li>
+            <li><strong>Ajustes da camada física:</strong> modo de FEC, codificação, negociação de velocidade ou configuração de taxa fixa, e ajustes iguais em cada extremidade.</li>
+            <li><strong>Breakout e agregação:</strong> mapa de breakout suportado, atribuição de lanes, restrições de grupo de portas, quantidade de membros do LAG, hash e comportamento de fluxo único.</li>
+            <li><strong>Adequação operacional:</strong> orçamento de energia e resfriamento, faixa de temperatura suportada, monitoramento, disponibilidade de sobressalente e procedimento de manutenção.</li>
+          </ul>
+          <p>O <a href="../../../tools/sfp-qsfp-compatibility-calculator/pt-br/">Verificador de compatibilidade SFP &amp; QSFP</a> pode ajudar a triar entradas de taxa, lane, fibra, comprimento de onda e orçamento óptico. Ele não consulta a base de módulos de cada fornecedor nem prova codificação do host, firmware, FEC, breakout ou suporte da plataforma. Confirme os part numbers exatos na documentação do equipamento.</p>
+        </section>
+
+        <section id="lifecycle-cost">
+          <h2>Compare o custo de ciclo de vida na mesma base</h2>
+          <p>Defina um período de avaliação <code>T</code> em anos, uma moeda e o mesmo limite de custo para cada alternativa. Trate equipamento, módulos, cabeamento e migração como custos únicos nessa moeda; expresse energia, resfriamento, licenças e suporte como custos anuais recorrentes na mesma moeda. Uma comparação simples, sem desconto, é:</p>
+          <p><code>TCO(T anos) = equipamento único + módulos + cabeamento + migração + T × (energia anual + refrigeração anual + licenças anuais + suporte anual)</code></p>
+          <p>Inclua troca de switch ou de line card, portas novas necessárias, óptica, trabalho de fibra, energia e resfriamento, licenças de software, suporte, mão de obra de engenharia, custo de interrupção ou de migração e sobressalentes. Converta o uso de energia e as tarifas num custo anual antes de aplicar a fórmula. Se usar valor presente, desconte todos os custos recorrentes com a mesma taxa e o mesmo momento declarados. Separe custos de equipamento já incorridos do gasto novo e mostre o que continua utilizável em cada opção.</p>
+          <p>Onde não houver cotações atuais e comparáveis, mantenha os custos como variáveis, por exemplo <code>K<sub>switch</sub></code>, <code>K<sub>optic</sub></code> e <code>K<sub>migration</sub></code>; não invente preços de mercado. Uma comparação local útil é o custo incremental de ciclo de vida dividido pela capacidade utilizável incremental validada, desde que as duas opções cumpram a mesma demanda, reserva, compatibilidade e requisitos de serviço. Não há um corte universal de payback ou de ROI.</p>
+        </section>
+
+        <section id="n-minus-one-note">
+          <h2>Mantenha a capacidade de falha como uma verificação separada</h2>
+          <p>A capacidade do estado normal não prova que o projeto atenderá a demanda depois da falha de um membro, de um caminho ou de um equipamento. Avalie esse cenário de falha separado com o <a href="../../../guides/switch-oversubscription-n-1/">guia de capacidade de uplink N-1 (English)</a>; esta comparação de upgrade não calcula a capacidade que sobrevive.</p>
+        </section>
+
+        <section id="upgrade-checklist">
+          <h2>Lista de decisão de upgrade</h2>
+          <ol>
+            <li>Defina o limite do tráfego e compare cada direção em separado.</li>
+            <li>Registre datas de medição, intervalo de amostragem, estatística da hora de pico, escopo do tráfego, descartes, filas e objetivos da aplicação.</li>
+            <li>Documente a demanda de linha de base, a evidência de crescimento, o horizonte da previsão, a definição da reserva e a capacidade utilizável exigida.</li>
+            <li>Obtenha evidência de capacidade utilizável específica da plataforma para cada topologia candidata; mantenha a taxa nominal separada.</li>
+            <li>Verifique porta, módulo, mídia, FEC, software, breakout e suporte do par exatos na documentação do equipamento.</li>
+            <li>Compare as alternativas com o mesmo período de ciclo de vida, a mesma moeda e o mesmo limite de custo.</li>
+            <li>Confira a carga dos membros do LAG e os limites de fluxo único e, em separado, revise os casos de falha exigidos.</li>
+            <li>Registre a opção escolhida, as premissas em aberto, as medidas de aceitação e o plano de retorno.</li>
+          </ol>
+        </section>
+
+        <section id="faq">
+          <h2>Perguntas frequentes</h2>
+          <details><summary>Quando devo fazer upgrade de um uplink 10G para 25G?</summary><p>Avalie 25G quando a demanda medida e prevista não couber mais na capacidade utilizável de 10G já verificada, com a reserva que o seu serviço exige, e um projeto 25G compatível passar nas mesmas verificações. Não há um limiar universal de utilização.</p></details>
+          <details><summary>Um uplink 25G fornece 25 Gbps de throughput de aplicação?</summary><p>25 Gbps é a taxa de linha nominal. O throughput utilizável real depende das extremidades, do caminho de encaminhamento, da mistura de pacotes, do overhead de protocolo, das filas e da configuração testada.</p></details>
+          <details><summary>Dois membros LAG de 25G podem levar um fluxo de 50 Gbps?</summary><p>Não presuma que sim. O agregado nominal é 50 Gbps por direção, mas um fluxo em geral cai em um membro. Confirme o método de distribuição da plataforma e teste fluxos representativos.</p></details>
+          <details><summary>4×10G é sempre uma alternativa mais barata que 2×25G?</summary><p>Não. Compare portas, line cards, módulos, cabeamento, energia, licenças, suporte, migração e a capacidade utilizável validada do equipamento exato. A taxa nominal de porta mais baixa não determina o custo total de ciclo de vida.</p></details>
+          <details><summary>O verificador de compatibilidade pode aprovar um óptico específico de fornecedor?</summary><p>Não. Ele pode triar entradas físicas e ópticas selecionadas, mas o suporte exato do host, a codificação, o firmware, o FEC, o breakout e a aprovação do part number têm de vir da documentação do equipamento.</p></details><details><summary>Um uplink 25G carrega 2.5 vezes o tráfego real de um uplink 10G?</summary><p>25 Gbps é uma taxa de linha nominal. O throughput utilizável da aplicação depende da plataforma, do caminho de encaminhamento, do overhead de protocolo, da mistura de tráfego, das filas e da configuração de enlace testada.</p></details><details><summary>Uma porta SFP28 pode usar um módulo SFP+?</summary><p>Somente quando a porta host, o software, o módulo, a taxa configurada e o par exatos estiverem documentados para essa combinação. Uma gaiola compatível, sozinha, não prova compatibilidade.</p></details>
+        </section>
+
+        <section id="speeds-40-100">
+          <h2>Onde 40G e 100G entram na mesma aritmética</h2>
+          <p>Para uma direção, a capacidade nominal continua sendo a soma das taxas das interfaces que encaminham. No acesso 48 × 1 Gbps, que são 48 Gbps, as razões exatas de taxa de linha são 1×10G = 4.8:1, 2×10G = 2.4:1, 1×25G = 1.92:1, 2×25G = 0.96:1, 1×40G = 1.2:1 e 1×100G = 0.48:1. A calculadora arredonda para uma casa decimal, então 1.92:1 aparece como 1.9:1, 0.96:1 aparece como 1:1 e 0.48:1 aparece como 0.5:1. No acesso 48 × 10 Gbps, que são 480 Gbps, 4×100G é 480 ÷ 400 = 1.2:1. Full duplex não dobra esses números: cada taxa de interface é contada uma vez na direção comparada.</p>
+          <p>Estas linhas são aritmética. Não são uma regra de upgrade de fornecedor e não são congestionamento medido. Um uplink nominal de 100G ainda pode congestionar se a carga oferecida naquela direção, a rajada, a taxa de pacotes ou o limite de encaminhamento da porta e do hardware for o gargalo. Um LAG 25G também pode congestionar um membro enquanto a média do bundle parece aceitável. Recalcule a razão no <a href="../../../guides/switch-oversubscription-ratio/">guia da razão de sobressubscrição (English)</a> e o caso do membro em <a href="../../../guides/lacp-member-congestion/">congestionamento de membro LACP (English)</a>.</p>
+        </section>
+        <section class="content-section" id="related-resources">
+          <h2>Recursos de engenharia relacionados</h2>
+          <ul>
+            <li><a href="../../../tools/switch-uplink-oversubscription-calculator/pt-br/">Calculadora de largura de banda e sobressubscrição de uplink do switch</a></li>
+            <li><a href="../../../tools/sfp-qsfp-compatibility-calculator/pt-br/">Verificador de compatibilidade SFP &amp; QSFP</a></li>
+            <li><a href="../48-port-switch-2x10g-enough/">Candidato 1: 2×10G basta para um switch Gigabit de 48 portas?</a></li>
+            <li><a href="../../../guides/switch-oversubscription-n-1/">Candidato 2: capacidade de uplink N-1 e planejamento de falha (English)</a></li>
+            <li><a href="../../../guides/switch-oversubscription-ratio/">Como calcular a razão de sobressubscrição (English)</a></li>
+            <li><a href="../../../guides/lacp-member-congestion/">Congestionamento de membro LACP (English)</a></li>
+            <li><a href="../../topics/switch-oversubscription/">Central de sobressubscrição de switch e capacidade de uplink</a></li>
+          </ul>
+        </section>
+      </article>
+      <aside class="guide-toc guide-related-side" aria-label="Nesta página">
+        <strong>Nesta página</strong>
+        <a href="#upgrade-trigger">Gatilho do upgrade</a>
+        <a href="#measure-demand">Medir a demanda</a>
+        <a href="#forecast">Previsão e reserva</a>
+        <a href="#compare-designs">Comparar projetos</a>
+        <a href="#worked-cases">Casos calculados</a>
+        <a href="#compatibility">Compatibilidade</a>
+        <a href="#lifecycle-cost">Custo no ciclo de vida</a>
+        <a href="#upgrade-checklist">Lista de decisão</a>
+        <a href="#speeds-40-100">40G e 100G</a>
+        <a href="#faq">Perguntas</a>
+      </aside>
+    </div>
+  </main>
+  <!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../about/">Sobre</a><a href="../../contact/">Contato</a><a href="../../privacy/">Privacidade</a><a href="../../terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+  <script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>
