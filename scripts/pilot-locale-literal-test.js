@@ -88,13 +88,63 @@ assert.match(read("website/tools/bandwidth-calculator/index.html"), /data_bits �
 assert.match(read("website/tools/bandwidth-calculator/zh/index.html"), /有效业务速率 = 物理速率 × 业务载荷效率 × 允许利用率/, "Chinese bandwidth equation");
 assert.match(read("website/tools/bandwidth-calculator/es/index.html"), /bits_de_datos ÷ \(caudal_enlace × eficiencia × utilización\)/, "Spanish bandwidth equation");
 
+const publishedGuides = [
+  "10g-vs-25g-uplinks",
+  "24-port-2-5g-single-10g-uplink",
+  "24-port-switch-single-10g-uplink",
+  "48-port-switch-2x10g-enough",
+  "48-port-switch-40-percent-uplink-count",
+  "48-port-switch-oversubscription",
+  "48v-string-four-hour-runtime",
+  "5kw-server-closet-cooling-n-plus-one",
+  "bandwidth-transfer-time-guide",
+  "campus-fiber-six-connector-pairs",
+  "data-center-cooling-load-calculation",
+  "data-center-cooling-n-plus-one",
+  "data-center-fiber-6db-connector-budget",
+  "data-center-pue-calculation",
+  "dc-feeder-46v-floor",
+  "dns-ttl-explained",
+  "fiber-link-budget-guide",
+  "fiber-loss-per-kilometer",
+  "generator-fuel-runtime-planning",
+  "how-many-tons-of-cooling-for-server-room"
+];
+const unpublishedGuides = [
+  "ip-camera-network-bandwidth-poe",
+  "lacp-member-congestion",
+  "monthly-energy-pue-not-redundancy",
+  "om4-300m-multimode-link-budget",
+  "onu-receive-level-warning-margin",
+  "onu-rx-power-troubleshooting",
+  "poe-switch-budget-16-versus-24-cameras",
+  "poe-voltage-after-90m",
+  "pon-splitter-loss-guide",
+  "rack-breaker-before-cooling",
+  "server-room-airflow-from-delta-t",
+  "server-room-extra-sensible-heat-unit-count",
+  "server-room-heat-load-calculation",
+  "stp-path-cost-explained",
+  "subnet-calculator-guide",
+  "switch-oversubscription-n-1",
+  "switch-oversubscription-ratio",
+  "switch-uplink-20-percent-growth-n-1",
+  "telecom-rectifier-dc-power-sizing",
+  "ups-battery-minutes-versus-n-plus-one"
+];
 for (const locale of ["id", "pt-br"]) {
   assert.equal(fs.existsSync(path.join(root, "website", locale, "index.html")), true, `${locale} home`);
   assert.equal(fs.existsSync(path.join(root, "website", "tools", locale, "index.html")), true, `${locale} tools directory`);
   for (const route of ["about/", "contact/", "privacy/", "terms/"]) {
     assert.equal(fs.existsSync(path.join(root, "website", locale, route, "index.html")), true, `${locale} ${route}`);
   }
-  assert.equal(fs.existsSync(path.join(root, "website", locale, "guides", "index.html")), false, `${locale} guides stay unpublished`);
+  assert.equal(fs.existsSync(path.join(root, "website", locale, "guides", "index.html")), true, `${locale} guides index`);
+  for (const slug of publishedGuides) {
+    assert.equal(fs.existsSync(path.join(root, "website", locale, "guides", slug, "index.html")), true, `${locale} guide ${slug}`);
+  }
+  for (const slug of unpublishedGuides) {
+    assert.equal(fs.existsSync(path.join(root, "website", locale, "guides", slug, "index.html")), false, `${locale} guide ${slug} stays unpublished`);
+  }
   for (const slug of ["application-bandwidth-analyzer", "ip-camera-network-planner", "network-asset-lifecycle-tracker", "optical-power-budget", "datacenter-power-calculators", "pon-fiber-calculators", "switching-bandwidth-calculators", "data-center-architecture-decision-workshop", "oob-network-design-planner"]) {
     assert.equal(fs.existsSync(path.join(root, "website", "tools", slug, locale, "index.html")), true, `${locale} ${slug}`);
   }
@@ -112,7 +162,9 @@ for (const [tool, locale] of [["subnet-calculator", "id"], ["subnet-calculator",
   for (const href of html.match(/href="([^"]+)"/g).map(item => item.slice(6, -1))) {
     if (/^(https?:|mailto:|#|\?)/.test(href)) continue;
     const pathName = new URL(href, pageUrl).pathname;
-    assert.doesNotMatch(pathName, /^\/guides\/(id|pt-br)\/|^\/topics\/(id|pt-br)\/|^\/(id|pt-br)\/guides\//, `${tool}/${locale} must not link to an unpublished shell: ${pathName}`);
+    assert.doesNotMatch(pathName, /^\/guides\/(id|pt-br)\/|^\/topics\/(id|pt-br)\//, `${tool}/${locale} uses the suffix shell: ${pathName}`);
+    const guideSlug = pathName.match(/^\/(?:id|pt-br)\/guides\/([a-z0-9-]+)\/$/);
+    if (guideSlug) assert.ok(publishedGuides.includes(guideSlug[1]), `${tool}/${locale} links to an unpublished guide: ${pathName}`);
   }
   const footer = html.match(/<nav\b[^>]*\bsite-shell-footer-links\b[^>]*>[\s\S]*?<\/nav>/i)[0];
   const footerHrefs = [...footer.matchAll(/\bhref\s*=\s*["']([^"']+)["']/g)].map(match => resolveHref(pageUrl, match[1]));
