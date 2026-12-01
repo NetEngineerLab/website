@@ -217,8 +217,9 @@ body.guide-fresh .guide-shell > .content-section{
 body.guide-fresh .guide-shell > .content-section h2{margin:0 0 10px;color:#16140f;font-size:22px;font-weight:600}
 body.guide-fresh .guide-shell > .content-section p{margin:0}
 /* Blocks after the two-column layout share the article column.
-   240px directory plus the 20px gap. */
-body.guide-fresh.topic-hub-page main.guide-shell > .guide-layout ~ *{
+   240px directory plus the 20px gap. A later hub return stays with the
+   full-width tool strip unless it is the layout's immediate sibling. */
+body.guide-fresh.topic-hub-page main.guide-shell > .guide-layout ~ *:not(.hub-return){
   width:auto;
   max-width:none;
   margin-left:260px;
@@ -336,7 +337,7 @@ body.lab-fresh .stages [aria-current="step"]{background:#176ff2;color:#fff;borde
   body.guide-fresh .guide-article,
   body.guide-fresh main.guide-content > .guide-article{grid-column:1}
   body.guide-fresh .guide-shell > .content-section{margin-left:0!important}
-  body.guide-fresh.topic-hub-page main.guide-shell > .guide-layout ~ *{width:100%;margin-left:0;margin-right:0}
+  body.guide-fresh.topic-hub-page main.guide-shell > .guide-layout ~ *:not(.hub-return){width:100%;margin-left:0;margin-right:0}
   body.guide-fresh.topic-hub-page main.guide-shell > .guide-layout + .hub-return{width:100%;margin-left:0;margin-right:0}
   body.topics-fresh .topic-grid,
   body.guide-fresh .guide-related-grid,
