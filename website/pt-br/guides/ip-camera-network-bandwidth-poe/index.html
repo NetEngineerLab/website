@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="pt-BR" dir="ltr" data-nel-locale="pt-BR" data-nel-route="guides/ip-camera-network-bandwidth-poe/"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Como avaliar o throughput de dados de câmeras IP PoE | NetEngineerLab</title><meta name="description" content="A largura de banda da rede de câmeras é a soma dos streams simultâneos em um caminho, em Mbit/s, multiplicada por uma folga de overhead declarada. O orçamento de potência do switch PoE é um cálculo de watts à parte."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><meta property="og:type" content="article"><meta property="og:site_name" content="NetEngineerLab"><meta property="og:title" content="Como avaliar o throughput de dados de câmeras IP PoE | NetEngineerLab"><meta property="og:description" content="A largura de banda da rede de câmeras é a soma dos streams simultâneos em um caminho, em Mbit/s, multiplicada por uma folga de overhead declarada. O orçamento de potência do switch PoE é um cálculo de watts à parte."><meta property="og:url" content="https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe/"><meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png"><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=6d83ae5e791f"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe/#webpage","name":"Como avaliar o throughput de dados de câmeras IP PoE | NetEngineerLab","description":"A largura de banda da rede de câmeras é a soma dos streams simultâneos em um caminho, em Mbit/s, multiplicada por uma folga de overhead declarada. O orçamento de potência do switch PoE é um cálculo de watts à parte.","url":"https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}},{"@type":"Article","@id":"https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe/#article","headline":"Como avaliar o throughput de dados de câmeras IP PoE | NetEngineerLab","description":"A largura de banda da rede de câmeras é a soma dos streams simultâneos em um caminho, em Mbit/s, multiplicada por uma folga de overhead declarada. O orçamento de potência do switch PoE é um cálculo de watts à parte.","url":"https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe","inLanguage":"pt-BR","mainEntityOfPage":{"@id":"https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe/#webpage"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/logo.svg"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"Tópicos","item":"https://netengineerlab.com/topics/ip-camera-network-bandwidth-poe/"},{"@type":"ListItem","position":3,"name":"Como avaliar o throughput de dados de câmeras IP PoE | NetEngineerLab","item":"https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe/"}]}]}</script><meta name="twitter:title" content="Como avaliar o throughput de dados de câmeras IP PoE | NetEngineerLab">
+<meta name="twitter:description" content="A largura de banda da rede de câmeras é a soma dos streams simultâneos em um caminho, em Mbit/s, multiplicada por uma folga de overhead declarada. O orçamento de potência do switch PoE é um cálculo de watts à parte.">
+
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261123-align2">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=10e842cd32cf">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Como avaliar o throughput de dados de câmeras IP PoE | NetEngineerLab","url":"https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe/","description":"A largura de banda da rede de câmeras é a soma dos streams simultâneos em um caminho, em Mbit/s, multiplicada por uma folga de overhead declarada. O orçamento de potência do switch PoE é um cálculo de watts à parte.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A resolução sozinha prevê a banda das câmeras IP?","acceptedAnswer":{"@type":"Answer","text":"Não. Codec, taxa de quadros, movimento da cena e o ajuste de bitrate mudam o resultado. Use o bitrate médio configurado ou medido de cada stream."}},{"@type":"Question","name":"A calculadora de orçamento de potência PoE dá a banda da rede de câmeras?","acceptedAnswer":{"@type":"Answer","text":"Não. A calculadora de orçamento de potência PoE devolve watts, quantidade de portas e um limite de classe. A banda da rede de câmeras é uma soma à parte dos bitrates dos streams simultâneos, em Mbit/s."}},{"@type":"Question","name":"Posso subtrair uma porcentagem fixa ao passar de H.264 para H.265?","acceptedAnswer":{"@type":"Answer","text":"Não. Não aplique uma porcentagem fixa de economia. H.264 e H.265 são padrões diferentes, e o bitrate ainda depende da cena e dos ajustes do encoder."}}]}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="guides/ip-camera-network-bandwidth-poe/">
+<meta name="nel-available-locales" content="en,zh,es">
+<link rel="canonical" href="https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/ip-camera-network-bandwidth-poe/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/ip-camera-network-bandwidth-poe/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=ccccadd36928"></script>
+<script defer src="../../../data/site-config.js?v=b5072ad7fa47"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=f075c80ccc75"></script>
+<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+</head><body class="guide-page guide-fresh"><!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../">Início</a>
+      <a href="../../tools/">Ferramentas</a>
+      <a href="../" aria-current="page">Guias</a>
+      <a href="../../topics/">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/ip-camera-network-bandwidth-poe/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>Inglês</small></a><a class="language-option" role="menuitem" href="/zh/guides/ip-camera-network-bandwidth-poe/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinês simplificado</small></a><a class="language-option" role="menuitem" href="/es/guides/ip-camera-network-bandwidth-poe/" lang="es" hreflang="es"><span>Español</span><small>Espanhol</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Trilha de navegação"><a href="../../">Início</a> / <a href="../">Guias</a> / <span aria-current="page">Throughput de dados de câmera IP PoE</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+<p class="eyebrow">BANDA DA REDE DE CÂMERAS</p>
+<h1>Como avaliar o throughput de dados de câmeras IP PoE</h1>
+<p class="guide-lead">Some só os streams que usam o mesmo enlace ao mesmo tempo. A banda da rede de câmeras, em Mbit/s, é essa soma vezes uma folga de overhead que você registra. O orçamento de potência do switch PoE é um cálculo separado, em watts.</p>
+<div class="guide-meta"><span>Throughput em Mbit/s</span><span>Stream principal e sub</span><span>Watts PoE</span><span>Exemplo</span></div>
+</section>
+<div class="guide-tool-link"><strong>Use a calculadora de watts para potência, não para bitrate</strong><p>A calculadora de orçamento de potência PoE confere watts do switch, quantidade de portas e o limite de classe IEEE. Ela não devolve a banda da rede de câmeras.</p><a href="../../tools/poe-power-budget-calculator/">Abrir calculadora de PoE →</a></div>
+<div class="guide-layout">
+<article class="guide-article">
+<p>A banda das câmeras IP é o vídeo codificado que de fato atravessa o enlace que você está dimensionando, mais uma folga declarada para cabeçalhos e picos curtos. A potência PoE não define esse número. Os valores resolvidos abaixo são exemplos de cenário. Não são o bitrate universal de uma câmera.</p>
+
+<h2 id="formula">1. Fórmula de banda</h2>
+<p>Para um caminho, em megabits por segundo:</p>
+<div class="guide-formula"><strong>Payload do caminho (Mbit/s) = Σ streams simultâneos nesse caminho</strong><br><strong>Quando todas as câmeras contribuem com os mesmos streams: payload = quantidade de câmeras × (soma das taxas desses streams por câmera)</strong><br><strong>Carga de planejamento = payload × folga de overhead</strong></div>
+<p>Unidades: cada taxa de stream é o bitrate médio codificado, em Mbit/s (megabits por segundo, decimal). A quantidade de câmeras é a contagem das câmeras cujos streams usam este caminho na mesma hora de pico. A folga de overhead é adimensional. O caso resolvido deste guia usa 1.15. Esse fator é uma premissa de planejamento para cabeçalhos de protocolo e picos curtos. Não é um requisito do IEEE 802.3.</p>
+<p>Se o bitrate que você informa já foi medido na porta do switch, ele pode já incluir cabeçalhos Ethernet, IP, UDP e RTP. Não multiplique essa medição por 1.15 de novo. Se o número é o ajuste de vídeo codificado da câmera, os cabeçalhos ainda estão fora dele, e a folga entra no plano.</p>
+<p>Mantenha separados a taxa média de gravação e o pico curto. O armazenamento segue a média dos streams que são gravados. O uplink também precisa aguentar o pico da hora de pico para o qual você projeta.</p>
+
+<h2 id="count">2. Quantidade de câmeras vezes uma taxa de stream</h2>
+<p>Use quantidade × taxa só quando cada câmera soma essa taxa ao mesmo caminho. O total do site não é o uplink de um switch de acesso, a menos que toda câmera termine nesse switch.</p>
+<table>
+<thead><tr><th>Câmeras nesse caminho</th><th>Taxa de exemplo</th><th>Payload</th><th>Depois de × 1.15</th></tr></thead>
+<tbody>
+<tr><td>100</td><td>um stream de 4.0 Mbit/s</td><td>400 Mbit/s</td><td>460 Mbit/s</td></tr>
+<tr><td>300</td><td>um stream de 4.0 Mbit/s</td><td>1200 Mbit/s</td><td>1380 Mbit/s</td></tr>
+<tr><td>500</td><td>um stream de 4.0 Mbit/s</td><td>2000 Mbit/s</td><td>2300 Mbit/s</td></tr>
+</tbody>
+</table>
+<p>A coluna de 4.0 Mbit/s é uma entrada de exemplo para a conta poder ser conferida. Não é o bitrate de toda câmera IP. Troque pela taxa do perfil que você vai rodar, ou por uma média medida.</p>
+
+<h2 id="codec">3. H.264 e H.265</h2>
+<p>H.264 e H.265 são padrões diferentes de codificação de vídeo. O ITU-T H.264 especifica Advanced Video Coding. O ITU-T H.265 especifica High Efficiency Video Coding. Um codec mais novo pode usar menos bits para uma imagem parecida em algumas cenas. A diferença não é uma porcentagem fixa de economia.</p>
+<p>Não aplique uma porcentagem fixa de economia ao trocar de codec. Movimento da cena, tamanho do GOP, controle de bitrate e o perfil do fabricante deslocam o resultado. O documento técnico da Axis sobre controle de bitrate diz que streams de bitrate variável crescem quando a cena fica movimentada, e não publica um porcentual que sirva para toda câmera. Informe o bitrate médio do perfil que você de fato vai gravar e assistir.</p>
+<p>O IP Camera Network Planner ainda neste site estima os Mbit/s por câmera como megapixels × um coeficiente de codec × (quadros por segundo ÷ 15) × 8. Os coeficientes dessa página são 0.075 para H.264, 0.045 para H.265 e 0.24 para MJPEG. Esses coeficientes são um modelo interno de primeira passagem. Não são uma câmera medida, e a diferença entre 0.075 e 0.045 não pode ser reaproveitada como porcentagem de economia do H.265. Substitua a estimativa pelo bitrate configurado ou medido antes de uma decisão de projeto. Este guia não altera esse planejador.</p>
+
+<h2 id="streams">4. Stream principal, sub stream e a taxa real</h2>
+<p>Muitas câmeras publicam um stream principal para gravação e um sub stream para visualização ao vivo. Some um stream só se ele estiver habilitado e usar o caminho que você dimensiona, ao mesmo tempo que os outros.</p>
+<ul>
+<li>Exemplo de stream principal, gravado num NVR a montante do switch de acesso: média de 4.0 Mbit/s, unicast.</li>
+<li>Exemplo de sub stream, visto por um PC de operador que também está a montante do mesmo switch: média de 0.5 Mbit/s, unicast, simultâneo com o stream principal.</li>
+<li>Por câmera nesse uplink: 4.0 + 0.5 = 4.5 Mbit/s. Isto continua sendo um exemplo, não uma folha de dados.</li>
+</ul>
+<p>Se o PC do operador está no mesmo switch de acesso, o sub stream não usa o uplink. O payload do uplink passa a ser só quantidade de câmeras × 4.0 Mbit/s. Não some o sub stream nesse caso.</p>
+<p>Não conte o mesmo stream principal duas vezes. O uplink de acesso o carrega uma vez. Um enlace de agregação carrega a soma dos uplinks de acesso que o alimentam, ou seja, esses mesmos streams uma vez, não de novo por cima.</p>
+<p>O armazenamento de gravação usa os streams que o gravador guarda. Neste exemplo isso é o stream principal de 4.0 Mbit/s, não o sub stream de 0.5 Mbit/s, a menos que você também grave o sub stream. Cabeçalhos de rede não entram nessa linha de armazenamento, a menos que o gravador os guarde.</p>
+
+<h2 id="uplink">5. Uplink do switch</h2>
+<p>Dimensione cada uplink de acesso para as câmeras daquele switch, não para o site inteiro. Carga de planejamento = payload × folga de overhead. A folga resolvida deste guia é × 1.15. A margem de crescimento é um segundo fator. O caso resolvido usa × 1.20 depois do fator de overhead. Registre os dois para que não sejam aplicados duas vezes a um número que já os inclui.</p>
+<p>O IP Camera Network Planner aplica o próprio × 1.20 ao total codificado estimado e rotula o resultado como banda incluindo 20% de folga de protocolo. Depois procura o menor enlace no conjunto 1, 10, 25, 40 ou 100 Gbit/s cuja capacidade seja pelo menos o dobro desse total, e informa a capacidade restante como os Mbit/s desse enlace menos o total. Isso é um esboço de uplink duplo dentro do planejador. Não prova que os dois enlaces são independentes e não usa o fator × 1.15 deste guia. Não multiplique um resultado do planejador por 1.15 de novo.</p>
+
+<h2 id="margin">6. Redundância e margem</h2>
+<p>N-1 significa que um componente nomeado pode falhar e o serviço ainda cumpre a meta que você registrou. No uplink, o caminho que sobrevive precisa carregar a carga que passa para ele. Um uplink único não tem caminho sobrevivente. Dois enlaces de 1 Gbit/s atendem a uma verificação de banda N-1 só quando qualquer um dos enlaces consegue carregar a carga de planejamento sozinho, e só para banda. Controle de stack, fontes de alimentação e o NVR são domínios de falha separados.</p>
+<p>Mantenha as folgas separadas:</p>
+<ul>
+<li>Folga de protocolo e de rajada nos dados: × 1.15 no exemplo deste guia, ou o × 1.20 do planejador na estimativa dele. Não os dois no mesmo número.</li>
+<li>Folga de crescimento nos dados: × 1.20 no caso resolvido, aplicada depois do overhead. Isso é escolha do projeto, não um padrão.</li>
+<li>A folga de watts PoE, abaixo, é um porcentual sobre watts. Ela não muda os Mbit/s.</li>
+</ul>
+
+<h2 id="poe">7. Potência PoE não é banda de dados</h2>
+<p>O IEEE 802.3 define como uma porta de PSE entrega potência CC a um PD. Não define o bitrate de vídeo da câmera. Um switch pode passar no orçamento de watts e ainda falhar na tensão remota, ou passar na tensão e ainda congestionar o uplink.</p>
+<p>A calculadora de orçamento de potência PoE, que esta página não modifica, usa:</p>
+<div class="guide-formula"><strong>Watts de fonte por dispositivo = watts do PD ÷ (1 − fração de perda no cabo)</strong><br><strong>Orçamento exigido do switch = watts de fonte × quantidade de dispositivos × (1 + fração de folga)</strong></div>
+<p>A fração de perda no cabo e a fração de folga são os porcentuais que você informa, divididos por 100. A calculadora também exige quantidade de dispositivos ≤ quantidade de portas PoE, e watts do PD ≤ o limite de classe codificado para o padrão escolhido: 12.95 W (802.3af), 25.5 W (802.3at), 51 W (802.3bt Type 3) ou 71.3 W (802.3bt Type 4). Esses são os watts no PD. As potências de classe PSE correspondentes na mesma calculadora são 15.4 W, 30 W, 60 W e 90 W. Resumos públicos do IEEE 802.3 listam os mesmos pares. O porcentual de perda é uma entrada de planejamento, não uma simulação completa do canal.</p>
+<p>O IP Camera Network Planner usa outra linha de watts: quantidade de câmeras × watts informados × 1.25. Esse fator único de 25% não é o mesmo que perda e folga informadas em separado. Não misture os dois resultados.</p>
+<p>A tensão remota é um terceiro modelo, na calculadora de queda de tensão PoE. Ela parte da resistência do condutor para o AWG escolhido a 20 °C, escala por 0.00393 por °C de afastamento de 20 °C, monta a resistência de laço como dois condutores × comprimento ÷ pares, soma a resistência de contato que você informa e resolve a corrente para a potência da carga e a eficiência de entrega que você informa. Um orçamento de watts aprovado não responde a essa tensão.</p>
+
+<h2 id="example">8. Exemplo: 16 câmeras, um switch de acesso</h2>
+<p>Exemplo, não uma folha de dados de câmera. Dezesseis câmeras fixas. Cada uma envia um stream principal unicast de 4.0 Mbit/s a um NVR a montante deste switch, e um sub stream unicast de 0.5 Mbit/s a um PC de operador que também está a montante. Os dois streams são simultâneos. O áudio não entra. Não há outro tráfego no uplink.</p>
+<ol>
+<li>Payload = 16 × (4.0 + 0.5) = 72.0 Mbit/s.</li>
+<li>Folga de overhead × 1.15, premissa deste guia: 72.0 × 1.15 = 82.8 Mbit/s.</li>
+<li>Crescimento × 1.20 depois disso, também uma premissa: 82.8 × 1.20 = 99.36 Mbit/s.</li>
+<li>Um uplink único de 1 Gbit/s é nominalmente 1000 Mbit/s, então a conta cabe no estado normal. O N-1 não: não há segundo enlace. Dois enlaces independentes de 1 Gbit/s precisariam carregar, cada um, 99.36 Mbit/s depois que um falha. Essa verificação é só a aritmética de banda.</li>
+</ol>
+<p>Se o PC do operador está neste mesmo switch, retire o sub stream do uplink: 16 × 4.0 = 64.0 Mbit/s, depois 64.0 × 1.15 = 73.6 Mbit/s, depois 73.6 × 1.20 = 88.32 Mbit/s. Não informe 99.36 Mbit/s para esse caminho.</p>
+<p>Armazenamento só do stream principal gravado, unidades decimais (1000, não 1024): gigabytes diários por câmera = 4.0 × 86,400 ÷ 8 ÷ 1,000 = 43.2 GB/dia. Dezesseis câmeras: 691.2 GB/dia. Trinta dias: 20,736 GB = 20.736 TB. Esta linha não inclui o sub stream de 0.5 Mbit/s, RAID nem a folga de rede × 1.15. Cem câmeras no mesmo stream único de 4.0 Mbit/s, sem sub stream gravado, são 4.32 TB/dia e 129.6 TB em 30 dias.</p>
+<p>Potência para as mesmas dezesseis câmeras, ainda separada do bitrate. Informe 12 W no PD, 15% de perda no cabo, 20% de folga e 802.3at na calculadora de orçamento de potência PoE: watts de fonte = 12 ÷ 0.85 = 14.1176 W; orçamento exigido = 14.1176 × 16 × 1.20 = 271.06 W. As mesmas entradas para 24 câmeras exigem 406.59 W. Um switch de 370 W passa com 16 câmeras e falha com 24 em watts. Nenhum dos resultados muda os 72.0 Mbit/s.</p>
+<p>A tensão é outro conjunto de entradas, não esta câmera de 12 W. O exemplo publicado de 90 m na calculadora de tensão usa 25.5 W, fonte de 48 V, 90 m, dois pares, 45 °C, resistência de contato de 0.3 ohm, eficiência de entrega de 90% e um piso informado de 42.5 V. Com essas entradas a calculadora devolve 37.87 V na ponta distante em 26 AWG (queda de 10.13 V, abaixo do piso) e 43.51 V em 23 AWG (queda de 4.49 V, acima do piso). A suíte de PD da Cláusula 33 da UNH-IOL, citando a IEEE Std 802.3-2012 Tabela 33-18, descreve uma faixa de entrada Type 2 de 42.5 V a 57 V e uma faixa Type 1 de 37 V a 57 V. O piso de 42.5 V nesse exemplo é o limite inferior Type 2 usado como verificação informada. Não é uma certificação medida de um cabo, e um dispositivo Type 1 pode usar um piso mais baixo.</p>
+<p>Conferência cruzada do planejador, padrões daquela página, não este exemplo de 16 câmeras: 2 megapixels, coeficiente H.265 de 0.045, 15 quadros por segundo, 100 câmeras, 15 W, 30 dias. Por câmera = 2 × 0.045 × (15 ÷ 15) × 8 = 0.72 Mbit/s. Total depois do × 1.20 do planejador = 86.4 Mbit/s. Linha de watts = 100 × 15 × 1.25 = 1875 W. Armazenamento bruto = 86.4 × 30 × 0.0108 = 27.9936 TB, mostrado como 27.99 TB. A linha rotulada como utilizável é esse valor ÷ 0.85. Um terabyte decimal por dia a 1 Mbit/s é 0.0108 TB, porque 1 Mbit/s × 86,400 s ÷ 8 bit/byte = 1.08 × 10<sup>10</sup> bytes. O planejador dobra a folga de rede de 20% nessa linha de terabytes. Não trate 0.72 Mbit/s como o exemplo de 4.0 Mbit/s acima.</p>
+
+<h2 id="calculators">9. Qual calculadora responde a qual pergunta</h2>
+<div class="guide-related-grid">
+<a href="../../tools/poe-power-budget-calculator/"><strong>Calculadora de orçamento de potência PoE</strong><br>Watts do switch, quantidade de portas e o limite de PD da classe. Ela não devolve Mbit/s.</a>
+<a href="../../tools/poe-voltage-drop-calculator/"><strong>Calculadora de queda de tensão PoE</strong><br>Tensão remota depois de um comprimento e uma carga declarados. Um orçamento de watts aprovado não a responde.</a>
+<a href="../../tools/ip-camera-network-planner/"><strong>IP Camera Network Planner</strong><br>Esboço inicial de bitrate, uplink, watts e armazenamento. Troque os coeficientes de codec antes de decidir.</a>
+<a href="../../topics/ip-camera-network-bandwidth-poe/"><strong>Tópico de banda de câmera e PoE</strong><br>O mesmo método, com os dois casos resolvidos de watts e tensão.</a>
+</div>
+<p>Casos já resolvidos no site, com as calculadoras congeladas: <a href="../poe-switch-budget-16-versus-24-cameras/">16 câmeras passam num orçamento de 370 W; 24 câmeras não</a>. <a href="../poe-voltage-after-90m/">90 m de 26 AWG ficam abaixo de 42.5 V</a>.</p>
+
+<h2 id="mistakes">10. Erros comuns e o que conferir</h2>
+<ul>
+<li>Usar o rótulo de resolução como bitrate. Leia o perfil ou meça a porta.</li>
+<li>Subtrair um porcentual fixo para transformar H.264 em H.265. Informe a taxa que você vai rodar.</li>
+<li>Somar um sub stream que fica no switch de acesso, ou omitir um que sai pelo uplink.</li>
+<li>Contar o mesmo stream no uplink de acesso e de novo como tráfego extra no enlace de agregação.</li>
+<li>Aplicar × 1.15 a uma medição de porta de switch que já inclui cabeçalhos, ou aplicar ao mesmo tempo 1.15 e o 1.20 do planejador.</li>
+<li>Usar o pico para uma estimativa de disco de 30 dias, ou a média da madrugada para o uplink da hora de pico, sem dizer qual.</li>
+<li>Tratar uma aprovação de watts PoE como prova da tensão remota, ou como os Mbit/s da câmera.</li>
+<li>Declarar N-1 aprovado quando o switch tem só um uplink.</li>
+</ul>
+<p>Quando a imagem trava ou o enlace fica ocupado, meça a média e o pico de uma câmera na porta do switch e liste quais streams estão habilitados e para onde vão. Compare essa soma com o contador do uplink. Se as câmeras reiniciam quando o infravermelho liga, confira os watts do PD e a tensão na ponta distante, não o bitrate.</p>
+
+<h2 id="limits">Limites</h2>
+<p>Este é um método de planejamento. Não é uma certificação de cabo, um teste de conformidade de codec nem um substituto da folha de dados da câmera. Multicast podado corretamente não acrescenta uma cópia por espectador; unicast acrescenta. Confirme qual dos dois você implanta. RAID, overhead de sistema de arquivos e gravação pré-evento são armazenamento extra, fora da linha de 20.736 TB.</p>
+
+<h2 id="faq">Perguntas frequentes</h2>
+<details><summary>A resolução sozinha prevê a banda das câmeras IP?</summary><p>Não. Codec, taxa de quadros, movimento da cena e o ajuste de bitrate mudam o resultado. Use o bitrate médio configurado ou medido de cada stream.</p></details>
+<details><summary>A calculadora de orçamento de potência PoE dá a banda da rede de câmeras?</summary><p>Não. A calculadora de orçamento de potência PoE devolve watts, quantidade de portas e um limite de classe. A banda da rede de câmeras é uma soma à parte dos bitrates dos streams simultâneos, em Mbit/s.</p></details>
+<details><summary>Posso subtrair uma porcentagem fixa ao passar de H.264 para H.265?</summary><p>Não. Não aplique uma porcentagem fixa de economia. H.264 e H.265 são padrões diferentes, e o bitrate ainda depende da cena e dos ajustes do encoder.</p></details>
+
+<h2 id="sources">Fontes</h2>
+<ul>
+<li><a href="https://www.itu.int/rec/T-REC-H.264">ITU-T H.264, Advanced Video Coding</a></li>
+<li><a href="https://www.itu.int/rec/T-REC-H.265">ITU-T H.265, High Efficiency Video Coding</a></li>
+<li><a href="https://whitepapers.axis.com/download/wp_bitrate_control_for_ip_video_t10170456_2501.pdf">White paper da Axis, controle de bitrate para vídeo IP (ABR, VBR e MBR)</a></li>
+<li><a href="https://www.ieee802.org/3/">Grupo de trabalho Ethernet do IEEE 802.3</a></li>
+<li><a href="https://www.iol.unh.edu/sites/default/files/testsuites/ethernet/CL33_PD/PD_Test_Suite_v2.2.pdf">Suíte de PD da Cláusula 33 da UNH-IOL, citando IEEE Std 802.3-2012 Tabela 33-18 para a tensão de entrada Type 1 e Type 2</a></li>
+</ul>
+<section class="guide-cross-links"><h2>Siga o planejamento</h2>
+<div class="guide-related-grid">
+<a href="../../tools/poe-power-budget-calculator/"><strong>Calculadora de orçamento de potência PoE</strong><br>Watts, portas e limites de classe do switch.</a>
+<a href="../../tools/poe-voltage-drop-calculator/"><strong>Calculadora de queda de tensão PoE</strong><br>Tensão na ponta distante para um cabo e uma carga declarados.</a>
+<a href="../../topics/ip-camera-network-bandwidth-poe/"><strong>Tópico de banda de câmera e PoE</strong><br>Hub do método e dos casos resolvidos.</a>
+</div>
+</section>
+</article>
+<aside class="guide-toc" aria-label="Nesta página"><strong>Nesta página</strong>
+<a href="#formula">Fórmula de banda</a>
+<a href="#count">Quantidade vezes taxa</a>
+<a href="#codec">H.264 e H.265</a>
+<a href="#streams">Stream principal e sub</a>
+<a href="#uplink">Uplink do switch</a>
+<a href="#margin">Redundância e margem</a>
+<a href="#poe">Watts PoE</a>
+<a href="#example">Exemplo de 16 câmeras</a>
+<a href="#calculators">Calculadoras</a>
+<a href="#mistakes">Erros</a>
+<a href="#faq">Perguntas</a>
+</aside>
+</div>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="camera-guide" aria-label="Links de engenharia revisados"><h2>Links de engenharia revisados</h2><ul><li><a href="../../tools/ip-camera-network-planner/">Dimensione juntos o uplink da câmera e a carga PoE</a></li><li><a href="../../tools/poe-power-budget-calculator/">Confira os watts do switch antes de outra câmera</a></li><li><a href="../poe-voltage-after-90m/">Confira a tensão que resta depois de 90 m de 26 AWG</a></li><li><a href="../poe-switch-budget-16-versus-24-cameras/">Veja se um orçamento de 370 W ainda alimenta 24 câmeras</a></li><li><a href="../../topics/ip-camera-network-bandwidth-poe/">Voltar ao tópico de banda de câmera e PoE</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../about/">Sobre</a><a href="../../contact/">Contato</a><a href="../../privacy/">Privacidade</a><a href="../../terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END --><script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script></body></html>

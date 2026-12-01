@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="id" dir="ltr" data-nel-locale="id" data-nel-route="guides/ip-camera-network-bandwidth-poe/"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cara menilai throughput data kamera IP PoE | NetEngineerLab</title><meta name="description" content="Bandwidth jaringan kamera adalah jumlah stream bersamaan pada satu jalur, dalam Mbit/s, dikalikan kelonggaran overhead yang dinyatakan. Anggaran daya switch PoE adalah perhitungan watt yang terpisah."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><meta property="og:type" content="article"><meta property="og:site_name" content="NetEngineerLab"><meta property="og:title" content="Cara menilai throughput data kamera IP PoE | NetEngineerLab"><meta property="og:description" content="Bandwidth jaringan kamera adalah jumlah stream bersamaan pada satu jalur, dalam Mbit/s, dikalikan kelonggaran overhead yang dinyatakan. Anggaran daya switch PoE adalah perhitungan watt yang terpisah."><meta property="og:url" content="https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe/"><meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png"><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=6d83ae5e791f"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe/#webpage","name":"Cara menilai throughput data kamera IP PoE | NetEngineerLab","description":"Bandwidth jaringan kamera adalah jumlah stream bersamaan pada satu jalur, dalam Mbit/s, dikalikan kelonggaran overhead yang dinyatakan. Anggaran daya switch PoE adalah perhitungan watt yang terpisah.","url":"https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}},{"@type":"Article","@id":"https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe/#article","headline":"Cara menilai throughput data kamera IP PoE | NetEngineerLab","description":"Bandwidth jaringan kamera adalah jumlah stream bersamaan pada satu jalur, dalam Mbit/s, dikalikan kelonggaran overhead yang dinyatakan. Anggaran daya switch PoE adalah perhitungan watt yang terpisah.","url":"https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe","inLanguage":"id","mainEntityOfPage":{"@id":"https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe/#webpage"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/logo.svg"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"Topik","item":"https://netengineerlab.com/topics/ip-camera-network-bandwidth-poe/"},{"@type":"ListItem","position":3,"name":"Cara menilai throughput data kamera IP PoE | NetEngineerLab","item":"https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe/"}]}]}</script><meta name="twitter:title" content="Cara menilai throughput data kamera IP PoE | NetEngineerLab">
+<meta name="twitter:description" content="Bandwidth jaringan kamera adalah jumlah stream bersamaan pada satu jalur, dalam Mbit/s, dikalikan kelonggaran overhead yang dinyatakan. Anggaran daya switch PoE adalah perhitungan watt yang terpisah.">
+
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261123-align2">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=10e842cd32cf">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Cara menilai throughput data kamera IP PoE | NetEngineerLab","url":"https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe/","description":"Bandwidth jaringan kamera adalah jumlah stream bersamaan pada satu jalur, dalam Mbit/s, dikalikan kelonggaran overhead yang dinyatakan. Anggaran daya switch PoE adalah perhitungan watt yang terpisah.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah resolusi saja dapat memprediksi bandwidth kamera IP?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Codec, laju frame, gerakan adegan, dan pengaturan bitrate mengubah hasil. Pakai bitrate rata-rata yang dikonfigurasi atau terukur untuk setiap stream."}},{"@type":"Question","name":"Apakah kalkulator anggaran daya PoE memberi bandwidth jaringan kamera?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Kalkulator anggaran daya PoE mengembalikan watt, jumlah port, dan batas kelas. Bandwidth jaringan kamera adalah jumlah terpisah dari bitrate stream yang bersamaan, dalam Mbit/s."}},{"@type":"Question","name":"Bolehkah saya mengurangi persentase tetap saat berpindah dari H.264 ke H.265?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Jangan memakai persentase penghematan yang tetap. H.264 dan H.265 adalah standar yang berbeda, dan bitrate tetap bergantung pada adegan serta pengaturan encoder."}}]}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="guides/ip-camera-network-bandwidth-poe/">
+<meta name="nel-available-locales" content="en,zh,es">
+<link rel="canonical" href="https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/ip-camera-network-bandwidth-poe/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/ip-camera-network-bandwidth-poe/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/ip-camera-network-bandwidth-poe/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=ccccadd36928"></script>
+<script defer src="../../../data/site-config.js?v=b5072ad7fa47"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=f075c80ccc75"></script>
+<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+</head><body class="guide-page guide-fresh"><!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../">Beranda</a>
+      <a href="../../tools/">Alat</a>
+      <a href="../" aria-current="page">Panduan</a>
+      <a href="../../topics/">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/ip-camera-network-bandwidth-poe/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/zh/guides/ip-camera-network-bandwidth-poe/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/es/guides/ip-camera-network-bandwidth-poe/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Jejak navigasi"><a href="../../">Beranda</a> / <a href="../">Panduan</a> / <span aria-current="page">Throughput data kamera IP PoE</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+<p class="eyebrow">BANDWIDTH JARINGAN KAMERA</p>
+<h1>Cara menilai throughput data kamera IP PoE</h1>
+<p class="guide-lead">Jumlahkan hanya stream yang memakai tautan yang sama pada waktu yang sama. Bandwidth jaringan kamera, dalam Mbit/s, adalah jumlah itu dikali kelonggaran overhead yang Anda catat. Anggaran daya switch PoE adalah perhitungan terpisah dalam watt.</p>
+<div class="guide-meta"><span>Throughput Mbit/s</span><span>Stream utama dan sub</span><span>Watt PoE</span><span>Contoh</span></div>
+</section>
+<div class="guide-tool-link"><strong>Pakai kalkulator watt untuk daya, bukan bitrate</strong><p>Kalkulator anggaran daya PoE memeriksa watt switch, jumlah port, dan batas kelas IEEE. Kalkulator itu tidak mengembalikan bandwidth jaringan kamera.</p><a href="../../tools/poe-power-budget-calculator/">Buka kalkulator anggaran PoE →</a></div>
+<div class="guide-layout">
+<article class="guide-article">
+<p>Bandwidth kamera IP adalah video terkodifikasi yang benar-benar melintasi tautan yang sedang Anda ukur, ditambah kelonggaran yang dinyatakan untuk header dan lonjakan singkat. Daya PoE tidak menetapkan angka itu. Angka kerja di bawah ini adalah contoh skenario. Angka itu bukan bitrate universal sebuah kamera.</p>
+
+<h2 id="formula">1. Rumus bandwidth</h2>
+<p>Untuk satu jalur, dalam megabit per detik:</p>
+<div class="guide-formula"><strong>Muatan jalur (Mbit/s) = Σ stream bersamaan pada jalur itu</strong><br><strong>Jika setiap kamera menyumbang stream yang sama: muatan = jumlah kamera × (jumlah laju stream per kamera itu)</strong><br><strong>Beban perencanaan = muatan × kelonggaran overhead</strong></div>
+<p>Satuan: setiap laju stream adalah bitrate rata-rata yang dikodekan, dalam Mbit/s (megabit per detik, desimal). Jumlah kamera adalah cacah kamera yang stream-nya memakai jalur ini pada jam sibuk yang sama. Kelonggaran overhead tidak berdimensi. Kasus kerja panduan ini memakai 1.15. Faktor itu asumsi perencanaan untuk header protokol dan puncak singkat. Faktor itu bukan syarat IEEE 802.3.</p>
+<p>Jika bitrate yang Anda masukkan sudah diukur di port switch, angka itu mungkin sudah mencakup header Ethernet, IP, UDP, dan RTP. Jangan mengalikan pengukuran itu dengan 1.15 lagi. Jika angkanya adalah pengaturan video terkodifikasi pada kamera, header masih berada di luarnya, dan kelonggaran perlu masuk ke rencana.</p>
+<p>Pisahkan laju rekam rata-rata dan puncak singkat. Penyimpanan mengikuti rata-rata stream yang direkam. Uplink juga harus menanggung puncak jam sibuk yang Anda rancang.</p>
+
+<h2 id="count">2. Jumlah kamera kali satu laju stream</h2>
+<p>Pakai jumlah × laju hanya jika setiap kamera menambahkan laju itu ke jalur yang sama. Total situs bukan uplink satu switch akses, kecuali setiap kamera bermuara di switch itu.</p>
+<table>
+<thead><tr><th>Kamera pada jalur itu</th><th>Laju contoh</th><th>Muatan</th><th>Setelah × 1.15</th></tr></thead>
+<tbody>
+<tr><td>100</td><td>satu stream 4.0 Mbit/s</td><td>400 Mbit/s</td><td>460 Mbit/s</td></tr>
+<tr><td>300</td><td>satu stream 4.0 Mbit/s</td><td>1200 Mbit/s</td><td>1380 Mbit/s</td></tr>
+<tr><td>500</td><td>satu stream 4.0 Mbit/s</td><td>2000 Mbit/s</td><td>2300 Mbit/s</td></tr>
+</tbody>
+</table>
+<p>Kolom 4.0 Mbit/s adalah masukan contoh agar hitungannya dapat diperiksa. Itu bukan bitrate setiap kamera IP. Ganti dengan laju dari profil yang akan dijalankan, atau dengan rata-rata terukur.</p>
+
+<h2 id="codec">3. H.264 dan H.265</h2>
+<p>H.264 dan H.265 adalah standar pengodean video yang berbeda. ITU-T H.264 menetapkan Advanced Video Coding. ITU-T H.265 menetapkan High Efficiency Video Coding. Codec yang lebih baru dapat memakai lebih sedikit bit untuk gambar yang serupa pada sebagian adegan. Selisihnya bukan persentase penghematan yang tetap.</p>
+<p>Jangan memakai persentase penghematan yang tetap saat codec diganti. Gerakan adegan, panjang GOP, kendali bitrate, dan profil vendor semuanya menggeser hasil. Kertas putih Axis tentang kendali bitrate menyatakan stream bitrate variabel membesar saat adegan ramai, dan kertas itu tidak menerbitkan satu persen yang cocok untuk setiap kamera. Masukkan bitrate rata-rata dari profil yang benar-benar akan direkam dan ditonton.</p>
+<p>IP Camera Network Planner yang masih ada di situs ini memperkirakan Mbit/s per kamera sebagai megapiksel × koefisien codec × (frame per detik ÷ 15) × 8. Koefisien di halaman itu adalah 0.075 untuk H.264, 0.045 untuk H.265, dan 0.24 untuk MJPEG. Koefisien itu model perkiraan awal internal. Bukan kamera yang terukur, dan selisih 0.075 dengan 0.045 tidak boleh dipakai ulang sebagai persentase penghematan H.265. Ganti perkiraan dengan bitrate yang dikonfigurasi atau terukur sebelum keputusan desain. Panduan ini tidak mengubah perencana itu.</p>
+
+<h2 id="streams">4. Stream utama, sub stream, dan laju yang nyata</h2>
+<p>Banyak kamera menerbitkan stream utama untuk rekaman dan sub stream untuk tayangan langsung. Tambahkan stream hanya jika stream itu aktif dan memakai jalur yang sedang diukur, bersamaan dengan yang lain.</p>
+<ul>
+<li>Contoh stream utama, direkam ke NVR di hulu switch akses: rata-rata 4.0 Mbit/s, unicast.</li>
+<li>Contoh sub stream, ditonton satu PC operator yang juga berada di hulu switch yang sama: rata-rata 0.5 Mbit/s, unicast, bersamaan dengan stream utama.</li>
+<li>Per kamera pada uplink itu: 4.0 + 0.5 = 4.5 Mbit/s. Ini tetap contoh, bukan lembar data.</li>
+</ul>
+<p>Jika PC operator berada di switch akses yang sama, sub stream tidak memakai uplink. Muatan uplink lalu hanya jumlah kamera × 4.0 Mbit/s. Jangan menambahkan sub stream dalam kasus itu.</p>
+<p>Jangan menghitung stream utama yang sama dua kali. Uplink akses membawanya sekali. Tautan agregasi membawa jumlah uplink akses yang mengisinya, yaitu stream yang sama sekali, bukan ditambah lagi di atasnya.</p>
+<p>Penyimpanan rekaman memakai stream yang disimpan perekam. Dalam contoh ini itu stream utama 4.0 Mbit/s, bukan sub stream 0.5 Mbit/s, kecuali sub stream juga direkam. Header jaringan tidak ditambahkan ke baris penyimpanan itu kecuali perekam menyimpannya.</p>
+
+<h2 id="uplink">5. Uplink switch</h2>
+<p>Ukur setiap uplink akses untuk kamera di switch itu, bukan untuk seluruh situs. Beban perencanaan = muatan × kelonggaran overhead. Kelonggaran kerja panduan ini adalah × 1.15. Margin pertumbuhan adalah faktor kedua. Kasus kerja memakai × 1.20 setelah faktor overhead. Catat keduanya agar tidak diterapkan dua kali pada angka yang sudah memuatnya.</p>
+<p>IP Camera Network Planner menerapkan × 1.20 miliknya pada total terkodifikasi yang diperkirakan dan menamai hasilnya sebagai bandwidth termasuk headroom protokol 20%. Lalu perencana mencari tautan terkecil dalam himpunan 1, 10, 25, 40, atau 100 Gbit/s yang kapasitasnya paling sedikit dua kali total itu, dan melaporkan sisa kapasitas sebagai Mbit/s tautan itu dikurangi total. Itu sketsa dua uplink di dalam perencana. Sketsa itu tidak membuktikan kedua tautan independen, dan tidak memakai faktor × 1.15 dari panduan ini. Jangan mengalikan hasil perencana dengan 1.15 lagi.</p>
+
+<h2 id="margin">6. Redundansi dan margin</h2>
+<p>N-1 berarti satu komponen yang disebut dapat gagal dan layanan tetap memenuhi target yang Anda catat. Untuk uplink, jalur yang bertahan harus memikul beban yang pindah ke sana. Satu uplink tidak punya jalur yang bertahan. Dua tautan 1 Gbit/s memenuhi pemeriksaan bandwidth N-1 hanya jika salah satu tautan dapat memikul beban perencanaan sendiri, dan hanya untuk bandwidth. Kendali stack, catu daya, dan NVR adalah domain kegagalan yang terpisah.</p>
+<p>Pisahkan kelonggaran:</p>
+<ul>
+<li>Kelonggaran protokol dan ledakan pada data: × 1.15 pada contoh panduan ini, atau × 1.20 perencana pada perkiraannya sendiri. Jangan keduanya pada angka yang sama.</li>
+<li>Kelonggaran pertumbuhan pada data: × 1.20 pada kasus kerja, diterapkan setelah overhead. Ini pilihan proyek, bukan standar.</li>
+<li>Headroom watt PoE, di bawah, adalah persen pada watt. Headroom itu tidak mengubah Mbit/s.</li>
+</ul>
+
+<h2 id="poe">7. Daya PoE bukan bandwidth data</h2>
+<p>IEEE 802.3 menetapkan cara port PSE menyalurkan daya DC ke PD. Standar itu tidak menetapkan bitrate video kamera. Switch dapat lolos anggaran watt dan tetap gagal pada tegangan jauh, atau lolos tegangan dan tetap membuat uplink macet.</p>
+<p>Kalkulator anggaran daya PoE, yang tidak diubah halaman ini, memakai:</p>
+<div class="guide-formula"><strong>Watt sumber per perangkat = watt PD ÷ (1 − fraksi rugi kabel)</strong><br><strong>Anggaran switch yang diperlukan = watt sumber × jumlah perangkat × (1 + fraksi headroom)</strong></div>
+<p>Fraksi rugi kabel dan fraksi headroom adalah persen yang Anda masukkan, dibagi 100. Kalkulator juga mensyaratkan jumlah perangkat ≤ jumlah port PoE, dan watt PD ≤ batas kelas yang dikodekan untuk standar yang dipilih: 12.95 W (802.3af), 25.5 W (802.3at), 51 W (802.3bt Type 3), atau 71.3 W (802.3bt Type 4). Itu watt di PD. Daya kelas PSE yang berpasangan di kalkulator yang sama adalah 15.4 W, 30 W, 60 W, dan 90 W. Ringkasan publik IEEE 802.3 mencantumkan pasangan yang sama. Persen rugi adalah masukan perencanaan, bukan simulasi kanal penuh.</p>
+<p>IP Camera Network Planner memakai baris watt yang berbeda: jumlah kamera × watt yang dimasukkan × 1.25. Faktor tunggal 25% itu tidak sama dengan rugi dan headroom yang dimasukkan terpisah. Jangan mencampur kedua hasil.</p>
+<p>Tegangan jauh adalah model ketiga, di kalkulator jatuh tegangan PoE. Model itu mulai dari resistansi konduktor untuk AWG yang dipilih pada 20 °C, menskalakannya dengan 0.00393 per °C menjauh dari 20 °C, menyusun resistansi loop sebagai dua konduktor × panjang ÷ pasangan, menambahkan resistansi kontak yang Anda masukkan, lalu menyelesaikan arus untuk daya beban dan efisiensi penyaluran yang Anda masukkan. Anggaran watt yang lolos tidak menjawab tegangan itu.</p>
+
+<h2 id="example">8. Contoh: 16 kamera, satu switch akses</h2>
+<p>Contoh, bukan lembar data kamera. Enam belas kamera tetap. Masing-masing mengirim satu stream utama unicast 4.0 Mbit/s ke NVR di hulu switch ini, dan satu sub stream unicast 0.5 Mbit/s ke PC operator yang juga di hulu. Kedua stream bersamaan. Audio tidak termasuk. Tidak ada trafik lain di uplink.</p>
+<ol>
+<li>Muatan = 16 × (4.0 + 0.5) = 72.0 Mbit/s.</li>
+<li>Kelonggaran overhead × 1.15, asumsi panduan ini: 72.0 × 1.15 = 82.8 Mbit/s.</li>
+<li>Pertumbuhan × 1.20 setelah itu, juga asumsi: 82.8 × 1.20 = 99.36 Mbit/s.</li>
+<li>Satu uplink 1 Gbit/s secara nominal 1000 Mbit/s, jadi hitungannya muat pada keadaan normal. N-1 tidak: tidak ada tautan kedua. Dua tautan 1 Gbit/s yang independen masing-masing harus memikul 99.36 Mbit/s setelah satu gagal. Pemeriksaan itu hanya aritmetika bandwidth.</li>
+</ol>
+<p>Jika PC operator berada di switch yang sama, keluarkan sub stream dari uplink: 16 × 4.0 = 64.0 Mbit/s, lalu 64.0 × 1.15 = 73.6 Mbit/s, lalu 73.6 × 1.20 = 88.32 Mbit/s. Jangan melaporkan 99.36 Mbit/s untuk jalur itu.</p>
+<p>Penyimpanan stream utama yang direkam saja, satuan desimal (1000, bukan 1024): gigabyte harian per kamera = 4.0 × 86,400 ÷ 8 ÷ 1,000 = 43.2 GB/hari. Enam belas kamera: 691.2 GB/hari. Tiga puluh hari: 20,736 GB = 20.736 TB. Baris ini tidak mencakup sub stream 0.5 Mbit/s, RAID, atau kelonggaran jaringan × 1.15. Seratus kamera pada stream tunggal 4.0 Mbit/s yang sama, tanpa sub stream yang direkam, adalah 4.32 TB/hari dan 129.6 TB dalam 30 hari.</p>
+<p>Daya untuk enam belas kamera yang sama, tetap terpisah dari bitrate. Masukkan 12 W di PD, rugi kabel 15%, headroom 20%, dan 802.3at pada kalkulator anggaran daya PoE: watt sumber = 12 ÷ 0.85 = 14.1176 W; anggaran yang diperlukan = 14.1176 × 16 × 1.20 = 271.06 W. Masukan yang sama untuk 24 kamera memerlukan 406.59 W. Switch 370 W lolos untuk 16 kamera dan gagal untuk 24 pada watt. Kedua hasil tidak mengubah 72.0 Mbit/s.</p>
+<p>Tegangan adalah set masukan lain, bukan kamera 12 W ini. Contoh 90 m yang diterbitkan di kalkulator tegangan memakai 25.5 W, sumber 48 V, 90 m, dua pasang, 45 °C, resistansi kontak 0.3 ohm, efisiensi penyaluran 90%, dan lantai yang dimasukkan 42.5 V. Dengan masukan itu kalkulator mengembalikan 37.87 V di ujung jauh pada 26 AWG (jatuh 10.13 V, di bawah lantai) dan 43.51 V pada 23 AWG (jatuh 4.49 V, di atas lantai). Rangkaian perangkat daya Klausul 33 UNH-IOL, yang mengutip IEEE Std 802.3-2012 Tabel 33-18, menjelaskan rentang masukan Type 2 sebesar 42.5 V sampai 57 V dan rentang Type 1 sebesar 37 V sampai 57 V. Lantai 42.5 V pada contoh itu adalah batas bawah Type 2 yang dipakai sebagai pemeriksaan yang dimasukkan. Itu bukan sertifikasi terukur sebuah kabel, dan perangkat Type 1 dapat memakai lantai yang lebih rendah.</p>
+<p>Cek silang perencana, bawaan di halaman itu, bukan contoh 16 kamera ini: 2 megapiksel, koefisien H.265 0.045, 15 frame per detik, 100 kamera, 15 W, 30 hari. Per kamera = 2 × 0.045 × (15 ÷ 15) × 8 = 0.72 Mbit/s. Total setelah × 1.20 perencana = 86.4 Mbit/s. Baris watt = 100 × 15 × 1.25 = 1875 W. Penyimpanan mentah = 86.4 × 30 × 0.0108 = 27.9936 TB, ditampilkan sebagai 27.99 TB. Baris yang berlabel terpakai adalah angka itu ÷ 0.85. Satu terabyte desimal per hari pada 1 Mbit/s adalah 0.0108 TB, karena 1 Mbit/s × 86,400 s ÷ 8 bit/byte = 1.08 × 10<sup>10</sup> byte. Perencana melipat kelonggaran jaringan 20% ke dalam baris terabyte itu. Jangan memperlakukan 0.72 Mbit/s sebagai contoh 4.0 Mbit/s di atas.</p>
+
+<h2 id="calculators">9. Kalkulator mana yang menjawab pertanyaan mana</h2>
+<div class="guide-related-grid">
+<a href="../../tools/poe-power-budget-calculator/"><strong>Kalkulator anggaran daya PoE</strong><br>Watt switch, jumlah port, dan batas PD kelas. Kalkulator itu tidak mengembalikan Mbit/s.</a>
+<a href="../../tools/poe-voltage-drop-calculator/"><strong>Kalkulator jatuh tegangan PoE</strong><br>Tegangan jauh setelah panjang dan beban yang dinyatakan. Anggaran watt yang lolos tidak menjawabnya.</a>
+<a href="../../tools/ip-camera-network-planner/"><strong>IP Camera Network Planner</strong><br>Sketsa awal bitrate, uplink, watt, dan penyimpanan. Ganti koefisien codec sebelum keputusan.</a>
+<a href="../../topics/ip-camera-network-bandwidth-poe/"><strong>Topik bandwidth kamera dan PoE</strong><br>Metode yang sama, dengan dua kasus kerja watt dan tegangan.</a>
+</div>
+<p>Kasus kerja yang sudah ada di situs, memakai kalkulator yang dibekukan: <a href="../poe-switch-budget-16-versus-24-cameras/">16 kamera lolos anggaran 370 W; 24 kamera tidak</a>. <a href="../poe-voltage-after-90m/">90 m pada 26 AWG jatuh di bawah 42.5 V</a>.</p>
+
+<h2 id="mistakes">10. Kesalahan yang sering terjadi dan apa yang diperiksa</h2>
+<ul>
+<li>Memakai label resolusi sebagai bitrate. Baca profil atau ukur port.</li>
+<li>Mengurangi persen tetap untuk mengubah H.264 menjadi H.265. Masukkan laju yang akan dijalankan.</li>
+<li>Menambahkan sub stream yang tetap di switch akses, atau menghilangkan sub stream yang keluar lewat uplink.</li>
+<li>Menghitung stream yang sama di uplink akses dan lagi sebagai trafik tambahan di tautan agregasi.</li>
+<li>Menerapkan × 1.15 pada pengukuran port switch yang sudah mencakup header, atau menerapkan 1.15 dan 1.20 perencana sekaligus.</li>
+<li>Memakai puncak untuk perkiraan disk 30 hari, atau rata-rata semalam untuk uplink jam sibuk, tanpa menyebut yang mana.</li>
+<li>Menganggap kelulusan watt PoE sebagai bukti tegangan jauh, atau sebagai Mbit/s kamera.</li>
+<li>Menyatakan N-1 lolos padahal switch hanya punya satu uplink.</li>
+</ul>
+<p>Saat gambar macet atau tautan sibuk, ukur rata-rata dan puncak satu kamera di port switchnya dan daftarkan stream yang aktif serta ke mana stream itu pergi. Bandingkan jumlah itu dengan penghitung uplink. Jika kamera reboot saat inframerah menyala, periksa watt PD dan tegangan ujung jauh, bukan bitrate.</p>
+
+<h2 id="limits">Batas</h2>
+<p>Ini metode perencanaan. Bukan sertifikasi kabel, uji kesesuaian codec, atau pengganti lembar data kamera. Multicast yang dipangkas dengan benar tidak menambahkan satu salinan per penonton; unicast menambahkan. Pastikan yang mana yang Anda pasang. RAID, overhead sistem berkas, dan rekaman pra-kejadian adalah penyimpanan tambahan, tidak termasuk dalam baris 20.736 TB.</p>
+
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<details><summary>Apakah resolusi saja dapat memprediksi bandwidth kamera IP?</summary><p>Tidak. Codec, laju frame, gerakan adegan, dan pengaturan bitrate mengubah hasil. Pakai bitrate rata-rata yang dikonfigurasi atau terukur untuk setiap stream.</p></details>
+<details><summary>Apakah kalkulator anggaran daya PoE memberi bandwidth jaringan kamera?</summary><p>Tidak. Kalkulator anggaran daya PoE mengembalikan watt, jumlah port, dan batas kelas. Bandwidth jaringan kamera adalah jumlah terpisah dari bitrate stream yang bersamaan, dalam Mbit/s.</p></details>
+<details><summary>Bolehkah saya mengurangi persentase tetap saat berpindah dari H.264 ke H.265?</summary><p>Tidak. Jangan memakai persentase penghematan yang tetap. H.264 dan H.265 adalah standar yang berbeda, dan bitrate tetap bergantung pada adegan serta pengaturan encoder.</p></details>
+
+<h2 id="sources">Sumber</h2>
+<ul>
+<li><a href="https://www.itu.int/rec/T-REC-H.264">ITU-T H.264, Advanced Video Coding</a></li>
+<li><a href="https://www.itu.int/rec/T-REC-H.265">ITU-T H.265, High Efficiency Video Coding</a></li>
+<li><a href="https://whitepapers.axis.com/download/wp_bitrate_control_for_ip_video_t10170456_2501.pdf">Kertas putih Axis, kendali bitrate untuk video IP (ABR, VBR, dan MBR)</a></li>
+<li><a href="https://www.ieee802.org/3/">Kelompok kerja Ethernet IEEE 802.3</a></li>
+<li><a href="https://www.iol.unh.edu/sites/default/files/testsuites/ethernet/CL33_PD/PD_Test_Suite_v2.2.pdf">Rangkaian PD Klausul 33 UNH-IOL, mengutip IEEE Std 802.3-2012 Tabel 33-18 untuk tegangan masukan Type 1 dan Type 2</a></li>
+</ul>
+<section class="guide-cross-links"><h2>Lanjutkan perencanaan</h2>
+<div class="guide-related-grid">
+<a href="../../tools/poe-power-budget-calculator/"><strong>Kalkulator anggaran daya PoE</strong><br>Watt, port, dan batas kelas untuk switch.</a>
+<a href="../../tools/poe-voltage-drop-calculator/"><strong>Kalkulator jatuh tegangan PoE</strong><br>Tegangan ujung jauh untuk kabel dan beban yang dinyatakan.</a>
+<a href="../../topics/ip-camera-network-bandwidth-poe/"><strong>Topik bandwidth kamera dan PoE</strong><br>Hub untuk metode dan kasus kerja.</a>
+</div>
+</section>
+</article>
+<aside class="guide-toc" aria-label="Di halaman ini"><strong>Di halaman ini</strong>
+<a href="#formula">Rumus bandwidth</a>
+<a href="#count">Jumlah kali laju</a>
+<a href="#codec">H.264 dan H.265</a>
+<a href="#streams">Stream utama dan sub</a>
+<a href="#uplink">Uplink switch</a>
+<a href="#margin">Redundansi dan margin</a>
+<a href="#poe">Watt PoE</a>
+<a href="#example">Contoh 16 kamera</a>
+<a href="#calculators">Kalkulator</a>
+<a href="#mistakes">Kesalahan</a>
+<a href="#faq">Tanya jawab</a>
+</aside>
+</div>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="camera-guide" aria-label="Tautan rekayasa yang ditinjau"><h2>Tautan rekayasa yang ditinjau</h2><ul><li><a href="../../tools/ip-camera-network-planner/">Ukur uplink kamera dan beban PoE bersama-sama</a></li><li><a href="../../tools/poe-power-budget-calculator/">Periksa watt switch sebelum menambah kamera</a></li><li><a href="../poe-voltage-after-90m/">Periksa tegangan yang tersisa setelah 90 m pada 26 AWG</a></li><li><a href="../poe-switch-budget-16-versus-24-cameras/">Lihat apakah anggaran 370 W masih mencatu 24 kamera</a></li><li><a href="../../topics/ip-camera-network-bandwidth-poe/">Kembali ke topik bandwidth kamera dan PoE</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../about/">Tentang</a><a href="../../contact/">Kontak</a><a href="../../privacy/">Privasi</a><a href="../../terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END --><script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script></body></html>
