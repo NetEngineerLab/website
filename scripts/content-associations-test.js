@@ -148,6 +148,19 @@ for (const page of data.pages) {
       continue;
     }
     check(`${page.id} ${locale} block`, fragment.includes(`data-association-id="${page.id}"`));
+    if (page.kind === "article") {
+      const article = html.match(/<article\b[^>]*\bclass=["'][^"']*\bguide-article\b[^"']*["'][^>]*>[\s\S]*?<\/article>/i);
+      check(`${page.id} ${locale} inside guide article`, Boolean(article && article[0].includes("nel-content-associations")));
+      if (article && article[0].includes('class="guide-related"')) {
+        check(`${page.id} ${locale} after guide related`, article[0].indexOf('class="guide-related"') < article[0].indexOf("nel-content-associations"));
+      }
+    }
+    if (page.kind === "tool") {
+      const graph = html.indexOf("NEL_TOOL_GRAPH_END");
+      const nav = html.indexOf("nel-content-associations");
+      const prose = html.lastIndexOf('class="prose"', nav);
+      check(`${page.id} ${locale} stays in tool prose`, graph !== -1 && prose !== -1 && graph < nav && nav < html.indexOf("</main>", nav));
+    }
     const anchors = [];
     for (const link of links) {
       const anchor = link.anchors[locale];
@@ -187,6 +200,21 @@ for (const relative of engines) {
 for (const item of data.knownLanguageMismatches || []) {
   const html = fs.readFileSync(fileFor(item.route, item.locale), "utf8");
   check(`known language mismatch remains ${item.href}`, html.includes(item.href));
+}
+
+function walkHtml(dir, files = []) {
+  for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkHtml(full, files);
+    else if (entry.name.endsWith(".html")) files.push(full);
+  }
+  return files;
+}
+for (const file of walkHtml(path.join(root, "website"))) {
+  const html = fs.readFileSync(file, "utf8");
+  if (!html.includes("nel-content-associations") || !html.includes("guide-article")) continue;
+  const article = html.match(/<article\b[^>]*\bclass=["'][^"']*\bguide-article\b[^"']*["'][^>]*>[\s\S]*?<\/article>/i);
+  check(`${path.relative(root, file)} association stays in the guide article`, Boolean(article && article[0].includes("nel-content-associations")));
 }
 
 if (failed) {

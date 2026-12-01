@@ -17,8 +17,8 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet"/>
-<link href="/assets/css/fb-v3.css?v=031fae951adb" rel="stylesheet"/>
-<link href="/assets/css/fb-v3-prod.css?v=64bd0d9f6bcb" rel="stylesheet"/>
+<link href="/assets/css/fb-v3.css?v=1cd339c20a67" rel="stylesheet"/>
+<link href="/assets/css/fb-v3-prod.css?v=3124dadd19d8" rel="stylesheet"/>
 <script defer="" src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
 <link href="../css/style.css?v=1c2507f8f263" rel="stylesheet"/>
 <script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"IP子网计算器｜CIDR、VLSM与主机容量规划","url":"https://netengineerlab.com/tools/subnet-calculator/zh/","description":"计算IPv4/IPv6 CIDR范围、掩码、通配符掩码、可用主机数和VLSM分配。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
@@ -35,7 +35,7 @@
 <link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/subnet-calculator/">
 <script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"24 位掩码有多少可用主机？","acceptedAnswer":{"@type":"Answer","text":"24 位掩码共有 256 个地址，通常可用主机地址为 254 个。"}},{"@type":"Question","name":"为什么/31显示2个可用地址？","acceptedAnswer":{"@type":"Answer","text":"RFC 3021允许点到点链路使用两个地址，不再保留传统网络地址和广播地址。"}},{"@type":"Question","name":"什么是反掩码？","acceptedAnswer":{"@type":"Answer","text":"反掩码是子网掩码的按位取反，常用于ACL和路由配置。"}},{"@type":"Question","name":"VLSM是否自动预留网关地址？","acceptedAnswer":{"@type":"Answer","text":"每个子网都有可编辑预留字段，可用于网关、冗余地址、基础设施和后续扩容。"}},{"@type":"Question","name":"IPv6地址数量能否精确计算？","acceptedAnswer":{"@type":"Answer","text":"可以。本工具使用BigInt整数运算，并显示完整十进制地址数量。"}},{"@type":"Question","name":"只要地址够用就应该使用大广播域吗？","acceptedAnswer":{"@type":"Answer","text":"不应只看地址容量，还要考虑故障域、广播流量、安全区域、路由汇总和运维边界。"}}]}</script>
 <link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
-<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=10e842cd32cf">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
 <script defer src="../../../data/locales.js?v=4de3e0ffc174"></script>
@@ -43,7 +43,7 @@
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=f075c80ccc75"></script>
 <script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
-<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=c4aecb2c24ab">
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=aa6372699afb">
 <link rel="manifest" href="../manifest-zh.webmanifest">
 </head><body class="nel-tool-detail-page nel-tool-v3 has-mbar v3" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-v3-migrated="1" data-nel-visual="network-change-planner-reference">
 <a class="skip" href="#calculator">跳到计算器</a><noscript><div class="noscript">本工具需要启用JavaScript。</div></noscript>
@@ -185,7 +185,8 @@
 <div class="nel-workflow-context"><div><span class="nel-workflow-kicker">当前流程</span><strong>企业 LAN 与 IP 规划工作流</strong><p>把地址规划、VLAN 容量、MTU、上联、光模块、访问策略和 DNS 行为串成完整局域网设计流程。</p></div><div class="nel-workflow-step"><strong>步骤 1 / 12</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" aria-valuetext="步骤 1 / 12" aria-label="步骤 1 / 12"><span style="width:8%"></span></div></div></div><div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">上一步</span><strong>流程起点</strong></div><a class="nel-tool-graph-card" href="/tools/ipv6-nat-planner/zh/"><span class="nel-tool-graph-label">下一步</span><strong>IPv6与NAT规划计算器</strong><span class="nel-tool-graph-description">规划IPv6前缀、NAT44容量、CGNAT确定性端口块、NAT64及DNS64地址。</span></a></div>
 <h3 class="nel-tool-graph-subtitle">相关工具</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/vlan-ip-capacity-planner/zh/"><strong>VLAN与IP子网容量规划器</strong><span class="nel-tool-graph-description">规划VLAN数量、IPv4前缀、地址容量与扩容余量。</span></a><a class="nel-tool-graph-card" href="/tools/ipv6-nat-planner/zh/"><strong>IPv6与NAT规划计算器</strong><span class="nel-tool-graph-description">规划IPv6前缀、NAT44容量、CGNAT确定性端口块、NAT64及DNS64地址。</span></a><a class="nel-tool-graph-card" href="/tools/acl-generator-validator/zh/"><strong>多厂商ACL生成与验证工具</strong><span class="nel-tool-graph-description">生成、转换并验证Cisco IOS、华为VRP、H3C Comware和Juniper Junos IPv4 ACL。</span></a></div>
 </section>
-<!-- NEL_TOOL_GRAPH_END --></div></div></main>
+<!-- NEL_TOOL_GRAPH_END --><section class="content-section" data-nel-editorial-links><h2>相关页面</h2><p><a href="../../../zh/guides/subnet-calculator-guide/">如何计算 IPv4 子网</a></p></section>
+</div></div></main>
 <!-- NEL_SCENARIOS_START -->
 <!-- NEL_SCENARIOS_END -->
 <aside aria-label="广告" class="ad-slot" data-ad-key="afterCalculator" hidden=""><div class="ad-label">广告</div><div class="ad-body"></div></aside>
@@ -193,7 +194,6 @@
 <!-- NEL_STANDARDS_END -->
 <aside aria-label="广告" class="ad-slot" data-ad-key="afterMethodology" hidden=""><div class="ad-label">广告</div><div class="ad-body"></div></aside>
 
-<section class="content-section" data-nel-editorial-links><h2>相关页面</h2><p><a href="../../../zh/guides/subnet-calculator-guide/">如何计算 IPv4 子网</a></p></section>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">
   <div class="site-shell-footer-inner">
