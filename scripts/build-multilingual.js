@@ -510,7 +510,9 @@ function normalizeBrandLogoAlt(html){
 }
 function markEnglishOnlyAnchors(html,currentRel,currentInfo,groups){
  const currentLocale=localeMap.get(currentInfo.localeId);
- if(!currentLocale||currentLocale.id===defaultLocale.id)return html;
+ // Only the id and pt-BR pages use the (English) marker. Spanish and Chinese
+ // copy already names the language in the sentence, and this pass must not edit it.
+ if(!currentLocale||(currentLocale.id!=="id"&&currentLocale.id!=="pt-BR"))return html;
  return html.replace(/<a\b([^>]*?)\bhref\s*=\s*(["'])(.*?)\2([^>]*)>([\s\S]*?)<\/a>/gi,(whole,before,quote,href,after,inner)=>{
   if(!href||/^(?:[a-z]+:|\/\/|#)/i.test(href))return whole;
   const pathPart=(href.match(/^([^?#]*)/)||[])[1]||"";
@@ -547,8 +549,15 @@ function rewriteInternalAnchors(html,currentRel,currentInfo,groups){
   const targetInfo=identifyPage(targetRel);
   if(!targetInfo)return whole;
   const group=groups.get(targetInfo.route);
-  if(!group||!group.has(currentLocale.id)){
-   if(currentLocale.id!==defaultLocale.id&&group&&group.has(defaultLocale.id)){
+  const targetHas=localeId=>Boolean(group&&group.has(localeId));
+  // A link that already resolves to another language's real page is intentional.
+  // The id and pt-BR pages are the exception: their English hrefs are leftovers
+  // and move to the same-language page when that page exists.
+  const explicitOther=targetInfo.localeId!==currentLocale.id;
+  const pilotEnglishRetarget=(currentLocale.id==="id"||currentLocale.id==="pt-BR")&&targetInfo.localeId===defaultLocale.id&&targetHas(currentLocale.id);
+  if(explicitOther&&targetHas(targetInfo.localeId)&&!pilotEnglishRetarget)return whole;
+  if(!targetHas(currentLocale.id)){
+   if(currentLocale.id!==defaultLocale.id&&targetHas(defaultLocale.id)){
     const english=relativeUrl(currentUrl,urlForRoute(targetInfo.route,defaultLocale))+suffix;
     return `<a${before}href=${quote}${english}${quote}${after}>`;
    }

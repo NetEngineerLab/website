@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-optical-power-budget-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-739ba76b1f2b-4c42c90b3ca7";
+const CACHE = "nel-optical-power-budget-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-739ba76b1f2b-61a33f847ed1";
 const CORE = [
   "./index.html",
   "./",
