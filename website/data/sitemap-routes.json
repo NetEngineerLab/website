@@ -439,7 +439,7 @@
       "id": "guide-server-room-heat-load-calculation",
       "publishedAt": "2026-09-29",
       "searchIntent": {
-        "en": "calculate server room heat load without omissions or double counting",
+        "en": "calculate server room heat load and keep the method separate from the cooling-load calculator",
         "zh": "完整计算服务器机房热负荷并避免遗漏或重复计算",
         "id": "hitung beban panas ruang server tanpa omissi atau menghitung ganda",
         "ptBR": "calcular carga de calor na sala do servidor sem omissões ou dupla contagem"
@@ -502,7 +502,7 @@
       "translations": {
         "en": {
           "title": "Server Room Heat Load Calculation: What to Include | NetEngineerLab",
-          "description": "Calculate server-room heat load from IT equipment, electrical losses, lighting, people, envelope gains and margin, with a complete 120 kW example."
+          "description": "Server room heat load calculation from IT equipment, electrical losses, lighting, people, envelope gains and margin, with a 120 kW example. The cooling-load calculator is separate."
         },
         "zh": {
           "title": "服务器机房热负荷计算：应计入哪些热源？ | NetEngineerLab",
@@ -526,14 +526,14 @@
       "route": "tools/pon-fiber-calculators/",
       "publishedAt": "2026-10-17",
       "searchIntent": {
-        "en": "Find PON and fiber calculators for splitter loss, power budget, distance and latency",
+        "en": "plan a PON network with splitter loss, ODN optical loss, power budget, ONU receive power and maximum distance",
         "zh": "查找分光损耗、光功率预算、距离和时延所用的 PON 与光纤计算器",
         "es": "Encontrar calculadoras PON y de fibra para pérdida de divisor, presupuesto óptico, distancia y latencia",
         "id": "Cari PON dan kalkulator serat untuk splitter kehilangan, anggaran daya, jarak dan latensi",
         "ptBR": "Encontre calculadoras PON e fibra para perda de divisor, orçamento de energia, distância e latência"
       },
       "primaryTopic": {
-        "en": "PON & Fiber Calculators",
+        "en": "PON and fiber optic network planning calculators",
         "zh": "PON 与光纤计算器",
         "es": "Calculadoras PON y de fibra",
         "id": "PON & Kalkulator Serat",
@@ -593,8 +593,8 @@
       "priority": "0.8",
       "translations": {
         "en": {
-          "title": "PON and Fiber Calculators: Splitter Loss, Power Budget and ONU Receive Power",
-          "description": "Start from 10 log10(N) ideal split loss, compare the planning insertion loss, then add fiber, connectors and splices before the power budget and ONU receive check."
+          "title": "PON and Fiber Optic Network Planning Calculators | NetEngineerLab",
+          "description": "Start from 10 log10(N) split loss, then ODN optical loss from fiber, splices, connectors and splitters, the power budget, ONU receive power and maximum distance."
         },
         "zh": {
           "title": "PON与光纤计算器：分光损耗、光功率预算与ONU收光",
@@ -1305,14 +1305,14 @@
       "id": "guide-lacp-member-congestion",
       "publishedAt": "2026-10-10",
       "searchIntent": {
-        "en": "diagnose why one LACP member is congested while aggregate capacity remains available",
+        "en": "calculate LAG aggregate line-rate bandwidth and explain why one LACP member can congest",
         "zh": "诊断LACP聚合总利用率不高但单条成员链路拥塞或丢包的原因",
         "es": "Un flujo permanece en un miembro LACP. Un agregado 2×10G puede verse a medias mientras un miembro de 10G está lleno.",
         "id": "mendiagnosa mengapa salah satu anggota LACP dipertemukan sementara kapasitas agregat tetap tersedia",
         "ptBR": "diagnosticar porque um membro LACP está congestionado enquanto a capacidade agregada permanece disponível"
       },
       "primaryTopic": {
-        "en": "LACP member-level traffic distribution and congestion",
+        "en": "LAG aggregate bandwidth and LACP member congestion",
         "zh": "LACP成员级流量分布与拥塞",
         "es": "Congestión de un miembro LACP",
         "id": "LACP tingkat distribusi lalu lintas dan kemacetan",
@@ -1350,8 +1350,8 @@
       "priority": "0.8",
       "translations": {
         "en": {
-          "title": "LACP Member Congestion: One Link Full | NetEngineerLab",
-          "description": "LACP member congestion: one flow stays on one member. A 2×10G bundle can look half used while one 10G member is full. The ratio is not that congestion."
+          "title": "LAG Bandwidth and LACP Member Congestion | NetEngineerLab",
+          "description": "LAG aggregate bandwidth adds member line rates. A 2×10G bundle is 20 Gbps, but one flow stays on one member. The uplink calculator models line rate and N-1, not hash congestion."
         },
         "zh": {
           "title": "LACP成员拥塞：一条满、另一条空闲 | NetEngineerLab",
@@ -1479,14 +1479,14 @@
       "id": "guide-switch-oversubscription-n-1",
       "publishedAt": "2026-09-25",
       "searchIntent": {
-        "en": "calculate switch oversubscription after one uplink fails",
+        "en": "calculate N-1 network capacity after one uplink fails",
         "zh": "计算交换机单个上联故障后的超售比",
         "es": "Perder un enlace que reenvía quita solo su tasa. Tres 10G activos en 48×1G pasan de 1.6:1 a 2.4:1.",
         "id": "hitung switch oversubscription setelah satu uplink gagal",
         "ptBR": "calcular a sobreassinatura do comutador após falha de uma ligação"
       },
       "primaryTopic": {
-        "en": "N-1 switch oversubscription and surviving uplink capacity",
+        "en": "N-1 network capacity and surviving uplink capacity",
         "zh": "N-1交换机超售比与剩余上联容量",
         "es": "Capacidad de uplink N-1 y N+1",
         "id": "N-1 switch oversubscription dan surviving uplink kapasitas",
@@ -1523,8 +1523,8 @@
       "priority": "0.8",
       "translations": {
         "en": {
-          "title": "Switch Uplink N-1 and N+1 Capacity | NetEngineerLab",
-          "description": "Losing one forwarding link removes only the rate of that link. Three active 10G members on 48×1G go from 1.6:1 to 2.4:1. The ratio is not congestion."
+          "title": "N-1 Network Capacity and Uplink Failover | NetEngineerLab",
+          "description": "N-1 network capacity: losing one forwarding link removes only the rate of that link. Three active 10G members on 48×1G go from 1.6:1 to 2.4:1. The ratio is not congestion."
         },
         "zh": {
           "title": "N-1与N+1：失去一条上联后的容量 | NetEngineerLab",
@@ -1824,14 +1824,14 @@
       "id": "topic-pon-optical",
       "publishedAt": "2026-10-13",
       "searchIntent": {
-        "en": "design and troubleshoot PON optical links using loss, power budget, receiver measurements and OTDR evidence",
+        "en": "plan a PON and fiber optic network from splitter loss, ODN optical loss, power budget, ONU receive power, maximum distance and OTDR",
         "zh": "通过损耗、光功率预算、接收测量和OTDR证据设计及排查PON光链路",
         "es": "separar un nivel óptico medido de un presupuesto de conectores",
         "id": "Rancangan dan tautan optik PON menggunakan kehilangan, anggaran listrik, pengukuran penerima dan bukti OTDR",
         "ptBR": "projeto e solução de problemas PON ligações ópticas utilizando perdas, orçamento de energia, medições do receptor e OTDR evidência"
       },
       "primaryTopic": {
-        "en": "PON optical network design and fault isolation",
+        "en": "PON and fiber optic network planning",
         "zh": "PON光网络设计与故障定位",
         "es": "Redes PON y óptica",
         "id": "Isolasi jaringan optik dan kesalahan PON",
@@ -1873,8 +1873,8 @@
       "priority": "0.9",
       "translations": {
         "en": {
-          "title": "PON Optical Network Design and Troubleshooting Hub | NetEngineerLab",
-          "description": "Separate 10 log10(N) ideal split loss from planning insertion loss, then follow fiber, connector and splice loss into the power budget and ONU receive check."
+          "title": "PON and Fiber Optic Network Planning | NetEngineerLab",
+          "description": "PON and fiber optic network planning from 10 log10(N) split loss through ODN optical loss, power budget, ONU receive power, maximum distance and OTDR."
         },
         "zh": {
           "title": "PON光网络设计与故障诊断专题 | NetEngineerLab",
