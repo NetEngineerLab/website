@@ -161,6 +161,8 @@ function checkBreadcrumbs(node, file, sink) {
 const glossary = [
   ["FAQ", "Preguntas frecuentes"],
   ["FAQ", "常见问题"],
+  ["FAQ", "Tanya jawab"],
+  ["FAQ", "Perguntas"],
   ["of", "de"],
   ["Run", "Ejecutar"],
   ["soft", "sdet"],
@@ -180,7 +182,7 @@ assert.equal(localizedData.offers["@type"], "Offer");
 assert.equal(Object.prototype.hasOwnProperty.call(localizedData, "sdetwareVersion"), false);
 assert.equal(Object.prototype.hasOwnProperty.call(localizedData, "defers"), false);
 
-const broken = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Preguntas frecuentesPage","sdetwareVersion":"1.1.1","defers":{"@type":"Offer","name":"FAQ"}}</script><script type="application/ld+json">{"@graph":[{"@type":"常见问题Page","name":"常见问题"}]}</script>';
+const broken = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Preguntas frecuentesPage","sdetwareVersion":"1.1.1","defers":{"@type":"Offer","name":"FAQ"}}</script><script type="application/ld+json">{"@graph":[{"@type":"常见问题Page","name":"常见问题"},{"@type":"Tanya jawabPage","mainEntity":[{"@type":"Question","name":"Q","acceptedAnswer":{"@type":"Answer","text":"A"}}]},{"@type":"PerguntasPage"},{"@type":"Perguntas frequentesPage"}]}</script>';
 const repaired = repairJsonLdHtml(broken);
 const repairedBlocks = jsonLdBlocks(repaired).map(body => JSON.parse(body));
 assert.equal(repairedBlocks[0]["@type"], "FAQPage");
@@ -188,7 +190,12 @@ assert.equal(repairedBlocks[0].softwareVersion, "1.1.1");
 assert.equal(repairedBlocks[0].offers["@type"], "Offer");
 assert.equal(repairedBlocks[0].offers.name, "FAQ");
 assert.equal(repairedBlocks[1]["@graph"][0]["@type"], "FAQPage");
-assert.doesNotMatch(repaired, /Preguntas frecuentesPage|常见问题Page|sdetwareVersion|"defers"/);
+assert.equal(repairedBlocks[1]["@graph"][1]["@type"], "FAQPage");
+assert.equal(repairedBlocks[1]["@graph"][1].mainEntity[0]["@type"], "Question");
+assert.equal(repairedBlocks[1]["@graph"][1].mainEntity[0].acceptedAnswer["@type"], "Answer");
+assert.equal(repairedBlocks[1]["@graph"][2]["@type"], "FAQPage");
+assert.equal(repairedBlocks[1]["@graph"][3]["@type"], "FAQPage");
+assert.doesNotMatch(repaired, /Preguntas frecuentesPage|常见问题Page|Tanya jawabPage|PerguntasPage|sdetwareVersion|"defers"/);
 
 // One visible FAQ per page. Guide and topic mains are the centered column, so a
 // FAQ, cluster link, or related-pages block after </main> is the unstyled
@@ -309,13 +316,12 @@ for (const file of walk(siteRoot)) {
   const tree = dom.parse(html);
   const migrated = dom.all(tree, node => node.tag === "body" && /\sdata-nel-v3-migrated(?:\s|=|>)/i.test(node.start)).length > 0;
   let regionQuestions = [];
-  if (migrated) {
-    const canonicalFaq = dom.all(tree, node => node.tag === "div" && dom.attr(node, "id") === "faq");
-    if (canonicalFaq.length !== 1) {
-      if (schemas.length || headings.length) faqErrors.push(`${rel}: migrated page must have exactly one canonical div#faq (${canonicalFaq.length} found)`);
-    } else {
-      regionQuestions = questionsIn(dom.render(canonicalFaq[0]));
-    }
+  const canonicalFaq = dom.all(tree, node => (node.tag === "div" || node.tag === "section") && dom.attr(node, "id") === "faq");
+  if (migrated && canonicalFaq.length !== 1) {
+    if (schemas.length || headings.length) faqErrors.push(`${rel}: migrated page must have exactly one canonical div#faq (${canonicalFaq.length} found)`);
+  }
+  if (canonicalFaq.length === 1) {
+    regionQuestions = questionsIn(dom.render(canonicalFaq[0]));
   } else if (headings.length === 1) {
     const start = headings[0].index + headings[0][0].length;
     const rest = html.slice(start);

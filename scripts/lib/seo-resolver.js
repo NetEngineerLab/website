@@ -230,7 +230,7 @@ function ensureToolSchemas(html, options) {
       applicationCategory: "UtilitiesApplication",
       applicationSubCategory: "Network Engineering Calculator",
       operatingSystem: "Any",
-      inLanguage: localeId === "zh" ? "zh-CN" : localeId === "es" ? "es" : "en",
+      inLanguage: localeId === "zh" ? "zh-CN" : localeId === "pt-BR" ? "pt-BR" : localeId === "id" ? "id" : localeId === "es" ? "es" : "en",
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       publisher: { "@type": "Organization", name: "NetEngineerLab", url: options.siteUrl + "/" }
@@ -479,6 +479,40 @@ function insertInContent(html, block) {
   return html.replace(/<\/body>/i, `${block}</body>`);
 }
 
+function questionsFromFaqBlock(html) {
+  const dom = require("./tool-v3-dom");
+  const tree = dom.parse(html);
+  const blocks = dom.all(tree, node => dom.attr(node, "id") === "faq");
+  if (blocks.length !== 1) return null;
+  const region = dom.render(blocks[0]);
+  const details = visibleFaq(region).map(item => ({ name: item.name, answer: item.answer }));
+  if (details.length) return details;
+  const pairs = [];
+  const pattern = /<h3\b[^>]*>([\s\S]*?)<\/h3>\s*<p\b[^>]*>([\s\S]*?)<\/p>/gi;
+  let match;
+  while ((match = pattern.exec(region))) {
+    const name = browserText(match[1]);
+    const answer = browserText(match[2]);
+    if (name && answer) pairs.push({ name, answer });
+  }
+  return pairs.length ? pairs : null;
+}
+
+function alignFaqBlockSchema(html) {
+  const questions = questionsFromFaqBlock(html);
+  if (!questions || !questions.length) return html;
+  const existing = [];
+  for (const script of jsonLdScripts(html)) {
+    if (script.data) collectFaq(script.data, existing);
+  }
+  const same = existing.length === questions.length && existing.every((item, index) => item.name === questions[index].name && item.answer === questions[index].answer);
+  const faqScripts = jsonLdScripts(html).filter(script => script.data && script.data["@type"] === "FAQPage");
+  if (same && faqScripts.length === 1) return html;
+  let next = stripFaqScripts(html);
+  next = next.replace(/\n?<script\b[^>]*\bdata-nel-schema\s*=\s*["']faq["'][^>]*>[\s\S]*?<\/script>/i, "");
+  return insertJsonLd(next, faqSchema(questions), 'data-nel-schema="faq"');
+}
+
 function syncVisibleFaq(html, localeId) {
   const dropped = dropInjectedFaq(dedupeFaqId(html));
   html = dedupeFaqId(dropped.html);
@@ -498,6 +532,34 @@ function syncVisibleFaq(html, localeId) {
     if (details.length) {
       visible = details.map(item => ({ name: item.name, answer: item.answer }));
       faq = { kind: "details", questions: visible, insertAt: details[details.length - 1].end };
+    }
+  }
+  // Calculator FAQ blocks use id="faq" with an h2 such as "FAQ", "Preguntas",
+  // or "Perguntas". Those are the visible questions. A schema-only pass must
+  // not append a second "Frequently asked questions" section.
+  if (!visible.length) {
+    const blockQuestions = questionsFromFaqBlock(html);
+    if (blockQuestions && blockQuestions.length) {
+      visible = blockQuestions;
+      faq = { kind: "details", questions: visible, insertAt: html.length };
+    }
+  }
+  // Guide FAQs put the id on the heading and follow it with plain h3/p pairs
+  // ("Pertanyaan yang sering diajukan", "Tanya jawab", "Perguntas frequentes").
+  // Match only a single text heading so an earlier <h3> cannot swallow them.
+  if (!visible.length && fromSchema.length) {
+    const pairs = [];
+    const pattern = /<h3\b[^>]*>\s*([^<]+?)\s*<\/h3>\s*<p\b[^>]*>([\s\S]*?)<\/p>/gi;
+    let match;
+    while ((match = pattern.exec(html))) {
+      const name = browserText(match[1]);
+      const answer = browserText(match[2]);
+      if (name && answer) pairs.push({ name, answer });
+    }
+    const covered = fromSchema.every(question => pairs.some(item => item.name === question.name && item.answer === question.answer));
+    if (covered) {
+      visible = fromSchema.map(question => ({ name: question.name, answer: question.answer }));
+      faq = { kind: "headings", questions: visible, insertAt: html.length };
     }
   }
   if (new Set(visible.map(item => item.name)).size !== visible.length) return fromSchema.length ? stripFaqScripts(html) : html;
@@ -819,6 +881,7 @@ module.exports = {
   pageTitle,
   replaceMarkdownLinks,
   renderLlmsTxt,
+  alignFaqBlockSchema,
   syncVisibleFaq,
   visibleFaq
 };

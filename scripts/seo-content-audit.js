@@ -160,7 +160,7 @@ for(const url of urls){
       }
     }
   }
-  const heading=/<h([1-3])\b[^>]*>\s*(?:Frequently asked questions|常见问题|Preguntas frecuentes)(?:\s+[^<]{0,40})?\s*<\/h\1>/i.exec(html);
+  const heading=/<h([1-3])\b[^>]*>\s*(?:Frequently asked questions|常见问题|Preguntas frecuentes|Perguntas frequentes|Pertanyaan yang sering diajukan|Tanya jawab)(?:\s+[^<]{0,40})?\s*<\/h\1>/i.exec(html);
   if(heading){
     const rest=html.slice(heading.index+heading[0].length);
     const nextHeading=rest.search(/<h2\b/i);
