@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-poe-voltage-drop-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-0c5bf2f020e3-7c7d0eb83215";
+const CACHE = "nel-poe-voltage-drop-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-0c5bf2f020e3-dd6a6a9031b4";
 const CORE = [
   "./index.html",
   "./",
@@ -19,7 +19,7 @@ const CORE = [
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
-  "../../assets/css/tool-handoff.css?v=357363f9c0c7",
+  "../../assets/css/tool-handoff.css?v=21234a1e7e7d",
   "../../assets/js/tool-handoff.js?v=3bf4aa420957",
   "../../data/locales.js?v=271a6a58faa9",
   "../../data/site-config.js?v=b5072ad7fa47",

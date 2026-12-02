@@ -1,11 +1,11 @@
 "use strict";
-const CACHE = "nel-ftth-cascade-splitter-topology-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-0c5bf2f020e3-99a690a2b619";
+const CACHE = "nel-ftth-cascade-splitter-topology-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-0c5bf2f020e3-32939bb6f29e";
 const CORE = [
   "./index.html",
   "./",
   "./offline.html",
   "./manifest.webmanifest",
-  "./css/style.css?v=22b821e0d79c",
+  "./css/style.css?v=e17e24717918",
   "../../assets/css/tool-layout.css?v=aa6372699afb",
   "../../assets/css/fieldbook.css?v=a3bb21511014",
   "./js/app.js?v=f944055a4955",
@@ -24,9 +24,9 @@ const CORE = [
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
-  "../../assets/css/result-workspace.css?v=ee652e45a8ad",
+  "../../assets/css/result-workspace.css?v=78bdf11a613d",
   "../../assets/js/result-workspace.js?v=efd242257cb8",
-  "../../assets/css/tool-handoff.css?v=357363f9c0c7",
+  "../../assets/css/tool-handoff.css?v=21234a1e7e7d",
   "../../assets/js/tool-handoff.js?v=3bf4aa420957",
   "../../data/locales.js?v=271a6a58faa9",
   "../../data/site-config.js?v=b5072ad7fa47",
