@@ -22,7 +22,7 @@ body.nel-tool-v3 #calculator > .panel-layout {
   grid-template-columns: minmax(0, 1.509fr) minmax(0, 1fr) !important;
   gap: 20px !important;
   align-items: stretch !important;
-  margin: 0 0 8px !important;
+  margin: 0 !important;
   padding: 0 !important;
 }
 
@@ -431,7 +431,15 @@ body.nel-tool-v3 #calculator .below > .toc a.on {
   }
 }
 
-body.nel-tool-v3 #calculator .input-panel .grid,
+body.nel-tool-v3 #calculator .input-panel .grid {
+  background: #fff !important;
+  border: 1px solid #d8dee8 !important;
+  border-radius: 12px !important;
+  padding: 12px 14px !important;
+  gap: 10px 12px !important;
+  overflow: visible !important;
+  box-shadow: none !important;
+}
 body.nel-tool-v3 #calculator .result-panel .grid {
   background: transparent !important;
   border: 0 !important;
@@ -439,6 +447,17 @@ body.nel-tool-v3 #calculator .result-panel .grid {
   box-shadow: none !important;
   gap: 14px 16px !important;
   overflow: visible !important;
+}
+html body.nel-tool-v3 #calculator .input-panel .grid > .field:not([hidden]) {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+html body.nel-tool-v3 #calculator .input-panel .field[hidden] {
+  display: none !important;
+}
+html body.nel-tool-v3 #calculator .input-panel .field > label {
+  margin: 0 !important;
 }
 
 body.nel-tool-v3 #calculator :is(input, select):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not(.inp *):not(.input-wrap *) {
@@ -450,4 +469,111 @@ body.nel-tool-v3 #calculator :is(input, select):not([type="checkbox"]):not([type
   border-radius: 10px !important;
   background: #fff !important;
   box-sizing: border-box !important;
+}
+
+body.nel-tool-v3 #calculator > .workspace > .input-panel > .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+body.nel-tool-v3 #calculator .cam-group {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+body.nel-tool-v3 #calculator > .workspace > .result-panel > .grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+body.nel-tool-v3 #calculator .metric-hero strong {
+  font-size: 30px !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #c2410c !important;
+}
+body.nel-tool-v3 #calculator .storage-strip {
+  margin: 4px 0 14px;
+  padding: 14px 16px;
+  border: 1px solid #d6e4ff;
+  border-radius: 16px;
+  background: #f5f8ff;
+}
+body.nel-tool-v3 #calculator .storage-top {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #64748b;
+}
+body.nel-tool-v3 #calculator .storage-top strong {
+  justify-self: end;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+body.nel-tool-v3 #calculator .storage-track {
+  height: 12px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+body.nel-tool-v3 #calculator .storage-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #176ff2, #42b7ff);
+}
+@media (max-width: 800px) {
+  body.nel-tool-v3 #calculator > .workspace > .input-panel > .grid,
+  body.nel-tool-v3 #calculator > .workspace > .result-panel > .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+body.nel-tool-v3 #calculator > .workspace > .input-panel > .grid > .field:not(.full):nth-last-child(1 of .field:not(.full):not([hidden])):nth-child(odd of .field:not(.full):not([hidden])) {
+  grid-column: 1 / -1;
+}
+
+html body.nel-tool-v3.v3 #calculator > .below > .toc {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body.nel-tool-v3.v3 #calculator > .below > .toc h4 {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+html body.nel-tool-v3.v3 #calculator > .below > .toc a {
+  color: #0f172a !important;
+  font-weight: 650 !important;
+}
+html body.nel-tool-v3.v3 #calculator > .below > .toc a.on {
+  font-weight: 700 !important;
+}
+
+body.nel-tool-v3 #calculator .nel-content-associations {
+  margin-top: 20px;
+  padding: 20px 22px;
+  border: 1px solid #d8dee8;
+  border-radius: 16px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+body.nel-tool-v3 #calculator .nel-content-associations h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+body.nel-tool-v3 #calculator .nel-content-associations ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+body.nel-tool-v3 #calculator .nel-content-associations li + li {
+  margin-top: 8px;
 }

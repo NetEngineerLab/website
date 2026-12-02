@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-network-rack-power-cooling-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e96be1b1f564-0fce4362bd6a";
+const CACHE = "nel-network-rack-power-cooling-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-420e47e54cde-a736fcf058eb";
 const CORE = [
   "./index.html",
   "./",
@@ -10,7 +10,7 @@ const CORE = [
   "./js/app.js?v=4b1b54c32d3c",
   "./images/logo.svg",
   "../../favicon.ico?v=1.9.8",
-  "../../assets/css/tool-layout.css?v=aa6372699afb",
+  "../../assets/css/tool-layout.css?v=268d0f012ab8",
   "../../assets/images/logo.svg",
   "./js/pwa.js",
   "./js/deep-workflow.js",
@@ -21,9 +21,9 @@ const CORE = [
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
-  "../../assets/css/tool-handoff.css?v=357363f9c0c7",
-  "../../assets/js/tool-handoff.js?v=4e994cade0c1",
-  "../../data/locales.js?v=4de3e0ffc174",
+  "../../assets/css/tool-handoff.css?v=21234a1e7e7d",
+  "../../assets/js/tool-handoff.js?v=3bf4aa420957",
+  "../../data/locales.js?v=271a6a58faa9",
   "../../data/site-config.js?v=b5072ad7fa47",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",
@@ -31,7 +31,7 @@ const CORE = [
   "../../assets/css/tool-design-system.css?v=fbfd8fc05bdc",
   "../../assets/css/tool-workflow.css?v=8c74b394ef2c",
   "../../assets/css/fb-v3.css?v=1cd339c20a67",
-  "../../assets/css/fb-v3-prod.css?v=3124dadd19d8",
+  "../../assets/css/fb-v3-prod.css?v=8542481697f1",
   "../../assets/js/tool-v3-navigation.js?v=b8d825e0f678",
   "../../assets/js/tool-detail-v3.js?v=6f38212f00f3",
   "../../assets/js/analytics.js?v=1156b7864023",

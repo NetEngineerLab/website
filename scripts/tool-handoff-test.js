@@ -128,7 +128,7 @@ const cooling = { itKW: "12.5" };
 assert.deepEqual(handoff.project("data-center-cooling-load-calculator", "network-rack-power-cooling-calculator", cooling).fields, { loadW: "12500", qty: "1", util: "100" });
 assert.deepEqual(handoff.project("data-center-cooling-load-calculator", "ups-capacity-battery-runtime-calculator", cooling).fields, { loadKW: "12.5" });
 
-assert.equal(handoff.CHAINS.length, 10);
+assert.equal(handoff.CHAINS.length, 16);
 for (const chain of handoff.CHAINS) {
   const payload = handoff.project(chain.from, chain.to, chain.kind.startsWith("cooling") ? cooling : chain.kind.startsWith("poe") ? poeInput : chain.from === "fiber-loss" ? fiber : chain.from === "optical-power-budget" ? optical : splitter);
   assert.ok(payload && payload.f.length, chain.from + " → " + chain.to);
@@ -183,7 +183,7 @@ for (const file of linked) {
   assert.ok(canonical, file);
   assert.doesNotMatch(canonical[1], /[?#]/);
 }
-assert.equal(new Set(linked).size, 55);
+assert.equal(new Set(linked).size, 70);
 const sampleSw = fs.readFileSync(path.join(root, "website/tools/pon-splitter-loss/sw.js"), "utf8");
 assert.match(sampleSw, new RegExp("tool-handoff\\.js\\?v=" + jsHash));
 assert.match(sampleSw, new RegExp("tool-handoff\\.css\\?v=" + cssHash));
@@ -193,4 +193,4 @@ assert.equal(handoff.quantizeNumber("-10.75", { min: "", max: "", step: "0.1" })
 assert.equal(handoff.quantizeNumber("4.1", { min: "0", max: "", step: "0.01" }), "4.1");
 assert.equal(handoff.quantizeNumber("0.1653", { min: "", max: "", step: "any" }), "0.1653");
 
-console.log("Tool handoff unit checks PASS: 5 locales, 10 chains, select catalogs, 55 pages.");
+console.log("Tool handoff unit checks PASS: 5 locales, 16 chains, select catalogs, 70 pages.");

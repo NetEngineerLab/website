@@ -1,1 +1,11 @@
-"use strict";const assert=require("assert");const e=require("../js/engine.js");let r=e.calculate({mode:"power",total:500,it:350,targetPUE:1.4,tariff:.12,itGrowthPct:20,cooling:80,ups:25,lighting:5,distribution:15,other:25});assert(r.ok);assert(Math.abs(r.pue-1.428571)<1e-5);assert(r.annualTotal===4380000);assert(r.savingsKWh>0);assert(r.status==="caution"); let h=e.calculate({mode:"power",total:500,it:350,targetPUE:1.45,tariff:.12}); assert(h.ok&&h.status==="healthy"); assert(Math.abs(h.pue-1.428571)<1e-5);assert(!e.calculate({total:100,it:120}).ok);let q=e.calculate({mode:"energy",total:30000,it:20000,periodDays:30,annualWaterL:100000,annualCO2kg:50000});assert(q.ok&&q.wue>0&&q.cue>0);console.log("PUE engine: PASS");
+"use strict";const assert=require("assert");const e=require("../js/engine.js");let r=e.calculate({mode:"power",total:500,it:350,targetPUE:1.4,tariff:.12,itGrowthPct:20,cooling:80,ups:25,lighting:5,distribution:15,other:25});assert(r.ok);assert(Math.abs(r.pue-1.428571)<1e-5);assert(r.annualTotal===4380000);assert(r.savingsKWh>0);assert(r.status==="caution"); let h=e.calculate({mode:"power",total:500,it:350,targetPUE:1.45,tariff:.12}); assert(h.ok&&h.status==="healthy"); assert(Math.abs(h.pue-1.428571)<1e-5);assert(!e.calculate({total:100,it:120}).ok);let q=e.calculate({mode:"energy",total:30000,it:20000,periodDays:30,annualWaterL:100000,annualCO2kg:50000});assert(q.ok&&q.wue>0&&q.cue>0);
+const save=e.calculate({mode:"power",total:500,it:350,targetPUE:1.4,tariff:.12,retrofitCapex:21024,gridKgPerKwh:.4});
+assert(save.ok);
+assert(Math.abs(save.annualFacilityMWh-4380)<1e-6);
+assert(Math.abs(save.savingsKWh-87600)<1e-6);
+assert(Math.abs(save.targetAnnualCost-save.targetAnnualMWh*1000*0.12)<1e-6);
+assert(Math.abs(save.co2ReductionTonnes-35.04)<1e-6);
+assert(Math.abs(save.paybackYears-2)<1e-9);
+assert(Math.abs(save.paybackMonths-24)<1e-9);
+assert(e.calculate({mode:"power",total:500,it:350,retrofitCapex:-1}).ok===false);
+console.log("PUE engine: PASS");

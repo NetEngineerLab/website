@@ -222,6 +222,13 @@
           "total": 4,
           "previous": null,
           "next": "otdr-event"
+        },
+        {
+          "workflowId": "ftth-cascade-topology",
+          "step": 2,
+          "total": 2,
+          "previous": "ftth-cascade-splitter-topology-calculator",
+          "next": null
         }
       ],
       "primaryWorkflow": "optical-troubleshooting",
@@ -2960,6 +2967,55 @@
       "primaryWorkflow": "line-rate-and-capacity",
       "previous": "copper-propagation-delay-calculator",
       "next": null
+    },
+    "ftth-cascade-splitter-topology-calculator": {
+      "id": "ftth-cascade-splitter-topology-calculator",
+      "routes": {
+        "en": "/tools/ftth-cascade-splitter-topology-calculator/",
+        "zh-CN": "/tools/ftth-cascade-splitter-topology-calculator/zh/",
+        "es": "/tools/ftth-cascade-splitter-topology-calculator/es/",
+        "id": "/tools/ftth-cascade-splitter-topology-calculator/id/",
+        "pt-BR": "/tools/ftth-cascade-splitter-topology-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "FTTH Cascade Splitter Topology Calculator",
+          "description": "Model a balanced two-stage FTTH cascade or an unbalanced tap cascade and read live optical power at the OLT, feeder, FAT and ONU."
+        },
+        "zh": {
+          "name": "FTTH 级联分光拓扑计算器",
+          "description": "计算均衡二级级联或不均衡分路级联，并在 OLT、馈线、FAT 和 ONU 上读取实时光功率。"
+        },
+        "es": {
+          "name": "Calculadora de topología de divisores FTTH en cascada",
+          "description": "Modele una cascada FTTH equilibrada de dos etapas o una cascada de taps desequilibrada y lea la potencia en la OLT, el feeder, la FAT y la ONU."
+        },
+        "id": {
+          "name": "Kalkulator topologi splitter kaskade FTTH",
+          "description": "Modelkan kaskade FTTH seimbang dua tahap atau kaskade tap tidak seimbang, lalu baca daya optik di OLT, feeder, FAT, dan ONU."
+        },
+        "ptBR": {
+          "name": "Calculadora de topologia de splitters FTTH em cascata",
+          "description": "Modele uma cascata FTTH balanceada de dois estágios ou uma cascata de taps desbalanceada e leia a potência na OLT, no feeder, na FAT e na ONU."
+        }
+      },
+      "related": [
+        "pon-splitter-loss",
+        "onu-rx-power",
+        "optical-power-budget"
+      ],
+      "workflows": [
+        {
+          "workflowId": "ftth-cascade-topology",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "onu-rx-power"
+        }
+      ],
+      "primaryWorkflow": "ftth-cascade-topology",
+      "previous": null,
+      "next": "onu-rx-power"
     }
   },
   "workflows": {
@@ -4824,6 +4880,76 @@
             },
             "ptBR": {
               "action": "Combinar disponibilidade de caminho independente"
+            }
+          }
+        }
+      ]
+    },
+    "ftth-cascade-topology": {
+      "id": "ftth-cascade-topology",
+      "domain": "pon",
+      "translations": {
+        "en": {
+          "name": "FTTH Cascade Topology Workflow",
+          "description": "Place a balanced or unbalanced FTTH splitter cascade, then check the worst ONU receive level."
+        },
+        "zh": {
+          "name": "FTTH 级联拓扑工作流",
+          "description": "先布置均衡或不均衡的 FTTH 分光级联，再核对最差 ONU 接收电平。"
+        },
+        "es": {
+          "name": "Flujo de topología de cascada FTTH",
+          "description": "Coloque una cascada FTTH equilibrada o desequilibrada y compruebe el peor nivel de recepción de la ONU."
+        },
+        "id": {
+          "name": "Alur kerja topologi kaskade FTTH",
+          "description": "Tempatkan kaskade splitter FTTH yang seimbang atau tidak seimbang, lalu periksa level terima ONU terburuk."
+        },
+        "ptBR": {
+          "name": "Fluxo de topologia de cascata FTTH",
+          "description": "Posicione uma cascata de splitters FTTH balanceada ou desbalanceada e confira o pior nível de recepção da ONU."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "ftth-cascade-splitter-topology-calculator",
+          "translations": {
+            "en": {
+              "action": "Draw the cascade and read power at each node"
+            },
+            "zh": {
+              "action": "画出级联并读取每个节点的光功率"
+            },
+            "es": {
+              "action": "Dibuje la cascada y lea la potencia en cada nodo"
+            },
+            "id": {
+              "action": "Gambar kaskade dan baca daya di setiap simpul"
+            },
+            "ptBR": {
+              "action": "Desenhe a cascata e leia a potência em cada nó"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "onu-rx-power",
+          "translations": {
+            "en": {
+              "action": "Check the worst ONU receive level"
+            },
+            "zh": {
+              "action": "核对最差 ONU 接收电平"
+            },
+            "es": {
+              "action": "Compruebe el peor nivel de recepción de la ONU"
+            },
+            "id": {
+              "action": "Periksa level terima ONU terburuk"
+            },
+            "ptBR": {
+              "action": "Confira o pior nível de recepção da ONU"
             }
           }
         }

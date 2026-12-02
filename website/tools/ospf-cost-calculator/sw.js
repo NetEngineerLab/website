@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-ospf-cost-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e96be1b1f564-af58ad8230b7";
+const CACHE = "nel-ospf-cost-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-420e47e54cde-041550994446";
 const CORE = [
   "./index.html",
   "./",
@@ -12,7 +12,7 @@ const CORE = [
   "./images/logo.svg",
   "./images/icons/icon-192.png",
   "./images/icons/icon-512.png",
-  "../../assets/css/tool-layout.css?v=aa6372699afb",
+  "../../assets/css/tool-layout.css?v=268d0f012ab8",
   "../../assets/images/logo.svg",
   "./js/pwa.js",
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
@@ -20,7 +20,7 @@ const CORE = [
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
-  "../../data/locales.js?v=4de3e0ffc174",
+  "../../data/locales.js?v=271a6a58faa9",
   "../../data/site-config.js?v=b5072ad7fa47",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",
@@ -28,7 +28,7 @@ const CORE = [
   "../../assets/css/tool-design-system.css?v=fbfd8fc05bdc",
   "../../assets/css/tool-workflow.css?v=8c74b394ef2c",
   "../../assets/css/fb-v3.css?v=1cd339c20a67",
-  "../../assets/css/fb-v3-prod.css?v=3124dadd19d8",
+  "../../assets/css/fb-v3-prod.css?v=8542481697f1",
   "../../assets/js/tool-v3-navigation.js?v=b8d825e0f678",
   "../../assets/js/tool-detail-v3.js?v=6f38212f00f3",
   "../../assets/js/analytics.js?v=1156b7864023",

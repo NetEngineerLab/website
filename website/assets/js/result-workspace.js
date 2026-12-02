@@ -179,7 +179,10 @@
     "fiber-loss": 1,
     "pon-distance": 1,
     "optical-power-budget": 1,
-    "ups-capacity-battery-runtime-calculator": 1
+    "ups-capacity-battery-runtime-calculator": 1,
+    "ftth-cascade-splitter-topology-calculator": 1,
+    "ip-camera-network-planner": 1,
+    "pue-data-center-energy-efficiency": 1
   };
 
   function localeId(doc) {

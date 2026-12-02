@@ -23,6 +23,17 @@ html body.nel-tool-v3 #calculator:has(> .nel-result-workspace) > .below {
   margin-top: 0 !important;
 }
 
+/* Pages whose calculator is not itself a 20px grid (the cascade tool)
+   have no row gap. One top margin on each following card; adjacent
+   block margins collapse, so this does not stack with the handoff margin. */
+body.nel-tool-v3 #calculator:not(.nel-tool-grid) > .nel-result-workspace {
+  margin-top: 20px;
+}
+
+html body.nel-tool-v3 #calculator:not(.nel-tool-grid):has(> .nel-result-workspace) > .below {
+  margin-top: 20px !important;
+}
+
 .nel-result-workspace .nel-rw-bar {
   display: flex;
   align-items: center;
