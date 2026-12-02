@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-pon-splitter-loss-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e96be1b1f564-9577954a14eb";
+const CACHE = "nel-pon-splitter-loss-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e96be1b1f564-6be4d3ea47f3";
 const CORE = [
   "./index.html",
   "./",
@@ -27,10 +27,11 @@ const CORE = [
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
-  "../../assets/css/result-workspace.css?v=ee652e45a8ad",
-  "../../assets/js/result-workspace.js?v=e6bd358d3e7e",
+  "../../assets/css/result-workspace.css?v=55791ad02f04",
+  "../../assets/js/result-workspace.js?v=e48b68b0a57c",
   "../../assets/css/tool-handoff.css?v=357363f9c0c7",
   "../../assets/js/tool-handoff.js?v=4e994cade0c1",
+  "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
   "../../data/locales.js?v=4de3e0ffc174",
   "../../data/site-config.js?v=b5072ad7fa47",
   "../../assets/css/locale-menu.css?v=7804394246fb",

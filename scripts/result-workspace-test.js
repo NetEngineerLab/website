@@ -22,6 +22,22 @@ assert.match(workspace.STRINGS.zh.title, /\p{Script=Han}/u);
 assert.match(workspace.STRINGS.es.share, /enlace/i);
 assert.match(workspace.STRINGS.id.share, /tautan/i);
 assert.match(workspace.STRINGS["pt-BR"].share, /link/i);
+assert.match(workspace.STRINGS.zh.copySummary, /摘要/);
+assert.match(workspace.STRINGS.zh.resultsJump, /查看结果/);
+assert.match(workspace.STRINGS.es.copySummary, /resumen/i);
+assert.match(workspace.STRINGS.id.copySummary, /ringkasan/i);
+assert.match(workspace.STRINGS["pt-BR"].copySummary, /resumo/i);
+assert.equal(workspace.inputModeFor({ getAttribute(name) { return name === "type" ? "number" : "1"; }, value: "6" }), "numeric");
+assert.equal(workspace.inputModeFor({ getAttribute(name) { return name === "type" ? "number" : "0.1"; }, value: "-27.5" }), "decimal");
+assert.equal(workspace.inputModeFor({ getAttribute(name) { return name === "type" ? "text" : null; }, value: "Distribution redundancy check" }), "");
+const summary = workspace.buildFieldSummary({
+  title: "光纤链路损耗计算器",
+  inputs: [{ label: "距离", display: "12.5 km" }],
+  results: [{ label: "物理损耗", value: "3.00 dB" }, { label: "空值", value: "—" }],
+  url: "https://netengineerlab.com/tools/fiber-loss/#nel=abc"
+});
+assert.match(summary, /^光纤链路损耗计算器\n\n距离: 12\.5 km\n\n物理损耗: 3\.00 dB\n\nhttps:\/\/netengineerlab\.com\/tools\/fiber-loss\/#nel=abc$/);
+assert.doesNotMatch(summary, /空值/);
 assert.equal(Object.keys(workspace.CORE_TOOLS).length, 10);
 
 assert.equal(workspace.localeId({ documentElement: { lang: "zh-CN", getAttribute() { return null; } } }), "zh");
@@ -77,6 +93,7 @@ for (const slug of Object.keys(workspace.CORE_TOOLS)) {
     const text = fs.readFileSync(file, "utf8");
     assert.match(text, /\/assets\/js\/result-workspace\.js\?v=[a-f0-9]{12}/, slug + "/" + (locale || "en"));
     assert.match(text, /\/assets\/css\/result-workspace\.css\?v=[a-f0-9]{12}/, slug + "/" + (locale || "en"));
+    assert.match(text, /\/assets\/css\/mobile-field-ops\.css\?v=[a-f0-9]{12}/, slug + "/" + (locale || "en"));
     const canonical = text.match(/<link rel="canonical" href="([^"]+)"/);
     assert.ok(canonical, slug + " canonical");
     assert.doesNotMatch(canonical[1], /[?#]/, slug + " canonical stays free of share state");
@@ -86,7 +103,7 @@ for (const slug of Object.keys(workspace.CORE_TOOLS)) {
 assert.equal(pages.length, 50);
 
 const { stableFileHash } = require("./stable-text-hash");
-for (const asset of ["website/assets/js/result-workspace.js", "website/assets/css/result-workspace.css"]) {
+for (const asset of ["website/assets/js/result-workspace.js", "website/assets/css/result-workspace.css", "website/assets/css/mobile-field-ops.css"]) {
   const hash = stableFileHash(path.join(root, asset), 12);
   const sample = fs.readFileSync(pages[0], "utf8");
   assert.ok(sample.includes(path.posix.basename(asset) + "?v=" + hash), asset + " hash " + hash);

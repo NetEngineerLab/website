@@ -90,6 +90,11 @@ const handoffTools=new Set([
  "poe-power-budget-calculator","poe-voltage-drop-calculator","ups-capacity-battery-runtime-calculator",
  "data-center-cooling-load-calculator","network-rack-power-cooling-calculator"
 ]);
+const fieldOpsTools=new Set([
+ "pon-splitter-loss","onu-rx-power","stp-path-cost-calculator","poe-power-budget-calculator",
+ "dns-ttl-propagation-calculator","fiber-latency-calculator","fiber-loss","pon-distance",
+ "optical-power-budget","ups-capacity-battery-runtime-calculator"
+]);
 const assetVersionCache=new Map();
 function isRootDirectoryRoute(route){return rootDirectoryRoutes.has(route)}
 
@@ -1367,6 +1372,7 @@ function build(){
    // UI Design System V1.0: the compliance layer must load after every
    // tool-specific stylesheet so legacy width/mobile rules cannot win.
    html=ensureAsset(html,record.rel,"assets/css/tool-layout.css","css");
+   if(fieldOpsTools.has(record.info.toolSlug))html=ensureAsset(html,record.rel,"assets/css/mobile-field-ops.css","css");
   }
   html=updateManifestLink(html,record.rel,record.info,groups);
   html=html.replace(/<head>([\s\S]*?)<\/head>/i,(whole,body)=>`<head>${body.replace(/(?:\r?\n[ \t]*){3,}/g,"\n\n")}</head>`);
@@ -1398,6 +1404,7 @@ function build(){
   for(const asset of sharedRuntimeAssets)after=versionExistingAsset(after,asset.sitePath);
   after=versionExistingAsset(after,"assets/css/result-workspace.css");
   after=versionExistingAsset(after,"assets/js/result-workspace.js");
+  after=versionExistingAsset(after,"assets/css/mobile-field-ops.css");
   after=versionExistingAsset(after,"assets/css/tool-handoff.css");
   after=versionExistingAsset(after,"assets/js/tool-handoff.js");
   after=versionExistingAsset(after,"data/tools-catalog.js");
