@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-onu-rx-power-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e96be1b1f564-8480f5d53822";
+"use strict";const CACHE = "nel-onu-rx-power-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e96be1b1f564-759ef1e4e57b";
 const CORE = [
   "./index.html",
   "./",

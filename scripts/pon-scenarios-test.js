@@ -75,8 +75,9 @@ for(const slug of ["poe-power-budget-calculator","pon-splitter-loss","onu-rx-pow
  assert.ok(!titles.has(title),`duplicate title ${title}`);titles.add(title);
  const og=html.match(/<meta[^>]*property="og:title"[^>]*>/)[0];assert.ok(og.includes(`content="${title.replace(/&/g,"&amp;")}"`),`${slug} ${folder} og:title`);
 }
-// Distinct query focus: only pon-distance targets "PON Calculator"; only onu-rx-power targets "PON Power Calculator".
+// Distinct query focus: pon-distance owns "PON Calculator". ONU receive power owns its own title and does not use the optical power budget title.
 const t=(s)=>fs.readFileSync(path.join(ROOT,s,"index.html"),"utf8").match(/<title>([^<]*)/)[1];
-assert.ok(t("pon-distance").startsWith("PON Calculator"));assert.ok(t("onu-rx-power").startsWith("PON Power Calculator"));
+assert.ok(t("pon-distance").startsWith("PON Calculator"));assert.ok(t("onu-rx-power").startsWith("ONU Optical Receive Power Calculator"));
+assert.ok(!/Optical Power Budget/.test(t("onu-rx-power")));
 assert.ok(!/^PON (Power )?Calculator/.test(t("pon-splitter-loss")));
 console.log(`PON scenarios: ${n} scenarios x 3 locales, toolkit links and CTR meta OK`);

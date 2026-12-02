@@ -13,16 +13,16 @@
     }),
     defaults: Object.freeze({
       en: Object.freeze({
-        title: "NetEngineerLab | Telecom and Network Engineering Tools",
-        description: "PoE, telecom power, data-center cooling, capacity and change planning, plus optical checks, with the formula and limit on each page."
+        title: "Network Engineering Calculators & Telecom Tools | NetEngineerLab",
+        description: "Online network calculators for fiber, PON, IP, wireless and telecom power, used for network planning and troubleshooting. Each page states the formula and its limit."
       }),
       zh: Object.freeze({
-        title: "NetEngineerLab | 通信与网络工程工具",
-        description: "PoE、通信电源、数据中心制冷、容量规划、变更规划与光链路校核工具，每页写明公式和适用范围。"
+        title: "网络工程计算器与通信工具｜NetEngineerLab",
+        description: "在线网络计算器，覆盖光纤、PON、IP、无线与通信电源，用于网络规划与排障。每页写明公式和适用范围。"
       }),
       es: Object.freeze({
-        title: "NetEngineerLab | Herramientas de telecomunicaciones y redes",
-        description: "PoE, energía, refrigeración de centros de datos, planificación de capacidad y cambios, y comprobaciones ópticas, con fórmula y límite en cada página."
+        title: "Calculadoras y herramientas de redes y telecom | NetEngineerLab",
+        description: "Calculadoras de red en línea para fibra, PON, IP, radio y energía de telecomunicaciones, para planificación y diagnóstico. Cada página indica la fórmula y el límite."
       })
     }),
     socialImage: "/assets/images/og-netengineerlab.png",
