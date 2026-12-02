@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#176ff2">
-<title>以太网串行化时延计算器｜帧时长、包速率与线速吞吐</title>
-<meta name="description" content="计算任意帧长和链路速率下的以太网串行化时延，以及含前导码和帧间隙的线路占用时间、最大包速率（10G 64 B = 14.88 Mpps）和二层吞吐效率。">
+<title>以太网串行化时延计算器｜帧长、PPS与线路占用｜NetEngineerLab</title>
+<meta name="description" content="按帧长和链路速率计算以太网串行化时延、每秒帧数和线路占用时间，包含前导码、帧间隙，以及存储转发的逐跳时延。用于评估逐跳的转发延迟。">
 <link rel="stylesheet" href="../css/style.css?v=10eb0d12cf4d">
 <meta name="app-base" content="../">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NetEngineerLab">
-<meta property="og:title" content="以太网串行化时延计算器｜帧时长、包速率与线速吞吐">
-<meta property="og:description" content="计算任意帧长和链路速率下的以太网串行化时延，以及含前导码和帧间隙的线路占用时间、最大包速率（10G 64 B = 14.88 Mpps）和二层吞吐效率。">
+<meta property="og:title" content="以太网串行化时延计算器｜帧长、PPS与线路占用｜NetEngineerLab">
+<meta property="og:description" content="按帧长和链路速率计算以太网串行化时延、每秒帧数和线路占用时间，包含前导码、帧间隙，以及存储转发的逐跳时延。用于评估逐跳的转发延迟。">
 <meta property="og:url" content="https://netengineerlab.com/tools/ethernet-serialization-delay-calculator/zh/">
 <meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="以太网串行化时延计算器｜帧时长、包速率与线速吞吐">
-<meta name="twitter:description" content="计算任意帧长和链路速率下的以太网串行化时延，以及含前导码和帧间隙的线路占用时间、最大包速率（10G 64 B = 14.88 Mpps）和二层吞吐效率。">
+<meta name="twitter:title" content="以太网串行化时延计算器｜帧长、PPS与线路占用｜NetEngineerLab">
+<meta name="twitter:description" content="按帧长和链路速率计算以太网串行化时延、每秒帧数和线路占用时间，包含前导码、帧间隙，以及存储转发的逐跳时延。用于评估逐跳的转发延迟。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://netengineerlab.com/tools/ethernet-serialization-delay-calculator/zh/#app","name":"以太网串行化时延计算器","url":"https://netengineerlab.com/tools/ethernet-serialization-delay-calculator/zh/","description":"计算以太网链路的单跳与多跳串行化时延、线路占用时间、最大帧速率和二层效率。","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Network Engineering Calculator","operatingSystem":"Any","browserRequirements":"Requires JavaScript and a modern web browser","softwareVersion":"1.0.0","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}},{"@type":"BreadcrumbList","@id":"https://netengineerlab.com/tools/ethernet-serialization-delay-calculator/zh/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"NetEngineerLab","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"工具","item":"https://netengineerlab.com/tools/zh/"},{"@type":"ListItem","position":3,"name":"以太网串行化时延计算器","item":"https://netengineerlab.com/tools/ethernet-serialization-delay-calculator/zh/"}]}]}</script>
 
 <link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="/assets/css/fb-v3.css?v=1cd339c20a67">
 <link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=3124dadd19d8">
 <script defer="" src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
-<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"以太网串行化时延计算器｜帧时长、包速率与线速吞吐","url":"https://netengineerlab.com/tools/ethernet-serialization-delay-calculator/zh/","description":"计算任意帧长和链路速率下的以太网串行化时延，以及含前导码和帧间隙的线路占用时间、最大包速率（10G 64 B = 14.88 Mpps）和二层吞吐效率。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"以太网串行化时延计算器｜帧长、PPS与线路占用｜NetEngineerLab","url":"https://netengineerlab.com/tools/ethernet-serialization-delay-calculator/zh/","description":"按帧长和链路速率计算以太网串行化时延、每秒帧数和线路占用时间，包含前导码、帧间隙，以及存储转发的逐跳时延。用于评估逐跳的转发延迟。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
 <meta name="nel-locale" content="zh">
 <meta name="nel-route" content="tools/ethernet-serialization-delay-calculator/">
