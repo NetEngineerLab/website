@@ -37,7 +37,14 @@
       storageFailed: "This browser could not store the scenario.",
       yes: "Yes",
       no: "No",
-      loaded: "Scenario loaded"
+      loaded: "Scenario loaded",
+      copySummary: "Copy summary",
+      summaryCopied: "Summary copied",
+      summaryFailed: "Could not copy the summary",
+      shareSheet: "Share",
+      shared: "Shared",
+      resultsJump: "Results",
+      copyShort: "Copy"
     },
     zh: {
       title: "分享、对比与导出",
@@ -69,7 +76,14 @@
       storageFailed: "浏览器无法保存该场景。",
       yes: "是",
       no: "否",
-      loaded: "场景已载入"
+      loaded: "场景已载入",
+      copySummary: "复制文本摘要",
+      summaryCopied: "摘要已复制",
+      summaryFailed: "无法复制文本摘要",
+      shareSheet: "分享",
+      shared: "已分享",
+      resultsJump: "查看结果",
+      copyShort: "复制"
     },
     es: {
       title: "Compartir, comparar y exportar",
@@ -101,7 +115,14 @@
       storageFailed: "Este navegador no pudo guardar el escenario.",
       yes: "Sí",
       no: "No",
-      loaded: "Escenario cargado"
+      loaded: "Escenario cargado",
+      copySummary: "Copiar resumen",
+      summaryCopied: "Resumen copiado",
+      summaryFailed: "No se pudo copiar el resumen",
+      shareSheet: "Compartir",
+      shared: "Compartido",
+      resultsJump: "Resultados",
+      copyShort: "Copiar"
     },
     id: {
       title: "Bagikan, bandingkan, dan ekspor",
@@ -133,7 +154,14 @@
       storageFailed: "Peramban ini tidak dapat menyimpan skenario.",
       yes: "Ya",
       no: "Tidak",
-      loaded: "Skenario dimuat"
+      loaded: "Skenario dimuat",
+      copySummary: "Salin ringkasan",
+      summaryCopied: "Ringkasan disalin",
+      summaryFailed: "Ringkasan tidak dapat disalin",
+      shareSheet: "Bagikan",
+      shared: "Dibagikan",
+      resultsJump: "Hasil",
+      copyShort: "Salin"
     },
     "pt-BR": {
       title: "Compartilhar, comparar e exportar",
@@ -165,8 +193,28 @@
       storageFailed: "Este navegador não conseguiu guardar o cenário.",
       yes: "Sim",
       no: "Não",
-      loaded: "Cenário carregado"
+      loaded: "Cenário carregado",
+      copySummary: "Copiar resumo",
+      summaryCopied: "Resumo copiado",
+      summaryFailed: "Não foi possível copiar o resumo",
+      shareSheet: "Compartilhar",
+      shared: "Compartilhado",
+      resultsJump: "Resultados",
+      copyShort: "Copiar"
     }
+  };
+
+  var FIELD_OPS = {
+    "pon-splitter-loss": 1,
+    "onu-rx-power": 1,
+    "stp-path-cost-calculator": 1,
+    "poe-power-budget-calculator": 1,
+    "dns-ttl-propagation-calculator": 1,
+    "fiber-latency-calculator": 1,
+    "fiber-loss": 1,
+    "pon-distance": 1,
+    "optical-power-budget": 1,
+    "ups-capacity-battery-runtime-calculator": 1
   };
 
   var CORE_TOOLS = {
@@ -547,6 +595,94 @@
     });
   }
 
+  function toolTitle() {
+    return clean((document.querySelector("h1, .tool-page-label") || {}).textContent) || document.title;
+  }
+
+  function integerStep(control) {
+    var step = control.getAttribute("step");
+    if (step == null || step === "" || step === "any") return false;
+    var n = Number(step);
+    return isFinite(n) && n >= 1 && Math.abs(n - Math.round(n)) < 1e-9;
+  }
+
+  function numericText(value) {
+    return /^-?\d+(?:[.,]\d+)?$/.test(clean(value));
+  }
+
+  function inputModeFor(control) {
+    var type = (control.getAttribute("type") || "text").toLowerCase();
+    var value = clean(control.value);
+    var negative = value.charAt(0) === "-";
+    if (type === "number") {
+      if (!negative && integerStep(control)) return "numeric";
+      return "decimal";
+    }
+    if (type !== "text" || !numericText(value)) return "";
+    if (!negative && (integerStep(control) || /^-?\d+$/.test(value))) return "numeric";
+    return "decimal";
+  }
+
+  function applyInputModes(scope) {
+    if (!scope || !scope.querySelectorAll) return;
+    var controls = scope.matches && scope.matches("input") ? [scope] : [];
+    controls = controls.concat(Array.prototype.slice.call(scope.querySelectorAll("input")));
+    controls.forEach(function (control) {
+      if (control.closest(".nel-result-workspace, .nel-field-ops")) return;
+      if (control.hasAttribute("inputmode")) return;
+      var mode = inputModeFor(control);
+      if (mode) control.setAttribute("inputmode", mode);
+    });
+  }
+
+  function unitText(control) {
+    var wrap = control.closest(".inp, .input-wrap");
+    if (!wrap) return "";
+    var unit = null;
+    Array.prototype.forEach.call(wrap.children, function (node) {
+      if (unit || node === control) return;
+      if (node.tagName === "U" || node.tagName === "SPAN") unit = node;
+    });
+    var text = unit ? clean(unit.textContent) : "";
+    return text && text.length <= 16 ? text : "";
+  }
+
+  function summaryInputs(inputs) {
+    var rows = [];
+    inputs.forEach(function (item) {
+      if (rows.length >= 6) return;
+      var display = clean(item.display);
+      if (!display || blankResult(display)) return;
+      var control = document.getElementById(item.key);
+      var unit = control ? unitText(control) : "";
+      if (unit && display.indexOf(unit) < 0) display = display + " " + unit;
+      rows.push({ label: item.label, display: display });
+    });
+    return rows;
+  }
+
+  function buildFieldSummary(options) {
+    var blocks = [];
+    var title = clean(options.title || "");
+    if (title) blocks.push(title);
+    var inputs = [];
+    (options.inputs || []).forEach(function (item) {
+      var label = clean(item.label);
+      var display = clean(item.display);
+      if (label && display) inputs.push(label + ": " + display);
+    });
+    if (inputs.length) blocks.push(inputs.join("\n"));
+    var results = [];
+    (options.results || []).slice(0, 6).forEach(function (item) {
+      var label = clean(item && item.label);
+      var value = clean(item && item.value);
+      if (label && !blankResult(value)) results.push(label + ": " + value);
+    });
+    if (results.length) blocks.push(results.join("\n"));
+    if (options.url) blocks.push(String(options.url));
+    return blocks.join("\n\n");
+  }
+
   function scenarioName(inputs, copy, index, existing) {
     var project = inputs.find(function (item) { return /project|name|title/i.test(item.key) && clean(item.display); });
     var base = project ? clean(project.display).slice(0, 80) : textOf(copy, "scenario") + " " + index;
@@ -597,8 +733,10 @@
       return el;
     }
 
+    var fieldToast = null;
     function flash(message) {
       status.textContent = message;
+      if (fieldToast) fieldToast.textContent = message;
     }
 
     function snapshot() {
@@ -682,6 +820,31 @@
       }, 220);
     }
 
+    function publishSummary(mode) {
+      var data = snapshot();
+      var url = shareUrl(shareFields(data.inputs));
+      root.NELResultWorkspace.lastShareUrl = url;
+      if (history.replaceState) history.replaceState(null, "", url);
+      var title = toolTitle();
+      var text = buildFieldSummary({
+        title: title,
+        inputs: summaryInputs(data.inputs),
+        results: data.results,
+        url: url
+      });
+      root.NELResultWorkspace.lastSummary = text;
+      var failed = function () { flash(textOf(copy, "summaryFailed")); };
+      if (mode === "share" && navigator.share) {
+        return navigator.share({ title: title, text: text }).then(function () {
+          flash(textOf(copy, "shared"));
+        }).catch(function (error) {
+          if (error && error.name === "AbortError") return;
+          return copyText(text).then(function () { flash(textOf(copy, "summaryCopied")); }, failed);
+        });
+      }
+      return copyText(text).then(function () { flash(textOf(copy, "summaryCopied")); }, failed);
+    }
+
     actions.append(
       button(textOf(copy, "share"), "btn btn-primary btn-sm", function () {
         var data = snapshot();
@@ -740,6 +903,14 @@
         openReport(buildReportHtml(model));
       })
     );
+    if (FIELD_OPS[slug]) {
+      var summaryButton = button(textOf(copy, "copySummary"), "btn btn-ghost btn-sm nel-rw-summary", function () {
+        publishSummary("copy");
+      });
+      var primary = actions.querySelector(".btn-primary");
+      if (primary) primary.insertAdjacentElement("afterend", summaryButton);
+      else actions.appendChild(summaryButton);
+    }
 
     function openReport(html) {
       var frame = document.createElement("iframe");
@@ -763,6 +934,108 @@
     var shared = decodeShare(location.hash);
     if (shared) restore(shared);
     render();
+    if (FIELD_OPS[slug]) mountFieldOps();
+
+    function mountFieldOps() {
+      applyInputModes(main);
+      new MutationObserver(function (records) {
+        records.forEach(function (record) {
+          Array.prototype.forEach.call(record.addedNodes, function (node) {
+            if (!node || node.nodeType !== 1) return;
+            applyInputModes(node);
+          });
+        });
+      }).observe(main, { childList: true, subtree: true });
+
+      var result = main.querySelector(".nel-tool-result, .result-panel");
+      if (!result || document.querySelector(".nel-field-ops")) return;
+      document.body.classList.add("nel-field-ops-page");
+      var bar = document.createElement("aside");
+      bar.className = "nel-field-ops";
+      bar.setAttribute("aria-label", textOf(copy, "resultsJump"));
+      var kpis = document.createElement("div");
+      kpis.className = "nel-field-ops-kpis";
+      var actionsRow = document.createElement("div");
+      actionsRow.className = "nel-field-ops-actions";
+      fieldToast = document.createElement("p");
+      fieldToast.className = "nel-field-ops-toast";
+      fieldToast.setAttribute("role", "status");
+      var resultsButton = button(textOf(copy, "resultsJump"), "nel-field-ops-results", function () {
+        result.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      var copyButton = button(textOf(copy, "copyShort"), "nel-field-ops-copy", function () {
+        publishSummary("copy");
+      });
+      var shareButton = button(textOf(copy, "shareSheet"), "nel-field-ops-share", function () {
+        publishSummary("share");
+      });
+      shareButton.hidden = true;
+      actionsRow.append(resultsButton, copyButton, shareButton);
+      bar.append(kpis, actionsRow, fieldToast);
+      document.body.appendChild(bar);
+
+      function retireJump() {
+        document.querySelectorAll(".nel-result-jump").forEach(function (node) { node.remove(); });
+        document.body.classList.remove("has-result-jump");
+      }
+      retireJump();
+      new MutationObserver(retireJump).observe(document.body, { childList: true });
+
+      function placeBar() {
+        var banner = document.querySelector(".nel-cookie-banner");
+        var lift = banner ? Math.ceil(banner.getBoundingClientRect().height) + 10 : 0;
+        bar.style.bottom = lift ? lift + "px" : "";
+      }
+
+      function paintKpis() {
+        var rows = collectResults(main).filter(function (row) { return !blankResult(row.value); }).slice(0, 2);
+        kpis.replaceChildren();
+        rows.forEach(function (row) {
+          var line = document.createElement("p");
+          var label = document.createElement("span");
+          label.textContent = row.label;
+          var value = document.createElement("strong");
+          value.textContent = row.value;
+          line.append(label, value);
+          kpis.appendChild(line);
+        });
+      }
+
+      var paintTimer = 0;
+      function schedulePaint() {
+        if (paintTimer) return;
+        paintTimer = root.setTimeout(function () {
+          paintTimer = 0;
+          paintKpis();
+        }, 60);
+      }
+      paintKpis();
+      main.addEventListener("input", schedulePaint);
+      main.addEventListener("change", schedulePaint);
+      new MutationObserver(schedulePaint).observe(result, { subtree: true, childList: true, characterData: true });
+
+      function syncShare() {
+        var mobile = root.matchMedia && root.matchMedia("(max-width: 768px)").matches;
+        shareButton.hidden = !(mobile && typeof navigator.share === "function");
+        placeBar();
+      }
+      syncShare();
+      if (root.matchMedia) {
+        var query = root.matchMedia("(max-width: 768px)");
+        if (query.addEventListener) query.addEventListener("change", syncShare);
+      }
+      root.addEventListener("resize", placeBar);
+
+      if ("IntersectionObserver" in root) {
+        new IntersectionObserver(function (entries) {
+          var seen = entries.some(function (entry) { return entry.isIntersecting && entry.target === result; });
+          bar.classList.toggle("is-visible", !seen);
+          placeBar();
+        }, { threshold: 0 }).observe(result);
+      } else if (root.matchMedia && root.matchMedia("(max-width: 768px)").matches) {
+        bar.classList.add("is-visible");
+      }
+    }
   }
 
   var api = {
@@ -780,7 +1053,11 @@
     comparisonRows: comparisonRows,
     MAX_SCENARIOS: MAX_SCENARIOS,
     mount: mount,
-    lastShareUrl: ""
+    lastShareUrl: "",
+    lastSummary: "",
+    buildFieldSummary: buildFieldSummary,
+    inputModeFor: inputModeFor,
+    summaryInputs: summaryInputs
   };
   root.NELResultWorkspace = api;
   if (typeof module === "object" && module.exports) module.exports = api;

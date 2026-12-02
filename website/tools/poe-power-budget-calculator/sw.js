@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-poe-power-budget-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-420e47e54cde-6937cbc99e71";
+const CACHE = "nel-poe-power-budget-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-420e47e54cde-7a9d3ac78801";
 const CORE = [
   "./index.html",
   "./",
@@ -25,10 +25,11 @@ const CORE = [
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
-  "../../assets/css/result-workspace.css?v=78bdf11a613d",
-  "../../assets/js/result-workspace.js?v=efd242257cb8",
+  "../../assets/css/result-workspace.css?v=5258447fed29",
+  "../../assets/js/result-workspace.js?v=62bdcfafa5e2",
   "../../assets/css/tool-handoff.css?v=21234a1e7e7d",
   "../../assets/js/tool-handoff.js?v=3bf4aa420957",
+  "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
   "../../data/locales.js?v=271a6a58faa9",
   "../../data/site-config.js?v=b5072ad7fa47",
   "../../assets/css/locale-menu.css?v=7804394246fb",
