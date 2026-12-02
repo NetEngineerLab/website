@@ -1351,6 +1351,8 @@ function build(){
     if(fs.existsSync(path.join(siteRoot,...localAsset.split("/"))))html=versionRelativeAsset(html,record.rel,localAsset);
    }
    for(const asset of sharedRuntimeAssets)html=versionExistingAsset(html,asset.sitePath);
+   html=versionExistingAsset(html,"assets/css/result-workspace.css");
+   html=versionExistingAsset(html,"assets/js/result-workspace.js");
    // UI Design System V1.0: the compliance layer must load after every
    // tool-specific stylesheet so legacy width/mobile rules cannot win.
    html=ensureAsset(html,record.rel,"assets/css/tool-layout.css","css");
@@ -1383,6 +1385,8 @@ function build(){
   // Legacy HTML is still public, so its shared-asset query hashes have to
   // follow the same content digest as the current pages.
   for(const asset of sharedRuntimeAssets)after=versionExistingAsset(after,asset.sitePath);
+  after=versionExistingAsset(after,"assets/css/result-workspace.css");
+  after=versionExistingAsset(after,"assets/js/result-workspace.js");
   after=versionExistingAsset(after,"data/tools-catalog.js");
   if(after!==before){
    writeFileWithRetry(file,after,"utf8");
