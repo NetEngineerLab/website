@@ -12,7 +12,7 @@ const engineHash = crypto.createHash("sha256").update(fs.readFileSync(path.join(
 assert.strictEqual(engineHash, "817a8e83f75586651cbd469d96b10b1a39109958f0f3cc847e04b22d215c7f1a");
 
 const pages = {
-  en: { file: "index.html", robots: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1", canonical: "https://netengineerlab.com/tools/fiber-loss/", title: "Fiber Loss Calculator &amp; Optical Link Budget | NetEngineerLab" },
+  en: { file: "index.html", robots: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1", canonical: "https://netengineerlab.com/tools/fiber-loss/", title: "Fiber Optic Loss Calculator | Fiber Loss | NetEngineerLab" },
   zh: { file: "zh/index.html", robots: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1", canonical: "https://netengineerlab.com/tools/fiber-loss/zh/", title: "光纤链路损耗计算器 | Fiber Loss Calculator | NetEngineerLab" },
   es: { file: "es/index.html", robots: "index,follow,max-image-preview:large,max-snippet:-1", canonical: "https://netengineerlab.com/tools/fiber-loss/es/", title: "Pérdidas de fibra y presupuesto óptico | NetEngineerLab" }
 };

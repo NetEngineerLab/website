@@ -99,7 +99,7 @@ function metaDesc(html) {
 }
 check("splitter tool description 173", metaDesc(fs.readFileSync(fileFor("/tools/pon-splitter-loss/", "en"), "utf8")).length === 173);
 check("onu tool description 173", metaDesc(fs.readFileSync(fileFor("/tools/onu-rx-power/", "en"), "utf8")).length === 173);
-check("fiber tool description 179", metaDesc(fs.readFileSync(fileFor("/tools/fiber-loss/", "en"), "utf8")).length === 179);
+check("fiber tool description 169", metaDesc(fs.readFileSync(fileFor("/tools/fiber-loss/", "en"), "utf8")).length === 169);
 check("fiber es tool description 171", metaDesc(fs.readFileSync(fileFor("/tools/fiber-loss/", "es"), "utf8")).length === 171);
 
 const seenRoutes = new Set();
