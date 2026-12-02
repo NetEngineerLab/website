@@ -85,10 +85,11 @@ for (const [rel, guide, marker] of toolPages) {
 
 const planner = read("website/tools/ip-camera-network-planner/index.html");
 check("planner coefficients frozen in page", planner.includes("h264:0.075,h265:0.045,mjpeg:0.24") && planner.includes("count*poe*1.25") && planner.includes("*1.2"));
+// The planner page title, description, and H1 can change for search snippets.
+// The bitrate coefficients above stay fixed, and the calculation engines stay byte-for-byte frozen.
 for (const rel of [
   "website/tools/poe-power-budget-calculator/js/engine.js",
-  "website/tools/poe-voltage-drop-calculator/js/engine.js",
-  "website/tools/ip-camera-network-planner/index.html"
+  "website/tools/poe-voltage-drop-calculator/js/engine.js"
 ]) {
   const current = crypto.createHash("sha256").update(read(rel)).digest("hex");
   let head = "";
