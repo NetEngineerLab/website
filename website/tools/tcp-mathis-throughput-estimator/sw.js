@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-tcp-mathis-throughput-estimator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e96be1b1f564-c47bd0b369c4";
+const CACHE = "nel-tcp-mathis-throughput-estimator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e96be1b1f564-0d697f542f05";
 const CORE = [
   "./",
   "./index.html",
