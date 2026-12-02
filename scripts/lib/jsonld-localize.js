@@ -2,10 +2,12 @@
 
 // Glossary passes must not rewrite schema.org structure. A previous i18n step
 // applied literal substring replacements to whole HTML documents, including
-// <script type="application/ld+json">. "FAQ" became "Preguntas frecuentes" or
-// "常见问题" (so FAQPage was no longer a type), and "of" became "de" (so
-// softwareVersion and offers became sdetwareVersion and defers).
-// Only human-readable string values may be localized.
+// <script type="application/ld+json">. "FAQ" became "Preguntas frecuentes",
+// "常见问题", "Tanya jawab", or "Perguntas" (so FAQPage was no longer a type),
+// and "of" became "de" (so softwareVersion and offers became sdetwareVersion
+// and defers). Only human-readable string values may be localized. The build
+// repairs damaged @type values on read so a later glossary pass cannot persist
+// a localized schema.org type.
 
 const JSONLD_SCRIPT = /<script\b([^>]*\btype\s*=\s*["']application\/ld\+json["'][^>]*)>([\s\S]*?)<\/script>/gi;
 
@@ -19,8 +21,48 @@ const LOCALIZABLE_VALUE_KEYS = new Set([
 
 const TYPE_REPAIRS = {
   "Preguntas frecuentesPage": "FAQPage",
-  "常见问题Page": "FAQPage"
+  "常见问题Page": "FAQPage",
+  "Tanya jawabPage": "FAQPage",
+  "Pertanyaan yang sering diajukanPage": "FAQPage",
+  "PerguntasPage": "FAQPage",
+  "Perguntas frequentesPage": "FAQPage"
 };
+
+// Types this site emits. A glossary hit can replace the English stem and leave
+// the schema suffix ("FAQ" -> "Tanya jawab" turns FAQPage into Tanya jawabPage).
+const SCHEMA_TYPES = new Set([
+  "Answer",
+  "AboutPage",
+  "Article",
+  "BreadcrumbList",
+  "CollectionPage",
+  "FAQPage",
+  "HowTo",
+  "ImageObject",
+  "ItemList",
+  "LearningResource",
+  "ListItem",
+  "Offer",
+  "Organization",
+  "Person",
+  "Question",
+  "SoftwareApplication",
+  "WebApplication",
+  "WebPage",
+  "WebPageElement",
+  "WebSite"
+]);
+
+function repairType(value) {
+  if (typeof value !== "string") return value;
+  if (SCHEMA_TYPES.has(value)) return value;
+  if (TYPE_REPAIRS[value]) return TYPE_REPAIRS[value];
+  const suffix = [...SCHEMA_TYPES].filter(type => value.endsWith(type)).sort((left, right) => right.length - left.length)[0];
+  if (suffix) return suffix;
+  // The historical glossary replaced only the "FAQ" stem and left "Page".
+  if (value.endsWith("Page")) return "FAQPage";
+  return value;
+}
 
 const KEY_REPAIRS = {
   sdetwareVersion: "softwareVersion",
@@ -43,8 +85,8 @@ function localizeJsonLd(node, translate) {
   for (const [key, value] of Object.entries(node)) {
     const schemaKey = KEY_REPAIRS[key] || key;
     if (schemaKey === "@type") {
-      if (typeof value === "string") out[schemaKey] = TYPE_REPAIRS[value] || value;
-      else if (Array.isArray(value)) out[schemaKey] = value.map(item => typeof item === "string" ? (TYPE_REPAIRS[item] || item) : localizeJsonLd(item, translate));
+      if (typeof value === "string") out[schemaKey] = repairType(value);
+      else if (Array.isArray(value)) out[schemaKey] = value.map(item => typeof item === "string" ? repairType(item) : localizeJsonLd(item, translate));
       else out[schemaKey] = localizeJsonLd(value, translate);
       continue;
     }
@@ -91,8 +133,10 @@ function repairJsonLdHtml(html) {
 module.exports = {
   KEY_REPAIRS,
   LOCALIZABLE_VALUE_KEYS,
+  SCHEMA_TYPES,
   TYPE_REPAIRS,
   applyGlossaryToHtml,
   localizeJsonLd,
-  repairJsonLdHtml
+  repairJsonLdHtml,
+  repairType
 };

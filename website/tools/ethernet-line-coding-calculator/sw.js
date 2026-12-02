@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-ethernet-line-coding-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e96be1b1f564-0e8c95eca014";
+const CACHE = "nel-ethernet-line-coding-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e96be1b1f564-f2ff360fced4";
 const CORE = [
   "./",
   "./index.html",
