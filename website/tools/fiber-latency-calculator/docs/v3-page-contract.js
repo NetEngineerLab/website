@@ -104,7 +104,7 @@ const pages = {
     file: "index.html",
     robots: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     canonical: "https://netengineerlab.com/tools/fiber-latency-calculator/",
-    title: "Fiber Latency Calculator – µs per km, One-Way &amp; RTT",
+    title: "Fiber Latency Calculator: 4.9 µs/km | NetEngineerLab",
     assets: "../../assets/"
   },
   zh: {
