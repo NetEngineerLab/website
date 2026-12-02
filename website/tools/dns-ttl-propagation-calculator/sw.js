@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-dns-ttl-propagation-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-420e47e54cde-1ba2a872648e";
+const CACHE = "nel-dns-ttl-propagation-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-420e47e54cde-8d602e6f74b6";
 const CORE = [
   "./index.html",
   "./",
@@ -20,6 +20,7 @@ const CORE = [
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
   "../../assets/css/result-workspace.css?v=5258447fed29",
   "../../assets/js/result-workspace.js?v=62bdcfafa5e2",
+  "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
   "../../data/locales.js?v=271a6a58faa9",
   "../../data/site-config.js?v=b5072ad7fa47",
   "../../assets/css/locale-menu.css?v=7804394246fb",
@@ -55,8 +56,7 @@ const CORE = [
   "./manifest-id.webmanifest",
   "./pt-br/",
   "./pt-br/index.html",
-  "./manifest-pt-br.webmanifest",
-  "../../assets/css/mobile-field-ops.css?v=192defbf3dcc"
+  "./manifest-pt-br.webmanifest"
 ];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));
