@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-otdr-event-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-420e47e54cde-212db55b5dc4";
+const CACHE = "nel-otdr-event-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-2754361b5997-a12a33cb5493";
 const CORE = [
   "./index.html",
   "./",
@@ -27,7 +27,7 @@ const CORE = [
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
   "../../data/locales.js?v=271a6a58faa9",
-  "../../data/site-config.js?v=b5072ad7fa47",
+  "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",
   "../../assets/css/site-shell.css?v=f427e2f1607b",
@@ -38,7 +38,7 @@ const CORE = [
   "../../assets/js/tool-v3-navigation.js?v=b8d825e0f678",
   "../../assets/js/tool-detail-v3.js?v=6f38212f00f3",
   "../../assets/js/analytics.js?v=1156b7864023",
-  "../../assets/js/adsense.js?v=f075c80ccc75",
+  "../../assets/js/adsense.js?v=55f27581dc4a",
   "../../assets/js/site.js?v=3feb9dda55e8",
   "../../assets/js/tool-integration.js?v=05f7934f4687",
   "../../assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870",

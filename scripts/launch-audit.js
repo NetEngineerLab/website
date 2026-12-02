@@ -56,6 +56,12 @@ for(const file of htmlFiles){
   if(html.indexOf("data/site-config.js")>html.indexOf("assets/js/analytics.js"))errors.push(`${rel}: analytics loader must follow site config`);
   if(/googletagmanager\.com\/gtag\/js/i.test(html))errors.push(`${rel}: direct Google tag found; use the shared analytics loader only`);
   if(!/assets\/js\/adsense\.js/i.test(html))errors.push(`${rel}: ads loader missing`);
+  if(siteConfig.adsense?.enabled){
+    const client=siteConfig.adsense.client||"";
+    if(!html.includes(`<meta name="google-adsense-account" content="${client}">`))errors.push(`${rel}: AdSense account meta missing`);
+    if(!html.includes(`<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}" crossorigin="anonymous"></script>`))errors.push(`${rel}: official Auto ads script missing`);
+    if(!html.includes('data-nel-ads-consent'))errors.push(`${rel}: AdSense consent default missing`);
+  }
   if(!new RegExp(`NetEngineerLab Config-Driven Multilingual V${expectedVersion.replaceAll(".","\\.")}`).test(html))errors.push(`${rel}: framework version meta mismatch`);
   if(/href\s*=\s*["']#["']/i.test(html))errors.push(`${rel}: placeholder href=#`);
   const ids=[...html.matchAll(/(?:^|[^-\w])id\s*=\s*["']([^"']+)["']/gi)].map(match=>match[1]);
@@ -68,7 +74,7 @@ for(const file of htmlFiles){
 
 for(const required of [
   ".node-version",".nvmrc","VERSION",".gitignore",".gitattributes",".github/workflows/production-quality-gate.yml",".github/workflows/production-online-monitor.yml",".github/workflows/production-performance-monitor.yml",
-  "website/_headers","website/_redirects","website/robots.txt","website/sitemap.xml","website/data/site-config.json",
+  "website/_headers","website/_redirects","website/robots.txt","website/ads.txt","website/sitemap.xml","website/data/site-config.json",
   "website/assets/images/og-netengineerlab.png","website/.well-known/security.txt",
   "scripts/production-acceptance.js","scripts/production-online-check.js","scripts/production-online-revalidation-test.js","scripts/production-performance-report.js","scripts/production-performance-test.js","scripts/remote-acceptance.js","scripts/release-manifest.js",
   "tests/lighthouse/production.lighthouserc.json","docs/PRODUCTION_ONLINE_MONITORING_GUIDE.md","docs/PRODUCTION_PERFORMANCE_MONITORING_GUIDE.md"
