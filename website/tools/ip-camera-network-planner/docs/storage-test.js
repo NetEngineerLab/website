@@ -1,0 +1,23 @@
+"use strict";
+const assert = require("assert");
+const storage = require("../js/storage.js");
+
+assert.equal(storage.CODEC.h265, 0.045);
+assert.equal(storage.CODEC.h265plus, 0.0315);
+const full = storage.plan({ mp: 2, fps: 15, count: 100, days: 30, codec: "h265", duty: 100, driveTb: 8, raid: "none" });
+assert.equal(full.ok, true);
+assert.equal(full.perCameraMbps, 0.72);
+assert.equal(Number(full.dailyGb.toFixed(1)), 933.1);
+assert.equal(full.bays, 4);
+const motion = storage.plan({ mp: 8, fps: 15, count: 64, codec: "h265plus", duty: 40, days: 30, driveTb: 16, raid: "raid5" });
+assert.equal(motion.ok, true);
+assert.ok(motion.usableTb < storage.plan({ mp: 8, fps: 15, count: 64, codec: "h264", duty: 40, days: 30, driveTb: 16, raid: "raid5" }).usableTb);
+assert.ok(motion.bays >= 3);
+assert.ok(motion.arrayUsableTb + 1e-9 >= motion.usableTb);
+const raid6 = storage.plan({ mp: 4, fps: 30, count: 200, codec: "h265", duty: 70, days: 90, driveTb: 8, raid: "raid6" });
+assert.ok(raid6.bays >= 4);
+assert.equal(raid6.arrayUsableTb, (raid6.bays - 2) * 8);
+const mirror = storage.plan({ mp: 2, fps: 15, count: 10, codec: "h264", duty: 100, days: 7, driveTb: 4, raid: "raid10" });
+assert.equal(mirror.bays % 2, 0);
+assert.equal(storage.plan({ mp: 2, fps: 15, count: 10, codec: "h265", duty: 0, days: 7, driveTb: 4, raid: "none" }).ok, false);
+console.log("IP camera storage: PASS");

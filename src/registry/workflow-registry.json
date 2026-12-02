@@ -1924,5 +1924,58 @@
         }
       }
     ]
+  },
+  {
+    "id": "ftth-cascade-topology",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "pon",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "FTTH Cascade Topology Workflow",
+        "description": "Place a balanced or unbalanced FTTH splitter cascade, then check the worst ONU receive level."
+      },
+      "zh": {
+        "name": "FTTH 级联拓扑工作流",
+        "description": "先布置均衡或不均衡的 FTTH 分光级联，再核对最差 ONU 接收电平。"
+      },
+      "es": {
+        "name": "Flujo de topología de cascada FTTH",
+        "description": "Coloque una cascada FTTH equilibrada o desequilibrada y compruebe el peor nivel de recepción de la ONU."
+      },
+      "id": {
+        "name": "Alur kerja topologi kaskade FTTH",
+        "description": "Tempatkan kaskade splitter FTTH yang seimbang atau tidak seimbang, lalu periksa level terima ONU terburuk."
+      },
+      "ptBR": {
+        "name": "Fluxo de topologia de cascata FTTH",
+        "description": "Posicione uma cascata de splitters FTTH balanceada ou desbalanceada e confira o pior nível de recepção da ONU."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "ftth-cascade-splitter-topology-calculator",
+        "translations": {
+          "en": {"action": "Draw the cascade and read power at each node"},
+          "zh": {"action": "画出级联并读取每个节点的光功率"},
+          "es": {"action": "Dibuje la cascada y lea la potencia en cada nodo"},
+          "id": {"action": "Gambar kaskade dan baca daya di setiap simpul"},
+          "ptBR": {"action": "Desenhe a cascata e leia a potência em cada nó"}
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "onu-rx-power",
+        "translations": {
+          "en": {"action": "Check the worst ONU receive level"},
+          "zh": {"action": "核对最差 ONU 接收电平"},
+          "es": {"action": "Compruebe el peor nivel de recepción de la ONU"},
+          "id": {"action": "Periksa level terima ONU terburuk"},
+          "ptBR": {"action": "Confira o pior nível de recepção da ONU"}
+        }
+      }
+    ]
   }
 ]

@@ -22,7 +22,7 @@ assert.match(workspace.STRINGS.zh.title, /\p{Script=Han}/u);
 assert.match(workspace.STRINGS.es.share, /enlace/i);
 assert.match(workspace.STRINGS.id.share, /tautan/i);
 assert.match(workspace.STRINGS["pt-BR"].share, /link/i);
-assert.equal(Object.keys(workspace.CORE_TOOLS).length, 10);
+assert.equal(Object.keys(workspace.CORE_TOOLS).length, 13);
 
 assert.equal(workspace.localeId({ documentElement: { lang: "zh-CN", getAttribute() { return null; } } }), "zh");
 assert.equal(workspace.localeId({ documentElement: { lang: "pt-BR", getAttribute() { return null; } } }), "pt-BR");
@@ -83,7 +83,7 @@ for (const slug of Object.keys(workspace.CORE_TOOLS)) {
     pages.push(file);
   }
 }
-assert.equal(pages.length, 50);
+assert.equal(pages.length, 65);
 
 const { stableFileHash } = require("./stable-text-hash");
 for (const asset of ["website/assets/js/result-workspace.js", "website/assets/css/result-workspace.css"]) {
@@ -92,4 +92,4 @@ for (const asset of ["website/assets/js/result-workspace.js", "website/assets/cs
   assert.ok(sample.includes(path.posix.basename(asset) + "?v=" + hash), asset + " hash " + hash);
 }
 
-console.log("Result workspace unit checks PASS: 5 locales, share codec, CSV BOM, report escaping, 50 tool pages.");
+console.log("Result workspace unit checks PASS: 5 locales, share codec, CSV BOM, report escaping, 65 tool pages.");
