@@ -85,6 +85,11 @@ const sharedRuntimeAssets=[
  {sitePath:"assets/js/cookie-consent.js",cachePath:"../../assets/js/cookie-consent.js"},
  ...rulesRuntimeAssets(siteRoot)
 ];
+const handoffTools=new Set([
+ "pon-splitter-loss","onu-rx-power","optical-power-budget","fiber-loss","fiber-latency-calculator","pon-distance",
+ "poe-power-budget-calculator","poe-voltage-drop-calculator","ups-capacity-battery-runtime-calculator",
+ "data-center-cooling-load-calculator","network-rack-power-cooling-calculator"
+]);
 const assetVersionCache=new Map();
 function isRootDirectoryRoute(route){return rootDirectoryRoutes.has(route)}
 
@@ -1353,6 +1358,12 @@ function build(){
    for(const asset of sharedRuntimeAssets)html=versionExistingAsset(html,asset.sitePath);
    html=versionExistingAsset(html,"assets/css/result-workspace.css");
    html=versionExistingAsset(html,"assets/js/result-workspace.js");
+   if(handoffTools.has(record.info.toolSlug)){
+    html=ensureAsset(html,record.rel,"assets/css/tool-handoff.css","css");
+    html=ensureAsset(html,record.rel,"assets/js/tool-handoff.js","js");
+   }
+   html=versionExistingAsset(html,"assets/css/tool-handoff.css");
+   html=versionExistingAsset(html,"assets/js/tool-handoff.js");
    // UI Design System V1.0: the compliance layer must load after every
    // tool-specific stylesheet so legacy width/mobile rules cannot win.
    html=ensureAsset(html,record.rel,"assets/css/tool-layout.css","css");
@@ -1387,6 +1398,8 @@ function build(){
   for(const asset of sharedRuntimeAssets)after=versionExistingAsset(after,asset.sitePath);
   after=versionExistingAsset(after,"assets/css/result-workspace.css");
   after=versionExistingAsset(after,"assets/js/result-workspace.js");
+  after=versionExistingAsset(after,"assets/css/tool-handoff.css");
+  after=versionExistingAsset(after,"assets/js/tool-handoff.js");
   after=versionExistingAsset(after,"data/tools-catalog.js");
   if(after!==before){
    writeFileWithRetry(file,after,"utf8");
