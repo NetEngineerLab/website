@@ -558,8 +558,10 @@
     else if (below) main.insertBefore(section, below);
     else main.appendChild(section);
 
-    section.innerHTML = "<h2 id=\"nel-result-workspace-title\"></h2><p class=\"nel-rw-lead\"></p>" +
-      "<div class=\"nel-rw-actions\"></div><p class=\"nel-rw-status\" role=\"status\" aria-live=\"polite\"></p>" +
+    section.innerHTML = "<div class=\"nel-rw-bar\"><div class=\"nel-rw-copy\">" +
+      "<h2 id=\"nel-result-workspace-title\"></h2><p class=\"nel-rw-lead\"></p></div>" +
+      "<div class=\"nel-rw-actions\"></div></div>" +
+      "<p class=\"nel-rw-status\" role=\"status\" aria-live=\"polite\"></p>" +
       "<div class=\"nel-rw-compare\" hidden><div class=\"nel-rw-compare-head\"><h3></h3></div><div class=\"nel-rw-table-wrap\"></div></div>";
     section.querySelector("h2").textContent = textOf(copy, "title");
     section.querySelector(".nel-rw-lead").textContent = textOf(copy, "lead");
@@ -567,6 +569,7 @@
     var status = section.querySelector(".nel-rw-status");
     var actions = section.querySelector(".nel-rw-actions");
     var compare = section.querySelector(".nel-rw-compare");
+    var compareHead = section.querySelector(".nel-rw-compare-head");
     var tableWrap = section.querySelector(".nel-rw-table-wrap");
 
     function button(label, className, action) {
@@ -590,15 +593,16 @@
     function render() {
       var scenarios = readScenarios(slug);
       compare.hidden = scenarios.length === 0;
+      section.classList.toggle("is-empty", scenarios.length === 0);
+      compareHead.querySelectorAll(".nel-rw-clear").forEach(function (node) { node.remove(); });
       tableWrap.replaceChildren();
-      if (!scenarios.length) {
-        var empty = document.createElement("p");
-        empty.className = "nel-rw-empty";
-        empty.textContent = textOf(copy, "empty");
-        tableWrap.appendChild(empty);
-        compare.hidden = true;
-        return;
-      }
+      if (!scenarios.length) return;
+      compareHead.appendChild(button(textOf(copy, "clear"), "nel-rw-clear", function () {
+        if (!readScenarios(slug).length) return;
+        if (!window.confirm(textOf(copy, "confirmClear"))) return;
+        try { localStorage.removeItem(storageKey(slug)); } catch (error) { /* ignore */ }
+        render();
+      }));
       var table = document.createElement("table");
       var caption = document.createElement("caption");
       caption.textContent = textOf(copy, "compare");
@@ -663,7 +667,7 @@
     }
 
     actions.append(
-      button(textOf(copy, "share"), "btn btn-dark btn-sm", function () {
+      button(textOf(copy, "share"), "btn btn-primary btn-sm", function () {
         var data = snapshot();
         var url = shareUrl(shareFields(data.inputs));
         root.NELResultWorkspace.lastShareUrl = url;
@@ -718,12 +722,6 @@
         });
         model.lang = document.documentElement.lang || "en";
         openReport(buildReportHtml(model));
-      }),
-      button(textOf(copy, "clear"), "btn btn-ghost btn-sm", function () {
-        if (!readScenarios(slug).length) return;
-        if (!window.confirm(textOf(copy, "confirmClear"))) return;
-        try { localStorage.removeItem(storageKey(slug)); } catch (error) { /* ignore */ }
-        render();
       })
     );
 
