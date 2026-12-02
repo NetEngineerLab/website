@@ -327,7 +327,7 @@ async function httpAudit(sitemapUrls){
   record("no planned tool placeholders",Array.isArray(tools)&&tools.every(item=>item.status==="active"));
 
   const localeTemplates=activeLocales.flatMap(locale=>[`website/templates/header-${locale.id}.html`,`website/templates/footer-${locale.id}.html`]);
-  for(const rel of [".node-version",".nvmrc",".gitignore",".gitattributes","VERSION",".github/workflows/production-quality-gate.yml",".github/workflows/production-online-monitor.yml",".github/workflows/production-performance-monitor.yml","scripts/production-online-check.js","scripts/production-online-revalidation-test.js","scripts/production-performance-report.js","scripts/production-performance-test.js","tests/lighthouse/production.lighthouserc.json","website/_headers","website/_redirects","website/robots.txt","website/sitemap.xml","website/.well-known/security.txt","website/assets/css/design-tokens.css","website/assets/css/site-shell.css",...localeTemplates]){
+  for(const rel of [".node-version",".nvmrc",".gitignore",".gitattributes","VERSION",".github/workflows/production-quality-gate.yml",".github/workflows/production-online-monitor.yml",".github/workflows/production-performance-monitor.yml","scripts/production-online-check.js","scripts/production-online-revalidation-test.js","scripts/production-performance-report.js","scripts/production-performance-test.js","tests/lighthouse/production.lighthouserc.json","website/_headers","website/_redirects","website/robots.txt","website/ads.txt","website/sitemap.xml","website/.well-known/security.txt","website/assets/css/design-tokens.css","website/assets/css/site-shell.css",...localeTemplates]){
     record(`required file ${rel}`,exists(rel));
   }
   record("Node version pin",read(path.join(root,".node-version")).trim()==="22.16.0",read(path.join(root,".node-version")).trim());
@@ -341,6 +341,11 @@ async function httpAudit(sitemapUrls){
   const analyticsSource=read(path.join(site,"assets","js","analytics.js"));
   record("GA4 production-domain guard",["location.hostname.toLowerCase()","www.${productionHost}","script[data-nel-analytics]"].every(marker=>analyticsSource.includes(marker)));
   record("AdSense configuration",!adsense.enabled||(/^ca-pub-\d{10,20}$/.test(adsense.client||"")&&!/X{3,}/.test(adsense.client||"")),adsense.enabled?"enabled and valid":"disabled");
+  const adsTxt=read(path.join(site,"ads.txt")).replace(/\r\n/g,"\n").trim();
+  const expectedAdsTxt="google.com, pub-9550555712788565, DIRECT, f08c47fec0942fa0";
+  record("ads.txt at site root",adsTxt===expectedAdsTxt,adsTxt);
+  const home=read(path.join(site,"index.html"));
+  record("home Auto ads script",adsense.enabled!==true||home.includes(`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsense.client}`),adsense.client||"disabled");
 
   const websiteTextFiles=walk(site).filter(file=>/\.(?:html|css|js|json|xml|txt|webmanifest)$/i.test(file)&&path.basename(file)!=="lighthouserc.json");
   const forbidden=[];

@@ -112,6 +112,39 @@ function writeFileWithRetry(file,data,encoding){
   }
  }
 }
+function autoAdsSnippet(){
+ const config=JSON.parse(fs.readFileSync(path.join(dataDir,"site-config.json"),"utf8"));
+ const client=config.adsense&&config.adsense.client;
+ if(!config.adsense||config.adsense.enabled!==true||!/^ca-pub-\d{10,20}$/.test(client||""))return "";
+ // Consent defaults match analytics.js and run before the async Auto ads script,
+ // so personalized ads stay denied until the cookie banner grants them.
+ return `<meta name="google-adsense-account" content="${client}"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}" crossorigin="anonymous"></script>`;
+}
+function ensureAutoAds(html,snippet){
+ if(!/<head[\s>]/i.test(html))return html;
+ if(snippet&&html.includes(snippet))return html;
+ html=html.replace(/<meta\b[^>]*\bname=["']google-adsense-account["'][^>]*>\s*/gi,"");
+ html=html.replace(/<script\b[^>]*\bdata-nel-ads-consent\b[^>]*>[\s\S]*?<\/script>\s*/gi,"");
+ html=html.replace(/<script\b[^>]*\bsrc=["']https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"']*["'][^>]*>\s*<\/script>\s*/gi,"");
+ if(!snippet)return html;
+ if(/<meta\b[^>]*\bcharset\b[^>]*>/i.test(html))return html.replace(/<meta\b[^>]*\bcharset\b[^>]*>/i,match=>`${match}${snippet}`);
+ return html.replace(/<\/head(?![a-z])/i,`${snippet}</head>`);
+}
+function injectAutoAds(){
+ const snippet=autoAdsSnippet();
+ let updated=0;
+ for(const file of walk(siteRoot)){
+  if(!file.endsWith(".html"))continue;
+  const rel=posix(path.relative(siteRoot,file));
+  if(rel==="design"||rel.startsWith("design/"))continue;
+  const before=fs.readFileSync(file,"utf8");
+  const after=ensureAutoAds(before,snippet);
+  if(after===before)continue;
+  writeFileWithRetry(file,after,"utf8");
+  updated++;
+ }
+ if(updated)console.log(`Auto ads head snippet updated ${updated} HTML files`);
+}
 function walk(dir){
  const output=[];
  for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
@@ -1421,6 +1454,9 @@ function build(){
  // V3 is a real source transform, not a client-side skin. Run after layout
  // repair and before service-worker cache fingerprints see the final HTML.
  require('./migrate-tool-detail-v3').run();
+ // After the tool-page transform so the official Auto ads snippet survives it
+ // and is present on every locale page the multilingual build writes.
+ injectAutoAds();
  generateManifests(groups);
  const report={
   version:localeConfig.version,
