@@ -748,10 +748,15 @@ html body.nel-tool-v3 #calculator :is(.input-panel, .result-panel) .parameter-gr
   background: transparent !important;
   box-shadow: none !important;
 }
-html body.nel-tool-v3 #calculator :is(.inp, .input-wrap) :is(input, select, textarea) {
+html body.nel-tool-v3 :is(#calculator, #analyzer, #planner, #assessment, #change-workspace, #acl-workspace, #main) :is(.inp, .input-wrap, .input, .input-unit, .field-unit, .unit-input, .input-group, .input-with-unit) :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]):not([type="range"]) {
   border: 0 !important;
+  outline: none !important;
   box-shadow: none !important;
   background: transparent !important;
+}
+html body.nel-tool-v3 :is(#calculator, #analyzer, #planner, #assessment, #change-workspace, #acl-workspace, #main) :is(.input, .input-unit, .field-unit, .unit-input, .input-group, .input-with-unit):focus-within {
+  border-color: #176ff2;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, .16);
 }
 
 /* Result column: the panel and each key-result tile keep a border.

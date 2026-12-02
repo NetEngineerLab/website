@@ -1,6 +1,6 @@
 "use strict";
 // t316: tool-isolated exact-version fallback; online documents/styles/scripts always refresh.
-const CACHE = "nel-fiber-latency-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-0c5bf2f020e3-486905be5e95";
+const CACHE = "nel-fiber-latency-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-420e47e54cde-1c811dde5501";
 const CORE = [
   "./",
   "./index.html",
@@ -30,7 +30,7 @@ const CORE = [
   "/tools/fiber-latency-calculator/manifest-es.webmanifest",
   "./manifest.webmanifest",
   "./css/style.css?v=7fe982d34755",
-  "../../assets/css/tool-layout.css?v=aa6372699afb",
+  "../../assets/css/tool-layout.css?v=268d0f012ab8",
   "../../assets/images/logo.svg",
   "./js/engine.js?v=11269b52819a",
   "./js/pwa.js?v=20261108-latency-bw7",
@@ -51,7 +51,7 @@ const CORE = [
   "../../assets/css/tool-design-system.css?v=fbfd8fc05bdc",
   "../../assets/css/tool-workflow.css?v=8c74b394ef2c",
   "../../assets/css/fb-v3.css?v=1cd339c20a67",
-  "../../assets/css/fb-v3-prod.css?v=3124dadd19d8",
+  "../../assets/css/fb-v3-prod.css?v=8542481697f1",
   "../../assets/js/tool-v3-navigation.js?v=b8d825e0f678",
   "../../assets/js/tool-detail-v3.js?v=6f38212f00f3",
   "../../assets/js/analytics.js?v=1156b7864023",

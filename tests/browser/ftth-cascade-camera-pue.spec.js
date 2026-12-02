@@ -57,12 +57,35 @@ async function polish(page, width) {
     });
     const toc = document.querySelector("#calculator > .below > .toc");
     const tocStyle = toc ? getComputedStyle(toc) : null;
+    const tocHeading = toc?.querySelector("h4");
+    const tocLink = toc?.querySelector("a");
     const links = document.querySelector("#calculator .nel-content-associations");
     const linkStyle = links ? getComputedStyle(links) : null;
+    const field = document.querySelector("#calculator .input-panel .field:not([hidden])");
+    const label = field?.querySelector("label");
+    const control = field?.querySelector(".inp, .input-wrap, .input, input, select");
+    const labelGap = label && control ? control.getBoundingClientRect().top - label.getBoundingClientRect().bottom : null;
+    const doubled = [];
+    document.querySelectorAll(".input, .input-unit, .field-unit, .unit-input, .input-group, .input-with-unit, .inp, .input-wrap").forEach((wrap) => {
+      const inner = wrap.querySelector(":scope > input, :scope > select, :scope > textarea");
+      if (!inner || inner.hidden || !inner.getClientRects().length) return;
+      const outer = parseFloat(getComputedStyle(wrap).borderTopWidth) || 0;
+      const innerStyle = getComputedStyle(inner);
+      const innerBorder = parseFloat(innerStyle.borderTopWidth) || 0;
+      if (outer >= 1 && innerBorder >= 0.5) doubled.push(inner.id || innerStyle.borderTopWidth);
+    });
     return {
       gaps: { wr: gap(workspace, result), rh: gap(result, handoff), hb: gap(handoff, below) },
       holes,
-      toc: tocStyle && tocStyle.display !== "none" ? { bg: tocStyle.backgroundColor, border: tocStyle.borderTopWidth, shadow: tocStyle.boxShadow } : null,
+      labelGap,
+      doubled,
+      toc: tocStyle && tocStyle.display !== "none" ? {
+        bg: tocStyle.backgroundColor,
+        border: tocStyle.borderTopWidth,
+        shadow: tocStyle.boxShadow,
+        heading: tocHeading ? getComputedStyle(tocHeading).fontWeight : "",
+        link: tocLink ? getComputedStyle(tocLink).fontWeight : ""
+      } : null,
       links: linkStyle ? { border: linkStyle.borderTopWidth, radius: linkStyle.borderTopLeftRadius, bg: linkStyle.backgroundColor } : null
     };
   });
@@ -73,10 +96,14 @@ async function polish(page, width) {
   expect(report.gaps.hb, "handoff to article").toBeGreaterThanOrEqual(16);
   expect(report.gaps.hb, "handoff to article").toBeLessThanOrEqual(24);
   expect(report.holes, "trailing half-row").toEqual([]);
+  expect(report.doubled, "unit input inner border").toEqual([]);
+  expect(report.labelGap, "label to input").toBeLessThanOrEqual(8);
   if (width >= 961) {
     expect(report.toc.bg).toBe("rgba(0, 0, 0, 0)");
     expect(report.toc.border).toBe("0px");
     expect(report.toc.shadow).toBe("none");
+    expect(Number(report.toc.heading)).toBeGreaterThanOrEqual(700);
+    expect(Number(report.toc.link)).toBeGreaterThanOrEqual(600);
   }
   if (report.links) {
     expect(report.links.border).not.toBe("0px");
