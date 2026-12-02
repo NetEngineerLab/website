@@ -11,6 +11,7 @@ const{repairJsonLdHtml}=require("./lib/jsonld-localize");
 const{
  contentFingerprint,
  ensureClusterLinks,
+ alignFaqBlockSchema,
  ensureEditorialLinks,
  ensureGuideSchemas,
  ensureRobots,
@@ -411,7 +412,12 @@ function routeFromSitePath(sitePath){
  if(parts[0]==="tools"&&parts.length===1)return"tools/";
  if(parts[0]==="tools"&&parts.length>=2)return`tools/${parts[1]}/`;
  if(parts.length===1&&rootDirectoryRoutes.has(`${parts[0]}/`))return`${parts[0]}/`;
- return parts.join("/");
+ const joined=parts.join("/");
+ // Directory routes keep the trailing slash the canonical URL uses. A file
+ // such as logo.svg must not gain one. Dropping the slash here used to make
+ // localizeSiteUrl republish /zh/guides/... without a trailing slash.
+ if(/\.[a-z0-9]+$/i.test(parts[parts.length-1]||""))return joined;
+ return joined.endsWith("/")?joined:`${joined}/`;
 }
 function localePageExists(route,locale){
  const rel=fileForRoute(route,locale).replace(/\/+$/,"");
@@ -442,7 +448,7 @@ function updateJsonLd(html,locale,canonical){
     if(Array.isArray(node)){node.forEach(visit);return}
     if(!node||typeof node!=="object")return;
     if(Object.prototype.hasOwnProperty.call(node,"inLanguage"))node.inLanguage=locale.htmlLang;
-    for(const key of ["url","item"]){
+    for(const key of ["url","item","@id","mainEntityOfPage"]){
      if(typeof node[key]==="string"&&node[key].startsWith(localeConfig.siteUrl))node[key]=localizeSiteUrl(node[key],locale);
     }
     if(node["@type"]==="Organization"&&node.name==="NetEngineerLab")node.url=localeConfig.siteUrl+urlForRoute("",linkedLocale("",locale));
@@ -1175,10 +1181,38 @@ function build(){
    }
    html=ensureWebPageSchema(html,canonical,locale);
   }
-  html=syncVisibleFaq(html,locale.id);
+  html=alignFaqBlockSchema(syncVisibleFaq(html,locale.id));
   html=ensureClusterLinks(html,{...linkHelpers,fallbackLocale:defaultLocale});
   html=ensureEditorialLinks(html,linkHelpers);
+  html=slashDirectorySchemaUrls(html);
   return html;
+ }
+ function slashDirectorySchemaUrls(html){
+  return html.replace(/<script\b([^>]*type\s*=\s*["']application\/ld\+json["'][^>]*)>([\s\S]*?)<\/script>/gi,(whole,attrs,body)=>{
+   let data;
+   try{data=JSON.parse(body.trim());}catch{return whole;}
+   let changed=false;
+   const visit=node=>{
+    if(Array.isArray(node)){node.forEach(visit);return;}
+    if(!node||typeof node!=="object")return;
+    for(const key of ["url","item","@id","mainEntityOfPage"]){
+     if(typeof node[key]!=="string"||!node[key].startsWith(localeConfig.siteUrl))continue;
+     let parsed;
+     try{parsed=new URL(node[key]);}catch{continue;}
+     const pathname=parsed.pathname||"/";
+     if(pathname==="/"||pathname.endsWith("/"))continue;
+     const last=pathname.split("/").filter(Boolean).pop()||"";
+     if(/\.[a-z0-9]+$/i.test(last))continue;
+     parsed.pathname=`${pathname}/`;
+     const next=parsed.toString();
+     if(next!==node[key]){node[key]=next;changed=true;}
+    }
+    Object.values(node).forEach(visit);
+   };
+   visit(data);
+   if(!changed)return whole;
+   return `<script${attrs}>${JSON.stringify(data)}</script>`;
+  });
  }
  for(const record of records){
   const locale=localeMap.get(record.info.localeId);
@@ -1240,6 +1274,7 @@ function build(){
    shell=ensureAsset(shell,record.rel,"assets/js/adsense.js","js");
    shell=ensureAsset(shell,record.rel,"assets/js/site.js","js");
    shell=shell.replace(/<head>([\s\S]*?)<\/head>/i,(whole,body)=>`<head>${body.replace(/(?:\r?\n[ \t]*){3,}/g,"\n\n")}</head>`);
+   shell=repairJsonLdHtml(shell);
    writeFileWithRetry(record.file,shell);
    continue;
   }
@@ -1323,6 +1358,7 @@ function build(){
   html=updateManifestLink(html,record.rel,record.info,groups);
   html=html.replace(/<head>([\s\S]*?)<\/head>/i,(whole,body)=>`<head>${body.replace(/(?:\r?\n[ \t]*){3,}/g,"\n\n")}</head>`);
   if(hadToolMain&&!/<main\b/i.test(html))throw new Error(`${record.rel}: build transform removed the tool main; source was not overwritten`);
+  html=repairJsonLdHtml(html);
   writeFileWithRetry(record.file,html,"utf8");
  }
  generateSitemap(groups);
