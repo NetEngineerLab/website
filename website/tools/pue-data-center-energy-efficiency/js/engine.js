@@ -13,7 +13,7 @@
   const periodDays=Number.isFinite(periodRaw)?Math.max(1,periodRaw):30;
   const errors=[];
   if(Number.isFinite(periodRaw)&&periodRaw<=0)errors.push("periodDays");
-  ["itGrowthPct","tariff","cooling","ups","lighting","distribution","other","targetPUE"].forEach(key=>{if(input[key]!==undefined&&input[key]!==null&&String(input[key]).trim()!==""&&Number(input[key])<0)errors.push(key);});
+  ["itGrowthPct","tariff","cooling","ups","lighting","distribution","other","targetPUE","retrofitCapex","gridKgPerKwh"].forEach(key=>{if(input[key]!==undefined&&input[key]!==null&&String(input[key]).trim()!==""&&Number(input[key])<0)errors.push(key);});
   if(!(Number.isFinite(total)&&total>0))errors.push("total");
   if(!(Number.isFinite(it)&&it>0))errors.push("it");
   if(total>0&&it>total)errors.push("it_gt_total");
@@ -41,11 +41,21 @@
   let status="poor"; if(pue<=targetPUE)status="healthy"; else if(pue<=targetPUE+0.2)status="caution";
   const trend=String(input.monthlyPUE||"").split(/[,;\s]+/).map(Number).filter(v=>Number.isFinite(v)&&v>=1&&v<10).slice(0,12);
   const trendStats=trend.length?{count:trend.length,avg:trend.reduce((a,b)=>a+b,0)/trend.length,min:Math.min(...trend),max:Math.max(...trend),latest:trend.at(-1)}:null;
+  const capex=Math.max(0,n(input.retrofitCapex)||0);
+  const gridRaw=input.gridKgPerKwh;
+  const grid=gridRaw===undefined||gridRaw===null||String(gridRaw).trim()===""?0.4:Math.max(0,n(gridRaw)||0);
+  const annualFacilityMWh=annualTotal/1000;
+  const targetAnnualMWh=targetAnnualTotal/1000;
+  const targetAnnualCost=targetAnnualTotal*tariff;
+  const savingsMWh=savingsKWh/1000;
+  const co2ReductionTonnes=savingsKWh*grid/1000;
+  const paybackYears=capex>0&&savingsCost>0?capex/savingsCost:null;
+  const paybackMonths=paybackYears==null?null:paybackYears*12;
   const warnings=[];
   if(partSum>nonIT*1.02)warnings.push("breakdown_exceeds_overhead");
   if(pue<1)warnings.push("invalid_pue");
   if(mode==="energy"&&periodDays<1)warnings.push("period");
-  return{ok:true,mode,pue,nonIT,itShare,overheadPct,annualTotal,annualIT,annualNonIT,annualCost,targetPUE,targetAnnualTotal,savingsKWh,savingsCost,growthPct,grownIT,fixedOverheadPUE,parts,partSum,breakdownGap,status,wue,cue,trend,trendStats,warnings};
+  return{ok:true,mode,pue,nonIT,itShare,overheadPct,annualTotal,annualIT,annualNonIT,annualCost,targetPUE,targetAnnualTotal,savingsKWh,savingsCost,growthPct,grownIT,fixedOverheadPUE,parts,partSum,breakdownGap,status,wue,cue,trend,trendStats,warnings,capex,grid,annualFacilityMWh,targetAnnualMWh,targetAnnualCost,savingsMWh,co2ReductionTonnes,paybackYears,paybackMonths};
  }
  return{calculate:calc};
 });

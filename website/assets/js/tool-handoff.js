@@ -25,7 +25,10 @@
         "poe-voltage-drop-calculator": "PoE voltage drop",
         "ups-capacity-battery-runtime-calculator": "UPS capacity and runtime",
         "data-center-cooling-load-calculator": "Cooling load",
-        "network-rack-power-cooling-calculator": "Rack power and cooling"
+        "network-rack-power-cooling-calculator": "Rack power and cooling",
+        "ftth-cascade-splitter-topology-calculator": "FTTH cascade topology",
+        "ip-camera-network-planner": "IP camera planner",
+        "pue-data-center-energy-efficiency": "PUE and energy"
       },
       params: {
         distance: "Fiber distance",
@@ -55,7 +58,8 @@
         loadKW: "Critical load",
         qty: "Equipment count",
         util: "Utilization",
-        standard: "PoE class"
+        standard: "PoE class",
+        itKW: "IT equipment heat"
       }
     },
     zh: {
@@ -76,7 +80,10 @@
         "poe-voltage-drop-calculator": "PoE 线路压降",
         "ups-capacity-battery-runtime-calculator": "UPS 容量与续航",
         "data-center-cooling-load-calculator": "制冷负荷",
-        "network-rack-power-cooling-calculator": "机柜电力与制冷"
+        "network-rack-power-cooling-calculator": "机柜电力与制冷",
+        "ftth-cascade-splitter-topology-calculator": "FTTH 级联拓扑",
+        "ip-camera-network-planner": "IP 摄像头规划",
+        "pue-data-center-energy-efficiency": "PUE 与能效"
       },
       params: {
         distance: "光纤距离",
@@ -106,7 +113,8 @@
         loadKW: "关键负载",
         qty: "设备数量",
         util: "利用率",
-        standard: "PoE 等级"
+        standard: "PoE 等级",
+        itKW: "IT 设备热量"
       }
     },
     es: {
@@ -127,7 +135,10 @@
         "poe-voltage-drop-calculator": "Caída de tensión PoE",
         "ups-capacity-battery-runtime-calculator": "Capacidad y autonomía del UPS",
         "data-center-cooling-load-calculator": "Carga de refrigeración",
-        "network-rack-power-cooling-calculator": "Energía y refrigeración del rack"
+        "network-rack-power-cooling-calculator": "Energía y refrigeración del rack",
+        "ftth-cascade-splitter-topology-calculator": "Topología de cascada FTTH",
+        "ip-camera-network-planner": "Planificador de cámaras IP",
+        "pue-data-center-energy-efficiency": "PUE y energía"
       },
       params: {
         distance: "Distancia de fibra",
@@ -157,7 +168,8 @@
         loadKW: "Carga crítica",
         qty: "Cantidad de equipos",
         util: "Utilización",
-        standard: "Clase PoE"
+        standard: "Clase PoE",
+        itKW: "Calor de los equipos TI"
       }
     },
     id: {
@@ -178,7 +190,10 @@
         "poe-voltage-drop-calculator": "Jatuh tegangan PoE",
         "ups-capacity-battery-runtime-calculator": "Kapasitas dan runtime UPS",
         "data-center-cooling-load-calculator": "Beban pendinginan",
-        "network-rack-power-cooling-calculator": "Daya dan pendinginan rak"
+        "network-rack-power-cooling-calculator": "Daya dan pendinginan rak",
+        "ftth-cascade-splitter-topology-calculator": "Topologi kaskade FTTH",
+        "ip-camera-network-planner": "Perencana kamera IP",
+        "pue-data-center-energy-efficiency": "PUE dan energi"
       },
       params: {
         distance: "Jarak serat",
@@ -208,7 +223,8 @@
         loadKW: "Beban kritis",
         qty: "Jumlah perangkat",
         util: "Utilisasi",
-        standard: "Kelas PoE"
+        standard: "Kelas PoE",
+        itKW: "Panas peralatan IT"
       }
     },
     "pt-BR": {
@@ -229,7 +245,10 @@
         "poe-voltage-drop-calculator": "Queda de tensão PoE",
         "ups-capacity-battery-runtime-calculator": "Capacidade e autonomia do UPS",
         "data-center-cooling-load-calculator": "Carga de refrigeração",
-        "network-rack-power-cooling-calculator": "Energia e refrigeração do rack"
+        "network-rack-power-cooling-calculator": "Energia e refrigeração do rack",
+        "ftth-cascade-splitter-topology-calculator": "Topologia de cascata FTTH",
+        "ip-camera-network-planner": "Planejador de câmeras IP",
+        "pue-data-center-energy-efficiency": "PUE e energia"
       },
       params: {
         distance: "Distância da fibra",
@@ -259,7 +278,8 @@
         loadKW: "Carga crítica",
         qty: "Quantidade de equipamentos",
         util: "Utilização",
-        standard: "Classe PoE"
+        standard: "Classe PoE",
+        itKW: "Calor dos equipamentos de TI"
       }
     }
   };
@@ -307,7 +327,13 @@
     { from: "poe-power-budget-calculator", to: "poe-voltage-drop-calculator", kind: "poe-drop" },
     { from: "poe-power-budget-calculator", to: "ups-capacity-battery-runtime-calculator", kind: "poe-ups" },
     { from: "data-center-cooling-load-calculator", to: "network-rack-power-cooling-calculator", kind: "cooling-rack" },
-    { from: "data-center-cooling-load-calculator", to: "ups-capacity-battery-runtime-calculator", kind: "cooling-ups" }
+    { from: "data-center-cooling-load-calculator", to: "ups-capacity-battery-runtime-calculator", kind: "cooling-ups" },
+    { from: "ftth-cascade-splitter-topology-calculator", to: "onu-rx-power", kind: "optical-rx" },
+    { from: "ftth-cascade-splitter-topology-calculator", to: "optical-power-budget", kind: "optical-budget" },
+    { from: "ip-camera-network-planner", to: "poe-power-budget-calculator", kind: "camera-poe" },
+    { from: "ip-camera-network-planner", to: "ups-capacity-battery-runtime-calculator", kind: "camera-ups" },
+    { from: "pue-data-center-energy-efficiency", to: "data-center-cooling-load-calculator", kind: "pue-cooling" },
+    { from: "pue-data-center-energy-efficiency", to: "ups-capacity-battery-runtime-calculator", kind: "pue-ups" }
   ];
 
   function localeId(doc) {
@@ -580,6 +606,29 @@
       var load = n(values.itKW, NaN);
       if (Number.isFinite(load)) {
         fields.loadKW = fmt(Math.max(0, load), 4);
+        highlights.push({ key: "loadKW", text: fields.loadKW + " kW" });
+      }
+    } else if (chain.kind === "camera-poe") {
+      var cameraWatts = Math.max(0, n(values.poe, 0));
+      var cameraCount = Math.max(1, Math.floor(n(values.count, 1)));
+      fields.deviceWatts = fmt(cameraWatts, 4);
+      fields.deviceCount = fmt(cameraCount, 0);
+      fields.standard = cameraWatts <= 15.4 ? "af" : cameraWatts <= 30 ? "at" : cameraWatts <= 60 ? "bt3" : "bt4";
+      highlights.push({ key: "loadW", text: fields.deviceWatts + " W" });
+      highlights.push({ key: "qty", text: fields.deviceCount });
+    } else if (chain.kind === "camera-ups") {
+      var cameraKw = Math.max(0, n(values.count, 0)) * Math.max(0, n(values.poe, 0)) * 1.25 / 1000;
+      fields.loadKW = fmt(cameraKw, 4);
+      highlights.push({ key: "loadKW", text: fields.loadKW + " kW" });
+    } else if (chain.kind === "pue-cooling" || chain.kind === "pue-ups") {
+      var itPower = n(values.it, NaN);
+      if (values.mode === "energy" && Number.isFinite(itPower)) itPower = itPower / (Math.max(1, n(values.periodDays, 30)) * 24);
+      if (!Number.isFinite(itPower)) itPower = 0;
+      if (chain.kind === "pue-cooling") {
+        fields.itKW = fmt(Math.max(0, itPower), 4);
+        highlights.push({ key: "itKW", text: fields.itKW + " kW" });
+      } else {
+        fields.loadKW = fmt(Math.max(0, itPower), 4);
         highlights.push({ key: "loadKW", text: fields.loadKW + " kW" });
       }
     }

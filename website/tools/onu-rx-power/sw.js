@@ -1,11 +1,11 @@
-"use strict";const CACHE = "nel-onu-rx-power-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e96be1b1f564-7b4679b6c2d7";
+"use strict";const CACHE = "nel-onu-rx-power-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-420e47e54cde-dc4a8d11469a";
 const CORE = [
   "./index.html",
   "./",
   "./offline.html",
   "./manifest.webmanifest",
   "./css/style.css?v=10afbbf09ca3",
-  "../../assets/css/tool-layout.css?v=aa6372699afb",
+  "../../assets/css/tool-layout.css?v=268d0f012ab8",
   "../../assets/css/fieldbook.css?v=a3bb21511014",
   "./js/app.js?v=a0c9e8784b2d",
   "./js/engine.js",
@@ -26,12 +26,11 @@ const CORE = [
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
-  "../../assets/css/result-workspace.css?v=55791ad02f04",
-  "../../assets/js/result-workspace.js?v=e48b68b0a57c",
-  "../../assets/css/tool-handoff.css?v=357363f9c0c7",
-  "../../assets/js/tool-handoff.js?v=4e994cade0c1",
-  "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
-  "../../data/locales.js?v=4de3e0ffc174",
+  "../../assets/css/result-workspace.css?v=5258447fed29",
+  "../../assets/js/result-workspace.js?v=62bdcfafa5e2",
+  "../../assets/css/tool-handoff.css?v=21234a1e7e7d",
+  "../../assets/js/tool-handoff.js?v=3bf4aa420957",
+  "../../data/locales.js?v=271a6a58faa9",
   "../../data/site-config.js?v=b5072ad7fa47",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",
@@ -39,7 +38,7 @@ const CORE = [
   "../../assets/css/tool-design-system.css?v=fbfd8fc05bdc",
   "../../assets/css/tool-workflow.css?v=8c74b394ef2c",
   "../../assets/css/fb-v3.css?v=1cd339c20a67",
-  "../../assets/css/fb-v3-prod.css?v=3124dadd19d8",
+  "../../assets/css/fb-v3-prod.css?v=8542481697f1",
   "../../assets/js/tool-v3-navigation.js?v=b8d825e0f678",
   "../../assets/js/tool-detail-v3.js?v=6f38212f00f3",
   "../../assets/js/analytics.js?v=1156b7864023",
@@ -66,7 +65,8 @@ const CORE = [
   "./manifest-id.webmanifest",
   "./pt-br/",
   "./pt-br/index.html",
-  "./manifest-pt-br.webmanifest"
+  "./manifest-pt-br.webmanifest",
+  "../../assets/css/mobile-field-ops.css?v=192defbf3dcc"
 ];self.addEventListener("install", (event) => {  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));  self.skipWaiting();});self.addEventListener("activate", (event) => {  event.waitUntil(caches.keys().then((keys) => Promise.all(    keys.filter((key) => key.startsWith("nel-onu-rx-power-") && key !== CACHE).map((key) => caches.delete(key))  )));  self.clients.claim();});self.addEventListener("fetch", (event) => {  const request = event.request;  const url = new URL(request.url);  if (request.method !== "GET" || url.origin !== location.origin) return;  if (request.mode === "navigate") {    event.respondWith(fetch(request).then((response) => {      const copy = response.clone();      caches.open(CACHE).then((cache) => cache.put(request, copy));      return response;    }).catch(() => nelScopedCacheMatch(request, { ignoreSearch: true }).then(      (cached) => cached || nelScopedCacheMatch("./offline.html")    )));    return;  }  event.respondWith(nelScopedCacheMatch(request, { ignoreSearch: true }).then((cached) => cached || fetch(request).then((response) => {    if (response.ok) {      const copy = response.clone();      caches.open(CACHE).then((cache) => cache.put(request, copy));    }    return response;  })));});
 /* NEL_SCOPED_CACHE_START */
 // A different tool may retain another version of a shared asset. Never search

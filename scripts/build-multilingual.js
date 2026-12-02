@@ -88,7 +88,8 @@ const sharedRuntimeAssets=[
 const handoffTools=new Set([
  "pon-splitter-loss","onu-rx-power","optical-power-budget","fiber-loss","fiber-latency-calculator","pon-distance",
  "poe-power-budget-calculator","poe-voltage-drop-calculator","ups-capacity-battery-runtime-calculator",
- "data-center-cooling-load-calculator","network-rack-power-cooling-calculator"
+ "data-center-cooling-load-calculator","network-rack-power-cooling-calculator",
+ "ftth-cascade-splitter-topology-calculator","ip-camera-network-planner","pue-data-center-energy-efficiency"
 ]);
 const fieldOpsTools=new Set([
  "pon-splitter-loss","onu-rx-power","stp-path-cost-calculator","poe-power-budget-calculator",

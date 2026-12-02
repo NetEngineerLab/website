@@ -204,7 +204,7 @@
     }
   };
 
-  var CORE_TOOLS = {
+  var FIELD_OPS = {
     "pon-splitter-loss": 1,
     "onu-rx-power": 1,
     "stp-path-cost-calculator": 1,
@@ -215,6 +215,22 @@
     "pon-distance": 1,
     "optical-power-budget": 1,
     "ups-capacity-battery-runtime-calculator": 1
+  };
+
+  var CORE_TOOLS = {
+    "pon-splitter-loss": 1,
+    "onu-rx-power": 1,
+    "stp-path-cost-calculator": 1,
+    "poe-power-budget-calculator": 1,
+    "dns-ttl-propagation-calculator": 1,
+    "fiber-latency-calculator": 1,
+    "fiber-loss": 1,
+    "pon-distance": 1,
+    "optical-power-budget": 1,
+    "ups-capacity-battery-runtime-calculator": 1,
+    "ftth-cascade-splitter-topology-calculator": 1,
+    "ip-camera-network-planner": 1,
+    "pue-data-center-energy-efficiency": 1
   };
 
   function localeId(doc) {
@@ -837,9 +853,6 @@
         if (history.replaceState) history.replaceState(null, "", url);
         copyText(url).then(function () { flash(textOf(copy, "copied")); }).catch(function () { flash(textOf(copy, "copyFailed")); });
       }),
-      button(textOf(copy, "copySummary"), "btn btn-ghost btn-sm nel-rw-summary", function () {
-        publishSummary("copy");
-      }),
       button(textOf(copy, "save"), "btn btn-ghost btn-sm", function () {
         var scenarios = readScenarios(slug);
         if (scenarios.length >= MAX_SCENARIOS) { flash(textOf(copy, "limit")); return; }
@@ -890,6 +903,14 @@
         openReport(buildReportHtml(model));
       })
     );
+    if (FIELD_OPS[slug]) {
+      var summaryButton = button(textOf(copy, "copySummary"), "btn btn-ghost btn-sm nel-rw-summary", function () {
+        publishSummary("copy");
+      });
+      var primary = actions.querySelector(".btn-primary");
+      if (primary) primary.insertAdjacentElement("afterend", summaryButton);
+      else actions.appendChild(summaryButton);
+    }
 
     function openReport(html) {
       var frame = document.createElement("iframe");
@@ -913,7 +934,7 @@
     var shared = decodeShare(location.hash);
     if (shared) restore(shared);
     render();
-    mountFieldOps();
+    if (FIELD_OPS[slug]) mountFieldOps();
 
     function mountFieldOps() {
       applyInputModes(main);

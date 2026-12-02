@@ -38,7 +38,7 @@ const summary = workspace.buildFieldSummary({
 });
 assert.match(summary, /^光纤链路损耗计算器\n\n距离: 12\.5 km\n\n物理损耗: 3\.00 dB\n\nhttps:\/\/netengineerlab\.com\/tools\/fiber-loss\/#nel=abc$/);
 assert.doesNotMatch(summary, /空值/);
-assert.equal(Object.keys(workspace.CORE_TOOLS).length, 10);
+assert.equal(Object.keys(workspace.CORE_TOOLS).length, 13);
 
 assert.equal(workspace.localeId({ documentElement: { lang: "zh-CN", getAttribute() { return null; } } }), "zh");
 assert.equal(workspace.localeId({ documentElement: { lang: "pt-BR", getAttribute() { return null; } } }), "pt-BR");
@@ -85,6 +85,7 @@ assert.doesNotMatch(html, /<script>alert/);
 assert.match(html, /&lt;script&gt;alert/);
 
 const root = path.resolve(__dirname, "..");
+const fieldOps = new Set(["pon-splitter-loss", "onu-rx-power", "stp-path-cost-calculator", "poe-power-budget-calculator", "dns-ttl-propagation-calculator", "fiber-latency-calculator", "fiber-loss", "pon-distance", "optical-power-budget", "ups-capacity-battery-runtime-calculator"]);
 const pages = [];
 for (const slug of Object.keys(workspace.CORE_TOOLS)) {
   for (const locale of ["", "zh", "es", "id", "pt-br"]) {
@@ -93,14 +94,15 @@ for (const slug of Object.keys(workspace.CORE_TOOLS)) {
     const text = fs.readFileSync(file, "utf8");
     assert.match(text, /\/assets\/js\/result-workspace\.js\?v=[a-f0-9]{12}/, slug + "/" + (locale || "en"));
     assert.match(text, /\/assets\/css\/result-workspace\.css\?v=[a-f0-9]{12}/, slug + "/" + (locale || "en"));
-    assert.match(text, /\/assets\/css\/mobile-field-ops\.css\?v=[a-f0-9]{12}/, slug + "/" + (locale || "en"));
+    if (fieldOps.has(slug)) assert.match(text, /\/assets\/css\/mobile-field-ops\.css\?v=[a-f0-9]{12}/, slug + "/" + (locale || "en"));
+    else assert.doesNotMatch(text, /mobile-field-ops\.css/, slug + " keeps the shared workspace without the field bar");
     const canonical = text.match(/<link rel="canonical" href="([^"]+)"/);
     assert.ok(canonical, slug + " canonical");
     assert.doesNotMatch(canonical[1], /[?#]/, slug + " canonical stays free of share state");
     pages.push(file);
   }
 }
-assert.equal(pages.length, 50);
+assert.equal(pages.length, 65);
 
 const { stableFileHash } = require("./stable-text-hash");
 for (const asset of ["website/assets/js/result-workspace.js", "website/assets/css/result-workspace.css", "website/assets/css/mobile-field-ops.css"]) {
@@ -109,4 +111,4 @@ for (const asset of ["website/assets/js/result-workspace.js", "website/assets/cs
   assert.ok(sample.includes(path.posix.basename(asset) + "?v=" + hash), asset + " hash " + hash);
 }
 
-console.log("Result workspace unit checks PASS: 5 locales, share codec, CSV BOM, report escaping, 50 tool pages.");
+console.log("Result workspace unit checks PASS: 5 locales, share codec, CSV BOM, report escaping, 65 tool pages.");
