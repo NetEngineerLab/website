@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#176ff2">
-<title>STP 路径开销计算器｜802.1D/802.1Q 长短开销与根路径对比</title>
-<meta name="description" content="按 IEEE 802.1D-2004/802.1Q 长开销（20,000,000,000 ÷ kb/s）或传统短开销表计算生成树端口开销与根路径开销，并对比两条路径看 STP 选择哪条。">
+<title>STP路径开销计算器｜IEEE长短开销表与根路径对比</title>
+<meta name="description" content="查IEEE长开销和短开销表：1 Gbps对应长开销20000、短开销4。把两条路径的根路径开销相加，看生成树会优选哪一条路径即可。">
 <link rel="stylesheet" href="../css/style.css?v=c44b867cda2d">
 <meta name="app-base" content="../">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NetEngineerLab">
-<meta property="og:title" content="STP 路径开销计算器｜802.1D/802.1Q 长短开销与根路径对比">
-<meta property="og:description" content="按 IEEE 802.1D-2004/802.1Q 长开销（20,000,000,000 ÷ kb/s）或传统短开销表计算生成树端口开销与根路径开销，并对比两条路径看 STP 选择哪条。">
+<meta property="og:title" content="STP路径开销计算器｜IEEE长短开销表与根路径对比">
+<meta property="og:description" content="查IEEE长开销和短开销表：1 Gbps对应长开销20000、短开销4。把两条路径的根路径开销相加，看生成树会优选哪一条路径即可。">
 <meta property="og:url" content="https://netengineerlab.com/tools/stp-path-cost-calculator/zh/">
 <meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="STP 路径开销计算器｜802.1D/802.1Q 长短开销与根路径对比">
-<meta name="twitter:description" content="按 IEEE 802.1D-2004/802.1Q 长开销（20,000,000,000 ÷ kb/s）或传统短开销表计算生成树端口开销与根路径开销，并对比两条路径看 STP 选择哪条。">
+<meta name="twitter:title" content="STP路径开销计算器｜IEEE长短开销表与根路径对比">
+<meta name="twitter:description" content="查IEEE长开销和短开销表：1 Gbps对应长开销20000、短开销4。把两条路径的根路径开销相加，看生成树会优选哪一条路径即可。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://netengineerlab.com/tools/stp-path-cost-calculator/zh/#app","name":"STP 路径开销计算器","url":"https://netengineerlab.com/tools/stp-path-cost-calculator/zh/","description":"计算两条候选路径的 802.1D/802.1Q 端口开销与根路径开销，判断生成树优选路径。","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Network Engineering Calculator","operatingSystem":"Any","browserRequirements":"Requires JavaScript and a modern web browser","softwareVersion":"1.0.0","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}},{"@type":"BreadcrumbList","@id":"https://netengineerlab.com/tools/stp-path-cost-calculator/zh/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"NetEngineerLab","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"工具","item":"https://netengineerlab.com/tools/zh/"},{"@type":"ListItem","position":3,"name":"STP 路径开销计算器","item":"https://netengineerlab.com/tools/stp-path-cost-calculator/zh/"}]}]}</script>
 
 <link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="/assets/css/fb-v3.css?v=1cd339c20a67">
 <link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=3124dadd19d8">
 <script defer="" src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
-<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"STP 路径开销计算器｜802.1D/802.1Q 长短开销与根路径对比","url":"https://netengineerlab.com/tools/stp-path-cost-calculator/zh/","description":"按 IEEE 802.1D-2004/802.1Q 长开销（20,000,000,000 ÷ kb/s）或传统短开销表计算生成树端口开销与根路径开销，并对比两条路径看 STP 选择哪条。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"STP路径开销计算器｜IEEE长短开销表与根路径对比","url":"https://netengineerlab.com/tools/stp-path-cost-calculator/zh/","description":"查IEEE长开销和短开销表：1 Gbps对应长开销20000、短开销4。把两条路径的根路径开销相加，看生成树会优选哪一条路径即可。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
 <meta name="nel-locale" content="zh">
 <meta name="nel-route" content="tools/stp-path-cost-calculator/">
