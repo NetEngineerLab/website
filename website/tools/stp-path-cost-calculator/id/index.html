@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#176ff2">
-<title>Kalkulator biaya jalur STP – biaya port long dan short 802.1D/802.1Q</title>
-<meta name="description" content="Hitung biaya port 802.1D/802.1Q dan biaya jalur akar untuk dua jalur, lalu lihat jalur yang dipilih Spanning Tree.">
+<title>Biaya jalur STP dan tabel biaya port | NetEngineerLab</title>
+<meta name="description" content="Lihat tabel biaya STP long dan short (1 Gbps = 20.000 long, 4 short), jumlahkan biaya jalur akar dua rute, dan lihat jalur yang dipilih Spanning Tree.">
 <link rel="stylesheet" href="../css/style.css?v=c44b867cda2d">
 <link rel="stylesheet" href="/assets/css/pilot-locale-toc.css?v=20261124toc">
 <meta name="app-base" content="../">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NetEngineerLab">
-<meta property="og:title" content="Kalkulator biaya jalur STP – biaya port long dan short 802.1D/802.1Q">
-<meta property="og:description" content="Hitung biaya port 802.1D/802.1Q dan biaya jalur akar untuk dua jalur, lalu lihat jalur yang dipilih Spanning Tree.">
+<meta property="og:title" content="Biaya jalur STP dan tabel biaya port | NetEngineerLab">
+<meta property="og:description" content="Lihat tabel biaya STP long dan short (1 Gbps = 20.000 long, 4 short), jumlahkan biaya jalur akar dua rute, dan lihat jalur yang dipilih Spanning Tree.">
 <meta property="og:url" content="https://netengineerlab.com/tools/stp-path-cost-calculator/id/">
 <meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kalkulator biaya jalur STP – biaya port long dan short 802.1D/802.1Q">
-<meta name="twitter:description" content="Hitung biaya port 802.1D/802.1Q dan biaya jalur akar untuk dua jalur, lalu lihat jalur yang dipilih Spanning Tree.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://netengineerlab.com/tools/stp-path-cost-calculator/#app","name":"Kalkulator biaya jalur STP","url":"https://netengineerlab.com/tools/stp-path-cost-calculator/id/","description":"Hitung biaya port 802.1D/802.1Q dan biaya jalur akar untuk dua jalur, lalu lihat jalur yang dipilih Spanning Tree.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Kalkulator rekayasa jaringan","operatingSystem":"Any","browserRequirements":"Memerlukan JavaScript dan peramban modern","softwareVersion":"1.0.0","inLanguage":"id","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}},{"@type":"BreadcrumbList","@id":"https://netengineerlab.com/tools/stp-path-cost-calculator/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"NetEngineerLab","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://netengineerlab.com/tools/id/"},{"@type":"ListItem","position":3,"name":"Kalkulator biaya jalur STP","item":"https://netengineerlab.com/tools/stp-path-cost-calculator/id/"}]}]}</script>
+<meta name="twitter:title" content="Biaya jalur STP dan tabel biaya port | NetEngineerLab">
+<meta name="twitter:description" content="Lihat tabel biaya STP long dan short (1 Gbps = 20.000 long, 4 short), jumlahkan biaya jalur akar dua rute, dan lihat jalur yang dipilih Spanning Tree.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://netengineerlab.com/tools/stp-path-cost-calculator/#app","name":"Kalkulator biaya jalur STP","url":"https://netengineerlab.com/tools/stp-path-cost-calculator/id/","description":"Lihat tabel biaya STP long dan short (1 Gbps = 20.000 long, 4 short), jumlahkan biaya jalur akar dua rute, dan lihat jalur yang dipilih Spanning Tree.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Kalkulator rekayasa jaringan","operatingSystem":"Any","browserRequirements":"Memerlukan JavaScript dan peramban modern","softwareVersion":"1.0.0","inLanguage":"id","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}},{"@type":"BreadcrumbList","@id":"https://netengineerlab.com/tools/stp-path-cost-calculator/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"NetEngineerLab","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://netengineerlab.com/tools/id/"},{"@type":"ListItem","position":3,"name":"Kalkulator biaya jalur STP","item":"https://netengineerlab.com/tools/stp-path-cost-calculator/id/"}]}]}</script>
 
 <link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
 <meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="/assets/css/fb-v3.css?v=1cd339c20a67">
 <link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=3124dadd19d8">
 <script defer="" src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
-<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Kalkulator biaya jalur STP – biaya port long dan short 802.1D/802.1Q","url":"https://netengineerlab.com/tools/stp-path-cost-calculator/id/","description":"Hitung biaya port 802.1D/802.1Q dan biaya jalur akar untuk dua jalur, lalu lihat jalur yang dipilih Spanning Tree.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Biaya jalur STP dan tabel biaya port | NetEngineerLab","url":"https://netengineerlab.com/tools/stp-path-cost-calculator/id/","description":"Lihat tabel biaya STP long dan short (1 Gbps = 20.000 long, 4 short), jumlahkan biaya jalur akar dua rute, dan lihat jalur yang dipilih Spanning Tree.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
 <meta name="nel-locale" content="id">
 <meta name="nel-route" content="tools/stp-path-cost-calculator/">
