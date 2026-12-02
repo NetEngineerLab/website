@@ -1,0 +1,851 @@
+/* One-click parameter handoff between related calculators.
+   Values travel in the URL hash (#nel-next=) so the canonical URL stays clean
+   and #nel= share links from the result workspace keep working. */
+(function (root) {
+  "use strict";
+
+  var PREFIX = "nel-next=";
+
+  var STRINGS = {
+    en: {
+      title: "Continue workflow",
+      lead: "Send the current parameters into the next calculator.",
+      imported: "Imported from {tool}.",
+      prefilled: "Prefilled: {params}.",
+      dismiss: "Dismiss",
+      join: ", ",
+      tools: {
+        "pon-splitter-loss": "PON splitter loss",
+        "onu-rx-power": "ONU receive power",
+        "optical-power-budget": "Optical power budget",
+        "fiber-loss": "Fiber loss",
+        "fiber-latency-calculator": "Fiber latency",
+        "pon-distance": "PON distance",
+        "poe-power-budget-calculator": "PoE power budget",
+        "poe-voltage-drop-calculator": "PoE voltage drop",
+        "ups-capacity-battery-runtime-calculator": "UPS capacity and runtime",
+        "data-center-cooling-load-calculator": "Cooling load",
+        "network-rack-power-cooling-calculator": "Rack power and cooling"
+      },
+      params: {
+        distance: "Fiber distance",
+        wavelength: "Wavelength",
+        attenuation: "Attenuation",
+        spliceCount: "Splice count",
+        spliceLoss: "Loss per splice",
+        connectorCount: "Connector count",
+        connectorLoss: "Loss per connector",
+        splitter1: "Primary splitter",
+        splitter2: "Secondary splitter",
+        splitter3: "Third splitter",
+        otherLoss: "Other passive loss",
+        txPower: "Transmit power",
+        txMaxPower: "Maximum transmit power",
+        rxSensitivity: "Receiver sensitivity",
+        rxOverload: "Overload threshold",
+        opticalPenalty: "Optical path penalty",
+        engineeringMargin: "Engineering margin",
+        margin: "Engineering margin",
+        measuredRx: "Estimated receive power",
+        plannedDistance: "Planned distance",
+        systemReach: "System reach",
+        groupIndex: "Group index",
+        distanceUnit: "Distance unit",
+        loadW: "Device load",
+        loadKW: "Critical load",
+        qty: "Equipment count",
+        util: "Utilization",
+        standard: "PoE class"
+      }
+    },
+    zh: {
+      title: "继续工作流",
+      lead: "将当前参数送入下一步计算器。",
+      imported: "已从{tool}导入。",
+      prefilled: "已预填：{params}。",
+      dismiss: "关闭",
+      join: "、",
+      tools: {
+        "pon-splitter-loss": "PON 分光损耗",
+        "onu-rx-power": "ONU 接收光功率",
+        "optical-power-budget": "光功率预算",
+        "fiber-loss": "光纤损耗",
+        "fiber-latency-calculator": "光纤时延",
+        "pon-distance": "PON 距离",
+        "poe-power-budget-calculator": "PoE 功率预算",
+        "poe-voltage-drop-calculator": "PoE 线路压降",
+        "ups-capacity-battery-runtime-calculator": "UPS 容量与续航",
+        "data-center-cooling-load-calculator": "制冷负荷",
+        "network-rack-power-cooling-calculator": "机柜电力与制冷"
+      },
+      params: {
+        distance: "光纤距离",
+        wavelength: "波长",
+        attenuation: "衰减系数",
+        spliceCount: "熔接点数量",
+        spliceLoss: "每个熔接点损耗",
+        connectorCount: "连接器数量",
+        connectorLoss: "每个连接器损耗",
+        splitter1: "一级分光器",
+        splitter2: "二级分光器",
+        splitter3: "三级分光器",
+        otherLoss: "其他无源损耗",
+        txPower: "发送功率",
+        txMaxPower: "最大发送功率",
+        rxSensitivity: "接收灵敏度",
+        rxOverload: "过载门限",
+        opticalPenalty: "光路代价",
+        engineeringMargin: "工程余量",
+        margin: "工程余量",
+        measuredRx: "预计接收光功率",
+        plannedDistance: "规划距离",
+        systemReach: "系统可达距离",
+        groupIndex: "群折射率",
+        distanceUnit: "距离单位",
+        loadW: "设备负载",
+        loadKW: "关键负载",
+        qty: "设备数量",
+        util: "利用率",
+        standard: "PoE 等级"
+      }
+    },
+    es: {
+      title: "Continuar el flujo",
+      lead: "Envíe los parámetros actuales a la siguiente calculadora.",
+      imported: "Importado desde {tool}.",
+      prefilled: "Valores precargados: {params}.",
+      dismiss: "Cerrar",
+      join: ", ",
+      tools: {
+        "pon-splitter-loss": "Pérdida del divisor PON",
+        "onu-rx-power": "Potencia de recepción de la ONU",
+        "optical-power-budget": "Presupuesto de potencia óptica",
+        "fiber-loss": "Pérdida de fibra",
+        "fiber-latency-calculator": "Latencia de fibra",
+        "pon-distance": "Distancia PON",
+        "poe-power-budget-calculator": "Presupuesto de potencia PoE",
+        "poe-voltage-drop-calculator": "Caída de tensión PoE",
+        "ups-capacity-battery-runtime-calculator": "Capacidad y autonomía del UPS",
+        "data-center-cooling-load-calculator": "Carga de refrigeración",
+        "network-rack-power-cooling-calculator": "Energía y refrigeración del rack"
+      },
+      params: {
+        distance: "Distancia de fibra",
+        wavelength: "Longitud de onda",
+        attenuation: "Atenuación",
+        spliceCount: "Cantidad de empalmes",
+        spliceLoss: "Pérdida por empalme",
+        connectorCount: "Cantidad de conectores",
+        connectorLoss: "Pérdida por conector",
+        splitter1: "Divisor primario",
+        splitter2: "Divisor secundario",
+        splitter3: "Tercer divisor",
+        otherLoss: "Otra pérdida pasiva",
+        txPower: "Potencia de transmisión",
+        txMaxPower: "Potencia máxima de transmisión",
+        rxSensitivity: "Sensibilidad del receptor",
+        rxOverload: "Umbral de sobrecarga",
+        opticalPenalty: "Penalización de ruta óptica",
+        engineeringMargin: "Margen de ingeniería",
+        margin: "Margen de ingeniería",
+        measuredRx: "Potencia de recepción estimada",
+        plannedDistance: "Distancia planificada",
+        systemReach: "Alcance del sistema",
+        groupIndex: "Índice de grupo",
+        distanceUnit: "Unidad de distancia",
+        loadW: "Carga del dispositivo",
+        loadKW: "Carga crítica",
+        qty: "Cantidad de equipos",
+        util: "Utilización",
+        standard: "Clase PoE"
+      }
+    },
+    id: {
+      title: "Lanjutkan alur kerja",
+      lead: "Kirim parameter saat ini ke kalkulator berikutnya.",
+      imported: "Diimpor dari {tool}.",
+      prefilled: "Parameter terisi: {params}.",
+      dismiss: "Tutup",
+      join: ", ",
+      tools: {
+        "pon-splitter-loss": "Rugi splitter PON",
+        "onu-rx-power": "Daya terima ONU",
+        "optical-power-budget": "Anggaran daya optik",
+        "fiber-loss": "Rugi serat",
+        "fiber-latency-calculator": "Latensi serat",
+        "pon-distance": "Jarak PON",
+        "poe-power-budget-calculator": "Anggaran daya PoE",
+        "poe-voltage-drop-calculator": "Jatuh tegangan PoE",
+        "ups-capacity-battery-runtime-calculator": "Kapasitas dan runtime UPS",
+        "data-center-cooling-load-calculator": "Beban pendinginan",
+        "network-rack-power-cooling-calculator": "Daya dan pendinginan rak"
+      },
+      params: {
+        distance: "Jarak serat",
+        wavelength: "Panjang gelombang",
+        attenuation: "Redaman",
+        spliceCount: "Jumlah sambungan",
+        spliceLoss: "Rugi per sambungan",
+        connectorCount: "Jumlah konektor",
+        connectorLoss: "Rugi per konektor",
+        splitter1: "Splitter primer",
+        splitter2: "Splitter sekunder",
+        splitter3: "Splitter ketiga",
+        otherLoss: "Rugi pasif lain",
+        txPower: "Daya pancar",
+        txMaxPower: "Daya pancar maksimum",
+        rxSensitivity: "Sensitivitas penerima",
+        rxOverload: "Ambang beban lebih",
+        opticalPenalty: "Penalti jalur optik",
+        engineeringMargin: "Margin rekayasa",
+        margin: "Margin rekayasa",
+        measuredRx: "Daya terima perkiraan",
+        plannedDistance: "Jarak rencana",
+        systemReach: "Jangkauan sistem",
+        groupIndex: "Indeks grup",
+        distanceUnit: "Satuan jarak",
+        loadW: "Beban perangkat",
+        loadKW: "Beban kritis",
+        qty: "Jumlah perangkat",
+        util: "Utilisasi",
+        standard: "Kelas PoE"
+      }
+    },
+    "pt-BR": {
+      title: "Continuar o fluxo",
+      lead: "Envie os parâmetros atuais para a próxima calculadora.",
+      imported: "Importado de {tool}.",
+      prefilled: "Valores preenchidos: {params}.",
+      dismiss: "Fechar",
+      join: ", ",
+      tools: {
+        "pon-splitter-loss": "Perda do divisor PON",
+        "onu-rx-power": "Potência de recepção da ONU",
+        "optical-power-budget": "Orçamento de potência óptica",
+        "fiber-loss": "Perda de fibra",
+        "fiber-latency-calculator": "Latência da fibra",
+        "pon-distance": "Distância PON",
+        "poe-power-budget-calculator": "Orçamento de potência PoE",
+        "poe-voltage-drop-calculator": "Queda de tensão PoE",
+        "ups-capacity-battery-runtime-calculator": "Capacidade e autonomia do UPS",
+        "data-center-cooling-load-calculator": "Carga de refrigeração",
+        "network-rack-power-cooling-calculator": "Energia e refrigeração do rack"
+      },
+      params: {
+        distance: "Distância da fibra",
+        wavelength: "Comprimento de onda",
+        attenuation: "Atenuação",
+        spliceCount: "Quantidade de emendas",
+        spliceLoss: "Perda por emenda",
+        connectorCount: "Quantidade de conectores",
+        connectorLoss: "Perda por conector",
+        splitter1: "Divisor primário",
+        splitter2: "Divisor secundário",
+        splitter3: "Terceiro divisor",
+        otherLoss: "Outra perda passiva",
+        txPower: "Potência de transmissão",
+        txMaxPower: "Potência máxima de transmissão",
+        rxSensitivity: "Sensibilidade do receptor",
+        rxOverload: "Limite de sobrecarga",
+        opticalPenalty: "Penalidade do percurso óptico",
+        engineeringMargin: "Margem de engenharia",
+        margin: "Margem de engenharia",
+        measuredRx: "Potência de recepção estimada",
+        plannedDistance: "Distância planejada",
+        systemReach: "Alcance do sistema",
+        groupIndex: "Índice de grupo",
+        distanceUnit: "Unidade de distância",
+        loadW: "Carga do dispositivo",
+        loadKW: "Carga crítica",
+        qty: "Quantidade de equipamentos",
+        util: "Utilização",
+        standard: "Classe PoE"
+      }
+    }
+  };
+
+  var OPTIONS = {
+    "onu-rx-power": {
+      wavelength: ["1310", "1490", "1550", "custom"],
+      splitter1: ["0", "3.7", "7.2", "10.5", "13.8", "17", "20.5"],
+      splitter2: ["0", "3.7", "7.2", "10.5", "13.8"]
+    },
+    "optical-power-budget": {
+      wavelength: ["1310", "1490", "1550", "1625"],
+      splitter1: ["0", "3.5", "7.0", "10.5", "13.8", "17.0", "20.5"],
+      splitter2: ["0", "3.5", "7.0", "10.5", "13.8", "17.0", "20.5"],
+      splitter3: ["0", "3.5", "7.0", "10.5", "13.8", "17.0", "20.5"]
+    },
+    "fiber-loss": {
+      wavelength: ["1310", "1490", "1550", "custom"],
+      splitter1: ["0", "3.7", "7.2", "10.5", "13.8", "17", "20.5"],
+      splitter2: ["0", "3.7", "7.2", "10.5", "13.8", "17", "20.5"]
+    },
+    "pon-distance": {
+      wavelength: ["1310", "1490", "1550", "custom"],
+      splitter1: ["0", "3.7", "7.2", "10.5", "13.8", "17", "20.5"],
+      splitter2: ["0", "3.7", "7.2", "10.5", "13.8"]
+    },
+    "fiber-latency-calculator": {
+      distanceUnit: ["km", "mi", "m"]
+    },
+    "poe-voltage-drop-calculator": {
+      standard: ["", "802.3af", "802.3at", "802.3bt-60", "802.3bt-90"]
+    }
+  };
+
+  var GROUP_INDEX = { "1310": "1.4677", "1550": "1.4682" };
+  var POE_CLASS = { af: "802.3af", at: "802.3at", bt3: "802.3bt-60", bt4: "802.3bt-90" };
+
+  var CHAINS = [
+    { from: "pon-splitter-loss", to: "onu-rx-power", kind: "optical-rx" },
+    { from: "pon-splitter-loss", to: "optical-power-budget", kind: "optical-budget" },
+    { from: "fiber-loss", to: "optical-power-budget", kind: "fiber-budget" },
+    { from: "fiber-loss", to: "fiber-latency-calculator", kind: "latency" },
+    { from: "optical-power-budget", to: "onu-rx-power", kind: "optical-rx" },
+    { from: "optical-power-budget", to: "pon-distance", kind: "pon-distance" },
+    { from: "poe-power-budget-calculator", to: "poe-voltage-drop-calculator", kind: "poe-drop" },
+    { from: "poe-power-budget-calculator", to: "ups-capacity-battery-runtime-calculator", kind: "poe-ups" },
+    { from: "data-center-cooling-load-calculator", to: "network-rack-power-cooling-calculator", kind: "cooling-rack" },
+    { from: "data-center-cooling-load-calculator", to: "ups-capacity-battery-runtime-calculator", kind: "cooling-ups" }
+  ];
+
+  function localeId(doc) {
+    var lang = ((doc && doc.documentElement && doc.documentElement.lang) || "").toLowerCase();
+    var marker = doc && doc.documentElement && doc.documentElement.getAttribute("data-nel-locale");
+    if (marker === "zh" || lang.indexOf("zh") === 0) return "zh";
+    if (marker === "es" || lang.indexOf("es") === 0) return "es";
+    if (marker === "id" || lang === "id" || lang.indexOf("id-") === 0) return "id";
+    if (marker === "pt-BR" || lang.indexOf("pt") === 0) return "pt-BR";
+    return "en";
+  }
+
+  function copyFor(id) {
+    return STRINGS[id] || STRINGS.en;
+  }
+
+  function fill(template, values) {
+    return String(template || "").replace(/\{(\w+)\}/g, function (_, key) {
+      return values[key] == null ? "" : String(values[key]);
+    });
+  }
+
+  function n(value, fallback) {
+    var number = Number(value);
+    return Number.isFinite(number) ? number : fallback;
+  }
+
+  function fmt(value, digits) {
+    if (!Number.isFinite(value)) return "";
+    var factor = Math.pow(10, digits);
+    var rounded = Math.round((value + Number.EPSILON) * factor) / factor;
+    var text = rounded.toFixed(digits);
+    if (digits > 0) text = text.replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "");
+    return text;
+  }
+
+  function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+  }
+
+  function snap(value, options) {
+    if (!options || !options.length) return null;
+    var text = String(value);
+    for (var i = 0; i < options.length; i++) if (options[i] === text) return options[i];
+    var number = Number(value);
+    if (!Number.isFinite(number)) return null;
+    var best = null;
+    var bestDist = Infinity;
+    options.forEach(function (option) {
+      if (option === "") return;
+      var optionNumber = Number(option);
+      if (!Number.isFinite(optionNumber)) return;
+      var dist = Math.abs(optionNumber - number);
+      if (dist < bestDist - 1e-9) {
+        best = option;
+        bestDist = dist;
+      }
+    });
+    return best;
+  }
+
+  function hashParts(hash) {
+    var raw = String(hash || "");
+    if (raw.charAt(0) === "#") raw = raw.slice(1);
+    return raw.split("&").filter(Boolean);
+  }
+
+  function encodeHandoff(payload) {
+    var json = JSON.stringify({ v: 1, from: payload.from, to: payload.to, f: payload.f });
+    var b64 = btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+    return PREFIX + b64;
+  }
+
+  function decodeHandoff(hash) {
+    var token = "";
+    hashParts(hash).some(function (part) {
+      if (part.indexOf(PREFIX) !== 0) return false;
+      token = part.slice(PREFIX.length);
+      return true;
+    });
+    if (!token) return null;
+    try {
+      var pad = token.length % 4 ? "=".repeat(4 - (token.length % 4)) : "";
+      var b64 = token.replace(/-/g, "+").replace(/_/g, "/") + pad;
+      var parsed = JSON.parse(decodeURIComponent(escape(atob(b64))));
+      if (!parsed || parsed.v !== 1 || typeof parsed.from !== "string" || typeof parsed.to !== "string" || !Array.isArray(parsed.f)) return null;
+      var fields = {};
+      var keys = [];
+      parsed.f.forEach(function (pair) {
+        if (!Array.isArray(pair) || typeof pair[0] !== "string" || pair.length < 2) return;
+        fields[pair[0]] = String(pair[1]);
+        keys.push(pair[0]);
+      });
+      if (!keys.length) return null;
+      return { from: parsed.from, to: parsed.to, fields: fields, keys: keys };
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function localeFolder(id) {
+    if (id === "pt-BR") return "pt-br";
+    if (id === "en") return "";
+    return id;
+  }
+
+  function toolUrl(slug, locale) {
+    var folder = localeFolder(locale);
+    return "/tools/" + slug + "/" + (folder ? folder + "/" : "");
+  }
+
+  function handoffUrl(locale, payload) {
+    return toolUrl(payload.to, locale) + "#" + encodeHandoff(payload);
+  }
+
+  function opticalModel(values) {
+    var margin = n(values.engineeringMargin != null && values.engineeringMargin !== "" ? values.engineeringMargin : values.margin, 0);
+    margin += n(values.aging, 0) + n(values.temperature, 0) + n(values.maintenance, 0) + n(values.protection, 0);
+    return {
+      distance: n(values.distance, NaN),
+      wavelength: values.wavelength == null ? "" : String(values.wavelength),
+      attenuation: n(values.attenuation, NaN),
+      spliceCount: n(values.spliceCount, 0),
+      spliceLoss: n(values.spliceLoss, 0),
+      connectorCount: n(values.connectorCount, 0),
+      connectorLoss: n(values.connectorLoss, 0),
+      splitter1: values.splitter1,
+      splitter2: values.splitter2,
+      splitter3: values.splitter3,
+      otherLoss: n(values.otherLoss, 0),
+      tx: n(values.txPower, NaN),
+      txMax: values.txMaxPower,
+      sens: values.rxSensitivity != null && values.rxSensitivity !== "" ? values.rxSensitivity : values.rxThreshold,
+      over: values.rxOverload,
+      penalty: values.opticalPenalty,
+      margin: margin,
+      systemReach: values.systemReach
+    };
+  }
+
+  function assignSplitters(fields, model, target) {
+    var options = OPTIONS[target] || {};
+    var other = model.otherLoss;
+    ["splitter1", "splitter2", "splitter3"].forEach(function (key) {
+      if (model[key] == null || model[key] === "") return;
+      if (options[key]) {
+        var snapped = snap(model[key], options[key]);
+        if (snapped != null) fields[key] = snapped;
+      } else if (key === "splitter3" && n(model[key], 0) > 0) {
+        other += n(model[key], 0);
+      }
+    });
+    fields.otherLoss = fmt(other, 4);
+  }
+
+  function assignPlant(fields, highlights, model, target) {
+    if (Number.isFinite(model.distance)) {
+      fields.distance = fmt(model.distance, 4);
+      highlights.push({ key: "distance", text: fields.distance + " km" });
+    }
+    var waves = (OPTIONS[target] || {}).wavelength;
+    if (waves && waves.indexOf(model.wavelength) >= 0) fields.wavelength = model.wavelength;
+    if (Number.isFinite(model.attenuation)) {
+      fields.attenuation = fmt(model.attenuation, 4);
+      highlights.push({ key: "attenuation", text: fields.attenuation + " dB/km" });
+    }
+    fields.spliceCount = fmt(model.spliceCount, 0);
+    fields.spliceLoss = fmt(model.spliceLoss, 4);
+    fields.connectorCount = fmt(model.connectorCount, 0);
+    fields.connectorLoss = fmt(model.connectorLoss, 4);
+    assignSplitters(fields, model, target);
+    if (Number.isFinite(model.tx)) fields.txPower = fmt(model.tx, 4);
+    if (model.sens != null && model.sens !== "" && Number.isFinite(n(model.sens, NaN))) fields.rxSensitivity = fmt(n(model.sens, NaN), 4);
+    if (model.over != null && model.over !== "" && Number.isFinite(n(model.over, NaN))) fields.rxOverload = fmt(n(model.over, NaN), 4);
+    if (model.txMax != null && model.txMax !== "" && Number.isFinite(n(model.txMax, NaN)) && target === "optical-power-budget") {
+      fields.txMaxPower = fmt(n(model.txMax, NaN), 4);
+    }
+    if (model.penalty != null && model.penalty !== "" && Number.isFinite(n(model.penalty, NaN)) && target === "optical-power-budget") {
+      fields.opticalPenalty = fmt(n(model.penalty, NaN), 4);
+    }
+  }
+
+  function sourceReceive(model) {
+    if (!Number.isFinite(model.distance) || !Number.isFinite(model.attenuation) || !Number.isFinite(model.tx)) return NaN;
+    return model.tx - (
+      model.distance * model.attenuation +
+      model.spliceCount * model.spliceLoss +
+      model.connectorCount * model.connectorLoss +
+      n(model.splitter1, 0) + n(model.splitter2, 0) + n(model.splitter3, 0) +
+      model.otherLoss
+    );
+  }
+
+  function poeRequiredKw(values) {
+    var device = Math.max(0, n(values.deviceWatts, 0));
+    var loss = clamp(n(values.cableLoss, 0), 0, 40) / 100;
+    var head = clamp(n(values.headroom, 0), 0, 80) / 100;
+    var count = Math.max(1, Math.floor(n(values.deviceCount, 1)));
+    var source = loss >= 1 ? device : device / (1 - loss);
+    return source * count * (1 + head) / 1000;
+  }
+
+  function project(from, to, values) {
+    var chain = null;
+    for (var i = 0; i < CHAINS.length; i++) {
+      if (CHAINS[i].from === from && CHAINS[i].to === to) chain = CHAINS[i];
+    }
+    if (!chain) return null;
+    var fields = {};
+    var highlights = [];
+    var model = opticalModel(values || {});
+    if (chain.kind === "optical-rx" || chain.kind === "optical-budget" || chain.kind === "fiber-budget") {
+      assignPlant(fields, highlights, model, to);
+      if (chain.kind === "optical-rx") {
+        var rx = sourceReceive(model);
+        if (Number.isFinite(rx)) {
+          fields.measuredRx = fmt(rx, 2);
+          highlights.unshift({ key: "measuredRx", text: fields.measuredRx + " dBm" });
+        }
+      } else {
+        fields.engineeringMargin = fmt(model.margin, 4);
+        highlights.push({ key: "engineeringMargin", text: fields.engineeringMargin + " dB" });
+      }
+    } else if (chain.kind === "pon-distance") {
+      assignPlant(fields, highlights, model, to);
+      highlights = highlights.filter(function (item) { return item.key !== "distance"; });
+      if (Number.isFinite(model.distance)) {
+        fields.plannedDistance = fmt(model.distance, 4);
+        highlights.unshift({ key: "plannedDistance", text: fields.plannedDistance + " km" });
+        delete fields.distance;
+      }
+      fields.margin = fmt(model.margin, 4);
+      highlights.push({ key: "margin", text: fields.margin + " dB" });
+      if (model.systemReach != null && model.systemReach !== "" && Number.isFinite(n(model.systemReach, NaN))) {
+        fields.systemReach = fmt(n(model.systemReach, NaN), 4);
+      }
+    } else if (chain.kind === "latency") {
+      if (Number.isFinite(model.distance)) {
+        fields.distance = fmt(model.distance, 4);
+        fields.distanceUnit = "km";
+        highlights.push({ key: "distance", text: fields.distance + " km" });
+      }
+      var group = GROUP_INDEX[model.wavelength];
+      if (group) {
+        fields.groupIndexPreset = group;
+        fields.groupIndex = group;
+        highlights.push({ key: "groupIndex", text: group });
+      }
+    } else if (chain.kind === "poe-drop") {
+      var watts = n(values.deviceWatts, NaN);
+      if (Number.isFinite(watts)) {
+        fields.loadW = fmt(Math.max(0, watts), 4);
+        highlights.push({ key: "loadW", text: fields.loadW + " W" });
+      }
+      if (POE_CLASS[values.standard]) fields.standard = POE_CLASS[values.standard];
+    } else if (chain.kind === "poe-ups") {
+      var kw = poeRequiredKw(values || {});
+      fields.loadKW = fmt(kw, 4);
+      highlights.push({ key: "loadKW", text: fields.loadKW + " kW" });
+    } else if (chain.kind === "cooling-rack") {
+      var it = n(values.itKW, NaN);
+      if (Number.isFinite(it)) {
+        fields.loadW = fmt(Math.max(0, it) * 1000, 4);
+        fields.qty = "1";
+        fields.util = "100";
+        highlights.push({ key: "loadW", text: fields.loadW + " W" });
+        highlights.push({ key: "util", text: "100%" });
+      }
+    } else if (chain.kind === "cooling-ups") {
+      var load = n(values.itKW, NaN);
+      if (Number.isFinite(load)) {
+        fields.loadKW = fmt(Math.max(0, load), 4);
+        highlights.push({ key: "loadKW", text: fields.loadKW + " kW" });
+      }
+    }
+    var pairs = Object.keys(fields).map(function (key) { return [key, fields[key]]; });
+    return { from: from, to: to, fields: fields, f: pairs, highlights: highlights.slice(0, 3) };
+  }
+
+  function summaryText(copy, highlights) {
+    return (highlights || []).map(function (item) {
+      var label = copy.params[item.key] || STRINGS.en.params[item.key] || item.key;
+      return label + " " + item.text;
+    }).join(" · ");
+  }
+
+  function toolSlug(pathname) {
+    var parts = String(pathname || "").split("/").filter(Boolean);
+    var at = parts.indexOf("tools");
+    return at >= 0 ? parts[at + 1] || "" : "";
+  }
+
+  function readValues(doc) {
+    var values = {};
+    var scope = doc.querySelector("#calculator") || doc;
+    Array.prototype.forEach.call(scope.querySelectorAll("input, select, textarea"), function (control) {
+      if (!control.id || control.closest(".nel-tool-handoff, .nel-result-workspace, .nel-th-import")) return;
+      var type = (control.type || "").toLowerCase();
+      if (type === "hidden" && control.id !== "groupIndexPreset") return;
+      if (type === "button" || type === "submit" || type === "reset" || type === "file" || type === "image") return;
+      values[control.id] = type === "checkbox" ? (control.checked ? "1" : "0") : control.value;
+    });
+    return values;
+  }
+
+  function calculateNow() {
+    var controller = root.NELToolInputController;
+    var button = document.querySelector("#calculateBtn, #calculate, [data-nel-action='calculate'], [data-action='calculate']");
+    try {
+      if (controller && typeof controller.calculate === "function") controller.calculate();
+      else if (button) button.click();
+    } catch (error) { /* The calculator reports its own validation. */ }
+  }
+
+  function quantizeNumber(value, spec) {
+    var number = Number(value);
+    if (!Number.isFinite(number)) return String(value);
+    var minText = spec && spec.min != null ? String(spec.min) : "";
+    var maxText = spec && spec.max != null ? String(spec.max) : "";
+    var min = minText !== "" && Number.isFinite(Number(minText)) ? Number(minText) : null;
+    var max = maxText !== "" && Number.isFinite(Number(maxText)) ? Number(maxText) : null;
+    if (min != null && number < min) number = min;
+    if (max != null && number > max) number = max;
+    var stepText = spec && spec.step != null ? String(spec.step) : "";
+    if (stepText && stepText !== "any") {
+      var step = Number(stepText);
+      if (Number.isFinite(step) && step > 0) {
+        var base = min != null ? min : 0;
+        var steps = Math.round((number - base) / step);
+        var decimals = 0;
+        [stepText, min != null ? minText : "0"].forEach(function (text) {
+          var fraction = String(text).split(".")[1];
+          if (fraction) decimals = Math.max(decimals, fraction.length);
+        });
+        number = base + steps * step;
+        if (decimals) number = Math.round(number * Math.pow(10, decimals)) / Math.pow(10, decimals);
+      }
+    }
+    return fmt(number, 8);
+  }
+
+  function clampControl(control, value) {
+    if ((control.type || "").toLowerCase() !== "number") return value;
+    return quantizeNumber(value, { min: control.min, max: control.max, step: control.step });
+  }
+
+  function writeControl(control, value) {
+    var type = (control.type || "").toLowerCase();
+    if (control.tagName === "SELECT") {
+      var options = Array.prototype.map.call(control.options, function (option) { return option.value; });
+      var next = options.indexOf(String(value)) >= 0 ? String(value) : snap(value, options);
+      if (next == null) return false;
+      control.value = next;
+    } else if (type === "checkbox") {
+      control.checked = value === "1" || value === "true";
+    } else {
+      control.value = clampControl(control, value);
+    }
+    control.dispatchEvent(new Event("input", { bubbles: true }));
+    control.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  }
+
+  function applyFields(fields) {
+    var mode = document.querySelector("#calculator .mode-tab[data-mode='model']");
+    if (mode && fields.measuredRx != null) mode.click();
+    var late = { attenuation: 1, groupIndex: 1, measuredRx: 1 };
+    var keys = Object.keys(fields);
+    keys.filter(function (key) { return !late[key]; }).concat(keys.filter(function (key) { return late[key]; })).forEach(function (key) {
+      var control = document.getElementById(key);
+      if (!control || control.closest(".nel-tool-handoff")) return;
+      writeControl(control, fields[key]);
+      if (key === "attenuation") control.readOnly = false;
+    });
+    calculateNow();
+  }
+
+  function place(section) {
+    var main = document.querySelector("#calculator") || document.querySelector("main");
+    if (!main) return;
+    var result = main.querySelector(":scope > .nel-result-workspace");
+    var workspace = main.querySelector(":scope > .workspace, :scope > .ws");
+    var below = main.querySelector(":scope > .below");
+    if (result) result.insertAdjacentElement("afterend", section);
+    else if (workspace) workspace.insertAdjacentElement("afterend", section);
+    else if (below) main.insertBefore(section, below);
+    else main.appendChild(section);
+  }
+
+  function showImport(section, imported, copy) {
+    if (!imported || section.querySelector(".nel-th-import")) return;
+    var banner = document.createElement("div");
+    banner.className = "nel-th-import";
+    banner.dataset.nelHandoffFrom = imported.from;
+    banner.setAttribute("role", "status");
+    var message = document.createElement("p");
+    var strong = document.createElement("strong");
+    strong.textContent = fill(copy.imported, { tool: copy.tools[imported.from] || imported.from });
+    var detail = document.createElement("span");
+    var names = imported.keys.map(function (key) { return copy.params[key] || ""; }).filter(Boolean);
+    detail.textContent = " " + fill(copy.prefilled, { params: names.join(copy.join || ", ") });
+    message.append(strong, detail);
+    var dismiss = document.createElement("button");
+    dismiss.type = "button";
+    dismiss.className = "nel-th-dismiss";
+    dismiss.textContent = copy.dismiss;
+    dismiss.addEventListener("click", function () {
+      banner.remove();
+      if (!section.querySelector(".nel-th-bar")) section.remove();
+      var url = new URL(location.href);
+      url.hash = hashParts(url.hash).filter(function (part) { return part.indexOf(PREFIX) !== 0; }).join("&");
+      if (history.replaceState) history.replaceState(null, "", url);
+    });
+    banner.append(message, dismiss);
+    section.insertBefore(banner, section.firstChild);
+    var touched = false;
+    var mark = function () { touched = true; };
+    document.addEventListener("pointerdown", mark, { capture: true, once: true });
+    applyFields(imported.fields);
+    // Result-workspace restores a share snapshot immediately and again 220ms
+    // after its own mount. That timer starts later than this script, so the
+    // mapped handoff fields are written again after the share pass.
+    setTimeout(function () {
+      document.removeEventListener("pointerdown", mark, { capture: true });
+      if (!touched) applyFields(imported.fields);
+    }, 800);
+  }
+
+  function mount() {
+    if (!document.body) return;
+    var slug = toolSlug(location.pathname);
+    var locale = localeId(document);
+    var copy = copyFor(locale);
+    var chains = CHAINS.filter(function (chain) { return chain.from === slug; });
+    var imported = decodeHandoff(location.hash);
+    if (imported && imported.to !== slug) imported = null;
+    var existing = document.querySelector(".nel-tool-handoff");
+    if (existing) {
+      if (imported) showImport(existing, imported, copy);
+      return;
+    }
+    if (!chains.length && !imported) return;
+
+    var section = document.createElement("section");
+    section.className = "nel-tool-handoff";
+    if (chains.length) {
+      section.setAttribute("aria-labelledby", "nel-tool-handoff-title");
+      var bar = document.createElement("div");
+      bar.className = "nel-th-bar";
+      var headingWrap = document.createElement("div");
+      headingWrap.className = "nel-th-copy";
+      var heading = document.createElement("h2");
+      heading.id = "nel-tool-handoff-title";
+      heading.textContent = copy.title;
+      var lead = document.createElement("p");
+      lead.className = "nel-th-lead";
+      lead.textContent = copy.lead;
+      headingWrap.append(heading, lead);
+      var actions = document.createElement("div");
+      actions.className = "nel-th-actions";
+      chains.forEach(function (chain) {
+        var link = document.createElement("a");
+        link.className = "nel-th-link";
+        link.dataset.nelHandoffTarget = chain.to;
+        var name = document.createElement("span");
+        name.className = "nel-th-name";
+        name.textContent = copy.tools[chain.to] || chain.to;
+        var carry = document.createElement("span");
+        carry.className = "nel-th-carry";
+        link.append(name, carry);
+        actions.appendChild(link);
+      });
+      bar.append(headingWrap, actions);
+      section.appendChild(bar);
+    }
+
+    function refresh() {
+      var values = readValues(document);
+      Array.prototype.forEach.call(section.querySelectorAll(".nel-th-link"), function (link) {
+        var target = link.dataset.nelHandoffTarget;
+        var payload = project(slug, target, values);
+        if (!payload || !payload.f.length) {
+          link.removeAttribute("href");
+          link.setAttribute("aria-disabled", "true");
+          link.querySelector(".nel-th-carry").textContent = "";
+          return;
+        }
+        link.href = handoffUrl(locale, payload);
+        link.removeAttribute("aria-disabled");
+        link.querySelector(".nel-th-carry").textContent = summaryText(copy, payload.highlights);
+      });
+    }
+
+    place(section);
+    if (chains.length) {
+      refresh();
+      document.addEventListener("input", refresh, true);
+      document.addEventListener("change", refresh, true);
+    }
+    if (imported) showImport(section, imported, copy);
+  }
+
+  var api = {
+    PREFIX: PREFIX,
+    STRINGS: STRINGS,
+    OPTIONS: OPTIONS,
+    CHAINS: CHAINS,
+    GROUP_INDEX: GROUP_INDEX,
+    POE_CLASS: POE_CLASS,
+    localeId: localeId,
+    encodeHandoff: encodeHandoff,
+    decodeHandoff: decodeHandoff,
+    project: project,
+    summaryText: summaryText,
+    toolUrl: toolUrl,
+    handoffUrl: handoffUrl,
+    poeRequiredKw: poeRequiredKw,
+    snap: snap,
+    fmt: fmt,
+    quantizeNumber: quantizeNumber,
+    mount: mount
+  };
+  root.NELToolHandoff = api;
+  if (typeof module === "object" && module.exports) module.exports = api;
+  if (root.document) {
+    // A service worker can run this deferred script before the browser
+    // attaches the URL fragment. Mount on the next turn so #nel-next= is visible.
+    // Service workers can attach a multi-part fragment after load. Retry
+    // until #nel-next= is visible, then stop.
+    var tries = 0;
+    var boot = function () {
+      mount();
+      if (location.hash.indexOf(PREFIX) === -1 && tries < 20) {
+        tries += 1;
+        setTimeout(boot, 50);
+      }
+    };
+    boot();
+    window.addEventListener("hashchange", function () { setTimeout(mount, 0); });
+  }
+})(typeof globalThis !== "undefined" ? globalThis : this);

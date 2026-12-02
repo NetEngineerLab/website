@@ -36,6 +36,12 @@ assert.equal(encoded.indexOf("#"), -1);
 assert.deepEqual(workspace.decodeShare("#" + encoded), fields);
 assert.equal(workspace.decodeShare("#methodology"), null);
 assert.equal(workspace.decodeShare("#nel=%%%"), null);
+assert.equal(workspace.decodeShare("#nel-next=abc"), null);
+const shareToken = workspace.encodeShare([["distance", "9", "value"]]);
+assert.equal(workspace.mergeShareHash("#nel-next=abc", shareToken), shareToken + "&nel-next=abc");
+assert.equal(workspace.mergeShareHash("#nel=old&nel-next=abc", shareToken), shareToken + "&nel-next=abc");
+assert.deepEqual(workspace.decodeShare("#nel-next=abc&" + shareToken), [["distance", "9", "value"]]);
+assert.deepEqual(workspace.decodeShare("#" + shareToken + "&nel-next=keep"), [["distance", "9", "value"]]);
 
 const copy = workspace.STRINGS.zh;
 const model = workspace.reportModel({

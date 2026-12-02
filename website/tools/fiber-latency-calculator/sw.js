@@ -1,6 +1,6 @@
 "use strict";
 // t316: tool-isolated exact-version fallback; online documents/styles/scripts always refresh.
-const CACHE = "nel-fiber-latency-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e96be1b1f564-53a986e9d79f";
+const CACHE = "nel-fiber-latency-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e96be1b1f564-211f1f0eff57";
 const CORE = [
   "./",
   "./index.html",
@@ -40,7 +40,9 @@ const CORE = [
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
   "../../assets/css/result-workspace.css?v=ee652e45a8ad",
-  "../../assets/js/result-workspace.js?v=8ac514cf917d",
+  "../../assets/js/result-workspace.js?v=e6bd358d3e7e",
+  "../../assets/css/tool-handoff.css?v=357363f9c0c7",
+  "../../assets/js/tool-handoff.js?v=4e994cade0c1",
   "../../data/locales.js?v=4de3e0ffc174",
   "../../data/site-config.js?v=b5072ad7fa47",
   "../../assets/css/locale-menu.css?v=7804394246fb",

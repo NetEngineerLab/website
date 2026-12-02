@@ -1,0 +1,162 @@
+/* Cross-tool parameter handoff. Matches the result-workspace card:
+   full calculator width, 16px radius, and the 20px grid gap. */
+body.nel-tool-v3 #calculator > .nel-tool-handoff {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--v3-border-soft, #d7e3f1);
+  border-radius: 16px;
+  background: var(--surface, #fff);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.nel-tool-handoff .nel-th-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  min-width: 0;
+}
+
+.nel-tool-handoff .nel-th-copy {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.nel-tool-handoff h2,
+.nel-tool-handoff #nel-tool-handoff-title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ink, #16140f);
+}
+
+.nel-tool-handoff .nel-th-lead {
+  margin: 2px 0 0;
+  color: var(--muted, #6b665c);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.nel-tool-handoff .nel-th-actions {
+  display: grid;
+  flex: 1 1 420px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+html body.nel-tool-v3 #calculator > .nel-tool-handoff a.nel-th-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 0;
+  height: auto;
+  padding: 8px 12px;
+  border: 1px solid var(--v3-border-soft, #d7e3f1);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink, #16140f);
+  text-decoration: none;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+html body.nel-tool-v3 #calculator > .nel-tool-handoff a.nel-th-link:hover,
+html body.nel-tool-v3 #calculator > .nel-tool-handoff a.nel-th-link:focus-visible {
+  border-color: #176ff2;
+  background: #f4f8ff;
+  color: var(--ink, #16140f);
+}
+
+.nel-tool-handoff .nel-th-name {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.nel-tool-handoff .nel-th-carry {
+  color: var(--muted, #6b665c);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.nel-tool-handoff .nel-th-import {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-width: 0;
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line, #e7e3da);
+}
+
+.nel-tool-handoff .nel-th-import:last-child {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.nel-tool-handoff .nel-th-import p {
+  margin: 0;
+  min-width: 0;
+  color: var(--ink-2, #3d3a33);
+  font-size: 13.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.nel-tool-handoff .nel-th-import strong {
+  color: var(--ink, #16140f);
+  font-weight: 650;
+}
+
+html body.nel-tool-v3 #calculator > .nel-tool-handoff button.nel-th-dismiss {
+  flex: 0 0 auto;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0;
+  padding: 2px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--muted, #6b665c) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  box-shadow: none !important;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .nel-tool-handoff .nel-th-bar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nel-tool-handoff .nel-th-actions {
+    flex-basis: auto;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  body.nel-tool-v3 #calculator > .nel-tool-handoff {
+    padding: 14px;
+  }
+}

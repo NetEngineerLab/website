@@ -230,12 +230,25 @@
     return SHARE_PREFIX + b64;
   }
 
-  function decodeShare(hash) {
+  function hashParts(hash) {
     var raw = String(hash || "");
     if (raw.charAt(0) === "#") raw = raw.slice(1);
-    var at = raw.indexOf(SHARE_PREFIX);
-    if (at < 0) return null;
-    var token = raw.slice(at + SHARE_PREFIX.length).split("&")[0];
+    return raw.split("&").filter(Boolean);
+  }
+
+  function mergeShareHash(hash, shareToken) {
+    var kept = hashParts(hash).filter(function (part) { return part.indexOf(SHARE_PREFIX) !== 0; });
+    kept.unshift(shareToken);
+    return kept.join("&");
+  }
+
+  function decodeShare(hash) {
+    var token = "";
+    hashParts(hash).some(function (part) {
+      if (part.indexOf(SHARE_PREFIX) !== 0) return false;
+      token = part.slice(SHARE_PREFIX.length);
+      return true;
+    });
     if (!token) return null;
     try {
       var pad = token.length % 4 ? "=".repeat(4 - (token.length % 4)) : "";
@@ -508,7 +521,7 @@
 
   function shareUrl(fields) {
     var url = new URL(location.href);
-    url.hash = encodeShare(fields);
+    url.hash = mergeShareHash(url.hash, encodeShare(fields));
     return url.toString();
   }
 
@@ -755,6 +768,7 @@
     localeId: localeId,
     encodeShare: encodeShare,
     decodeShare: decodeShare,
+    mergeShareHash: mergeShareHash,
     buildCsv: buildCsv,
     buildReportHtml: buildReportHtml,
     reportModel: reportModel,
