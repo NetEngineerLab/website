@@ -65,6 +65,12 @@ function labels(locale) {
   if (locale === "es") {
     return {aria: "Enlaces de ingeniería revisados", title: "Enlaces de ingeniería revisados"};
   }
+  if (locale === "id") {
+    return {aria: "Tautan rekayasa yang ditinjau", title: "Tautan rekayasa yang ditinjau"};
+  }
+  if (locale === "pt-br") {
+    return {aria: "Ligações de engenharia revisadas", title: "Ligações de engenharia revisadas"};
+  }
   return {aria: "Reviewed engineering links", title: "Reviewed engineering links"};
 }
 
