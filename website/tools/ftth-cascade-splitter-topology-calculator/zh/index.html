@@ -6,7 +6,7 @@
 <title>FTTH 级联分光拓扑计算器 | NetEngineerLab</title>
 <meta name="description" content="计算均衡二级级联或不均衡分路级联，并在 OLT、馈线、FAT 和 ONU 上读取实时光功率。">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="stylesheet" href="../css/style.css?v=9c0da70de481">
+<link rel="stylesheet" href="../css/style.css?v=22b821e0d79c">
 <link rel="stylesheet" href="/assets/css/fb-v3.css?v=1cd339c20a67">
 <link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=3124dadd19d8">
 <link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c">
@@ -87,8 +87,8 @@
   <span aria-current="page">FTTH 级联分光拓扑计算器</span>
 </nav>
 <!-- NEL_TOOL_RETURN_END -->
-<section class="hero nel-tool-hero" aria-hidden="true"><h1 class="tool-page-label">FTTH 级联分光拓扑计算器</h1></section><main id="calculator" class="tool-shell nel-tool-main" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
-  <div class="tool-head"><nav class="crumbs" aria-label="面包屑">
+<main id="calculator" class="tool-shell nel-tool-main" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+  <div class="tool-head"><h1 class="tool-page-label">FTTH 级联分光拓扑计算器</h1><nav class="crumbs" aria-label="面包屑">
   <a href="../../../zh/">首页</a>
   <span aria-hidden="true">/</span>
   <a class="tool-return-link" href="../../zh/">工具</a>
@@ -100,18 +100,18 @@
     <p>FTTH 级联拓扑</p>
   </div>
   <div class="workspace">
-    <section class="input-panel card fb-panel">
-      <h2>级联输入</h2>
+    <section class="input-panel card fb-panel nel-tool-input">
+      <h2 class="panel-h">级联输入</h2>
       <div class="grid fields">
-        <div class="field f"><label for="preset">PON 等级预设</label><div class="inp input-wrap sel"><select id="preset"><option value="gpon-b-plus" selected>GPON B+ 类</option><option value="gpon-c-plus">GPON C+ 类</option><option value="gpon-c-plus-plus">GPON C++ 类</option><option value="xgs-n1">XGS-PON N1</option><option value="xgs-n2">XGS-PON N2</option></select></div></div>
+        <h3 class="ftth-group">等级</h3><div class="field f"><label for="preset">PON 等级预设</label><div class="inp input-wrap sel"><select id="preset"><option value="gpon-b-plus" selected>GPON B+ 类</option><option value="gpon-c-plus">GPON C+ 类</option><option value="gpon-c-plus-plus">GPON C++ 类</option><option value="xgs-n1">XGS-PON N1</option><option value="xgs-n2">XGS-PON N2</option></select></div></div>
         <div class="field f"><label for="topology">级联类型</label><div class="inp input-wrap sel"><select id="topology"><option value="balanced" selected>均衡两级级联</option><option value="tap">不均衡分路级联</option></select></div></div>
-        <div class="field f"><label for="txPower">OLT 发送功率</label><div class="inp input-wrap"><input id="txPower" type="number" value="1.5" step="0.1"><span>dBm</span></div></div>
+        <h3 class="ftth-group">光缆</h3><div class="field f"><label for="txPower">OLT 发送功率</label><div class="inp input-wrap"><input id="txPower" type="number" value="1.5" step="0.1"><span>dBm</span></div></div>
         <div class="field f"><label for="rxSensitivity">ONU 接收灵敏度</label><div class="inp input-wrap"><input id="rxSensitivity" type="number" value="-27" step="0.1"><span>dBm</span></div></div>
         <div class="field f"><label for="feederKm">馈线光纤</label><div class="inp input-wrap"><input id="feederKm" type="number" value="5" min="0" step="0.1"><span>km</span></div></div>
         <div class="field f"><label for="distributionKm">配线光纤</label><div class="inp input-wrap"><input id="distributionKm" type="number" value="1" min="0" step="0.1"><span>km</span></div></div>
         <div class="field f"><label for="wavelength">波长</label><div class="inp input-wrap sel"><select id="wavelength"><option value="1310">1310 nm</option><option value="1490" selected>1490 nm</option><option value="1550">1550 nm</option><option value="1577">1577 nm</option></select></div></div>
         <div class="field f"><label for="attenuation">衰减系数</label><div class="inp input-wrap"><input id="attenuation" type="number" value="0.25" min="0" step="0.01"><span>dB/km</span></div></div>
-        <div class="field f"><label for="spliceCount">熔接点数量</label><div class="inp input-wrap"><input id="spliceCount" type="number" value="4" min="0" step="1"></div></div>
+        <h3 class="ftth-group">分光与余量</h3><div class="field f"><label for="spliceCount">熔接点数量</label><div class="inp input-wrap"><input id="spliceCount" type="number" value="4" min="0" step="1"></div></div>
         <div class="field f"><label for="spliceLoss">每个熔接点损耗</label><div class="inp input-wrap"><input id="spliceLoss" type="number" value="0.1" min="0" step="0.01"><span>dB</span></div></div>
         <div class="field f"><label for="connectorCount">连接器数量</label><div class="inp input-wrap"><input id="connectorCount" type="number" value="4" min="0" step="1"></div></div>
         <div class="field f"><label for="connectorLoss">每个连接器损耗</label><div class="inp input-wrap"><input id="connectorLoss" type="number" value="0.3" min="0" step="0.01"><span>dB</span></div></div>
@@ -130,8 +130,8 @@
       <input class="nel-derived" id="distance" type="number" value="6" tabindex="-1" aria-hidden="true">
       <input class="nel-derived" id="otherLoss" type="number" value="17.7" tabindex="-1" aria-hidden="true">
     </section>
-    <section class="result-panel card readout" aria-live="polite">
-      <h2>分段光功率</h2>
+    <section class="result-panel card readout nel-tool-result" aria-live="polite">
+      <h2 class="ro-h">分段光功率</h2>
       <p class="ftth-error" id="ftthError" hidden></p>
       <div id="cascadeResult">
         <div class="ftth-metrics">
@@ -167,7 +167,7 @@
 </footer>
 <!-- NEL_FOOTER_END -->
 <script src="../js/engine.js?v=fc70dbe70343"></script>
-<script src="../js/app.js?v=681e634fe499"></script>
+<script src="../js/app.js?v=f944055a4955"></script>
 <script defer src="/assets/js/result-workspace.js?v=efd242257cb8"></script>
 <script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
 

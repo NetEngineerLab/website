@@ -66,3 +66,50 @@
 
   return { CODEC: CODEC, bayCount: bayCount, plan: plan };
 });
+
+if (typeof document !== "undefined") {
+  const boot = function () {
+    const bar = document.getElementById("storageBar");
+    const plan = window.NELCameraStorage && window.NELCameraStorage.plan;
+    if (!bar || !plan) return;
+    const read = function (id) { return document.getElementById(id); };
+    const paint = function () {
+      const resolution = read("resolution");
+      if (!resolution) return;
+      const store = plan({
+        mp: Number(resolution.value),
+        fps: Number(read("fps").value),
+        count: Number(read("count").value),
+        days: Number(read("days").value),
+        codec: read("encoding").value,
+        duty: Number(read("duty").value),
+        driveTb: Number(read("driveTb").value),
+        raid: read("raid").value
+      });
+      bar.replaceChildren();
+      if (!store.ok) { bar.hidden = true; return; }
+      bar.hidden = false;
+      const head = document.createElement("div");
+      head.className = "storage-top";
+      [["used", store.usableTb.toFixed(2) + " TB"], ["raw", store.rawTb.toFixed(2) + " TB"], ["bays", String(store.bays)]].forEach(function (pair) {
+        const label = document.createElement("span");
+        label.textContent = bar.dataset[pair[0]] || "";
+        const strong = document.createElement("strong");
+        strong.textContent = pair[1];
+        head.append(label, strong);
+      });
+      const track = document.createElement("div");
+      track.className = "storage-track";
+      const fill = document.createElement("i");
+      const pct = store.rawTb > 0 ? Math.max(6, Math.min(100, store.usableTb / store.rawTb * 100)) : 0;
+      fill.style.width = pct.toFixed(1) + "%";
+      track.appendChild(fill);
+      bar.append(head, track);
+    };
+    document.addEventListener("input", paint, true);
+    document.addEventListener("change", paint, true);
+    paint();
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+}

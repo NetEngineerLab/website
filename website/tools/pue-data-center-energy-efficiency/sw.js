@@ -1,12 +1,12 @@
-"use strict";const CACHE = "nel-pue-data-center-energy-efficiency-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-0c5bf2f020e3-a73d7ebab2c8";
+"use strict";const CACHE = "nel-pue-data-center-energy-efficiency-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-0c5bf2f020e3-0555bcb7735f";
 const CORE = [
   "./",
   "./index.html",
   "./offline.html",
   "./manifest.webmanifest",
-  "./css/style.css?v=8041bc8927f4",
+  "./css/style.css?v=985a682c2bd9",
   "./js/engine.js",
-  "./js/app.js?v=c3e88eabaed4",
+  "./js/app.js?v=561b3e2d8cc7",
   "./js/pwa.js",
   "../../assets/css/tool-layout.css?v=aa6372699afb",
   "../../assets/images/logo.svg",
