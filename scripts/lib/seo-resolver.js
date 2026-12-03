@@ -2,6 +2,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { dedupeFaqMarkup, faqNearDuplicate } = require("./faq-duplicates");
 
 // Shared SEO resolver used by the multilingual build. It fills metadata and
 // structured data the page templates do not already emit, and it keeps
@@ -516,10 +517,9 @@ function alignFaqBlockSchema(html) {
 function syncVisibleFaq(html, localeId) {
   const dropped = dropInjectedFaq(dedupeFaqId(html));
   html = dedupeFaqId(dropped.html);
-  const droppedNames = new Set(dropped.droppedQuestions.map(item => item.name));
   const advancedNames = new Set([...html.matchAll(/<details\b[^>]*\bclass\s*=\s*["'][^"']*\badv\b[^"']*["'][^>]*>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>/gi)].map(match => browserText(match[1])));
   const unwrapped = unwrapSupplementalFaq(html);
-  html = unwrapped.html;
+  html = dedupeFaqMarkup(unwrapped.html);
   const supplemental = unwrapped.removed;
   const fromSchema = [];
   for (const script of jsonLdScripts(html)) {
@@ -562,14 +562,29 @@ function syncVisibleFaq(html, localeId) {
       faq = { kind: "headings", questions: visible, insertAt: html.length };
     }
   }
+  const sameFaq = (left, right) => {
+    const leftName = left.name || left.question || "";
+    const rightName = right.name || right.question || "";
+    if (!leftName || !rightName) return false;
+    if (leftName === rightName || faqSimilar(leftName, rightName) >= 0.6) return true;
+    return faqNearDuplicate(
+      { question: leftName, answer: left.answer || "" },
+      { question: rightName, answer: right.answer || "" }
+    );
+  };
+  // Exact duplicate headings still cannot be published. Near-duplicates were
+  // removed from the markup above; this only stops a byte-identical pair that
+  // the region parser could not see. Token overlap is not used here, because
+  // distinct questions such as "two 10G uplinks" and "four 10G uplinks" share
+  // most of their words.
   if (new Set(visible.map(item => item.name)).size !== visible.length) return fromSchema.length ? stripFaqScripts(html) : html;
   const additions = [];
   for (const question of fromSchema) {
     if (!question.name || !question.answer) continue;
-    if (droppedNames.has(question.name) || advancedNames.has(question.name)) continue;
-    if (visible.some(item => item.name === question.name || faqSimilar(item.name, question.name) >= 0.6)) continue;
-    if (supplemental.some(item => item.name === question.name || faqSimilar(item.name, question.name) >= 0.6)) continue;
-    if (additions.some(item => item.name === question.name || faqSimilar(item.name, question.name) >= 0.6)) continue;
+    if (dropped.droppedQuestions.some(item => sameFaq(item, question)) || advancedNames.has(question.name)) continue;
+    if (visible.some(item => sameFaq(item, question))) continue;
+    if (supplemental.some(item => sameFaq(item, question))) continue;
+    if (additions.some(item => sameFaq(item, question))) continue;
     additions.push(question);
   }
   if (!visible.length && !additions.length) return fromSchema.length ? stripFaqScripts(html) : html;
