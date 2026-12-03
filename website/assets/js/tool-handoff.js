@@ -28,7 +28,8 @@
         "network-rack-power-cooling-calculator": "Rack power and cooling",
         "ftth-cascade-splitter-topology-calculator": "FTTH cascade topology",
         "ip-camera-network-planner": "IP camera planner",
-        "pue-data-center-energy-efficiency": "PUE and energy"
+        "pue-data-center-energy-efficiency": "PUE and energy",
+        "raid-storage-capacity-calculator": "RAID storage capacity"
       },
       params: {
         distance: "Fiber distance",
@@ -59,7 +60,16 @@
         qty: "Equipment count",
         util: "Utilization",
         standard: "PoE class",
-        itKW: "IT equipment heat"
+        itKW: "IT equipment heat",
+        cameraCount: "Camera count",
+        bitrateMbps: "Camera bitrate",
+        retentionDays: "Retention days",
+        dutyHours: "Recording hours",
+        raidLevel: "RAID level",
+        driveCapacity: "Drive capacity",
+        hotSpares: "Hot spares",
+        requiredTb: "Required storage",
+        calcMode: "Calculation mode"
       }
     },
     zh: {
@@ -83,7 +93,8 @@
         "network-rack-power-cooling-calculator": "机柜电力与制冷",
         "ftth-cascade-splitter-topology-calculator": "FTTH 级联拓扑",
         "ip-camera-network-planner": "IP 摄像头规划",
-        "pue-data-center-energy-efficiency": "PUE 与能效"
+        "pue-data-center-energy-efficiency": "PUE 与能效",
+        "raid-storage-capacity-calculator": "RAID 存储容量"
       },
       params: {
         distance: "光纤距离",
@@ -114,7 +125,16 @@
         qty: "设备数量",
         util: "利用率",
         standard: "PoE 等级",
-        itKW: "IT 设备热量"
+        itKW: "IT 设备热量",
+        cameraCount: "摄像机数量",
+        bitrateMbps: "摄像机码率",
+        retentionDays: "保留天数",
+        dutyHours: "每天录像小时",
+        raidLevel: "RAID 级别",
+        driveCapacity: "单盘容量",
+        hotSpares: "热备盘",
+        requiredTb: "所需容量",
+        calcMode: "计算模式"
       }
     },
     es: {
@@ -138,7 +158,8 @@
         "network-rack-power-cooling-calculator": "Energía y refrigeración del rack",
         "ftth-cascade-splitter-topology-calculator": "Topología de cascada FTTH",
         "ip-camera-network-planner": "Planificador de cámaras IP",
-        "pue-data-center-energy-efficiency": "PUE y energía"
+        "pue-data-center-energy-efficiency": "PUE y energía",
+        "raid-storage-capacity-calculator": "Capacidad de almacenamiento RAID"
       },
       params: {
         distance: "Distancia de fibra",
@@ -169,7 +190,16 @@
         qty: "Cantidad de equipos",
         util: "Utilización",
         standard: "Clase PoE",
-        itKW: "Calor de los equipos TI"
+        itKW: "Calor de los equipos TI",
+        cameraCount: "Cantidad de cámaras",
+        bitrateMbps: "Bitrate de la cámara",
+        retentionDays: "Días de retención",
+        dutyHours: "Horas de grabación",
+        raidLevel: "Nivel RAID",
+        driveCapacity: "Capacidad del disco",
+        hotSpares: "Discos de repuesto",
+        requiredTb: "Almacenamiento requerido",
+        calcMode: "Modo de cálculo"
       }
     },
     id: {
@@ -193,7 +223,8 @@
         "network-rack-power-cooling-calculator": "Daya dan pendinginan rak",
         "ftth-cascade-splitter-topology-calculator": "Topologi kaskade FTTH",
         "ip-camera-network-planner": "Perencana kamera IP",
-        "pue-data-center-energy-efficiency": "PUE dan energi"
+        "pue-data-center-energy-efficiency": "PUE dan energi",
+        "raid-storage-capacity-calculator": "Kapasitas penyimpanan RAID"
       },
       params: {
         distance: "Jarak serat",
@@ -224,7 +255,16 @@
         qty: "Jumlah perangkat",
         util: "Utilisasi",
         standard: "Kelas PoE",
-        itKW: "Panas peralatan IT"
+        itKW: "Panas peralatan IT",
+        cameraCount: "Jumlah kamera",
+        bitrateMbps: "Bitrate kamera",
+        retentionDays: "Hari retensi",
+        dutyHours: "Jam perekaman",
+        raidLevel: "Level RAID",
+        driveCapacity: "Kapasitas drive",
+        hotSpares: "Hot spare",
+        requiredTb: "Penyimpanan yang dibutuhkan",
+        calcMode: "Mode perhitungan"
       }
     },
     "pt-BR": {
@@ -248,7 +288,8 @@
         "network-rack-power-cooling-calculator": "Energia e refrigeração do rack",
         "ftth-cascade-splitter-topology-calculator": "Topologia de cascata FTTH",
         "ip-camera-network-planner": "Planejador de câmeras IP",
-        "pue-data-center-energy-efficiency": "PUE e energia"
+        "pue-data-center-energy-efficiency": "PUE e energia",
+        "raid-storage-capacity-calculator": "Capacidade de armazenamento RAID"
       },
       params: {
         distance: "Distância da fibra",
@@ -279,7 +320,16 @@
         qty: "Quantidade de equipamentos",
         util: "Utilização",
         standard: "Classe PoE",
-        itKW: "Calor dos equipamentos de TI"
+        itKW: "Calor dos equipamentos de TI",
+        cameraCount: "Quantidade de câmeras",
+        bitrateMbps: "Taxa da câmera",
+        retentionDays: "Dias de retenção",
+        dutyHours: "Horas de gravação",
+        raidLevel: "Nível RAID",
+        driveCapacity: "Capacidade do disco",
+        hotSpares: "Discos sobressalentes",
+        requiredTb: "Armazenamento exigido",
+        calcMode: "Modo de cálculo"
       }
     }
   };
@@ -333,7 +383,11 @@
     { from: "ip-camera-network-planner", to: "poe-power-budget-calculator", kind: "camera-poe" },
     { from: "ip-camera-network-planner", to: "ups-capacity-battery-runtime-calculator", kind: "camera-ups" },
     { from: "pue-data-center-energy-efficiency", to: "data-center-cooling-load-calculator", kind: "pue-cooling" },
-    { from: "pue-data-center-energy-efficiency", to: "ups-capacity-battery-runtime-calculator", kind: "pue-ups" }
+    { from: "pue-data-center-energy-efficiency", to: "ups-capacity-battery-runtime-calculator", kind: "pue-ups" },
+    { from: "ip-camera-network-planner", to: "raid-storage-capacity-calculator", kind: "camera-raid" },
+    { from: "raid-storage-capacity-calculator", to: "ip-camera-network-planner", kind: "raid-camera" },
+    { from: "raid-storage-capacity-calculator", to: "ups-capacity-battery-runtime-calculator", kind: "raid-ups" },
+    { from: "raid-storage-capacity-calculator", to: "network-rack-power-cooling-calculator", kind: "raid-rack" }
   ];
 
   function localeId(doc) {
@@ -620,6 +674,50 @@
       var cameraKw = Math.max(0, n(values.count, 0)) * Math.max(0, n(values.poe, 0)) * 1.25 / 1000;
       fields.loadKW = fmt(cameraKw, 4);
       highlights.push({ key: "loadKW", text: fields.loadKW + " kW" });
+    } else if (chain.kind === "camera-raid") {
+      var codecFactor = { h264: 0.075, h265: 0.045, h265plus: 0.0315, mjpeg: 0.24 }[values.encoding];
+      var megapixels = n(values.resolution, NaN);
+      var frames = n(values.fps, NaN);
+      var bitrate = codecFactor && Number.isFinite(megapixels) && Number.isFinite(frames)
+        ? megapixels * codecFactor * (frames / 15) * 8
+        : 4;
+      var cameraRaid = { none: "raid0", raid0: "raid0", raid1: "raid1", raid5: "raid5", raid6: "raid6", raid10: "raid10", raid50: "raid50", raid60: "raid60" };
+      fields.calcMode = "reverse";
+      fields.cameraCount = fmt(Math.max(1, Math.floor(n(values.count, 1))), 0);
+      fields.bitrateMbps = fmt(bitrate, 4);
+      fields.retentionDays = fmt(Math.max(1, n(values.days, 30)), 0);
+      fields.dutyHours = fmt(clamp(n(values.duty, 100), 1, 100) / 100 * 24, 4);
+      fields.raidLevel = cameraRaid[values.raid] || "raid5";
+      fields.driveCapacity = fmt(Math.max(0.1, n(values.driveTb, n(values.driveCapacity, 8))), 4);
+      fields.capacityUnit = "tb";
+      fields.hotSpares = fmt(Math.max(0, Math.floor(n(values.hotSpares, 0))), 0);
+      highlights.push({ key: "cameraCount", text: fields.cameraCount });
+      highlights.push({ key: "bitrateMbps", text: fields.bitrateMbps + " Mbps" });
+      highlights.push({ key: "raidLevel", text: fields.raidLevel });
+    } else if (chain.kind === "raid-camera") {
+      var backToCamera = { raid0: "none", raid1: "raid10", raid5: "raid5", raid6: "raid6", raid10: "raid10", raid50: "raid5", raid60: "raid6" };
+      fields.count = fmt(Math.max(1, Math.floor(n(values.cameraCount, 1))), 0);
+      fields.days = fmt(Math.max(1, n(values.retentionDays, 30)), 0);
+      fields.duty = fmt(clamp(n(values.dutyHours, 24) / 24 * 100, 1, 100), 4);
+      fields.driveTb = fmt(Math.max(0.1, n(values.driveCapacity, 8)), 4);
+      fields.raid = backToCamera[values.raidLevel] || "raid5";
+      highlights.push({ key: "cameraCount", text: fields.count });
+      highlights.push({ key: "retentionDays", text: fields.days });
+    } else if (chain.kind === "raid-ups" || chain.kind === "raid-rack") {
+      var driveWatts = { "sata-7200": 8, "sas-10k": 10, "sas-15k": 12, "sata-ssd": 5, "sas-ssd": 6, nvme: 8 };
+      var members = Math.max(0, Math.floor(n(values.driveCount, 4))) + Math.max(0, Math.floor(n(values.hotSpares, 0)));
+      if (!members) members = 4;
+      var eachWatt = driveWatts[values.driveType] || 8;
+      if (chain.kind === "raid-ups") {
+        fields.loadKW = fmt(members * eachWatt / 1000, 4);
+        highlights.push({ key: "loadKW", text: fields.loadKW + " kW" });
+      } else {
+        fields.loadW = fmt(eachWatt, 4);
+        fields.qty = fmt(members, 0);
+        fields.util = "100";
+        highlights.push({ key: "loadW", text: fields.loadW + " W" });
+        highlights.push({ key: "qty", text: fields.qty });
+      }
     } else if (chain.kind === "pue-cooling" || chain.kind === "pue-ups") {
       var itPower = n(values.it, NaN);
       if (values.mode === "energy" && Number.isFinite(itPower)) itPower = itPower / (Math.max(1, n(values.periodDays, 30)) * 24);

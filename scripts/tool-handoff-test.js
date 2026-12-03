@@ -128,7 +128,22 @@ const cooling = { itKW: "12.5" };
 assert.deepEqual(handoff.project("data-center-cooling-load-calculator", "network-rack-power-cooling-calculator", cooling).fields, { loadW: "12500", qty: "1", util: "100" });
 assert.deepEqual(handoff.project("data-center-cooling-load-calculator", "ups-capacity-battery-runtime-calculator", cooling).fields, { loadKW: "12.5" });
 
-assert.equal(handoff.CHAINS.length, 16);
+const cameraPlan = { resolution: "8", encoding: "h265", fps: "15", count: "64", days: "30", duty: "100", raid: "raid6", driveTb: "16" };
+const toRaid = handoff.project("ip-camera-network-planner", "raid-storage-capacity-calculator", cameraPlan);
+assert.equal(toRaid.fields.calcMode, "reverse");
+assert.equal(toRaid.fields.cameraCount, "64");
+assert.equal(toRaid.fields.bitrateMbps, "2.88");
+assert.equal(toRaid.fields.retentionDays, "30");
+assert.equal(toRaid.fields.dutyHours, "24");
+assert.equal(toRaid.fields.raidLevel, "raid6");
+assert.equal(toRaid.fields.driveCapacity, "16");
+assert.equal(toRaid.fields.capacityUnit, "tb");
+const raidShelf = { driveCount: "12", hotSpares: "1", driveType: "sata-7200", cameraCount: "64", retentionDays: "30", dutyHours: "24", driveCapacity: "16", raidLevel: "raid6" };
+assert.equal(handoff.project("raid-storage-capacity-calculator", "ups-capacity-battery-runtime-calculator", raidShelf).fields.loadKW, "0.104");
+assert.deepEqual(handoff.project("raid-storage-capacity-calculator", "network-rack-power-cooling-calculator", raidShelf).fields, { loadW: "8", qty: "13", util: "100" });
+assert.equal(handoff.project("raid-storage-capacity-calculator", "ip-camera-network-planner", raidShelf).fields.raid, "raid6");
+
+assert.equal(handoff.CHAINS.length, 20);
 for (const chain of handoff.CHAINS) {
   const payload = handoff.project(chain.from, chain.to, chain.kind.startsWith("cooling") ? cooling : chain.kind.startsWith("poe") ? poeInput : chain.from === "fiber-loss" ? fiber : chain.from === "optical-power-budget" ? optical : splitter);
   assert.ok(payload && payload.f.length, chain.from + " → " + chain.to);
@@ -183,7 +198,7 @@ for (const file of linked) {
   assert.ok(canonical, file);
   assert.doesNotMatch(canonical[1], /[?#]/);
 }
-assert.equal(new Set(linked).size, 70);
+assert.equal(new Set(linked).size, 75);
 const sampleSw = fs.readFileSync(path.join(root, "website/tools/pon-splitter-loss/sw.js"), "utf8");
 assert.match(sampleSw, new RegExp("tool-handoff\\.js\\?v=" + jsHash));
 assert.match(sampleSw, new RegExp("tool-handoff\\.css\\?v=" + cssHash));
@@ -193,4 +208,4 @@ assert.equal(handoff.quantizeNumber("-10.75", { min: "", max: "", step: "0.1" })
 assert.equal(handoff.quantizeNumber("4.1", { min: "0", max: "", step: "0.01" }), "4.1");
 assert.equal(handoff.quantizeNumber("0.1653", { min: "", max: "", step: "any" }), "0.1653");
 
-console.log("Tool handoff unit checks PASS: 5 locales, 16 chains, select catalogs, 70 pages.");
+console.log("Tool handoff unit checks PASS: 5 locales, 20 chains, select catalogs, 75 pages.");
