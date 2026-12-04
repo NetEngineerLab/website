@@ -10,7 +10,7 @@
   var COPY = {
     en: {
       units: { tb: "TB", gb: "GB", tib: "TiB" },
-      pair: "{tb} TB · {tib} TiB",
+      pair: "{tb}\u00a0TB · {tib}\u00a0TiB",
       pct: "{n}%",
       hours: "{n} h",
       dash: "—",
@@ -57,7 +57,7 @@
     },
     zh: {
       units: { tb: "TB", gb: "GB", tib: "TiB" },
-      pair: "{tb} TB · {tib} TiB",
+      pair: "{tb}\u00a0TB · {tib}\u00a0TiB",
       pct: "{n}%",
       hours: "{n} 小时",
       dash: "—",
@@ -104,7 +104,7 @@
     },
     es: {
       units: { tb: "TB", gb: "GB", tib: "TiB" },
-      pair: "{tb} TB · {tib} TiB",
+      pair: "{tb}\u00a0TB · {tib}\u00a0TiB",
       pct: "{n}%",
       hours: "{n} h",
       dash: "—",
@@ -151,7 +151,7 @@
     },
     id: {
       units: { tb: "TB", gb: "GB", tib: "TiB" },
-      pair: "{tb} TB · {tib} TiB",
+      pair: "{tb}\u00a0TB · {tib}\u00a0TiB",
       pct: "{n}%",
       hours: "{n} jam",
       dash: "—",
@@ -198,7 +198,7 @@
     },
     "pt-BR": {
       units: { tb: "TB", gb: "GB", tib: "TiB" },
-      pair: "{tb} TB · {tib} TiB",
+      pair: "{tb}\u00a0TB · {tib}\u00a0TiB",
       pct: "{n}%",
       hours: "{n} h",
       dash: "—",
