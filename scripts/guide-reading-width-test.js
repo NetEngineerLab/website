@@ -93,10 +93,50 @@ async function measureColumn(page) {
       const rect = element.getBoundingClientRect();
       return {left: Math.round(rect.left), right: Math.round(rect.right)};
     };
-    const previous = hub && hub.previousElementSibling;
+    const shell = document.querySelector("main.guide-shell");
+    const layout = shell && shell.querySelector(":scope > .guide-layout");
+    const hubFollowsLayout = Boolean(layout && hub && (layout.compareDocumentPosition(hub) & Node.DOCUMENT_POSITION_FOLLOWING));
+    const textOverflow = (() => {
+      if (!hub) return false;
+      const style = getComputedStyle(hub);
+      const bounds = hub.getBoundingClientRect();
+      const radius = Math.min(parseFloat(style.borderTopLeftRadius) || 0, bounds.width / 2, bounds.height / 2);
+      const inside = (x, y) => {
+        if (x < bounds.left - 1 || x > bounds.right + 1 || y < bounds.top - 1 || y > bounds.bottom + 1) return false;
+        const corners = [
+          [bounds.left + radius, bounds.top + radius, x < bounds.left + radius && y < bounds.top + radius],
+          [bounds.right - radius, bounds.top + radius, x > bounds.right - radius && y < bounds.top + radius],
+          [bounds.left + radius, bounds.bottom - radius, x < bounds.left + radius && y > bounds.bottom - radius],
+          [bounds.right - radius, bounds.bottom - radius, x > bounds.right - radius && y > bounds.bottom - radius]
+        ];
+        for (const [cx, cy, active] of corners) {
+          if (!active) continue;
+          const dx = x - cx;
+          const dy = y - cy;
+          if (dx * dx + dy * dy > radius * radius + 1) return false;
+        }
+        return true;
+      };
+      const nodes = hub.querySelectorAll("a");
+      const targets = nodes.length ? nodes : [hub];
+      for (const node of targets) {
+        for (const rect of node.getClientRects()) {
+          if (rect.width < 1 || rect.height < 1) continue;
+          const points = [
+            [rect.left + 0.5, rect.top + 0.5],
+            [rect.right - 0.5, rect.top + 0.5],
+            [rect.left + 0.5, rect.bottom - 0.5],
+            [rect.right - 0.5, rect.bottom - 0.5]
+          ];
+          if (points.some(([x, y]) => !inside(x, y))) return true;
+        }
+      }
+      return false;
+    })();
     return {
       direct: Boolean(hub && hub.parentElement && hub.parentElement.classList.contains("guide-shell")),
-      column: Boolean(previous && previous.classList.contains("guide-layout")),
+      column: hubFollowsLayout,
+      textOverflow,
       hub: box(hub),
       article: box(article),
       related: box(related),
@@ -134,6 +174,9 @@ async function main() {
         if (info.reading < readingFloor) failures.push(`${width} ${route} reading width ${info.reading} < ${readingFloor}`);
         if (info.broken.length) failures.push(`${width} ${route} title word split ${info.broken.join(", ")}`);
         const column = await measureColumn(page);
+        if (column.direct && column.hub && column.textOverflow) {
+          failures.push(`${width} ${route} cluster link text escapes the note`);
+        }
         if (column.direct && column.hub && column.column && column.article) {
           if (Math.abs(column.hub.left - column.article.left) > 2 || Math.abs(column.hub.right - column.article.right) > 2) {
             failures.push(`${width} ${route} cluster link ${column.hub.left}-${column.hub.right} article ${column.article.left}-${column.article.right}`);
