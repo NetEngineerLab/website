@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-ram-capacity-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1f272ebdb5d8-a3e457023e81";
+"use strict";const CACHE = "nel-ram-capacity-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-291c0925f137-3043f8a84ff0";
 const CORE = [
   "./",
   "./index.html",
@@ -10,17 +10,17 @@ const CORE = [
   "../../assets/css/mobile-branding.css?v=345784b6b020",
   "../../assets/css/result-workspace.css?v=5258447fed29",
   "../../assets/css/tool-handoff.css?v=21234a1e7e7d",
-  "../../assets/js/tool-handoff.js?v=30512bd70d0d",
+  "../../assets/js/tool-handoff.js?v=c494477d2c48",
   "../../assets/css/tool-layout.css?v=268d0f012ab8",
   "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
   "../../assets/images/logo.svg",
   "./js/engine.js?v=304c0309658a",
   "./js/pwa.js",
-  "../../assets/js/result-workspace.js?v=a391b0722ee0",
+  "../../assets/js/result-workspace.js?v=fd4ef01ed60d",
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
-  "../../data/locales.js?v=3f84aaa122e0",
+  "../../data/locales.js?v=55407e64dd99",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",

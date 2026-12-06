@@ -3066,6 +3066,13 @@
           "total": 2,
           "previous": null,
           "next": "network-rack-power-cooling-calculator"
+        },
+        {
+          "workflowId": "server-hardware-assessment",
+          "step": 2,
+          "total": 2,
+          "previous": "server-hardware-planner",
+          "next": null
         }
       ],
       "primaryWorkflow": "surveillance-storage-power",
@@ -3221,6 +3228,57 @@
       "primaryWorkflow": "memory-planning",
       "previous": "memory-bandwidth-calculator",
       "next": null
+    },
+    "server-hardware-planner": {
+      "id": "server-hardware-planner",
+      "routes": {
+        "en": "/tools/server-hardware-planner/",
+        "zh-CN": "/tools/server-hardware-planner/zh/",
+        "es": "/tools/server-hardware-planner/es/",
+        "id": "/tools/server-hardware-planner/id/",
+        "pt-BR": "/tools/server-hardware-planner/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "Server Hardware Planner",
+          "description": "Assess one server, NAS or NVR from sockets, memory modules, RAID disks and an estimated IT load."
+        },
+        "zh": {
+          "name": "服务器硬件规划",
+          "description": "用插槽、内存条、RAID 硬盘和估算的 IT 负载，评估一台服务器、NAS 或 NVR。"
+        },
+        "es": {
+          "name": "Planificador de hardware de servidor",
+          "description": "Evalúe un servidor, un NAS o un NVR a partir de zócalos, módulos, discos RAID y una carga de TI estimada."
+        },
+        "id": {
+          "name": "Perencana perangkat keras server",
+          "description": "Nilai satu server, NAS, atau NVR dari soket, modul memori, disk RAID, dan beban TI perkiraan."
+        },
+        "ptBR": {
+          "name": "Planejador de hardware de servidor",
+          "description": "Avalie um servidor, um NAS ou um NVR a partir de soquetes, módulos, discos RAID e uma carga de TI estimada."
+        }
+      },
+      "related": [
+        "ram-capacity-calculator",
+        "memory-bandwidth-calculator",
+        "raid-storage-capacity-calculator",
+        "network-rack-power-cooling-calculator",
+        "ups-capacity-battery-runtime-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "server-hardware-assessment",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "raid-storage-capacity-calculator"
+        }
+      ],
+      "primaryWorkflow": "server-hardware-assessment",
+      "previous": null,
+      "next": "raid-storage-capacity-calculator"
     }
   },
   "workflows": {
@@ -5316,6 +5374,76 @@
             },
             "ptBR": {
               "action": "Converta o CAS e os demais tempos em nanossegundos"
+            }
+          }
+        }
+      ]
+    },
+    "server-hardware-assessment": {
+      "id": "server-hardware-assessment",
+      "domain": "power-datacenter",
+      "translations": {
+        "en": {
+          "name": "Server hardware assessment",
+          "description": "Read usable RAM, RAID capacity and an estimated IT load, then open the RAID calculator with the same disk plan."
+        },
+        "zh": {
+          "name": "服务器硬件评估",
+          "description": "先看可用内存、RAID 容量和估算的 IT 负载，再把同一套硬盘方案送进 RAID 计算器。"
+        },
+        "es": {
+          "name": "Evaluación de hardware de servidor",
+          "description": "Lea la RAM útil, la capacidad RAID y una carga de TI estimada, y abra la calculadora RAID con el mismo plan de discos."
+        },
+        "id": {
+          "name": "Penilaian perangkat keras server",
+          "description": "Baca RAM yang dapat dipakai, kapasitas RAID, dan beban TI perkiraan, lalu buka kalkulator RAID dengan rencana disk yang sama."
+        },
+        "ptBR": {
+          "name": "Avaliação de hardware de servidor",
+          "description": "Leia a RAM útil, a capacidade de RAID e uma carga de TI estimada e abra a calculadora de RAID com o mesmo plano de discos."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "server-hardware-planner",
+          "translations": {
+            "en": {
+              "action": "Read usable RAM, RAID capacity and estimated IT load"
+            },
+            "zh": {
+              "action": "查看可用内存、RAID 容量和估算的 IT 负载"
+            },
+            "es": {
+              "action": "Lea la RAM útil, la capacidad RAID y la carga de TI estimada"
+            },
+            "id": {
+              "action": "Baca RAM yang dapat dipakai, kapasitas RAID, dan beban TI perkiraan"
+            },
+            "ptBR": {
+              "action": "Leia a RAM útil, a capacidade de RAID e a carga de TI estimada"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "raid-storage-capacity-calculator",
+          "translations": {
+            "en": {
+              "action": "Open the same disk plan in the RAID calculator"
+            },
+            "zh": {
+              "action": "在 RAID 计算器里打开同一套硬盘方案"
+            },
+            "es": {
+              "action": "Abra el mismo plan de discos en la calculadora RAID"
+            },
+            "id": {
+              "action": "Buka rencana disk yang sama di kalkulator RAID"
+            },
+            "ptBR": {
+              "action": "Abra o mesmo plano de discos na calculadora de RAID"
             }
           }
         }

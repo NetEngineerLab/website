@@ -42,9 +42,9 @@ for(const route of ["/","/zh/","/es/"]){
   await expect(page.locator("#read h2")).toBeVisible();
   await expect(page.locator('[data-category-link="transport"]')).toHaveAttribute("href",/category=transport/);
   const categories=await page.locator("[data-category-link]").evaluateAll(nodes=>nodes.map(node=>({category:node.getAttribute("data-category-link"),title:node.querySelector("strong").textContent.replace(/\s+/g," ").trim(),href:node.getAttribute("href")})));
-  expect(categories.map(item=>item.category)).toEqual(["optical","pon","maintenance","network","wireless","power","transport","operations"]);
+  expect(categories.map(item=>item.category)).toEqual(["optical","pon","maintenance","network","wireless","power","memory","server","transport","operations"]);
   const directory=locale==="en"?"/tools/":`/tools/${locale}/`;
-  const spanishCategoryTitles={optical:"Óptica",pon:"PON",maintenance:"Mantenimiento",network:"Redes IP",wireless:"Radio",power:"Energía",transport:"Transmisión",operations:"Operación"};
+  const spanishCategoryTitles={optical:"Óptica",pon:"PON",maintenance:"Mantenimiento",network:"Redes IP",wireless:"Radio",power:"Energía",memory:"Memoria",server:"Servidor",transport:"Transmisión",operations:"Operación"};
   for(const item of categories){
    const url=new URL(item.href,page.url());
    expect(url.pathname,item.category).toBe(directory);

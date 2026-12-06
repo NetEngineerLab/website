@@ -70,7 +70,10 @@ const intentByTool=Object.freeze({
   "shannon-capacity-calculator":"calculation",
   "ram-capacity-calculator":"planning",
   "memory-bandwidth-calculator":"calculation",
-  "ram-latency-calculator":"calculation"
+  "ram-latency-calculator":"calculation",
+  "ftth-cascade-splitter-topology-calculator":"planning",
+  "raid-storage-capacity-calculator":"calculation",
+  "server-hardware-planner":"planning"
 });
 const intentLabels=Object.freeze({
   calculation:{en:"calculation",zh:"计算",es:"cálculo"},

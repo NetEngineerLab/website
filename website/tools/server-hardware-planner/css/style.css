@@ -1,0 +1,434 @@
+/* Server hardware planner workbench. Header and footer stay on the shared shell. */
+.srv-tool { color: #0f172a; }
+.srv-tool .input-panel { position: relative; }
+.srv-tool .workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: 20px;
+  align-items: start;
+  width: min(1400px, 100%);
+  margin: 0 auto;
+}
+.srv-tool .mode-tabs,
+.srv-tool .preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.srv-tool .mode-tabs button,
+.srv-tool .preset-row button,
+.srv-tool .input-actions button,
+.srv-tool .result-actions button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #c7d8e8;
+  background: #fff;
+  color: #0f172a;
+  font-weight: 650;
+  cursor: pointer;
+}
+.srv-tool .mode-tabs button.active,
+.srv-tool .input-actions .btn-primary {
+  background: #176ff2;
+  border-color: #176ff2;
+  color: #fff;
+}
+.srv-tool .input-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 0 0 10px;
+}
+.srv-tool .input-card h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.srv-tool .raid-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.srv-tool .raid-fields > .field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.srv-tool .raid-fields > .field.span-2,
+.srv-tool .raid-fields > .field.wide { grid-column: 1 / -1; }
+.srv-tool .field[hidden],
+.srv-tool [hidden] { display: none !important; }
+.srv-tool .field label {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: #0f172a;
+}
+html body.nel-tool-v3 #calculator.srv-tool .inp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #c7d8e8;
+  border-radius: 10px;
+  background: #fff;
+  padding: 0 10px;
+}
+html body.nel-tool-v3 #calculator.srv-tool .inp :is(input, select) {
+  flex: 1 1 auto;
+  width: 100% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  line-height: 44px !important;
+  font-size: 16px !important;
+  color: #0f172a;
+}
+html body.nel-tool-v3 #calculator.srv-tool .inp > span {
+  flex: 0 0 auto;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 650;
+}
+.srv-tool .choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 650;
+}
+.srv-tool .choice input {
+  width: 20px;
+  height: 20px;
+}
+.srv-tool .mode-proxy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.srv-tool .form-error {
+  min-height: 1.2em;
+  margin: 8px 0 0;
+  color: #9f1239;
+  font-weight: 650;
+}
+.srv-tool .kpi-grid,
+.srv-tool .metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.srv-tool .metric {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  min-width: 0;
+}
+.srv-tool .metric.hero {
+  grid-column: 1 / -1;
+  background: #f8fbff;
+}
+.srv-tool .metric small,
+.srv-tool .metric .lbl {
+  display: block;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 650;
+}
+.srv-tool .metric strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 18px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.srv-tool .metric.hero strong { font-size: 28px; }
+.srv-tool .capacity-bar {
+  display: flex;
+  width: 100%;
+  height: 18px;
+  margin: 12px 0 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+.srv-tool .bar-seg { display: block; height: 100%; min-width: 2px; }
+.srv-tool .bar-seg.usable { background: #176ff2; }
+.srv-tool .bar-seg.parity { background: #f59e0b; }
+.srv-tool .bar-seg.spare { background: #64748b; }
+.srv-tool .bar-seg.fs { background: #c4b5fd; }
+.srv-tool .bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.srv-tool .swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-radius: 2px;
+  vertical-align: baseline;
+}
+.srv-tool .status-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.srv-tool .risk-low { background: #dcfce7; color: #166534; }
+.srv-tool .risk-moderate { background: #fef3c7; color: #92400e; }
+.srv-tool .risk-high { background: #ffedd5; color: #9a3412; }
+.srv-tool .risk-critical { background: #ffe4e6; color: #9f1239; }
+.srv-tool .unit-note,
+.srv-tool .risk-note {
+  margin: 8px 0 0;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.srv-tool .table-scroll { overflow-x: auto; max-width: 100%; }
+.srv-tool table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.srv-tool th,
+.srv-tool td {
+  padding: 8px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  white-space: nowrap;
+}
+.srv-tool .result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.srv-tool .below {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 22px;
+  width: min(1400px, 100%);
+  margin: 20px auto 0;
+}
+html body.nel-tool-v3.v3 #calculator > .below > .toc {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+html body.nel-tool-v3.v3 #calculator > .below > .toc h4 {
+  margin: 0 0 8px;
+  color: #0f172a !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}
+html body.nel-tool-v3.v3 #calculator > .below > .toc a {
+  color: #0f172a !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+}
+.srv-tool .nel-content-associations {
+  background: #ffffff;
+  border: 1px solid #d7e3f1;
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin: 0 0 12px;
+}
+.srv-tool .nel-content-associations h2 { margin: 0 0 8px; font-size: 18px; }
+.srv-tool .nel-content-associations ul { margin: 0; padding-left: 18px; }
+.srv-tool .eq { font-family: ui-monospace, monospace; line-height: 1.6; }
+@media (max-width: 960px) {
+  .srv-tool .workspace,
+  .srv-tool .below { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 768px) {
+  .srv-tool .workspace { gap: 12px; }
+  .srv-tool .raid-fields,
+  .srv-tool .kpi-grid,
+  .srv-tool .metric-grid { grid-template-columns: minmax(0, 1fr); }
+  .srv-tool .metric.hero strong { font-size: 22px; }
+}
+
+/* The shared workbench grid reserves a 440px side track. This tool's own
+   workspace already holds both columns, so the page uses the full width. */
+html body.nel-tool-v3 #calculator.srv-tool.nel-tool-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+html body.nel-tool-v3 #calculator.srv-tool > .tool-head,
+html body.nel-tool-v3 #calculator.srv-tool > .workspace,
+html body.nel-tool-v3 #calculator.srv-tool > .below,
+html body.nel-tool-v3 #calculator.srv-tool > .nel-result-workspace,
+html body.nel-tool-v3 #calculator.srv-tool > .nel-tool-handoff {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+html body.nel-tool-v3 #calculator.srv-tool > .workspace {
+  display: grid !important;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr) !important;
+  gap: 20px !important;
+  align-items: start !important;
+}
+html body.nel-tool-v3.v3 #calculator.srv-tool > .tool-head {
+  padding-top: 8px;
+}
+html body.nel-tool-v3.v3 #calculator.srv-tool > .tool-head .tool-page-label {
+  display: block;
+  margin: 8px 0 0;
+  padding: 0.12em 0 0;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  font-size: clamp(30px, 3.4vw, 40px);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  overflow: visible;
+}
+html body.nel-tool-v3 #calculator.srv-tool .mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+html body.nel-tool-v3 #calculator.srv-tool .mode-tabs button {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+}
+html body.nel-tool-v3 #calculator.srv-tool .preset-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+html body.nel-tool-v3 #calculator.srv-tool .preset-row button {
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.3;
+}
+html body.nel-tool-v3 #calculator.srv-tool .metric-grid,
+html body.nel-tool-v3 #calculator.srv-tool .metric-grid.grp {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+html body.nel-tool-v3 #calculator.srv-tool .metric,
+html body.nel-tool-v3 #calculator.srv-tool .metric.row {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  grid-template-columns: none !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  padding: 14px 16px !important;
+  overflow: visible !important;
+}
+html body.nel-tool-v3 #calculator.srv-tool .metric > small,
+html body.nel-tool-v3 #calculator.srv-tool .metric > .lbl,
+html body.nel-tool-v3 #calculator.srv-tool .metric > strong {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  max-width: 100%;
+}
+html body.nel-tool-v3 #calculator.srv-tool .metric.hero {
+  grid-column: 1 / -1 !important;
+}
+html body.nel-tool-v3 #calculator.srv-tool .metric small,
+html body.nel-tool-v3 #calculator.srv-tool .metric .lbl {
+  display: block !important;
+  max-width: none !important;
+  line-height: 1.35 !important;
+  white-space: normal !important;
+}
+html body.nel-tool-v3 #calculator.srv-tool .readout .metric strong {
+  display: block !important;
+  width: 100%;
+  margin-top: 0 !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+  white-space: normal !important;
+  text-align: left !important;
+  line-height: 1.3 !important;
+}
+html body.nel-tool-v3 #calculator.srv-tool .readout .metric.hero strong {
+  font-size: clamp(22px, 2vw, 30px) !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 960px) {
+  html body.nel-tool-v3 #calculator.srv-tool > .workspace {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+@media (max-width: 768px) {
+  html body.nel-tool-v3 #calculator.srv-tool .metric-grid,
+  html body.nel-tool-v3 #calculator.srv-tool .metric-grid.grp {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html body.nel-tool-v3 #calculator.srv-tool .readout .metric.hero strong {
+    white-space: normal !important;
+    font-size: 22px !important;
+  }
+}
+
+html body.nel-tool-v3 #calculator.srv-tool .inp > span,
+html body.nel-tool-v3 #calculator.srv-tool .unit-pair {
+  white-space: nowrap;
+}
+html body.nel-tool-v3 #calculator.srv-tool .input-card {
+  padding: 16px 18px;
+}
+html body.nel-tool-v3 #calculator.srv-tool .metric,
+html body.nel-tool-v3 #calculator.srv-tool .metric.row {
+  padding: 16px 18px !important;
+}
+html body.nel-tool-v3.v3 #calculator.srv-tool > .tool-head {
+  padding-top: 12px;
+}
+html body.nel-tool-v3.v3 #calculator.srv-tool > .tool-head .tool-page-label {
+  line-height: 1.28;
+  padding-top: 0.14em;
+  overflow: visible;
+  scroll-margin-top: 112px;
+}
+html body.nel-tool-v3 #calculator.srv-tool .status-ok { background: #dcfce7; color: #166534; }
+html body.nel-tool-v3 #calculator.srv-tool .status-check { background: #ffedd5; color: #9a3412; }
+html body.nel-tool-v3 #calculator.srv-tool .flag-list ul { margin: 8px 0 0; padding-left: 18px; }
+html body.nel-tool-v3 #calculator.srv-tool tr.is-active td { background: #eff6ff; font-weight: 700; }
+html body.nel-tool-v3 #calculator.srv-tool .assumption-note {
+  margin: 0 0 12px;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.55;
+}
+html body.nel-tool-v3 #calculator.srv-tool .formula-line {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid #d7e3f1;
+  border-radius: 12px;
+  background: #f8fbff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+}
