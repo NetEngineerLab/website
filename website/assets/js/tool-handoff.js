@@ -33,7 +33,17 @@
         "ram-capacity-calculator": "RAM capacity",
         "memory-bandwidth-calculator": "Memory bandwidth",
         "ram-latency-calculator": "RAM latency",
-        "server-hardware-planner": "Server hardware planner"
+        "server-hardware-planner": "Server hardware planner",
+        "48v-battery-runtime": "48 V battery runtime",
+        "telecom-rectifier-dc-power-sizing": "Telecom rectifier sizing",
+        "telecom-ac-dc-breaker-sizing": "AC/DC breaker sizing",
+        "dc-feeder-voltage-drop-calculator": "DC feeder voltage drop",
+        "subnet-calculator": "Subnet calculator",
+        "vlan-ip-capacity-planner": "VLAN and IP capacity",
+        "switch-uplink-oversubscription-calculator": "Switch uplink oversubscription",
+        "wifi-coverage-capacity-planner": "Wi-Fi coverage and capacity",
+        "chromatic-dispersion-calculator": "Chromatic dispersion",
+        "pmd-budget-calculator": "PMD budget"
       },
       params: {
         distance: "Fiber distance",
@@ -76,7 +86,30 @@
         calcMode: "Calculation mode",
         channels: "Memory channels",
         transferRate: "Transfer rate",
-        dataRate: "Data rate"
+        dataRate: "Data rate",
+        loadA: "Telecom load",
+        dcVoltage: "DC bus voltage",
+        headroom: "Engineering headroom",
+        acV: "AC voltage",
+        pf: "Power factor",
+        phase: "AC phase",
+        eff: "Conversion efficiency",
+        dcV: "DC voltage",
+        dcA: "DC load current",
+        head: "Design headroom",
+        dcHead: "DC branch headroom",
+        growthPct: "Load growth",
+        conservativePct: "Conservative reserve",
+        ambientC: "Ambient temperature",
+        altitudeM: "Altitude",
+        voltage: "Source voltage",
+        current: "Load current",
+        length: "One-way length",
+        area: "Conductor area",
+        maxHosts: "Hosts per VLAN",
+        ports: "Access ports",
+        lengthKm: "Span length",
+        deviceCount: "Device count"
       }
     },
     zh: {
@@ -105,7 +138,17 @@
         "ram-capacity-calculator": "内存容量",
         "memory-bandwidth-calculator": "内存带宽",
         "ram-latency-calculator": "内存延迟",
-        "server-hardware-planner": "服务器硬件规划"
+        "server-hardware-planner": "服务器硬件规划",
+        "48v-battery-runtime": "48 V 电池续航",
+        "telecom-rectifier-dc-power-sizing": "通信整流容量",
+        "telecom-ac-dc-breaker-sizing": "交直流断路器",
+        "dc-feeder-voltage-drop-calculator": "直流馈线压降",
+        "subnet-calculator": "子网划分",
+        "vlan-ip-capacity-planner": "VLAN 与 IP 容量",
+        "switch-uplink-oversubscription-calculator": "交换机上联超售",
+        "wifi-coverage-capacity-planner": "Wi-Fi 覆盖与容量",
+        "chromatic-dispersion-calculator": "色度色散",
+        "pmd-budget-calculator": "PMD 预算"
       },
       params: {
         distance: "光纤距离",
@@ -148,7 +191,30 @@
         calcMode: "计算模式",
         channels: "内存通道",
         transferRate: "传输速率",
-        dataRate: "数据速率"
+        dataRate: "数据速率",
+        loadA: "通信负载",
+        dcVoltage: "直流母线电压",
+        headroom: "工程余量",
+        acV: "交流电压",
+        pf: "功率因数",
+        phase: "交流相制",
+        eff: "转换效率",
+        dcV: "直流电压",
+        dcA: "直流负载电流",
+        head: "设计余量",
+        dcHead: "直流支路余量",
+        growthPct: "负载增长",
+        conservativePct: "保守余量",
+        ambientC: "环境温度",
+        altitudeM: "海拔",
+        voltage: "源电压",
+        current: "负载电流",
+        length: "单程长度",
+        area: "导体截面积",
+        maxHosts: "每 VLAN 主机数",
+        ports: "接入端口",
+        lengthKm: "跨段长度",
+        deviceCount: "设备数量"
       }
     },
     es: {
@@ -177,7 +243,17 @@
         "ram-capacity-calculator": "Capacidad de RAM",
         "memory-bandwidth-calculator": "Ancho de banda de memoria",
         "ram-latency-calculator": "Latencia de RAM",
-        "server-hardware-planner": "Planificador de hardware de servidor"
+        "server-hardware-planner": "Planificador de hardware de servidor",
+        "48v-battery-runtime": "Autonomía de batería de 48 V",
+        "telecom-rectifier-dc-power-sizing": "Dimensionado del rectificador",
+        "telecom-ac-dc-breaker-sizing": "Dimensionado de interruptores CA/CC",
+        "dc-feeder-voltage-drop-calculator": "Caída de tensión del alimentador CC",
+        "subnet-calculator": "Calculadora de subredes",
+        "vlan-ip-capacity-planner": "Capacidad de VLAN e IP",
+        "switch-uplink-oversubscription-calculator": "Sobresuscripción del enlace ascendente",
+        "wifi-coverage-capacity-planner": "Cobertura y capacidad Wi-Fi",
+        "chromatic-dispersion-calculator": "Dispersión cromática",
+        "pmd-budget-calculator": "Presupuesto de PMD"
       },
       params: {
         distance: "Distancia de fibra",
@@ -220,7 +296,30 @@
         calcMode: "Modo de cálculo",
         channels: "Canales de memoria",
         transferRate: "Tasa de transferencia",
-        dataRate: "Tasa de datos"
+        dataRate: "Tasa de datos",
+        loadA: "Carga de telecomunicaciones",
+        dcVoltage: "Tensión del bus CC",
+        headroom: "Margen de ingeniería",
+        acV: "Tensión de CA",
+        pf: "Factor de potencia",
+        phase: "Fase de CA",
+        eff: "Eficiencia de conversión",
+        dcV: "Tensión de CC",
+        dcA: "Corriente de carga CC",
+        head: "Margen de diseño",
+        dcHead: "Margen de la rama CC",
+        growthPct: "Crecimiento de la carga",
+        conservativePct: "Reserva conservadora",
+        ambientC: "Temperatura ambiente",
+        altitudeM: "Altitud",
+        voltage: "Tensión de origen",
+        current: "Corriente de carga",
+        length: "Longitud de ida",
+        area: "Sección del conductor",
+        maxHosts: "Hosts por VLAN",
+        ports: "Puertos de acceso",
+        lengthKm: "Longitud del vano",
+        deviceCount: "Cantidad de dispositivos"
       }
     },
     id: {
@@ -249,7 +348,17 @@
         "ram-capacity-calculator": "Kapasitas RAM",
         "memory-bandwidth-calculator": "Bandwidth memori",
         "ram-latency-calculator": "Latensi RAM",
-        "server-hardware-planner": "Perencana perangkat keras server"
+        "server-hardware-planner": "Perencana perangkat keras server",
+        "48v-battery-runtime": "Runtime baterai 48 V",
+        "telecom-rectifier-dc-power-sizing": "Ukuran penyearah telekomunikasi",
+        "telecom-ac-dc-breaker-sizing": "Ukuran pemutus AC/DC",
+        "dc-feeder-voltage-drop-calculator": "Jatuh tegangan penyulang DC",
+        "subnet-calculator": "Kalkulator subnet",
+        "vlan-ip-capacity-planner": "Kapasitas VLAN dan IP",
+        "switch-uplink-oversubscription-calculator": "Oversubscription uplink switch",
+        "wifi-coverage-capacity-planner": "Cakupan dan kapasitas Wi-Fi",
+        "chromatic-dispersion-calculator": "Dispersi kromatik",
+        "pmd-budget-calculator": "Anggaran PMD"
       },
       params: {
         distance: "Jarak serat",
@@ -292,7 +401,30 @@
         calcMode: "Mode perhitungan",
         channels: "Kanal memori",
         transferRate: "Laju transfer",
-        dataRate: "Laju data"
+        dataRate: "Laju data",
+        loadA: "Beban telekomunikasi",
+        dcVoltage: "Tegangan bus DC",
+        headroom: "Cadangan rekayasa",
+        acV: "Tegangan AC",
+        pf: "Faktor daya",
+        phase: "Fase AC",
+        eff: "Efisiensi konversi",
+        dcV: "Tegangan DC",
+        dcA: "Arus beban DC",
+        head: "Cadangan desain",
+        dcHead: "Cadangan cabang DC",
+        growthPct: "Pertumbuhan beban",
+        conservativePct: "Cadangan konservatif",
+        ambientC: "Suhu lingkungan",
+        altitudeM: "Ketinggian",
+        voltage: "Tegangan sumber",
+        current: "Arus beban",
+        length: "Panjang satu arah",
+        area: "Luas penghantar",
+        maxHosts: "Host per VLAN",
+        ports: "Port akses",
+        lengthKm: "Panjang span",
+        deviceCount: "Jumlah perangkat"
       }
     },
     "pt-BR": {
@@ -321,7 +453,17 @@
         "ram-capacity-calculator": "Capacidade de RAM",
         "memory-bandwidth-calculator": "Largura de banda de memória",
         "ram-latency-calculator": "Latência de RAM",
-        "server-hardware-planner": "Planejador de hardware de servidor"
+        "server-hardware-planner": "Planejador de hardware de servidor",
+        "48v-battery-runtime": "Autonomia da bateria de 48 V",
+        "telecom-rectifier-dc-power-sizing": "Dimensionamento do retificador",
+        "telecom-ac-dc-breaker-sizing": "Dimensionamento de disjuntores CA/CC",
+        "dc-feeder-voltage-drop-calculator": "Queda de tensão do alimentador CC",
+        "subnet-calculator": "Calculadora de sub-redes",
+        "vlan-ip-capacity-planner": "Capacidade de VLAN e IP",
+        "switch-uplink-oversubscription-calculator": "Superassinatura do uplink do switch",
+        "wifi-coverage-capacity-planner": "Cobertura e capacidade Wi-Fi",
+        "chromatic-dispersion-calculator": "Dispersão cromática",
+        "pmd-budget-calculator": "Orçamento de PMD"
       },
       params: {
         distance: "Distância da fibra",
@@ -364,7 +506,30 @@
         calcMode: "Modo de cálculo",
         channels: "Canais de memória",
         transferRate: "Taxa de transferência",
-        dataRate: "Taxa de dados"
+        dataRate: "Taxa de dados",
+        loadA: "Carga de telecomunicações",
+        dcVoltage: "Tensão do barramento CC",
+        headroom: "Folga de engenharia",
+        acV: "Tensão CA",
+        pf: "Fator de potência",
+        phase: "Fase CA",
+        eff: "Eficiência de conversão",
+        dcV: "Tensão CC",
+        dcA: "Corrente de carga CC",
+        head: "Folga de projeto",
+        dcHead: "Folga do ramo CC",
+        growthPct: "Crescimento da carga",
+        conservativePct: "Reserva conservadora",
+        ambientC: "Temperatura ambiente",
+        altitudeM: "Altitude",
+        voltage: "Tensão da fonte",
+        current: "Corrente de carga",
+        length: "Comprimento de ida",
+        area: "Seção do condutor",
+        maxHosts: "Hosts por VLAN",
+        ports: "Portas de acesso",
+        lengthKm: "Comprimento do vão",
+        deviceCount: "Quantidade de dispositivos"
       }
     }
   };
@@ -432,7 +597,17 @@
     { from: "server-hardware-planner", to: "ram-latency-calculator", kind: "memory-rate" },
     { from: "server-hardware-planner", to: "raid-storage-capacity-calculator", kind: "server-raid" },
     { from: "server-hardware-planner", to: "network-rack-power-cooling-calculator", kind: "server-power" },
-    { from: "server-hardware-planner", to: "ups-capacity-battery-runtime-calculator", kind: "server-power" }
+    { from: "server-hardware-planner", to: "ups-capacity-battery-runtime-calculator", kind: "server-power" },
+    { from: "48v-battery-runtime", to: "telecom-rectifier-dc-power-sizing", kind: "battery-rectifier" },
+    { from: "telecom-rectifier-dc-power-sizing", to: "telecom-ac-dc-breaker-sizing", kind: "rectifier-breaker" },
+    { from: "telecom-ac-dc-breaker-sizing", to: "dc-feeder-voltage-drop-calculator", kind: "breaker-feeder" },
+    { from: "subnet-calculator", to: "vlan-ip-capacity-planner", kind: "subnet-vlan" },
+    { from: "vlan-ip-capacity-planner", to: "switch-uplink-oversubscription-calculator", kind: "vlan-switch" },
+    { from: "wifi-coverage-capacity-planner", to: "poe-power-budget-calculator", kind: "wifi-poe" },
+    { from: "poe-voltage-drop-calculator", to: "ups-capacity-battery-runtime-calculator", kind: "drop-ups" },
+    { from: "fiber-loss", to: "chromatic-dispersion-calculator", kind: "span-cd" },
+    { from: "optical-power-budget", to: "chromatic-dispersion-calculator", kind: "span-cd" },
+    { from: "chromatic-dispersion-calculator", to: "pmd-budget-calculator", kind: "cd-pmd" }
   ];
 
   function localeId(doc) {
@@ -624,6 +799,33 @@
       n(model.splitter1, 0) + n(model.splitter2, 0) + n(model.splitter3, 0) +
       model.otherLoss
     );
+  }
+
+  function optionalEngine(globalName, relativePath) {
+    if (root[globalName]) return root[globalName];
+    if (typeof require !== "function") return null;
+    try { return require(relativePath); } catch (error) { return null; }
+  }
+
+  function copyValues(values) {
+    var input = {};
+    Object.keys(values || {}).forEach(function (key) { input[key] = values[key]; });
+    return input;
+  }
+
+  function passNumber(fields, values, sourceKey, targetKey, min, max) {
+    if (values[sourceKey] == null || values[sourceKey] === "" || !Number.isFinite(n(values[sourceKey], NaN))) return false;
+    var number = n(values[sourceKey], 0);
+    if (min != null && number < min) number = min;
+    if (max != null && number > max) number = max;
+    fields[targetKey] = fmt(number, 4);
+    return true;
+  }
+
+  function batteryLoadA(values) {
+    if (values.loadMode === "current") return Math.max(0, n(values.loadCurrentA, NaN));
+    if (values.equipmentCurrentA != null && values.equipmentCurrentA !== "") return Math.max(0, n(values.equipmentCurrentA, NaN));
+    return NaN;
   }
 
   function poeRequiredKw(values) {
@@ -837,6 +1039,111 @@
         fields.loadKW = fmt(Math.max(0, itPower), 4);
         highlights.push({ key: "loadKW", text: fields.loadKW + " kW" });
       }
+    } else if (chain.kind === "battery-rectifier") {
+      var bus = n(values.floatCellV, NaN) * n(values.seriesCells, NaN);
+      if (!Number.isFinite(bus) || bus <= 0) bus = n(values.nominalCellV, NaN) * n(values.seriesCells, NaN);
+      if (Number.isFinite(bus) && bus > 0) {
+        fields.dcVoltage = fmt(clamp(bus, 1, 1000), 4);
+        highlights.push({ key: "dcVoltage", text: fields.dcVoltage + " V" });
+      }
+      var telecomA = batteryLoadA(values);
+      if (Number.isFinite(telecomA)) {
+        fields.loadA = fmt(telecomA, 4);
+        highlights.unshift({ key: "loadA", text: fields.loadA + " A" });
+      }
+      if (passNumber(fields, values, "loadMarginPct", "headroom", 0, 100)) {
+        highlights.push({ key: "headroom", text: fields.headroom + "%" });
+      }
+    } else if (chain.kind === "rectifier-breaker") {
+      var rectifierLoad = n(values.loadA, NaN);
+      var rectifierCharge = Math.max(0, n(values.chargeA, 0));
+      var rectifierBus = n(values.dcVoltage, NaN);
+      if (Number.isFinite(rectifierLoad) && Number.isFinite(rectifierBus) && rectifierBus > 0) {
+        var dcKw = (Math.max(0, rectifierLoad) + rectifierCharge) * rectifierBus / 1000;
+        fields.loadKW = fmt(dcKw, 4);
+        fields.dcV = fmt(clamp(rectifierBus, 1, 1000), 4);
+        fields.dcA = fmt(Math.max(0, rectifierLoad) + rectifierCharge, 4);
+        highlights.push({ key: "loadKW", text: fields.loadKW + " kW" });
+        highlights.push({ key: "dcA", text: fields.dcA + " A" });
+      }
+      passNumber(fields, values, "eff", "eff", 1, 100);
+      passNumber(fields, values, "acV", "acV", 1, null);
+      passNumber(fields, values, "pf", "pf", 0.1, 1);
+      if (values.phase === "1p" || values.phase === "3p") fields.phase = values.phase;
+      if (passNumber(fields, values, "headroom", "head", 0, 200)) fields.dcHead = fields.head;
+      passNumber(fields, values, "growthPct", "growthPct", 0, 300);
+      passNumber(fields, values, "conservativePct", "conservativePct", 0, 400);
+      passNumber(fields, values, "ambientTempC", "ambientC", null, null);
+      passNumber(fields, values, "altitudeM", "altitudeM", 0, null);
+    } else if (chain.kind === "breaker-feeder") {
+      if (passNumber(fields, values, "dcV", "voltage", 0.0001, 2000)) {
+        highlights.push({ key: "voltage", text: fields.voltage + " V" });
+      }
+      if (values.dcA != null && values.dcA !== "" && Number.isFinite(n(values.dcA, NaN)) && n(values.dcA, 0) >= 0) {
+        fields.current = fmt(n(values.dcA, 0), 4);
+        highlights.unshift({ key: "current", text: fields.current + " A" });
+      }
+      var feederLength = n(values.lengthM, NaN);
+      if (Number.isFinite(feederLength) && feederLength > 0) {
+        fields.length = fmt(feederLength, 4);
+        fields.lengthUnit = "m";
+        highlights.push({ key: "length", text: fields.length + " m" });
+      }
+      var feederArea = n(values.areaMm2, NaN);
+      if (Number.isFinite(feederArea) && feederArea > 0) {
+        fields.area = fmt(feederArea, 4);
+        fields.areaUnit = "mm2";
+      }
+    } else if (chain.kind === "subnet-vlan") {
+      var subnet = optionalEngine("SubnetEngine", "../../tools/subnet-calculator/js/engine.js");
+      var prefix = values.ipv4PrefixMode === "mask" && subnet ? subnet.prefixFromMask(values.ipv4Mask) : n(values.ipv4Prefix, NaN);
+      if (subnet && Number.isFinite(prefix)) {
+        var hosts = subnet.usableHosts(prefix);
+        if (hosts >= 2 && hosts <= 65534) {
+          fields.maxHosts = fmt(hosts, 0);
+          highlights.push({ key: "maxHosts", text: fields.maxHosts });
+        }
+      }
+    } else if (chain.kind === "vlan-switch") {
+      var vlan = optionalEngine("NELVlanIpCapacityEngine", "../../tools/vlan-ip-capacity-planner/js/engine.js");
+      var vlanPlan = vlan && vlan.calculate(values);
+      if (vlanPlan && vlanPlan.ok && vlanPlan.plannedHosts >= 1) {
+        fields.ports = fmt(vlanPlan.plannedHosts, 0);
+        highlights.push({ key: "ports", text: fields.ports });
+      }
+    } else if (chain.kind === "wifi-poe") {
+      var wifi = optionalEngine("NELWiFiPlannerEngine", "../../tools/wifi-coverage-capacity-planner/js/engine.js");
+      if (wifi) {
+        var wifiInput = copyValues(values);
+        wifiInput.useCustomPhyRate = values.useCustomPhyRate === "1" || values.useCustomPhyRate === true;
+        var wifiPlan = wifi.combinedPlan({ coverage: wifi.coveragePlan(wifiInput), capacity: wifi.capacityPlan(wifiInput) });
+        if (wifiPlan && wifiPlan.ok && wifiPlan.finalApCount >= 1) {
+          fields.deviceCount = fmt(wifiPlan.finalApCount, 0);
+          highlights.push({ key: "deviceCount", text: fields.deviceCount });
+        }
+      }
+    } else if (chain.kind === "drop-ups") {
+      var dropWatts = n(values.loadW, NaN);
+      if (Number.isFinite(dropWatts) && dropWatts >= 0) {
+        fields.loadKW = fmt(dropWatts / 1000, 4);
+        highlights.push({ key: "loadKW", text: fields.loadKW + " kW" });
+      }
+    } else if (chain.kind === "span-cd") {
+      if (Number.isFinite(model.distance) && model.distance > 0) {
+        fields.lengthKm = fmt(model.distance, 4);
+        highlights.push({ key: "lengthKm", text: fields.lengthKm + " km" });
+      }
+      var wave = n(model.wavelength, NaN);
+      if (model.wavelength !== "custom" && Number.isFinite(wave) && wave >= 1200 && wave <= 1700) {
+        fields.wavelength = fmt(wave, 4);
+        highlights.push({ key: "wavelength", text: fields.wavelength + " nm" });
+      }
+    } else if (chain.kind === "cd-pmd") {
+      var spanKm = n(values.lengthKm, NaN);
+      if (Number.isFinite(spanKm) && spanKm > 0) {
+        fields.lengthKm = fmt(spanKm, 4);
+        highlights.push({ key: "lengthKm", text: fields.lengthKm + " km" });
+      }
     }
     var pairs = Object.keys(fields).map(function (key) { return [key, fields[key]]; });
     return { from: from, to: to, fields: fields, f: pairs, highlights: highlights.slice(0, 3) };
@@ -865,6 +1172,17 @@
       if (type === "button" || type === "submit" || type === "reset" || type === "file" || type === "image") return;
       values[control.id] = type === "checkbox" ? (control.checked ? "1" : "0") : control.value;
     });
+    var equipmentRows = scope.querySelectorAll("#equipmentBody tr");
+    if (equipmentRows.length) {
+      var equipmentA = 0;
+      Array.prototype.forEach.call(equipmentRows, function (row) {
+        var qty = row.querySelector(".eq-qty");
+        var amps = row.querySelector(".eq-amps");
+        if (!qty || !amps) return;
+        equipmentA += Math.max(0, n(qty.value, 0)) * Math.max(0, n(amps.value, 0));
+      });
+      values.equipmentCurrentA = fmt(equipmentA, 4);
+    }
     return values;
   }
 
@@ -991,6 +1309,8 @@
     }, 800);
   }
 
+  var refreshLinks = null;
+
   function mount() {
     if (!document.body) return;
     var slug = toolSlug(location.pathname);
@@ -1002,6 +1322,8 @@
     var existing = document.querySelector(".nel-tool-handoff");
     if (existing) {
       if (imported) showImport(existing, imported, copy);
+      // Later calculator scripts can define the engine this projection calls.
+      if (refreshLinks) refreshLinks();
       return;
     }
     if (!chains.length && !imported) return;
@@ -1058,6 +1380,7 @@
 
     place(section);
     if (chains.length) {
+      refreshLinks = refresh;
       refresh();
       document.addEventListener("input", refresh, true);
       document.addEventListener("change", refresh, true);

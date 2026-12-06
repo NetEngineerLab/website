@@ -92,7 +92,10 @@ const handoffTools=new Set([
  "ftth-cascade-splitter-topology-calculator","ip-camera-network-planner","pue-data-center-energy-efficiency",
  "raid-storage-capacity-calculator",
  "ram-capacity-calculator","memory-bandwidth-calculator","ram-latency-calculator",
- "server-hardware-planner"
+ "server-hardware-planner",
+ "48v-battery-runtime","telecom-rectifier-dc-power-sizing","telecom-ac-dc-breaker-sizing","dc-feeder-voltage-drop-calculator",
+ "subnet-calculator","vlan-ip-capacity-planner","switch-uplink-oversubscription-calculator",
+ "wifi-coverage-capacity-planner","chromatic-dispersion-calculator","pmd-budget-calculator"
 ]);
 // Keep this aligned with CORE_TOOLS in website/assets/js/result-workspace.js.
 // Hubs, workshops, and document generators stay off this list.

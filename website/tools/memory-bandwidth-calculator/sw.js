@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-memory-bandwidth-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-10404ebb934d";
+"use strict";const CACHE = "nel-memory-bandwidth-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-abc6bf881a25";
 const CORE = [
   "./",
   "./index.html",
@@ -10,7 +10,7 @@ const CORE = [
   "../../assets/css/mobile-branding.css?v=345784b6b020",
   "../../assets/css/result-workspace.css?v=5258447fed29",
   "../../assets/css/tool-handoff.css?v=21234a1e7e7d",
-  "../../assets/js/tool-handoff.js?v=c494477d2c48",
+  "../../assets/js/tool-handoff.js?v=c0aded89eb68",
   "../../assets/css/tool-layout.css?v=268d0f012ab8",
   "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
   "../../assets/images/logo.svg",

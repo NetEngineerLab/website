@@ -143,7 +143,62 @@ assert.equal(handoff.project("raid-storage-capacity-calculator", "ups-capacity-b
 assert.deepEqual(handoff.project("raid-storage-capacity-calculator", "network-rack-power-cooling-calculator", raidShelf).fields, { loadW: "8", qty: "13", util: "100" });
 assert.equal(handoff.project("raid-storage-capacity-calculator", "ip-camera-network-planner", raidShelf).fields.raid, "raid6");
 
-assert.equal(handoff.CHAINS.length, 30);
+assert.equal(handoff.CHAINS.length, 40);
+const battery = {
+  loadMode: "current", loadCurrentA: "50", equipmentCurrentA: "80",
+  floatCellV: "2.23", nominalCellV: "2", seriesCells: "24", loadMarginPct: "15"
+};
+assert.equal(handoff.project("48v-battery-runtime", "telecom-rectifier-dc-power-sizing", battery).fields.dcVoltage, "53.52");
+assert.equal(handoff.project("48v-battery-runtime", "telecom-rectifier-dc-power-sizing", battery).fields.loadA, "50");
+assert.equal(handoff.project("48v-battery-runtime", "telecom-rectifier-dc-power-sizing", battery).fields.headroom, "15");
+assert.equal(handoff.project("48v-battery-runtime", "telecom-rectifier-dc-power-sizing", Object.assign({}, battery, { loadMode: "equipment" })).fields.loadA, "80");
+const rectifier = {
+  dcVoltage: "53.5", loadA: "180", chargeA: "60", eff: "94", acV: "230", pf: "0.95", phase: "3p",
+  headroom: "15", growthPct: "15", conservativePct: "10", ambientTempC: "25", altitudeM: "0"
+};
+const rectifierBreaker = handoff.project("telecom-rectifier-dc-power-sizing", "telecom-ac-dc-breaker-sizing", rectifier);
+assert.equal(rectifierBreaker.fields.loadKW, "12.84");
+assert.equal(rectifierBreaker.fields.dcA, "240");
+assert.equal(rectifierBreaker.fields.dcV, "53.5");
+assert.equal(rectifierBreaker.fields.eff, "94");
+assert.equal(rectifierBreaker.fields.phase, "3p");
+assert.equal(rectifierBreaker.fields.head, "15");
+assert.equal(rectifierBreaker.fields.dcHead, "15");
+assert.equal(rectifierBreaker.fields.growthPct, "15");
+assert.equal(rectifierBreaker.fields.acV, "230");
+const breaker = { dcV: "53.5", dcA: "80", lengthM: "0", areaMm2: "0" };
+assert.deepEqual(handoff.project("telecom-ac-dc-breaker-sizing", "dc-feeder-voltage-drop-calculator", breaker).fields, { voltage: "53.5", current: "80" });
+assert.deepEqual(handoff.project("telecom-ac-dc-breaker-sizing", "dc-feeder-voltage-drop-calculator", Object.assign({}, breaker, { lengthM: "60", areaMm2: "25" })).fields, { voltage: "53.5", current: "80", length: "60", lengthUnit: "m", area: "25", areaUnit: "mm2" });
+const subnet = { ipv4PrefixMode: "cidr", ipv4Prefix: "24", ipv4Mask: "255.255.255.0" };
+assert.equal(handoff.project("subnet-calculator", "vlan-ip-capacity-planner", subnet).fields.maxHosts, "254");
+assert.equal(handoff.project("subnet-calculator", "vlan-ip-capacity-planner", { ipv4PrefixMode: "mask", ipv4Mask: "255.255.255.0" }).fields.maxHosts, "254");
+assert.equal(handoff.project("subnet-calculator", "vlan-ip-capacity-planner", { ipv4PrefixMode: "cidr", ipv4Prefix: "32" }).fields.maxHosts, undefined);
+const vlan = { users: "180", perUser: "0.35", infra: "25", growth: "25", maxHosts: "200", vlanStart: "100" };
+assert.equal(handoff.project("vlan-ip-capacity-planner", "switch-uplink-oversubscription-calculator", vlan).fields.ports, "335");
+const wifi = {
+  standard: "wifi6", band: "5", channelWidth: "80", spatialStreams: "2", radiosPerAp: "1",
+  freqMHz: "5500", totalAreaM2: "5000", floors: "5", pathLossExponent: "2.7",
+  apTxPowerDbm: "18", clientTxPowerDbm: "15", apAntennaGainDbi: "4", clientAntennaGainDbi: "0",
+  apCableLossDb: "0", clientCableLossDb: "0", targetRssiClient: "-67", targetRssiAp: "-67",
+  fadeMarginDb: "5", maxDesignRadiusM: "22", layoutEfficiencyPct: "65", overlapPct: "15",
+  lightWalls: "1", lightWallLossDb: "3", mediumWalls: "0", mediumWallLossDb: "5",
+  heavyWalls: "0", heavyWallLossDb: "10", floorPenetrations: "0", floorLossDb: "15",
+  totalUsers: "300", activePct: "35", perActiveUserMbps: "5", maxAssociatedUsersPerAp: "45",
+  protocolEfficiencyPct: "55", usableAirtimePct: "65", clientMixPct: "75", minimumApCount: "2",
+  useCustomPhyRate: "0", customPhyRateMbps: "1000", available20MHzChannels: "12"
+};
+assert.equal(handoff.project("wifi-coverage-capacity-planner", "poe-power-budget-calculator", wifi).fields.deviceCount, "20");
+assert.equal(handoff.project("wifi-coverage-capacity-planner", "poe-power-budget-calculator", wifi).fields.deviceWatts, undefined);
+assert.equal(handoff.project("poe-voltage-drop-calculator", "ups-capacity-battery-runtime-calculator", { loadW: "15.5" }).fields.loadKW, "0.0155");
+const dispersion = handoff.project("fiber-loss", "chromatic-dispersion-calculator", fiber);
+assert.equal(dispersion.fields.lengthKm, "18.75");
+assert.equal(dispersion.fields.wavelength, "1310");
+assert.equal(dispersion.fields.attenuation, undefined);
+assert.equal(handoff.project("fiber-loss", "chromatic-dispersion-calculator", Object.assign({}, fiber, { wavelength: "custom" })).fields.wavelength, undefined);
+assert.equal(handoff.project("optical-power-budget", "chromatic-dispersion-calculator", optical).fields.lengthKm, "9.5");
+assert.equal(handoff.project("optical-power-budget", "chromatic-dispersion-calculator", optical).fields.wavelength, "1550");
+assert.deepEqual(handoff.project("chromatic-dispersion-calculator", "pmd-budget-calculator", { lengthKm: "80", wavelength: "1550" }).fields, { lengthKm: "80" });
+assert.equal(handoff.project("switch-uplink-oversubscription-calculator", "acl-generator-validator", { ports: "48", portMbps: "1000" }), null);
 const nasPlan = {
   socketCount: "1", cpuTdp: "65", moduleCount: "2", moduleCapacity: "16", ramUnit: "gb", slotCount: "4",
   channels: "2", transferRate: "3200", busWidth: "64", reservedRam: "0", vmCount: "0", vmMemory: "8",
@@ -161,8 +216,24 @@ assert.deepEqual(handoff.project("server-hardware-planner", "network-rack-power-
 assert.deepEqual(handoff.project("ram-capacity-calculator", "memory-bandwidth-calculator", { channels: "8" }).fields, { channels: "8" });
 assert.equal(handoff.project("memory-bandwidth-calculator", "ram-latency-calculator", { transferRate: "5600" }).fields.dataRate, "5600");
 assert.equal(handoff.project("ram-latency-calculator", "memory-bandwidth-calculator", { dataRate: "3200" }).fields.transferRate, "3200");
+function sampleFor(chain) {
+  if (chain.kind === "battery-rectifier") return battery;
+  if (chain.kind === "rectifier-breaker") return rectifier;
+  if (chain.kind === "breaker-feeder") return breaker;
+  if (chain.kind === "subnet-vlan") return subnet;
+  if (chain.kind === "vlan-switch") return vlan;
+  if (chain.kind === "wifi-poe") return wifi;
+  if (chain.kind === "drop-ups") return { loadW: "15.5" };
+  if (chain.kind === "span-cd") return chain.from === "optical-power-budget" ? optical : fiber;
+  if (chain.kind === "cd-pmd") return { lengthKm: "80", wavelength: "1550" };
+  if (chain.kind.startsWith("cooling")) return cooling;
+  if (chain.kind.startsWith("poe")) return poeInput;
+  if (chain.from === "fiber-loss") return fiber;
+  if (chain.from === "optical-power-budget") return optical;
+  return splitter;
+}
 for (const chain of handoff.CHAINS) {
-  const payload = handoff.project(chain.from, chain.to, chain.kind.startsWith("cooling") ? cooling : chain.kind.startsWith("poe") ? poeInput : chain.from === "fiber-loss" ? fiber : chain.from === "optical-power-budget" ? optical : splitter);
+  const payload = handoff.project(chain.from, chain.to, sampleFor(chain));
   assert.ok(payload && payload.f.length, chain.from + " → " + chain.to);
   const url = handoff.handoffUrl("es", payload);
   assert.match(url, /^\/tools\/[^/]+\/es\/#nel-next=/);
@@ -215,7 +286,7 @@ for (const file of linked) {
   assert.ok(canonical, file);
   assert.doesNotMatch(canonical[1], /[?#]/);
 }
-assert.equal(new Set(linked).size, 95);
+assert.equal(new Set(linked).size, 145);
 const sampleSw = fs.readFileSync(path.join(root, "website/tools/pon-splitter-loss/sw.js"), "utf8");
 assert.match(sampleSw, new RegExp("tool-handoff\\.js\\?v=" + jsHash));
 assert.match(sampleSw, new RegExp("tool-handoff\\.css\\?v=" + cssHash));
@@ -225,4 +296,4 @@ assert.equal(handoff.quantizeNumber("-10.75", { min: "", max: "", step: "0.1" })
 assert.equal(handoff.quantizeNumber("4.1", { min: "0", max: "", step: "0.01" }), "4.1");
 assert.equal(handoff.quantizeNumber("0.1653", { min: "", max: "", step: "any" }), "0.1653");
 
-console.log("Tool handoff unit checks PASS: 5 locales, 30 chains, select catalogs, 95 pages.");
+console.log("Tool handoff unit checks PASS: 5 locales, 40 chains, select catalogs, 145 pages.");
