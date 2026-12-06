@@ -32,7 +32,8 @@
         "raid-storage-capacity-calculator": "RAID storage capacity",
         "ram-capacity-calculator": "RAM capacity",
         "memory-bandwidth-calculator": "Memory bandwidth",
-        "ram-latency-calculator": "RAM latency"
+        "ram-latency-calculator": "RAM latency",
+        "server-hardware-planner": "Server hardware planner"
       },
       params: {
         distance: "Fiber distance",
@@ -103,7 +104,8 @@
         "raid-storage-capacity-calculator": "RAID 存储容量",
         "ram-capacity-calculator": "内存容量",
         "memory-bandwidth-calculator": "内存带宽",
-        "ram-latency-calculator": "内存延迟"
+        "ram-latency-calculator": "内存延迟",
+        "server-hardware-planner": "服务器硬件规划"
       },
       params: {
         distance: "光纤距离",
@@ -174,7 +176,8 @@
         "raid-storage-capacity-calculator": "Capacidad de almacenamiento RAID",
         "ram-capacity-calculator": "Capacidad de RAM",
         "memory-bandwidth-calculator": "Ancho de banda de memoria",
-        "ram-latency-calculator": "Latencia de RAM"
+        "ram-latency-calculator": "Latencia de RAM",
+        "server-hardware-planner": "Planificador de hardware de servidor"
       },
       params: {
         distance: "Distancia de fibra",
@@ -245,7 +248,8 @@
         "raid-storage-capacity-calculator": "Kapasitas penyimpanan RAID",
         "ram-capacity-calculator": "Kapasitas RAM",
         "memory-bandwidth-calculator": "Bandwidth memori",
-        "ram-latency-calculator": "Latensi RAM"
+        "ram-latency-calculator": "Latensi RAM",
+        "server-hardware-planner": "Perencana perangkat keras server"
       },
       params: {
         distance: "Jarak serat",
@@ -316,7 +320,8 @@
         "raid-storage-capacity-calculator": "Capacidade de armazenamento RAID",
         "ram-capacity-calculator": "Capacidade de RAM",
         "memory-bandwidth-calculator": "Largura de banda de memória",
-        "ram-latency-calculator": "Latência de RAM"
+        "ram-latency-calculator": "Latência de RAM",
+        "server-hardware-planner": "Planejador de hardware de servidor"
       },
       params: {
         distance: "Distância da fibra",
@@ -421,7 +426,13 @@
     { from: "ram-capacity-calculator", to: "memory-bandwidth-calculator", kind: "memory-channels" },
     { from: "memory-bandwidth-calculator", to: "ram-capacity-calculator", kind: "memory-channels" },
     { from: "memory-bandwidth-calculator", to: "ram-latency-calculator", kind: "memory-rate" },
-    { from: "ram-latency-calculator", to: "memory-bandwidth-calculator", kind: "memory-rate" }
+    { from: "ram-latency-calculator", to: "memory-bandwidth-calculator", kind: "memory-rate" },
+    { from: "server-hardware-planner", to: "ram-capacity-calculator", kind: "server-ram" },
+    { from: "server-hardware-planner", to: "memory-bandwidth-calculator", kind: "server-bandwidth" },
+    { from: "server-hardware-planner", to: "ram-latency-calculator", kind: "memory-rate" },
+    { from: "server-hardware-planner", to: "raid-storage-capacity-calculator", kind: "server-raid" },
+    { from: "server-hardware-planner", to: "network-rack-power-cooling-calculator", kind: "server-power" },
+    { from: "server-hardware-planner", to: "ups-capacity-battery-runtime-calculator", kind: "server-power" }
   ];
 
   function localeId(doc) {
@@ -761,6 +772,60 @@
       if (to === "ram-latency-calculator") fields.dataRate = memoryRate;
       else fields.transferRate = memoryRate;
       highlights.push({ key: to === "ram-latency-calculator" ? "dataRate" : "transferRate", text: memoryRate + " MT/s" });
+    } else if (chain.kind === "server-ram") {
+      var ramChannels = { "1": "1", "2": "2", "4": "4", "8": "8", "12": "12" };
+      fields.moduleCount = fmt(Math.max(1, Math.floor(n(values.moduleCount, 2))), 0);
+      fields.moduleCapacity = fmt(Math.max(0.01, n(values.moduleCapacity, 16)), 4);
+      fields.capacityUnit = { mb: "mb", gb: "gb", tb: "tb", mib: "mib", gib: "gib", tib: "tib" }[values.ramUnit] || "gb";
+      fields.slotCount = fmt(Math.max(1, Math.floor(n(values.slotCount, 4))), 0);
+      fields.maxModule = fields.moduleCapacity;
+      fields.usedCapacity = "0";
+      fields.reservedCapacity = fmt(Math.max(0, n(values.reservedRam, 0)), 4);
+      fields.channels = ramChannels[String(values.channels)] || "2";
+      fields.vmCount = fmt(Math.max(0, Math.floor(n(values.vmCount, 0))), 0);
+      fields.vmMemory = fmt(Math.max(0, n(values.vmMemory, 8)), 4);
+      highlights.push({ key: "channels", text: fields.channels });
+    } else if (chain.kind === "server-bandwidth") {
+      var bandwidthChannels = { "1": "1", "2": "2", "4": "4", "8": "8", "12": "12" };
+      fields.channels = bandwidthChannels[String(values.channels)] || "2";
+      fields.transferRate = fmt(Math.max(1, n(values.transferRate, 3200)), 0);
+      fields.busWidth = values.busWidth === "32" ? "32" : "64";
+      highlights.push({ key: "channels", text: fields.channels });
+      highlights.push({ key: "transferRate", text: fields.transferRate + " MT/s" });
+    } else if (chain.kind === "server-raid") {
+      var raidLevels = { raid0: "raid0", raid1: "raid1", raid5: "raid5", raid6: "raid6", raid10: "raid10", raid50: "raid50", raid60: "raid60" };
+      var raidUnits = { tb: "tb", gb: "gb", tib: "tib" };
+      var raidDrives = { "sata-7200": "sata-7200", "sas-10k": "sas-10k", "sas-15k": "sas-15k", "sata-ssd": "sata-ssd", "sas-ssd": "sas-ssd", nvme: "nvme" };
+      var filesystems = { ext4: "ext4", xfs: "xfs", zfs: "zfs", ntfs: "ntfs", vmfs: "vmfs", custom: "custom" };
+      fields.calcMode = "forward";
+      fields.raidLevel = raidLevels[values.raidLevel] || "raid5";
+      fields.driveCount = fmt(Math.max(1, Math.floor(n(values.driveCount, 4))), 0);
+      fields.hotSpares = fmt(Math.max(0, Math.floor(n(values.hotSpares, 0))), 0);
+      fields.driveCapacity = fmt(Math.max(0.01, n(values.driveCapacity, 8)), 4);
+      fields.capacityUnit = raidUnits[values.driveUnit] || "tb";
+      fields.driveType = raidDrives[values.driveType] || "sata-7200";
+      fields.fsPreset = filesystems[values.fsPreset] || "ext4";
+      fields.spanCount = fmt(Math.max(2, Math.floor(n(values.spanCount, 2))), 0);
+      fields.fsCustom = fmt(Math.max(0, n(values.fsCustom, 5)), 4);
+      fields.zfsHeadroom = values.zfsHeadroom === "1" ? "1" : "0";
+      highlights.push({ key: "raidLevel", text: fields.raidLevel });
+      highlights.push({ key: "driveCapacity", text: fields.driveCapacity });
+    } else if (chain.kind === "server-power") {
+      var serverDriveWatts = { "sata-7200": 8, "sas-10k": 10, "sas-15k": 12, "sata-ssd": 5, "sas-ssd": 6, nvme: 8 };
+      var serverSockets = Math.max(1, Math.floor(n(values.socketCount, 1)));
+      var serverModules = Math.max(0, Math.floor(n(values.moduleCount, 0)));
+      var serverDisks = Math.max(0, Math.floor(n(values.driveCount, 0))) + Math.max(0, Math.floor(n(values.hotSpares, 0)));
+      var serverEach = String(values.driveWatts || "").trim() === "" ? (serverDriveWatts[values.driveType] || 8) : Math.max(0, n(values.driveWatts, 0));
+      var serverWatts = serverSockets * Math.max(0, n(values.cpuTdp, 0)) + serverModules * Math.max(0, n(values.moduleWatts, 3)) + serverDisks * serverEach + Math.max(0, n(values.boardWatts, 0));
+      if (to === "ups-capacity-battery-runtime-calculator") {
+        fields.loadKW = fmt(serverWatts / 1000, 4);
+        highlights.push({ key: "loadKW", text: fields.loadKW + " kW" });
+      } else {
+        fields.loadW = fmt(serverWatts, 4);
+        fields.qty = "1";
+        fields.util = "100";
+        highlights.push({ key: "loadW", text: fields.loadW + " W" });
+      }
     } else if (chain.kind === "pue-cooling" || chain.kind === "pue-ups") {
       var itPower = n(values.it, NaN);
       if (values.mode === "energy" && Number.isFinite(itPower)) itPower = itPower / (Math.max(1, n(values.periodDays, 30)) * 24);

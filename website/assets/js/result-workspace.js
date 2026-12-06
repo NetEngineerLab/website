@@ -218,7 +218,8 @@
     "raid-storage-capacity-calculator": 1,
     "ram-capacity-calculator": 1,
     "memory-bandwidth-calculator": 1,
-    "ram-latency-calculator": 1
+    "ram-latency-calculator": 1,
+    "server-hardware-planner": 1
   };
 
   var CORE_TOOLS = {
@@ -238,7 +239,8 @@
     "raid-storage-capacity-calculator": 1,
     "ram-capacity-calculator": 1,
     "memory-bandwidth-calculator": 1,
-    "ram-latency-calculator": 1
+    "ram-latency-calculator": 1,
+    "server-hardware-planner": 1
   };
 
   function localeId(doc) {

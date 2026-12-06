@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-data-center-cooling-load-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1f272ebdb5d8-9f2e9501b51d";
+const CACHE = "nel-data-center-cooling-load-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-291c0925f137-886005a7b19f";
 const CORE = [
   "./",
   "./index.html",
@@ -21,8 +21,8 @@ const CORE = [
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
   "../../assets/css/tool-handoff.css?v=21234a1e7e7d",
-  "../../assets/js/tool-handoff.js?v=30512bd70d0d",
-  "../../data/locales.js?v=3f84aaa122e0",
+  "../../assets/js/tool-handoff.js?v=c494477d2c48",
+  "../../data/locales.js?v=55407e64dd99",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",

@@ -143,7 +143,21 @@ assert.equal(handoff.project("raid-storage-capacity-calculator", "ups-capacity-b
 assert.deepEqual(handoff.project("raid-storage-capacity-calculator", "network-rack-power-cooling-calculator", raidShelf).fields, { loadW: "8", qty: "13", util: "100" });
 assert.equal(handoff.project("raid-storage-capacity-calculator", "ip-camera-network-planner", raidShelf).fields.raid, "raid6");
 
-assert.equal(handoff.CHAINS.length, 24);
+assert.equal(handoff.CHAINS.length, 30);
+const nasPlan = {
+  socketCount: "1", cpuTdp: "65", moduleCount: "2", moduleCapacity: "16", ramUnit: "gb", slotCount: "4",
+  channels: "2", transferRate: "3200", busWidth: "64", reservedRam: "0", vmCount: "0", vmMemory: "8",
+  raidLevel: "raid5", driveCount: "4", hotSpares: "0", spanCount: "2", driveCapacity: "8", driveUnit: "tb",
+  driveType: "sata-7200", fsPreset: "ext4", fsCustom: "5", zfsHeadroom: "0", moduleWatts: "3", driveWatts: "", boardWatts: "30"
+};
+assert.equal(handoff.project("server-hardware-planner", "ram-capacity-calculator", nasPlan).fields.capacityUnit, "gb");
+assert.equal(handoff.project("server-hardware-planner", "ram-capacity-calculator", nasPlan).fields.moduleCount, "2");
+assert.deepEqual(handoff.project("server-hardware-planner", "memory-bandwidth-calculator", nasPlan).fields, { channels: "2", transferRate: "3200", busWidth: "64" });
+assert.equal(handoff.project("server-hardware-planner", "ram-latency-calculator", nasPlan).fields.dataRate, "3200");
+assert.equal(handoff.project("server-hardware-planner", "raid-storage-capacity-calculator", nasPlan).fields.raidLevel, "raid5");
+assert.equal(handoff.project("server-hardware-planner", "raid-storage-capacity-calculator", nasPlan).fields.capacityUnit, "tb");
+assert.equal(handoff.project("server-hardware-planner", "ups-capacity-battery-runtime-calculator", nasPlan).fields.loadKW, "0.133");
+assert.deepEqual(handoff.project("server-hardware-planner", "network-rack-power-cooling-calculator", nasPlan).fields, { loadW: "133", qty: "1", util: "100" });
 assert.deepEqual(handoff.project("ram-capacity-calculator", "memory-bandwidth-calculator", { channels: "8" }).fields, { channels: "8" });
 assert.equal(handoff.project("memory-bandwidth-calculator", "ram-latency-calculator", { transferRate: "5600" }).fields.dataRate, "5600");
 assert.equal(handoff.project("ram-latency-calculator", "memory-bandwidth-calculator", { dataRate: "3200" }).fields.transferRate, "3200");
@@ -201,7 +215,7 @@ for (const file of linked) {
   assert.ok(canonical, file);
   assert.doesNotMatch(canonical[1], /[?#]/);
 }
-assert.equal(new Set(linked).size, 90);
+assert.equal(new Set(linked).size, 95);
 const sampleSw = fs.readFileSync(path.join(root, "website/tools/pon-splitter-loss/sw.js"), "utf8");
 assert.match(sampleSw, new RegExp("tool-handoff\\.js\\?v=" + jsHash));
 assert.match(sampleSw, new RegExp("tool-handoff\\.css\\?v=" + cssHash));
@@ -211,4 +225,4 @@ assert.equal(handoff.quantizeNumber("-10.75", { min: "", max: "", step: "0.1" })
 assert.equal(handoff.quantizeNumber("4.1", { min: "0", max: "", step: "0.01" }), "4.1");
 assert.equal(handoff.quantizeNumber("0.1653", { min: "", max: "", step: "any" }), "0.1653");
 
-console.log("Tool handoff unit checks PASS: 5 locales, 24 chains, select catalogs, 90 pages.");
+console.log("Tool handoff unit checks PASS: 5 locales, 30 chains, select catalogs, 95 pages.");
