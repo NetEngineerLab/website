@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-optical-power-budget-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-93cddfb908cd-88462d2d2172";
+const CACHE = "nel-optical-power-budget-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-35f806469bca";
 const CORE = [
   "./index.html",
   "./",
@@ -17,7 +17,7 @@ const CORE = [
   "../../favicon.ico?v=1.9.5-06",
   "../../assets/icons/apple-touch-icon.png?v=1.9.5-06",
   "./css/fb.css?v=443516a9a3c6",
-  "./css/fb-v3.css?v=6e3b0d78f411",
+  "./css/fb-v3.css?v=8ea1ef20c7d4",
   "./css/fb-v3-prod.css?v=d03e1868e379",
   "../../assets/css/tool-layout.css?v=268d0f012ab8",
   "../../assets/images/logo.svg",
@@ -26,7 +26,6 @@ const CORE = [
   "../../data/optical-standards.js",
   "./js/app-v3.js?v=20261107-opb-bw4",
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
-  "./css/fb-v3.css?v=718e11ad9233-bw1f",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
   "../../assets/css/result-workspace.css?v=5258447fed29",
@@ -41,7 +40,7 @@ const CORE = [
   "../../assets/css/site-shell.css?v=f427e2f1607b",
   "../../assets/css/tool-design-system.css?v=fbfd8fc05bdc",
   "../../assets/css/tool-workflow.css?v=8c74b394ef2c",
-  "../../assets/css/fb-v3.css?v=1cd339c20a67",
+  "../../assets/css/fb-v3.css?v=b1f693e941a5",
   "../../assets/css/fb-v3-prod.css?v=1f1b69d09674",
   "../../assets/js/tool-v3-navigation.js?v=b8d825e0f678",
   "../../assets/js/tool-detail-v3.js?v=6f38212f00f3",
