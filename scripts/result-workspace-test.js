@@ -38,7 +38,7 @@ const summary = workspace.buildFieldSummary({
 });
 assert.match(summary, /^光纤链路损耗计算器\n\n距离: 12\.5 km\n\n物理损耗: 3\.00 dB\n\nhttps:\/\/netengineerlab\.com\/tools\/fiber-loss\/#nel=abc$/);
 assert.doesNotMatch(summary, /空值/);
-assert.equal(Object.keys(workspace.CORE_TOOLS).length, 18);
+assert.equal(Object.keys(workspace.CORE_TOOLS).length, 60);
 
 assert.equal(workspace.localeId({ documentElement: { lang: "zh-CN", getAttribute() { return null; } } }), "zh");
 assert.equal(workspace.localeId({ documentElement: { lang: "pt-BR", getAttribute() { return null; } } }), "pt-BR");
@@ -85,7 +85,25 @@ assert.doesNotMatch(html, /<script>alert/);
 assert.match(html, /&lt;script&gt;alert/);
 
 const root = path.resolve(__dirname, "..");
-const fieldOps = new Set(["pon-splitter-loss", "onu-rx-power", "stp-path-cost-calculator", "poe-power-budget-calculator", "dns-ttl-propagation-calculator", "fiber-latency-calculator", "fiber-loss", "pon-distance", "optical-power-budget", "ups-capacity-battery-runtime-calculator", "raid-storage-capacity-calculator", "ram-capacity-calculator", "memory-bandwidth-calculator", "ram-latency-calculator", "server-hardware-planner"]);
+const buildSource = fs.readFileSync(path.join(root, "scripts/build-multilingual.js"), "utf8");
+const fieldOpsBlock = buildSource.match(/const fieldOpsTools=new Set\(\[([\s\S]*?)\]\);/);
+assert.ok(fieldOpsBlock, "fieldOpsTools set");
+const listedTools = fieldOpsBlock[1].match(/"([^"]+)"/g).map((item) => item.slice(1, -1));
+assert.deepEqual(listedTools.slice().sort(), Object.keys(workspace.CORE_TOOLS).slice().sort(), "build field-ops list matches CORE_TOOLS");
+const fieldOps = new Set(Object.keys(workspace.CORE_TOOLS));
+const skipped = [
+  "acl-generator-validator",
+  "application-bandwidth-analyzer",
+  "data-center-architecture-decision-workshop",
+  "datacenter-power-calculators",
+  "engineering-report-batch-export-center",
+  "network-asset-lifecycle-tracker",
+  "network-change-planner-mop-generator",
+  "network-risk-hidden-hazard-assessment-generator",
+  "oob-network-design-planner",
+  "pon-fiber-calculators",
+  "switching-bandwidth-calculators"
+];
 const pages = [];
 for (const slug of Object.keys(workspace.CORE_TOOLS)) {
   for (const locale of ["", "zh", "es", "id", "pt-br"]) {
@@ -102,7 +120,13 @@ for (const slug of Object.keys(workspace.CORE_TOOLS)) {
     pages.push(file);
   }
 }
-assert.equal(pages.length, 90);
+assert.equal(pages.length, 300);
+for (const slug of skipped) {
+  assert.equal(workspace.CORE_TOOLS[slug], undefined, slug + " stays outside the workspace");
+  const text = fs.readFileSync(path.join(root, "website/tools", slug, "index.html"), "utf8");
+  assert.doesNotMatch(text, /result-workspace\.js/, slug + " is not a calculator page");
+  assert.doesNotMatch(text, /mobile-field-ops\.css/, slug + " is not a calculator page");
+}
 
 const { stableFileHash } = require("./stable-text-hash");
 for (const asset of ["website/assets/js/result-workspace.js", "website/assets/css/result-workspace.css", "website/assets/css/mobile-field-ops.css"]) {
@@ -111,4 +135,4 @@ for (const asset of ["website/assets/js/result-workspace.js", "website/assets/cs
   assert.ok(sample.includes(path.posix.basename(asset) + "?v=" + hash), asset + " hash " + hash);
 }
 
-console.log("Result workspace unit checks PASS: 5 locales, share codec, CSV BOM, report escaping, 90 tool pages.");
+console.log("Result workspace unit checks PASS: 5 locales, share codec, CSV BOM, report escaping, " + pages.length + " tool pages.");
