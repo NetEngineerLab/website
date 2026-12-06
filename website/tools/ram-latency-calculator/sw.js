@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-ram-latency-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-9b499d755755";
+"use strict";const CACHE = "nel-ram-latency-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-805f84ac4d41";
 const CORE = [
   "./",
   "./index.html",
@@ -16,7 +16,7 @@ const CORE = [
   "../../assets/images/logo.svg",
   "./js/engine.js?v=f95b292bd3a5",
   "./js/pwa.js",
-  "../../assets/js/result-workspace.js?v=fd4ef01ed60d",
+  "../../assets/js/result-workspace.js?v=07bae30978f0",
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",

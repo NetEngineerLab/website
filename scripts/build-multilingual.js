@@ -94,13 +94,25 @@ const handoffTools=new Set([
  "ram-capacity-calculator","memory-bandwidth-calculator","ram-latency-calculator",
  "server-hardware-planner"
 ]);
+// Keep this aligned with CORE_TOOLS in website/assets/js/result-workspace.js.
+// Hubs, workshops, and document generators stay off this list.
 const fieldOpsTools=new Set([
- "pon-splitter-loss","onu-rx-power","stp-path-cost-calculator","poe-power-budget-calculator",
- "dns-ttl-propagation-calculator","fiber-latency-calculator","fiber-loss","pon-distance",
- "optical-power-budget","ups-capacity-battery-runtime-calculator",
- "raid-storage-capacity-calculator",
- "ram-capacity-calculator","memory-bandwidth-calculator","ram-latency-calculator",
- "server-hardware-planner"
+ "48v-battery-runtime","all-reduce-traffic-estimator","bandwidth-calculator","chromatic-dispersion-calculator",
+ "copper-propagation-delay-calculator","data-center-airflow-containment-planner","data-center-cooling-load-calculator",
+ "data-center-network-convergence-fabric-capacity-planner","dc-feeder-voltage-drop-calculator","dc-plant-efficiency-load-sharing",
+ "dns-ttl-propagation-calculator","edfa-ase-osnr-estimator","ethernet-line-coding-calculator","ethernet-serialization-delay-calculator",
+ "fiber-latency-calculator","fiber-loss","ftth-cascade-splitter-topology-calculator","generator-fuel-runtime-calculator",
+ "generator-ups-transfer-ride-through-planner","ip-camera-network-planner","ipv6-nat-planner","itu-dwdm-grid-calculator",
+ "memory-bandwidth-calculator","mm1-queue-delay-calculator","mtu-calculator","network-capacity-forecast-planner",
+ "network-rack-power-cooling-calculator","odf-odn-resource-planner","olt-dual-uplink-transport-mse-planner","onu-rx-power",
+ "optical-power-budget","ospf-cost-calculator","otdr-event","path-availability-calculator","pathway-fill-calculator",
+ "pmd-budget-calculator","poe-power-budget-calculator","poe-voltage-drop-calculator","pon-distance","pon-splitter-loss",
+ "pue-data-center-energy-efficiency","raid-storage-capacity-calculator","ram-capacity-calculator","ram-latency-calculator",
+ "route-summarization-calculator","server-hardware-planner","sfp-qsfp-compatibility-calculator","shannon-capacity-calculator",
+ "stp-path-cost-calculator","subnet-calculator","switch-uplink-oversubscription-calculator","tcp-mathis-throughput-estimator",
+ "telecom-ac-dc-breaker-sizing","telecom-rectifier-dc-power-sizing","telecom-solar-battery-sizing-calculator",
+ "transmission-ring-optimization-risk-analyzer","ups-capacity-battery-runtime-calculator","vlan-ip-capacity-planner",
+ "wifi-coverage-capacity-planner","wireless-link-budget-calculator"
 ]);
 const assetVersionCache=new Map();
 function isRootDirectoryRoute(route){return rootDirectoryRoutes.has(route)}
@@ -633,6 +645,12 @@ function rewriteInternalAnchors(html,currentRel,currentInfo,groups){
   const rewritten=relativeUrl(currentUrl,localized)+suffix;
   return `<a${before}href=${quote}${rewritten}${quote}${after}>`;
  });
+}
+function ensureBodyScript(html,currentRel,targetRel){
+ const escaped=path.posix.basename(targetRel).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+ if(new RegExp(escaped,"i").test(html))return html;
+ const href=versionedRelativeFile(currentRel,targetRel);
+ return html.replace(/<\/body>/i,`<script defer src="${href}"></script>\n</body>`);
 }
 function ensureAsset(html,currentRel,targetRel,type){
  const href=versionedRelativeFile(currentRel,targetRel);
@@ -1412,7 +1430,11 @@ function build(){
    // UI Design System V1.0: the compliance layer must load after every
    // tool-specific stylesheet so legacy width/mobile rules cannot win.
    html=ensureAsset(html,record.rel,"assets/css/tool-layout.css","css");
-   if(fieldOpsTools.has(record.info.toolSlug))html=ensureAsset(html,record.rel,"assets/css/mobile-field-ops.css","css");
+   if(fieldOpsTools.has(record.info.toolSlug)){
+    if(!/result-workspace\.css/.test(html))html=ensureAsset(html,record.rel,"assets/css/result-workspace.css","css");
+    if(!/result-workspace\.js/.test(html))html=ensureBodyScript(html,record.rel,"assets/js/result-workspace.js");
+    html=ensureAsset(html,record.rel,"assets/css/mobile-field-ops.css","css");
+   }
   }
   html=updateManifestLink(html,record.rel,record.info,groups);
   html=html.replace(/<head>([\s\S]*?)<\/head>/i,(whole,body)=>`<head>${body.replace(/(?:\r?\n[ \t]*){3,}/g,"\n\n")}</head>`);

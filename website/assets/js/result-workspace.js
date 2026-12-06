@@ -1,5 +1,5 @@
-/* Shareable results, scenario comparison, and engineering-report export.
-   Free on every included calculator. Loaded only by the core tool pages. */
+/* Shareable results, scenario comparison, engineering-report export, and mobile field ops.
+   Free on every included calculator. Loaded by the tool pages listed in CORE_TOOLS. */
 (function (root) {
   "use strict";
 
@@ -204,24 +204,6 @@
     }
   };
 
-  var FIELD_OPS = {
-    "pon-splitter-loss": 1,
-    "onu-rx-power": 1,
-    "stp-path-cost-calculator": 1,
-    "poe-power-budget-calculator": 1,
-    "dns-ttl-propagation-calculator": 1,
-    "fiber-latency-calculator": 1,
-    "fiber-loss": 1,
-    "pon-distance": 1,
-    "optical-power-budget": 1,
-    "ups-capacity-battery-runtime-calculator": 1,
-    "raid-storage-capacity-calculator": 1,
-    "ram-capacity-calculator": 1,
-    "memory-bandwidth-calculator": 1,
-    "ram-latency-calculator": 1,
-    "server-hardware-planner": 1
-  };
-
   var CORE_TOOLS = {
     "pon-splitter-loss": 1,
     "onu-rx-power": 1,
@@ -240,8 +222,54 @@
     "ram-capacity-calculator": 1,
     "memory-bandwidth-calculator": 1,
     "ram-latency-calculator": 1,
-    "server-hardware-planner": 1
+    "server-hardware-planner": 1,
+    "48v-battery-runtime": 1,
+    "all-reduce-traffic-estimator": 1,
+    "bandwidth-calculator": 1,
+    "chromatic-dispersion-calculator": 1,
+    "copper-propagation-delay-calculator": 1,
+    "data-center-airflow-containment-planner": 1,
+    "data-center-cooling-load-calculator": 1,
+    "data-center-network-convergence-fabric-capacity-planner": 1,
+    "dc-feeder-voltage-drop-calculator": 1,
+    "dc-plant-efficiency-load-sharing": 1,
+    "edfa-ase-osnr-estimator": 1,
+    "ethernet-line-coding-calculator": 1,
+    "ethernet-serialization-delay-calculator": 1,
+    "generator-fuel-runtime-calculator": 1,
+    "generator-ups-transfer-ride-through-planner": 1,
+    "ipv6-nat-planner": 1,
+    "itu-dwdm-grid-calculator": 1,
+    "mm1-queue-delay-calculator": 1,
+    "mtu-calculator": 1,
+    "network-capacity-forecast-planner": 1,
+    "network-rack-power-cooling-calculator": 1,
+    "odf-odn-resource-planner": 1,
+    "olt-dual-uplink-transport-mse-planner": 1,
+    "ospf-cost-calculator": 1,
+    "otdr-event": 1,
+    "path-availability-calculator": 1,
+    "pathway-fill-calculator": 1,
+    "pmd-budget-calculator": 1,
+    "poe-voltage-drop-calculator": 1,
+    "route-summarization-calculator": 1,
+    "sfp-qsfp-compatibility-calculator": 1,
+    "shannon-capacity-calculator": 1,
+    "subnet-calculator": 1,
+    "switch-uplink-oversubscription-calculator": 1,
+    "tcp-mathis-throughput-estimator": 1,
+    "telecom-ac-dc-breaker-sizing": 1,
+    "telecom-rectifier-dc-power-sizing": 1,
+    "telecom-solar-battery-sizing-calculator": 1,
+    "transmission-ring-optimization-risk-analyzer": 1,
+    "vlan-ip-capacity-planner": 1,
+    "wifi-coverage-capacity-planner": 1,
+    "wireless-link-budget-calculator": 1
   };
+
+  // Every included calculator gets the phone field bar, numeric keypad hints,
+  // and the plain-text summary. Hubs and non-calculators stay out of CORE_TOOLS.
+  var FIELD_OPS = CORE_TOOLS;
 
   function localeId(doc) {
     var lang = ((doc && doc.documentElement && doc.documentElement.lang) || "").toLowerCase();
@@ -454,9 +482,10 @@
   function collectResults(main) {
     var rows = [];
     var seen = {};
-    var selectors = ".nel-tool-result .ro-main, .result-panel .ro-main, .nel-tool-result .metric, .result-panel .metric, .nel-tool-result .result-box, .result-panel .result-box, .nel-tool-result .result-item, .result-panel .result-item, .nel-tool-result .result-row, .result-panel .result-row, .nel-tool-result .grp > .row, .result-panel .grp > .row";
+    var selectors = ".nel-tool-result .ro-main, .result-panel .ro-main, .nel-tool-result .metric, .result-panel .metric, .nel-tool-result .metric-card > div, .result-panel .metric-card > div, .nel-tool-result .result-box, .result-panel .result-box, .nel-tool-result .result-item, .result-panel .result-item, .nel-tool-result .result-row, .result-panel .result-row, .nel-tool-result .grp > .row, .result-panel .grp > .row";
     Array.prototype.forEach.call(main.querySelectorAll(selectors), function (node) {
-      if (node.querySelector(".metric, .row, .result-box")) return;
+      if (node.closest(".nel-scenario-card, .nel-tool-graph, .prose")) return;
+      if (node.querySelector(".metric, .row, .result-box, .metric-card")) return;
       var row = resultFrom(node);
       if (!row) return;
       var label = row.label;
@@ -573,10 +602,18 @@
 
   function calculateNow() {
     var controller = root.NELToolInputController;
-    var button = document.querySelector("#calculateBtn, #calculate, [data-nel-action='calculate'], [data-action='calculate']");
     try {
-      if (controller && typeof controller.calculate === "function") controller.calculate();
-      else if (button) button.click();
+      if (controller && typeof controller.calculate === "function") {
+        controller.calculate();
+        return;
+      }
+      var seen = [];
+      var nodes = document.querySelectorAll("#calculateBtn, #calculate, #analyzeBtn, #run, [id$='Calculate'], [id$='CalcButton'], [data-nel-action='calculate'], [data-action='calculate']");
+      Array.prototype.forEach.call(nodes, function (button) {
+        if (!button || seen.indexOf(button) >= 0 || button.closest(".nel-result-workspace, .nel-field-ops")) return;
+        seen.push(button);
+        button.click();
+      });
     } catch (error) { /* The tool reports its own validation state. */ }
   }
 
