@@ -143,7 +143,10 @@ assert.equal(handoff.project("raid-storage-capacity-calculator", "ups-capacity-b
 assert.deepEqual(handoff.project("raid-storage-capacity-calculator", "network-rack-power-cooling-calculator", raidShelf).fields, { loadW: "8", qty: "13", util: "100" });
 assert.equal(handoff.project("raid-storage-capacity-calculator", "ip-camera-network-planner", raidShelf).fields.raid, "raid6");
 
-assert.equal(handoff.CHAINS.length, 20);
+assert.equal(handoff.CHAINS.length, 24);
+assert.deepEqual(handoff.project("ram-capacity-calculator", "memory-bandwidth-calculator", { channels: "8" }).fields, { channels: "8" });
+assert.equal(handoff.project("memory-bandwidth-calculator", "ram-latency-calculator", { transferRate: "5600" }).fields.dataRate, "5600");
+assert.equal(handoff.project("ram-latency-calculator", "memory-bandwidth-calculator", { dataRate: "3200" }).fields.transferRate, "3200");
 for (const chain of handoff.CHAINS) {
   const payload = handoff.project(chain.from, chain.to, chain.kind.startsWith("cooling") ? cooling : chain.kind.startsWith("poe") ? poeInput : chain.from === "fiber-loss" ? fiber : chain.from === "optical-power-budget" ? optical : splitter);
   assert.ok(payload && payload.f.length, chain.from + " → " + chain.to);
@@ -198,7 +201,7 @@ for (const file of linked) {
   assert.ok(canonical, file);
   assert.doesNotMatch(canonical[1], /[?#]/);
 }
-assert.equal(new Set(linked).size, 75);
+assert.equal(new Set(linked).size, 90);
 const sampleSw = fs.readFileSync(path.join(root, "website/tools/pon-splitter-loss/sw.js"), "utf8");
 assert.match(sampleSw, new RegExp("tool-handoff\\.js\\?v=" + jsHash));
 assert.match(sampleSw, new RegExp("tool-handoff\\.css\\?v=" + cssHash));
@@ -208,4 +211,4 @@ assert.equal(handoff.quantizeNumber("-10.75", { min: "", max: "", step: "0.1" })
 assert.equal(handoff.quantizeNumber("4.1", { min: "0", max: "", step: "0.01" }), "4.1");
 assert.equal(handoff.quantizeNumber("0.1653", { min: "", max: "", step: "any" }), "0.1653");
 
-console.log("Tool handoff unit checks PASS: 5 locales, 20 chains, select catalogs, 75 pages.");
+console.log("Tool handoff unit checks PASS: 5 locales, 24 chains, select catalogs, 90 pages.");

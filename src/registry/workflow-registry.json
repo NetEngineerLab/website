@@ -1958,22 +1958,42 @@
         "order": 1,
         "toolId": "ftth-cascade-splitter-topology-calculator",
         "translations": {
-          "en": {"action": "Draw the cascade and read power at each node"},
-          "zh": {"action": "画出级联并读取每个节点的光功率"},
-          "es": {"action": "Dibuje la cascada y lea la potencia en cada nodo"},
-          "id": {"action": "Gambar kaskade dan baca daya di setiap simpul"},
-          "ptBR": {"action": "Desenhe a cascata e leia a potência em cada nó"}
+          "en": {
+            "action": "Draw the cascade and read power at each node"
+          },
+          "zh": {
+            "action": "画出级联并读取每个节点的光功率"
+          },
+          "es": {
+            "action": "Dibuje la cascada y lea la potencia en cada nodo"
+          },
+          "id": {
+            "action": "Gambar kaskade dan baca daya di setiap simpul"
+          },
+          "ptBR": {
+            "action": "Desenhe a cascata e leia a potência em cada nó"
+          }
         }
       },
       {
         "order": 2,
         "toolId": "onu-rx-power",
         "translations": {
-          "en": {"action": "Check the worst ONU receive level"},
-          "zh": {"action": "核对最差 ONU 接收电平"},
-          "es": {"action": "Compruebe el peor nivel de recepción de la ONU"},
-          "id": {"action": "Periksa level terima ONU terburuk"},
-          "ptBR": {"action": "Confira o pior nível de recepção da ONU"}
+          "en": {
+            "action": "Check the worst ONU receive level"
+          },
+          "zh": {
+            "action": "核对最差 ONU 接收电平"
+          },
+          "es": {
+            "action": "Compruebe el peor nivel de recepción de la ONU"
+          },
+          "id": {
+            "action": "Periksa level terima ONU terburuk"
+          },
+          "ptBR": {
+            "action": "Confira o pior nível de recepção da ONU"
+          }
         }
       }
     ]
@@ -2011,22 +2031,136 @@
         "order": 1,
         "toolId": "raid-storage-capacity-calculator",
         "translations": {
-          "en": {"action": "Size usable RAID capacity and NVR drives"},
-          "zh": {"action": "计算 RAID 可用容量和录像硬盘"},
-          "es": {"action": "Dimensione la capacidad útil RAID y los discos del NVR"},
-          "id": {"action": "Ukur kapasitas RAID yang berguna dan drive NVR"},
-          "ptBR": {"action": "Dimensione a capacidade útil de RAID e os discos do NVR"}
+          "en": {
+            "action": "Size usable RAID capacity and NVR drives"
+          },
+          "zh": {
+            "action": "计算 RAID 可用容量和录像硬盘"
+          },
+          "es": {
+            "action": "Dimensione la capacidad útil RAID y los discos del NVR"
+          },
+          "id": {
+            "action": "Ukur kapasitas RAID yang berguna dan drive NVR"
+          },
+          "ptBR": {
+            "action": "Dimensione a capacidade útil de RAID e os discos do NVR"
+          }
         }
       },
       {
         "order": 2,
         "toolId": "network-rack-power-cooling-calculator",
         "translations": {
-          "en": {"action": "Convert the array into rack power and cooling"},
-          "zh": {"action": "把阵列换成机柜电力与制冷"},
-          "es": {"action": "Convierta el conjunto en energía y refrigeración del rack"},
-          "id": {"action": "Ubah array menjadi daya dan pendinginan rak"},
-          "ptBR": {"action": "Converta o conjunto em energia e resfriamento do rack"}
+          "en": {
+            "action": "Convert the array into rack power and cooling"
+          },
+          "zh": {
+            "action": "把阵列换成机柜电力与制冷"
+          },
+          "es": {
+            "action": "Convierta el conjunto en energía y refrigeración del rack"
+          },
+          "id": {
+            "action": "Ubah array menjadi daya dan pendinginan rak"
+          },
+          "ptBR": {
+            "action": "Converta o conjunto em energia e resfriamento do rack"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "memory-planning",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "power-datacenter",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Memory capacity, bandwidth and latency",
+        "description": "Size the installed RAM, then read the theoretical bandwidth and the first-word latency of that kit."
+      },
+      "zh": {
+        "name": "内存容量、带宽与延迟",
+        "description": "先算出已装内存，再看这套内存的理论带宽和首字延迟。"
+      },
+      "es": {
+        "name": "Capacidad, ancho de banda y latencia de memoria",
+        "description": "Dimensione la RAM instalada y después lea el ancho de banda teórico y la latencia de la primera palabra de ese kit."
+      },
+      "id": {
+        "name": "Kapasitas, bandwidth, dan latensi memori",
+        "description": "Ukur RAM yang terpasang, lalu baca bandwidth teoretis dan latensi kata pertama kit itu."
+      },
+      "ptBR": {
+        "name": "Capacidade, largura de banda e latência de memória",
+        "description": "Dimensione a RAM instalada e depois leia a largura de banda teórica e a latência da primeira palavra desse kit."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "ram-capacity-calculator",
+        "translations": {
+          "en": {
+            "action": "Size installed RAM, the board limit and basic VM demand"
+          },
+          "zh": {
+            "action": "计算已装内存、主板上限和基本虚拟机需求"
+          },
+          "es": {
+            "action": "Dimensione la RAM instalada, el límite de la placa y la demanda básica de VM"
+          },
+          "id": {
+            "action": "Ukur RAM terpasang, batas papan, dan kebutuhan VM dasar"
+          },
+          "ptBR": {
+            "action": "Dimensione a RAM instalada, o limite da placa e a demanda básica de VM"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "memory-bandwidth-calculator",
+        "translations": {
+          "en": {
+            "action": "Read theoretical bandwidth for the channel count"
+          },
+          "zh": {
+            "action": "按通道数读取理论带宽"
+          },
+          "es": {
+            "action": "Lea el ancho de banda teórico según los canales"
+          },
+          "id": {
+            "action": "Baca bandwidth teoretis untuk jumlah kanal"
+          },
+          "ptBR": {
+            "action": "Leia a largura de banda teórica para a quantidade de canais"
+          }
+        }
+      },
+      {
+        "order": 3,
+        "toolId": "ram-latency-calculator",
+        "translations": {
+          "en": {
+            "action": "Convert CAS and the other timings into nanoseconds"
+          },
+          "zh": {
+            "action": "把 CAS 和其他时序换成纳秒"
+          },
+          "es": {
+            "action": "Convierta CAS y el resto de tiempos a nanosegundos"
+          },
+          "id": {
+            "action": "Ubah CAS dan timing lain menjadi nanodetik"
+          },
+          "ptBR": {
+            "action": "Converta o CAS e os demais tempos em nanossegundos"
+          }
         }
       }
     ]

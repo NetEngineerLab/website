@@ -29,7 +29,10 @@
         "ftth-cascade-splitter-topology-calculator": "FTTH cascade topology",
         "ip-camera-network-planner": "IP camera planner",
         "pue-data-center-energy-efficiency": "PUE and energy",
-        "raid-storage-capacity-calculator": "RAID storage capacity"
+        "raid-storage-capacity-calculator": "RAID storage capacity",
+        "ram-capacity-calculator": "RAM capacity",
+        "memory-bandwidth-calculator": "Memory bandwidth",
+        "ram-latency-calculator": "RAM latency"
       },
       params: {
         distance: "Fiber distance",
@@ -69,7 +72,10 @@
         driveCapacity: "Drive capacity",
         hotSpares: "Hot spares",
         requiredTb: "Required storage",
-        calcMode: "Calculation mode"
+        calcMode: "Calculation mode",
+        channels: "Memory channels",
+        transferRate: "Transfer rate",
+        dataRate: "Data rate"
       }
     },
     zh: {
@@ -94,7 +100,10 @@
         "ftth-cascade-splitter-topology-calculator": "FTTH 级联拓扑",
         "ip-camera-network-planner": "IP 摄像头规划",
         "pue-data-center-energy-efficiency": "PUE 与能效",
-        "raid-storage-capacity-calculator": "RAID 存储容量"
+        "raid-storage-capacity-calculator": "RAID 存储容量",
+        "ram-capacity-calculator": "内存容量",
+        "memory-bandwidth-calculator": "内存带宽",
+        "ram-latency-calculator": "内存延迟"
       },
       params: {
         distance: "光纤距离",
@@ -134,7 +143,10 @@
         driveCapacity: "单盘容量",
         hotSpares: "热备盘",
         requiredTb: "所需容量",
-        calcMode: "计算模式"
+        calcMode: "计算模式",
+        channels: "内存通道",
+        transferRate: "传输速率",
+        dataRate: "数据速率"
       }
     },
     es: {
@@ -159,7 +171,10 @@
         "ftth-cascade-splitter-topology-calculator": "Topología de cascada FTTH",
         "ip-camera-network-planner": "Planificador de cámaras IP",
         "pue-data-center-energy-efficiency": "PUE y energía",
-        "raid-storage-capacity-calculator": "Capacidad de almacenamiento RAID"
+        "raid-storage-capacity-calculator": "Capacidad de almacenamiento RAID",
+        "ram-capacity-calculator": "Capacidad de RAM",
+        "memory-bandwidth-calculator": "Ancho de banda de memoria",
+        "ram-latency-calculator": "Latencia de RAM"
       },
       params: {
         distance: "Distancia de fibra",
@@ -199,7 +214,10 @@
         driveCapacity: "Capacidad del disco",
         hotSpares: "Discos de repuesto",
         requiredTb: "Almacenamiento requerido",
-        calcMode: "Modo de cálculo"
+        calcMode: "Modo de cálculo",
+        channels: "Canales de memoria",
+        transferRate: "Tasa de transferencia",
+        dataRate: "Tasa de datos"
       }
     },
     id: {
@@ -224,7 +242,10 @@
         "ftth-cascade-splitter-topology-calculator": "Topologi kaskade FTTH",
         "ip-camera-network-planner": "Perencana kamera IP",
         "pue-data-center-energy-efficiency": "PUE dan energi",
-        "raid-storage-capacity-calculator": "Kapasitas penyimpanan RAID"
+        "raid-storage-capacity-calculator": "Kapasitas penyimpanan RAID",
+        "ram-capacity-calculator": "Kapasitas RAM",
+        "memory-bandwidth-calculator": "Bandwidth memori",
+        "ram-latency-calculator": "Latensi RAM"
       },
       params: {
         distance: "Jarak serat",
@@ -264,7 +285,10 @@
         driveCapacity: "Kapasitas drive",
         hotSpares: "Hot spare",
         requiredTb: "Penyimpanan yang dibutuhkan",
-        calcMode: "Mode perhitungan"
+        calcMode: "Mode perhitungan",
+        channels: "Kanal memori",
+        transferRate: "Laju transfer",
+        dataRate: "Laju data"
       }
     },
     "pt-BR": {
@@ -289,7 +313,10 @@
         "ftth-cascade-splitter-topology-calculator": "Topologia de cascata FTTH",
         "ip-camera-network-planner": "Planejador de câmeras IP",
         "pue-data-center-energy-efficiency": "PUE e energia",
-        "raid-storage-capacity-calculator": "Capacidade de armazenamento RAID"
+        "raid-storage-capacity-calculator": "Capacidade de armazenamento RAID",
+        "ram-capacity-calculator": "Capacidade de RAM",
+        "memory-bandwidth-calculator": "Largura de banda de memória",
+        "ram-latency-calculator": "Latência de RAM"
       },
       params: {
         distance: "Distância da fibra",
@@ -329,7 +356,10 @@
         driveCapacity: "Capacidade do disco",
         hotSpares: "Discos sobressalentes",
         requiredTb: "Armazenamento exigido",
-        calcMode: "Modo de cálculo"
+        calcMode: "Modo de cálculo",
+        channels: "Canais de memória",
+        transferRate: "Taxa de transferência",
+        dataRate: "Taxa de dados"
       }
     }
   };
@@ -387,7 +417,11 @@
     { from: "ip-camera-network-planner", to: "raid-storage-capacity-calculator", kind: "camera-raid" },
     { from: "raid-storage-capacity-calculator", to: "ip-camera-network-planner", kind: "raid-camera" },
     { from: "raid-storage-capacity-calculator", to: "ups-capacity-battery-runtime-calculator", kind: "raid-ups" },
-    { from: "raid-storage-capacity-calculator", to: "network-rack-power-cooling-calculator", kind: "raid-rack" }
+    { from: "raid-storage-capacity-calculator", to: "network-rack-power-cooling-calculator", kind: "raid-rack" },
+    { from: "ram-capacity-calculator", to: "memory-bandwidth-calculator", kind: "memory-channels" },
+    { from: "memory-bandwidth-calculator", to: "ram-capacity-calculator", kind: "memory-channels" },
+    { from: "memory-bandwidth-calculator", to: "ram-latency-calculator", kind: "memory-rate" },
+    { from: "ram-latency-calculator", to: "memory-bandwidth-calculator", kind: "memory-rate" }
   ];
 
   function localeId(doc) {
@@ -718,6 +752,15 @@
         highlights.push({ key: "loadW", text: fields.loadW + " W" });
         highlights.push({ key: "qty", text: fields.qty });
       }
+    } else if (chain.kind === "memory-channels") {
+      var allowedChannels = { "1": "1", "2": "2", "4": "4", "8": "8", "12": "12" };
+      fields.channels = allowedChannels[String(values.channels)] || "2";
+      highlights.push({ key: "channels", text: fields.channels });
+    } else if (chain.kind === "memory-rate") {
+      var memoryRate = fmt(Math.max(1, n(values.transferRate, n(values.dataRate, 5600))), 0);
+      if (to === "ram-latency-calculator") fields.dataRate = memoryRate;
+      else fields.transferRate = memoryRate;
+      highlights.push({ key: to === "ram-latency-calculator" ? "dataRate" : "transferRate", text: memoryRate + " MT/s" });
     } else if (chain.kind === "pue-cooling" || chain.kind === "pue-ups") {
       var itPower = n(values.it, NaN);
       if (values.mode === "energy" && Number.isFinite(itPower)) itPower = itPower / (Math.max(1, n(values.periodDays, 30)) * 24);

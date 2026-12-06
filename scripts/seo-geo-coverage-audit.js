@@ -68,6 +68,9 @@ const intentByTool=Object.freeze({
   "pathway-fill-calculator":"calculation",
   "copper-propagation-delay-calculator":"calculation",
   "shannon-capacity-calculator":"calculation",
+  "ram-capacity-calculator":"planning",
+  "memory-bandwidth-calculator":"calculation",
+  "ram-latency-calculator":"calculation"
 });
 const intentLabels=Object.freeze({
   calculation:{en:"calculation",zh:"计算",es:"cálculo"},
