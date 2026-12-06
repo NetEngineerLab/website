@@ -1,10 +1,10 @@
-"use strict";const CACHE = "nel-ram-capacity-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-043518147a1a";
+"use strict";const CACHE = "nel-ram-capacity-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-b2e84b530d15";
 const CORE = [
   "./",
   "./index.html",
   "./js/engine.js",
   "./js/app.js?v=13eac9c70716",
-  "./css/style.css?v=f840b196c258",
+  "./css/style.css?v=718ef6582a02",
   "./offline.html",
   "./manifest.webmanifest",
   "../../assets/css/mobile-branding.css?v=345784b6b020",

@@ -1,10 +1,10 @@
-"use strict";const CACHE = "nel-ram-latency-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-ec759f012f7a";
+"use strict";const CACHE = "nel-ram-latency-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-9b499d755755";
 const CORE = [
   "./",
   "./index.html",
   "./js/engine.js",
   "./js/app.js?v=5a199c5b9fc9",
-  "./css/style.css?v=f840b196c258",
+  "./css/style.css?v=718ef6582a02",
   "./offline.html",
   "./manifest.webmanifest",
   "../../assets/css/mobile-branding.css?v=345784b6b020",
