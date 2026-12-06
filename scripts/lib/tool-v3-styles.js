@@ -279,6 +279,23 @@ ${domainComponents}
 html body.nel-tool-v3 :is(#calculator, #analyzer, #planner, #assessment, #change-workspace, #acl-workspace, #main) .fields > .field[hidden]{display:none !important}
 /* The return line sits outside the workbench; keep a full text line between it and the footer. */
 body.nel-tool-v3 > .hub-return{margin-bottom:24px !important}
+/* On-this-page directory. Item labels are 15.5px/700 and the small heading
+   is 13px/700. This outranks tool-local pins (14px, 13.5px, 12px, weight 650)
+   that load before or after this sheet. Color, padding, the orange rail,
+   the sticky offset, and the column track stay with the rules above. */
+@media (min-width:961px){
+  html body.nel-tool-v3.v3 :is(#calculator,#planner,#hub,#assessment,#change-workspace,#analyzer,#acl-workspace) .below > .toc h4:not([hidden]){
+    font-size:13px !important;
+    font-weight:700 !important;
+    line-height:1.35 !important;
+  }
+  html body.nel-tool-v3.v3 :is(#calculator,#planner,#hub,#assessment,#change-workspace,#analyzer,#acl-workspace) .below > .toc :is(a,a.on):not([hidden]){
+    font-size:15.5px !important;
+    font-weight:700 !important;
+    line-height:1.4 !important;
+    white-space:normal !important;
+  }
+}
 `);
  // Shared platform chrome must opt out for this genuine migrated shell too.
  for(const name of ['tool-layout.css','tool-design-system.css','mobile-branding.css']){const file=path.join(root,'website/assets/css',name),old=fs.readFileSync(file,'utf8');write(file,old.replace(/:not\(\.nel-opb-v3\)(?!:not\(\.nel-tool-v3\))/g,':not(.nel-opb-v3):not(.nel-tool-v3)'));}
