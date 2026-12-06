@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-pue-data-center-energy-efficiency-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-7a4c00375acd-86ca0e040054";
+"use strict";const CACHE = "nel-pue-data-center-energy-efficiency-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1f272ebdb5d8-16c817c53757";
 const CORE = [
   "./",
   "./index.html",
@@ -20,10 +20,10 @@ const CORE = [
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
   "../../assets/css/pilot-locale-toc.css?v=20261124toc",
   "../../assets/css/result-workspace.css?v=5258447fed29",
-  "../../assets/js/result-workspace.js?v=ac9b7a50d8d6",
+  "../../assets/js/result-workspace.js?v=a391b0722ee0",
   "../../assets/css/tool-handoff.css?v=21234a1e7e7d",
-  "../../assets/js/tool-handoff.js?v=9c983247a2d8",
-  "../../data/locales.js?v=5c0cb310c0d4",
+  "../../assets/js/tool-handoff.js?v=30512bd70d0d",
+  "../../data/locales.js?v=3f84aaa122e0",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",

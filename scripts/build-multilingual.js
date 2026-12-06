@@ -90,13 +90,15 @@ const handoffTools=new Set([
  "poe-power-budget-calculator","poe-voltage-drop-calculator","ups-capacity-battery-runtime-calculator",
  "data-center-cooling-load-calculator","network-rack-power-cooling-calculator",
  "ftth-cascade-splitter-topology-calculator","ip-camera-network-planner","pue-data-center-energy-efficiency",
- "raid-storage-capacity-calculator"
+ "raid-storage-capacity-calculator",
+ "ram-capacity-calculator","memory-bandwidth-calculator","ram-latency-calculator"
 ]);
 const fieldOpsTools=new Set([
  "pon-splitter-loss","onu-rx-power","stp-path-cost-calculator","poe-power-budget-calculator",
  "dns-ttl-propagation-calculator","fiber-latency-calculator","fiber-loss","pon-distance",
  "optical-power-budget","ups-capacity-battery-runtime-calculator",
- "raid-storage-capacity-calculator"
+ "raid-storage-capacity-calculator",
+ "ram-capacity-calculator","memory-bandwidth-calculator","ram-latency-calculator"
 ]);
 const assetVersionCache=new Map();
 function isRootDirectoryRoute(route){return rootDirectoryRoutes.has(route)}

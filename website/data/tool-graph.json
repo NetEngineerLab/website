@@ -3071,6 +3071,156 @@
       "primaryWorkflow": "surveillance-storage-power",
       "previous": null,
       "next": "network-rack-power-cooling-calculator"
+    },
+    "ram-capacity-calculator": {
+      "id": "ram-capacity-calculator",
+      "routes": {
+        "en": "/tools/ram-capacity-calculator/",
+        "zh-CN": "/tools/ram-capacity-calculator/zh/",
+        "es": "/tools/ram-capacity-calculator/es/",
+        "id": "/tools/ram-capacity-calculator/id/",
+        "pt-BR": "/tools/ram-capacity-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "RAM Capacity Calculator",
+          "description": "Plan desktop, NAS and server memory: module count times capacity, board maximum, utilization, remaining capacity, a multi-server sum and basic VM demand."
+        },
+        "zh": {
+          "name": "内存容量计算器",
+          "description": "规划台式机、NAS 和服务器内存：条数乘以单条容量、主板上限、利用率、剩余容量、多服务器合计，以及基本的虚拟机内存需求。"
+        },
+        "es": {
+          "name": "Calculadora de capacidad de RAM",
+          "description": "Planifique la memoria de un escritorio, un NAS o un servidor: módulos por capacidad, máximo de la placa, utilización, resto, suma de varios servidores y demanda básica de VM."
+        },
+        "id": {
+          "name": "Kalkulator kapasitas RAM",
+          "description": "Rencanakan memori desktop, NAS, dan server: jumlah modul kali kapasitas, batas papan, utilisasi, sisa, jumlah beberapa server, dan kebutuhan VM dasar."
+        },
+        "ptBR": {
+          "name": "Calculadora de capacidade de RAM",
+          "description": "Planeje a memória de desktop, NAS e servidor: módulos vezes a capacidade, máximo da placa, utilização, restante, soma de vários servidores e demanda básica de VM."
+        }
+      },
+      "related": [
+        "memory-bandwidth-calculator",
+        "ram-latency-calculator",
+        "raid-storage-capacity-calculator",
+        "network-rack-power-cooling-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "memory-planning",
+          "step": 1,
+          "total": 3,
+          "previous": null,
+          "next": "memory-bandwidth-calculator"
+        }
+      ],
+      "primaryWorkflow": "memory-planning",
+      "previous": null,
+      "next": "memory-bandwidth-calculator"
+    },
+    "memory-bandwidth-calculator": {
+      "id": "memory-bandwidth-calculator",
+      "routes": {
+        "en": "/tools/memory-bandwidth-calculator/",
+        "zh-CN": "/tools/memory-bandwidth-calculator/zh/",
+        "es": "/tools/memory-bandwidth-calculator/es/",
+        "id": "/tools/memory-bandwidth-calculator/id/",
+        "pt-BR": "/tools/memory-bandwidth-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "Memory Bandwidth & Channel Calculator",
+          "description": "Calculate theoretical DDR bandwidth from transfer rate, bus width and channel count, then estimate transfer time and bandwidth utilization."
+        },
+        "zh": {
+          "name": "内存带宽与通道计算器",
+          "description": "按传输速率、总线位宽和通道数计算 DDR 理论带宽，并估算传输时间与带宽利用率。"
+        },
+        "es": {
+          "name": "Calculadora de ancho de banda y canales de memoria",
+          "description": "Calcule el ancho de banda teórico DDR a partir de la tasa, el ancho del bus y los canales, y estime el tiempo de transferencia y la utilización."
+        },
+        "id": {
+          "name": "Kalkulator bandwidth dan kanal memori",
+          "description": "Hitung bandwidth DDR teoretis dari laju transfer, lebar bus, dan jumlah kanal, lalu perkirakan waktu transfer dan utilisasi bandwidth."
+        },
+        "ptBR": {
+          "name": "Calculadora de largura de banda e canais de memória",
+          "description": "Calcule a largura de banda teórica DDR a partir da taxa, da largura do barramento e dos canais, e estime o tempo de transferência e a utilização."
+        }
+      },
+      "related": [
+        "ram-latency-calculator",
+        "ram-capacity-calculator",
+        "raid-storage-capacity-calculator",
+        "ups-capacity-battery-runtime-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "memory-planning",
+          "step": 2,
+          "total": 3,
+          "previous": "ram-capacity-calculator",
+          "next": "ram-latency-calculator"
+        }
+      ],
+      "primaryWorkflow": "memory-planning",
+      "previous": "ram-capacity-calculator",
+      "next": "ram-latency-calculator"
+    },
+    "ram-latency-calculator": {
+      "id": "ram-latency-calculator",
+      "routes": {
+        "en": "/tools/ram-latency-calculator/",
+        "zh-CN": "/tools/ram-latency-calculator/zh/",
+        "es": "/tools/ram-latency-calculator/es/",
+        "id": "/tools/ram-latency-calculator/id/",
+        "pt-BR": "/tools/ram-latency-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "RAM Latency & DDR Speed Calculator",
+          "description": "Convert CAS, tRCD, tRP and tRAS into nanoseconds, and convert a DDR transfer rate in MT/s into the memory clock in MHz."
+        },
+        "zh": {
+          "name": "内存延迟与 DDR 速率计算器",
+          "description": "把 CAS、tRCD、tRP 和 tRAS 换成纳秒，并把 DDR 的 MT/s 传输速率换成内存时钟 MHz。"
+        },
+        "es": {
+          "name": "Calculadora de latencia de RAM y velocidad DDR",
+          "description": "Convierta CAS, tRCD, tRP y tRAS a nanosegundos, y la tasa DDR en MT/s al reloj de la memoria en MHz."
+        },
+        "id": {
+          "name": "Kalkulator latensi RAM dan kecepatan DDR",
+          "description": "Ubah CAS, tRCD, tRP, dan tRAS menjadi nanodetik, serta laju transfer DDR dalam MT/s menjadi jam memori dalam MHz."
+        },
+        "ptBR": {
+          "name": "Calculadora de latência de RAM e velocidade DDR",
+          "description": "Converta CAS, tRCD, tRP e tRAS em nanossegundos, e a taxa DDR em MT/s no clock da memória em MHz."
+        }
+      },
+      "related": [
+        "memory-bandwidth-calculator",
+        "ram-capacity-calculator",
+        "raid-storage-capacity-calculator",
+        "network-rack-power-cooling-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "memory-planning",
+          "step": 3,
+          "total": 3,
+          "previous": "memory-bandwidth-calculator",
+          "next": null
+        }
+      ],
+      "primaryWorkflow": "memory-planning",
+      "previous": "memory-bandwidth-calculator",
+      "next": null
     }
   },
   "workflows": {
@@ -5075,6 +5225,97 @@
             },
             "ptBR": {
               "action": "Converta o conjunto em energia e resfriamento do rack"
+            }
+          }
+        }
+      ]
+    },
+    "memory-planning": {
+      "id": "memory-planning",
+      "domain": "power-datacenter",
+      "translations": {
+        "en": {
+          "name": "Memory capacity, bandwidth and latency",
+          "description": "Size the installed RAM, then read the theoretical bandwidth and the first-word latency of that kit."
+        },
+        "zh": {
+          "name": "内存容量、带宽与延迟",
+          "description": "先算出已装内存，再看这套内存的理论带宽和首字延迟。"
+        },
+        "es": {
+          "name": "Capacidad, ancho de banda y latencia de memoria",
+          "description": "Dimensione la RAM instalada y después lea el ancho de banda teórico y la latencia de la primera palabra de ese kit."
+        },
+        "id": {
+          "name": "Kapasitas, bandwidth, dan latensi memori",
+          "description": "Ukur RAM yang terpasang, lalu baca bandwidth teoretis dan latensi kata pertama kit itu."
+        },
+        "ptBR": {
+          "name": "Capacidade, largura de banda e latência de memória",
+          "description": "Dimensione a RAM instalada e depois leia a largura de banda teórica e a latência da primeira palavra desse kit."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "ram-capacity-calculator",
+          "translations": {
+            "en": {
+              "action": "Size installed RAM, the board limit and basic VM demand"
+            },
+            "zh": {
+              "action": "计算已装内存、主板上限和基本虚拟机需求"
+            },
+            "es": {
+              "action": "Dimensione la RAM instalada, el límite de la placa y la demanda básica de VM"
+            },
+            "id": {
+              "action": "Ukur RAM terpasang, batas papan, dan kebutuhan VM dasar"
+            },
+            "ptBR": {
+              "action": "Dimensione a RAM instalada, o limite da placa e a demanda básica de VM"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "memory-bandwidth-calculator",
+          "translations": {
+            "en": {
+              "action": "Read theoretical bandwidth for the channel count"
+            },
+            "zh": {
+              "action": "按通道数读取理论带宽"
+            },
+            "es": {
+              "action": "Lea el ancho de banda teórico según los canales"
+            },
+            "id": {
+              "action": "Baca bandwidth teoretis untuk jumlah kanal"
+            },
+            "ptBR": {
+              "action": "Leia a largura de banda teórica para a quantidade de canais"
+            }
+          }
+        },
+        {
+          "order": 3,
+          "toolId": "ram-latency-calculator",
+          "translations": {
+            "en": {
+              "action": "Convert CAS and the other timings into nanoseconds"
+            },
+            "zh": {
+              "action": "把 CAS 和其他时序换成纳秒"
+            },
+            "es": {
+              "action": "Convierta CAS y el resto de tiempos a nanosegundos"
+            },
+            "id": {
+              "action": "Ubah CAS dan timing lain menjadi nanodetik"
+            },
+            "ptBR": {
+              "action": "Converta o CAS e os demais tempos em nanossegundos"
             }
           }
         }
