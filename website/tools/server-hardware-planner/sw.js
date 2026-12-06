@@ -1,10 +1,10 @@
-"use strict";const CACHE = "nel-server-hardware-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-b6ac8e9b5590";
+"use strict";const CACHE = "nel-server-hardware-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-001e9214b2bd";
 const CORE = [
   "./",
   "./index.html",
   "./js/engine.js",
   "./js/app.js?v=10937dd1156f",
-  "./css/style.css?v=3411c6a0eed3",
+  "./css/style.css?v=1666ec38220d",
   "./offline.html",
   "./manifest.webmanifest",
   "../../assets/css/mobile-branding.css?v=345784b6b020",

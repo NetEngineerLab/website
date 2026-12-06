@@ -1,10 +1,10 @@
-"use strict";const CACHE = "nel-raid-storage-capacity-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-f2100c24604f";
+"use strict";const CACHE = "nel-raid-storage-capacity-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-2f2f4b669d61";
 const CORE = [
   "./",
   "./index.html",
   "./offline.html",
   "./manifest.webmanifest",
-  "./css/style.css?v=b0041f5f4b98",
+  "./css/style.css?v=da9650b3ff4d",
   "./js/engine.js",
   "./js/app.js?v=de510896509f",
   "./js/pwa.js",
