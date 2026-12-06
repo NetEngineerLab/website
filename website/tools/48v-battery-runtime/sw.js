@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-48v-battery-runtime-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-291c0925f137-235cc6602597";
+const CACHE = "nel-48v-battery-runtime-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-93cddfb908cd-7aa74172a7eb";
 const CORE = [
   "./index.html",
   "./",
@@ -24,7 +24,7 @@ const CORE = [
   "./js/engine.js?v=9241db0b9030",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
-  "../../assets/css/pilot-locale-toc.css?v=20261124toc",
+  "../../assets/css/pilot-locale-toc.css?v=20261206toc",
   "../../data/locales.js?v=55407e64dd99",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
@@ -33,7 +33,7 @@ const CORE = [
   "../../assets/css/tool-design-system.css?v=fbfd8fc05bdc",
   "../../assets/css/tool-workflow.css?v=8c74b394ef2c",
   "../../assets/css/fb-v3.css?v=1cd339c20a67",
-  "../../assets/css/fb-v3-prod.css?v=8542481697f1",
+  "../../assets/css/fb-v3-prod.css?v=1f1b69d09674",
   "../../assets/js/tool-v3-navigation.js?v=b8d825e0f678",
   "../../assets/js/tool-detail-v3.js?v=6f38212f00f3",
   "../../assets/js/analytics.js?v=1156b7864023",

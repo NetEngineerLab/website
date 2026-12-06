@@ -61,7 +61,7 @@ const tools = [
 ];
 const sheet = fs.readFileSync(path.join(root, "website/assets/css/pilot-locale-toc.css"), "utf8");
 assert.match(sheet, /html:is\(:lang\(id\), :lang\(pt-BR\)\)/);
-assert.match(sheet, /font-size:\s*15px !important/);
+assert.match(sheet, /font-size:\s*15\.5px !important/);
 assert.match(sheet, /font-weight:\s*700 !important/);
 assert.doesNotMatch(sheet, /\.toc h4[\s\S]*font-size:\s*15px/);
 assert.doesNotMatch(sheet, /:lang\(en\)|:lang\(es\)|:lang\(zh\)/);

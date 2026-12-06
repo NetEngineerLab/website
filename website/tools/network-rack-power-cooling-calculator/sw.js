@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-network-rack-power-cooling-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-291c0925f137-79566cd5f375";
+const CACHE = "nel-network-rack-power-cooling-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-93cddfb908cd-1c86f99706b2";
 const CORE = [
   "./index.html",
   "./",
@@ -20,7 +20,7 @@ const CORE = [
   "./js/deep-workflow.js?v=20261107-rack-bw2",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
-  "../../assets/css/pilot-locale-toc.css?v=20261124toc",
+  "../../assets/css/pilot-locale-toc.css?v=20261206toc",
   "../../assets/css/tool-handoff.css?v=21234a1e7e7d",
   "../../assets/js/tool-handoff.js?v=c494477d2c48",
   "../../data/locales.js?v=55407e64dd99",
@@ -31,7 +31,7 @@ const CORE = [
   "../../assets/css/tool-design-system.css?v=fbfd8fc05bdc",
   "../../assets/css/tool-workflow.css?v=8c74b394ef2c",
   "../../assets/css/fb-v3.css?v=1cd339c20a67",
-  "../../assets/css/fb-v3-prod.css?v=8542481697f1",
+  "../../assets/css/fb-v3-prod.css?v=1f1b69d09674",
   "../../assets/js/tool-v3-navigation.js?v=b8d825e0f678",
   "../../assets/js/tool-detail-v3.js?v=6f38212f00f3",
   "../../assets/js/analytics.js?v=1156b7864023",
