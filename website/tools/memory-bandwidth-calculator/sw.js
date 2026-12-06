@@ -1,10 +1,10 @@
-"use strict";const CACHE = "nel-memory-bandwidth-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-f6678d3d4256";
+"use strict";const CACHE = "nel-memory-bandwidth-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-45378d58d8d4";
 const CORE = [
   "./",
   "./index.html",
   "./js/engine.js",
   "./js/app.js?v=df8fc43e5c85",
-  "./css/style.css?v=f840b196c258",
+  "./css/style.css?v=718ef6582a02",
   "./offline.html",
   "./manifest.webmanifest",
   "../../assets/css/mobile-branding.css?v=345784b6b020",
