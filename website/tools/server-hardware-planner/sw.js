@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-server-hardware-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-291c0925f137-279ea9a592fb";
+"use strict";const CACHE = "nel-server-hardware-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-291c0925f137-e6cc630e6959";
 const CORE = [
   "./",
   "./index.html",
@@ -20,6 +20,8 @@ const CORE = [
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
+  "../raid-storage-capacity-calculator/js/engine.js?v=a2128d707c58",
+  "../memory-bandwidth-calculator/js/engine.js?v=76ba535e675a",
   "../../data/locales.js?v=55407e64dd99",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
@@ -55,9 +57,7 @@ const CORE = [
   "./manifest-id.webmanifest",
   "./pt-br/",
   "./pt-br/index.html",
-  "./manifest-pt-br.webmanifest",
-  "../raid-storage-capacity-calculator/js/engine.js?v=a2128d707c58",
-  "../memory-bandwidth-calculator/js/engine.js?v=76ba535e675a"
+  "./manifest-pt-br.webmanifest"
 ];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));
