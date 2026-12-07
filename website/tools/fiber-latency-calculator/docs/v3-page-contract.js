@@ -104,21 +104,21 @@ const pages = {
     file: "index.html",
     robots: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     canonical: "https://netengineerlab.com/tools/fiber-latency-calculator/",
-    title: "Fiber Latency Calculator: 4.9 µs/km | NetEngineerLab",
+    title: "Fiber Latency Calculator: 4.9 µs/km and RTT | NetEngineerLab",
     assets: "../../assets/"
   },
   zh: {
     file: "zh/index.html",
     robots: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     canonical: "https://netengineerlab.com/tools/fiber-latency-calculator/zh/",
-    title: "光纤时延计算器｜每公里时延、单向与往返RTT",
+    title: "光纤时延计算器｜单向约4.9微秒/公里与RTT｜NetEngineerLab",
     assets: "../../../assets/"
   },
   es: {
     file: "es/index.html",
     robots: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     canonical: "https://netengineerlab.com/tools/fiber-latency-calculator/es/",
-    title: "Calculadora de latencia de fibra – µs por km, ida y RTT",
+    title: "Calculadora de latencia de fibra: 4,9 µs/km y el RTT",
     assets: "../../../assets/"
   }
 };
