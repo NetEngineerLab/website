@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-dns-ttl-propagation-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-41582e4e66ea";
+const CACHE = "nel-dns-ttl-propagation-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-56ff26daa8cb";
 const CORE = [
   "./index.html",
   "./",
