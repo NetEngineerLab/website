@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr" data-nel-locale="pt-BR" data-nel-route="guides/onu-rx-signal-dbm/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinal da ONU em dBm: como ler o RX e quando ele está baixo | NetEngineerLab</title>
+<meta name="description" content="O sinal da ONU é o RX de descida em dBm. Uma leitura de −26 dBm fica 1 dB acima da sensibilidade de −27 dBm e, com margem de alerta de 3 dB, o status é aviso.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
+<meta property="og:url" content="https://netengineerlab.com/pt-br/guides/onu-rx-signal-dbm/">
+<meta property="og:title" content="Sinal da ONU em dBm: como ler o RX e quando ele está baixo | NetEngineerLab">
+<meta property="og:description" content="O sinal da ONU é o RX de descida em dBm. Uma leitura de −26 dBm fica 1 dB acima da sensibilidade de −27 dBm e, com margem de alerta de 3 dB, o status é aviso.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sinal da ONU em dBm: como ler o RX e quando ele está baixo | NetEngineerLab">
+<meta name="twitter:description" content="O sinal da ONU é o RX de descida em dBm. Uma leitura de −26 dBm fica 1 dB acima da sensibilidade de −27 dBm e, com margem de alerta de 3 dB, o status é aviso.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sinal da ONU em dBm: como ler o RX e quando ele está baixo","name":"Sinal da ONU em dBm: como ler o RX e quando ele está baixo","description":"O sinal da ONU é o RX de descida em dBm. Uma leitura de −26 dBm fica 1 dB acima da sensibilidade de −27 dBm e, com margem de alerta de 3 dB, o status é aviso.","url":"https://netengineerlab.com/pt-br/guides/onu-rx-signal-dbm/","inLanguage":"pt-BR","mainEntityOfPage":"https://netengineerlab.com/pt-br/guides/onu-rx-signal-dbm/","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Sinal da ONU em dBm: como ler o RX e quando ele está baixo","item":"https://netengineerlab.com/pt-br/guides/onu-rx-signal-dbm/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Sinal da ONU em dBm: como ler o RX e quando ele está baixo | NetEngineerLab","url":"https://netengineerlab.com/pt-br/guides/onu-rx-signal-dbm/","description":"O sinal da ONU é o RX de descida em dBm. Uma leitura de −26 dBm fica 1 dB acima da sensibilidade de −27 dBm e, com margem de alerta de 3 dB, o status é aviso.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="guides/onu-rx-signal-dbm/">
+<meta name="nel-available-locales" content="pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/pt-br/guides/onu-rx-signal-dbm/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/onu-rx-signal-dbm/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=5a8a7563aeff"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+</head>
+<body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../">Início</a>
+      <a href="../../../tools/pt-br/">Ferramentas</a>
+      <a href="../" aria-current="page">Guias</a>
+      <a href="../../topics/">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/pt-br/guides/onu-rx-signal-dbm/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="guide-breadcrumb" aria-label="Trilha de navegação"><a href="../../">Início</a> / <a href="../">Guias</a> / <span aria-current="page">Sinal da ONU em dBm: como ler o RX e quando ele está baixo</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero"><p class="eyebrow">ÓPTICA PON</p><h1>Sinal da ONU em dBm: como ler o RX e quando ele está baixo</h1><p class="guide-lead">Entre técnicos de provedores no Brasil, &quot;sinal da ONU&quot; quase sempre quer dizer uma coisa: a potência óptica que a ONU recebe da OLT, o RX de descida, em dBm. É o número que aparece na tela de gerência da ONU ou no medidor de potência. Saber lê-lo evita trocar equipamento sem necessidade e ajuda a achar onde está a perda.</p><div class="guide-meta"><span>RX em dBm</span><span>−26 dBm</span><span>Aviso</span></div></section>
+<div class="guide-tool-link"><strong>Ferramenta relacionada</strong><p>Rode as próprias entradas e compare o resultado com as premissas deste guia.</p><a href="../../../tools/onu-rx-power/pt-br/">Sinal da ONU: calculadora de potência RX em dBm</a></div>
+<div class="guide-layout">
+<article class="guide-article">
+<h2 id="o-que-o-sinal-da-onu-e-e-o-que-ele-nao-e">O que o sinal da ONU é e o que ele não é</h2>
+<p>A potência RX da ONU é o nível de descida na ONU: a OLT transmite e a ONU recebe. Ela não é a potência RX da OLT, que é o nível de subida, quando a ONU transmite e a OLT recebe. Também não é o laser da ONU, que é o transmissor de subida. As duas direções usam comprimentos de onda diferentes e têm janelas diferentes na folha de dados.</p>
+<p>Uma leitura em dBm também não mostra sozinha quanto da perda vem da fibra, do splitter, dos conectores ou das emendas; essas partes precisam ser montadas a partir do caminho ou medidas como eventos.</p>
+<h2 id="existe-uma-faixa-normal">Existe uma faixa &quot;normal&quot;?</h2>
+<p>Não há um valor fixo universal: os limites de sensibilidade e de sobrecarga devem vir da folha de dados da ONU ou do módulo óptico específico. Como referência editável, a calculadora de potência RX da ONU usa, para GPON B+, sensibilidade de −27 dBm e sobrecarga de −8 dBm. Na prática, a leitura precisa ficar entre esses dois limites: abaixo da sensibilidade, a ONU não consegue decodificar o sinal; acima da sobrecarga, o receptor pode saturar. Enlaces muito curtos ou de laboratório podem passar do ponto de sobrecarga.</p>
+<h2 id="exemplo-1-db-acima-da-sensibilidade-e-saudavel">Exemplo: 1 dB acima da sensibilidade é saudável?</h2>
+<p>Suponha uma leitura medida de −26 dBm, com sensibilidade informada de −27 dBm e sobrecarga de −8 dBm:</p>
+<ul><li>Margem de sensibilidade = −26 − (−27) = 1 dB.</li><li>Margem de sobrecarga = −8 − (−26) = 18 dB.</li><li>Janela do receptor = 19 dB.</li></ul>
+<p>O nível está acima da sensibilidade e abaixo da sobrecarga. Mesmo assim, com uma margem de alerta de 3 dB, 1 dB é pouco: o status é <strong>aviso</strong>. Um enlace perto da sensibilidade pode continuar funcionando, mas uma pequena sujeira no conector, uma curvatura ou uma variação de temperatura pode levá-lo abaixo do limiar. Um aviso não localiza a falha; ele só diz que a folga é pequena.</p>
+<p>Os limites de −27 dBm e −8 dBm desse exemplo são entradas de exemplo e devem ser trocados pela folha de dados da ONU.</p>
+<h2 id="quando-o-sinal-esta-baixo-o-que-fazer">Quando o sinal está baixo, o que fazer</h2>
+<ol><li>Anote a direção e o comprimento de onda. Se a direção for desconhecida, pare.</li><li>Anote a sensibilidade e a sobrecarga da folha de dados daquele modelo.</li><li>Meça com um medidor calibrado nesse comprimento de onda, ou trate o número da tela de gerência como leitura de gerência se o fabricante não o declarar calibrado.</li><li>Compare o nível medido com a janela da folha de dados e com a potência esperada pelo modelo do caminho.</li><li>Se o nível estiver baixo, separe a perda em fibra, splitter, conectores e emendas e compare a soma com o orçamento óptico. Não atribua toda a diferença à ONU.</li></ol>
+<p>Uma leitura que oscila com a rota intocada aponta primeiro para conector mal assentado, face suja ou curvatura intermitente; uma leitura sempre baixa aponta para uma perda estável no caminho.</p>
+<h2 id="confira-a-sua-leitura">Confira a sua leitura</h2>
+<ul><li><a href="../../../tools/onu-rx-power/pt-br/">Sinal da ONU: calculadora de potência RX em dBm</a></li><li><a href="../onu-receive-level-warning-margin/">Guia: uma leitura de ONU 1 dB acima da sensibilidade está saudável?</a></li><li><a href="../onu-rx-power-troubleshooting/">Guia: diagnóstico da potência RX da ONU</a></li></ul>
+<nav class="nel-content-associations" data-association-id="onu-rx-signal-dbm" aria-label="Ligações de engenharia revistas"><h2>Ligações de engenharia revistas</h2><ul><li><a href="../../../tools/onu-rx-power/pt-br/">Sinal da ONU: calculadora de potência RX em dBm</a></li><li><a href="../onu-receive-level-warning-margin/">Guia: uma leitura de ONU 1 dB acima da sensibilidade está saudável?</a></li><li><a href="../onu-rx-power-troubleshooting/">Guia: diagnóstico da potência RX da ONU</a></li><li><a href="../../topics/pon-optical/">Voltar ao tópico de PON e óptica</a></li></ul></nav>
+</article>
+<aside class="guide-toc" aria-label="Nesta página"><strong>Nesta página</strong><a href="#o-que-o-sinal-da-onu-e-e-o-que-ele-nao-e">O que o sinal da ONU é e o que ele não é</a><a href="#existe-uma-faixa-normal">Existe uma faixa &quot;normal&quot;?</a><a href="#exemplo-1-db-acima-da-sensibilidade-e-saudavel">Exemplo: 1 dB acima da sensibilidade é saudável?</a><a href="#quando-o-sinal-esta-baixo-o-que-fazer">Quando o sinal está baixo, o que fazer</a><a href="#confira-a-sua-leitura">Confira a sua leitura</a></aside>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../about/">Sobre</a><a href="../../contact/">Contato</a><a href="../../privacy/">Privacidade</a><a href="../../terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

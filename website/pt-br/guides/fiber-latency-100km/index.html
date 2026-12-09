@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr" data-nel-locale="pt-BR" data-nel-route="guides/fiber-latency-100km/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latência da fibra óptica: por que 100 km dão cerca de 0,49 ms | NetEngineerLab</title>
+<meta name="description" content="Com índice de grupo 1,468, 100 km de fibra dão 489,67 µs de ida, cerca de 0,49 ms, e 979,34 µs de RTT, cerca de 0,98 ms, só da propagação.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
+<meta property="og:url" content="https://netengineerlab.com/pt-br/guides/fiber-latency-100km/">
+<meta property="og:title" content="Latência da fibra óptica: por que 100 km dão cerca de 0,49 ms | NetEngineerLab">
+<meta property="og:description" content="Com índice de grupo 1,468, 100 km de fibra dão 489,67 µs de ida, cerca de 0,49 ms, e 979,34 µs de RTT, cerca de 0,98 ms, só da propagação.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Latência da fibra óptica: por que 100 km dão cerca de 0,49 ms | NetEngineerLab">
+<meta name="twitter:description" content="Com índice de grupo 1,468, 100 km de fibra dão 489,67 µs de ida, cerca de 0,49 ms, e 979,34 µs de RTT, cerca de 0,98 ms, só da propagação.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Latência da fibra óptica: por que 100 km dão cerca de 0,49 ms","name":"Latência da fibra óptica: por que 100 km dão cerca de 0,49 ms","description":"Com índice de grupo 1,468, 100 km de fibra dão 489,67 µs de ida, cerca de 0,49 ms, e 979,34 µs de RTT, cerca de 0,98 ms, só da propagação.","url":"https://netengineerlab.com/pt-br/guides/fiber-latency-100km/","inLanguage":"pt-BR","mainEntityOfPage":"https://netengineerlab.com/pt-br/guides/fiber-latency-100km/","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Latência da fibra óptica: por que 100 km dão cerca de 0,49 ms","item":"https://netengineerlab.com/pt-br/guides/fiber-latency-100km/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Latência da fibra óptica: por que 100 km dão cerca de 0,49 ms | NetEngineerLab","url":"https://netengineerlab.com/pt-br/guides/fiber-latency-100km/","description":"Com índice de grupo 1,468, 100 km de fibra dão 489,67 µs de ida, cerca de 0,49 ms, e 979,34 µs de RTT, cerca de 0,98 ms, só da propagação.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="guides/fiber-latency-100km/">
+<meta name="nel-available-locales" content="pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/pt-br/guides/fiber-latency-100km/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/fiber-latency-100km/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=5a8a7563aeff"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+</head>
+<body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../">Início</a>
+      <a href="../../../tools/pt-br/">Ferramentas</a>
+      <a href="../" aria-current="page">Guias</a>
+      <a href="../../topics/">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/pt-br/guides/fiber-latency-100km/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="guide-breadcrumb" aria-label="Trilha de navegação"><a href="../../">Início</a> / <a href="../">Guias</a> / <span aria-current="page">Latência da fibra óptica: por que 100 km dão cerca de 0,49 ms</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero"><p class="eyebrow">ÓPTICA PON</p><h1>Latência da fibra óptica: por que 100 km dão cerca de 0,49 ms</h1><p class="guide-lead">Quem planeja um enlace entre cidades, uma interligação de data centers ou um backbone de provedor costuma perguntar quanto tempo o sinal leva para percorrer a fibra. A resposta começa por um fato simples: dentro da fibra de vidro, a luz é mais lenta do que no vácuo.</p><div class="guide-meta"><span>100 km</span><span>0,49 ms</span><span>Propagação</span></div></section>
+<div class="guide-tool-link"><strong>Ferramenta relacionada</strong><p>Rode as próprias entradas e compare o resultado com as premissas deste guia.</p><a href="../../../tools/fiber-latency-calculator/pt-br/">Calculadora de latência de fibra óptica: 4,9 µs/km e RTT</a></div>
+<div class="guide-layout">
+<article class="guide-article">
+<h2 id="por-que-a-luz-fica-mais-lenta-na-fibra">Por que a luz fica mais lenta na fibra</h2>
+<p>A velocidade dos pulsos na fibra depende do índice de grupo da fibra, e não do índice de refração de fase. Com a velocidade da luz no vácuo c = 299.792,458 km/s e índice de grupo n_g = 1,468, valor geral para fibra monomodo, a luz percorre cerca de 204.000 km/s no vidro. Isso equivale a cerca de 4,9 µs por km, ou 4,897 µs/km no valor mais preciso.</p>
+<p>Na fibra G.652, o índice de grupo fica perto de 1,4677 em 1310 nm e 1,4682 em 1550 nm, então a escolha do comprimento de onda muda a latência em menos de 0,05%.</p>
+<h2 id="a-conta-em-tres-passos">A conta em três passos</h2>
+<p>A calculadora de latência de fibra usa esta sequência:</p>
+<ol><li><strong>Comprimento da fibra</strong> = distância da rota × fator de rota.</li><li><strong>Propagação</strong> = comprimento da fibra × n_g ÷ c.</li><li><strong>Ida</strong> = propagação + equipamentos + serialização. Em um caminho simétrico, <strong>RTT = 2 × ida</strong>.</li></ol>
+<p>O fator de rota existe porque rotas reais raramente são retas: os dutos seguem ruas e trilhos, e a fibra costuma ser mais longa que a distância no mapa. Quando houver comprimento medido ou de OTDR, use esse valor e mantenha o fator de rota em 1,0.</p>
+<h2 id="exemplo-100-km-de-fibra">Exemplo: 100 km de fibra</h2>
+<p>Pela tabela de distância da calculadora, com n_g 1,468 e só a propagação:</p>
+<table><thead><tr><th>Distância</th><th>Ida</th><th>RTT</th><th>Vácuo, ida</th></tr></thead><tbody><tr><td>1 km</td><td>4,90 µs</td><td>9,79 µs</td><td>3,34 µs</td></tr><tr><td>10 km</td><td>48,97 µs</td><td>97,93 µs</td><td>33,36 µs</td></tr><tr><td>100 km</td><td>489,67 µs</td><td>979,34 µs</td><td>333,56 µs</td></tr><tr><td>1.000 km</td><td>4,897 ms</td><td>9,793 ms</td><td>3,336 ms</td></tr></tbody></table>
+<p>Ou seja, 100 km de fibra dão cerca de 0,49 ms de ida e cerca de 0,98 ms de RTT, só da propagação. No vácuo, 100 km em linha reta dariam 333,56 µs de ida, bem menos que os 489,67 µs da fibra.</p>
+<p>Uma referência útil da página: um orçamento de RTT de 1 ms cabe em cerca de 102 km de fibra.</p>
+<h2 id="o-que-ainda-entra-alem-da-propagacao">O que ainda entra além da propagação</h2>
+<p>A propagação na fibra é só uma parte do atraso total:</p>
+<ul><li><strong>Equipamentos ativos</strong>: transponders e switches variam de menos de 1 µs a dezenas de µs, conforme a folha de dados.</li><li><strong>Serialização</strong>: o tempo para colocar o quadro no fio. Um quadro de 1500 bytes leva 1,2 µs em 10 Gbps e 12 µs em 1 Gbps, e entra em cada salto store-and-forward.</li><li><strong>Filas e processamento</strong>: dependem da carga e não entram no modelo da calculadora.</li></ul>
+<p>Um caso calculado do site mostra isso: 80 km, n_g 1,468, fator 1,0, 2 equipamentos de 5 µs e 1500 bytes em 10 Gbps em 1 salto. A propagação é 391,74 µs, os equipamentos somam 10 µs e a serialização 1,2 µs, dando 402,94 µs de ida e 805,88 µs de RTT.</p>
+<h2 id="por-que-o-ping-fica-acima-da-calculadora">Por que o ping fica acima da calculadora</h2>
+<p>O ping inclui desvios de rota, processamento dos equipamentos, filas e atraso do host, e a fibra também costuma ser mais longa que a linha reta. Por isso, a calculadora serve como estimativa de planejamento, não como substituto do RTT medido.</p>
+<h2 id="calcule-a-sua-rota">Calcule a sua rota</h2>
+<ul><li><a href="../../../tools/fiber-latency-calculator/pt-br/">Calculadora de latência de fibra óptica: 4,9 µs/km e RTT</a></li></ul>
+<nav class="nel-content-associations" data-association-id="fiber-latency-100km" aria-label="Ligações de engenharia revistas"><h2>Ligações de engenharia revistas</h2><ul><li><a href="../../../tools/fiber-latency-calculator/pt-br/">Calculadora de latência de fibra óptica: 4,9 µs/km e RTT</a></li><li><a href="../../topics/pon-optical/">Voltar ao tópico de PON e óptica</a></li></ul></nav>
+</article>
+<aside class="guide-toc" aria-label="Nesta página"><strong>Nesta página</strong><a href="#por-que-a-luz-fica-mais-lenta-na-fibra">Por que a luz fica mais lenta na fibra</a><a href="#a-conta-em-tres-passos">A conta em três passos</a><a href="#exemplo-100-km-de-fibra">Exemplo: 100 km de fibra</a><a href="#o-que-ainda-entra-alem-da-propagacao">O que ainda entra além da propagação</a><a href="#por-que-o-ping-fica-acima-da-calculadora">Por que o ping fica acima da calculadora</a><a href="#calcule-a-sua-rota">Calcule a sua rota</a></aside>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../about/">Sobre</a><a href="../../contact/">Contato</a><a href="../../privacy/">Privacidade</a><a href="../../terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

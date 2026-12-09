@@ -291,7 +291,9 @@ function buildPageRegistry({localeConfig,sitemapConfig,tools,schema,toolContent,
     });
     const defaultRecord=localized.find(record=>record.locale.id===defaultLocale.id);
     const hreflang=Object.fromEntries(localized.map(record=>[record.locale.hreflang,record.url.href]));
-    hreflang["x-default"]=defaultRecord.url.href;
+    // A guide that exists in only one pilot locale has no English page.
+    // x-default stays unset instead of pointing at a URL that was never published.
+    if(defaultRecord)hreflang["x-default"]=defaultRecord.url.href;
     for(const record of localized){
       const{locale,copy,pathname,url}=record;
       const sitemapEligible=family.status==="active"&&family.indexable;
