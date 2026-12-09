@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-otdr-event-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-a01bbc3a1c5c";
+const CACHE = "nel-otdr-event-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-0f0dee7d6bf7";
 const CORE = [
   "./index.html",
   "./",
