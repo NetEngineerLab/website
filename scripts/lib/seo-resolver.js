@@ -814,25 +814,49 @@ function ensureEditorialLinks(html, { route, locale, urlForRoute, relativeUrl, p
   return insertCalculatorHubProse(html, block) || insertToolDetailProse(html, block) || insertInContent(html, block);
 }
 
+const LLMS_LOCALE_TAGS = ["en", "zh", "es", "id", "pt-br"];
+const llmsSiteRoot = path.join(__dirname, "..", "..", "website");
+
+function llmsPageFile(route, tag) {
+  const parts = String(route || "").split("/").filter(Boolean);
+  if (tag !== "en") parts.unshift(tag);
+  return path.join(llmsSiteRoot, ...parts, "index.html");
+}
+
+function llmsToolFile(id, tag) {
+  return tag === "en"
+    ? path.join(llmsSiteRoot, "tools", id, "index.html")
+    : path.join(llmsSiteRoot, "tools", id, tag, "index.html");
+}
+
+function llmsTags(exists) {
+  return LLMS_LOCALE_TAGS.filter(tag => exists(tag));
+}
+
 function renderLlmsTxt({ siteUrl, toolCatalog, routes, activeLocales }) {
+  void activeLocales;
   const lines = [
     "# NetEngineerLab",
     "",
-    "> Free network engineering calculators, topic hubs and guides for fiber, PON, switching, data-center power and telecom planning. Published in English, Chinese (zh-CN) and Spanish. Indonesian and Brazilian Portuguese cover the home page, the tool directory, the pilot calculators including the optical power budget, the application bandwidth, IP camera and asset tools, three calculator hubs, two workshops, the topic hubs, the EVPN case and lab, and the about, contact, privacy and terms pages. Guide articles that have an English page stay listed in English. A guide published only in Brazilian Portuguese is listed at its /pt-br/guides/ URL.",
+    "> Free network engineering calculators, topic hubs and guides for fiber, PON, switching, data-center power and telecom planning. English, Chinese (zh-CN), Indonesian and Brazilian Portuguese publish the home page, the tool directory, the production calculators, the calculator hubs, the topic hubs, every guide article that has an English page, and the about, contact, privacy and terms pages. Spanish publishes those same calculators, calculator hubs and legal pages, every guide article that has an English page, and the topic hubs except Network Monitoring & Observability. Three guides exist only in Brazilian Portuguese and are listed at their /pt-br/guides/ URLs. A language tag is included only when that locale page exists.",
     "",
     `[Canonical site](${siteUrl}/)`,
     `[Chinese homepage](${siteUrl}/zh/)`,
     `[Spanish homepage](${siteUrl}/es/)`,
+    `[Indonesian homepage](${siteUrl}/id/)`,
+    `[Brazilian Portuguese homepage](${siteUrl}/pt-br/)`,
     `[Tools directory](${siteUrl}/tools/)`,
     `[Chinese tools directory](${siteUrl}/tools/zh/)`,
     `[Spanish tools directory](${siteUrl}/tools/es/)`,
+    `[Indonesian tools directory](${siteUrl}/tools/id/)`,
+    `[Brazilian Portuguese tools directory](${siteUrl}/tools/pt-br/)`,
     `[Topics](${siteUrl}/topics/)`,
     `[Sitemap](${siteUrl}/sitemap.xml)`,
     "",
     "## Languages",
     "",
-    "Active locales are English (`en`), Chinese (`zh-CN`) and Spanish (`es`). `x-default` is English when an English page exists. Indonesian (`id`) and Brazilian Portuguese (`pt-BR`) are published for the home page, the tool directory, the pilot calculators including the optical power budget, the application bandwidth, IP camera and asset tools, three calculator hubs, two workshops, the topic hubs, the EVPN case and lab, and the about, contact, privacy and terms pages. Guide articles that have an English page stay listed in English. A guide published only in Brazilian Portuguese is listed at its /pt-br/guides/ URL and does not get an English hreflang. A page has an hreflang alternate only when that locale page exists.",
-    "An English tool page is `/tools/{slug}/`. Its Chinese page is `/tools/{slug}/zh/` and its Spanish page is `/tools/{slug}/es/`.",
+    "English (`en`), Chinese (`zh-CN`), Indonesian (`id`) and Brazilian Portuguese (`pt-BR`) publish the home page, the tool directory, the production calculators, the calculator hubs, the topic hubs, every guide article that has an English page, and the about, contact, privacy and terms pages. Spanish (`es`) publishes the same calculators, calculator hubs and legal pages, every guide article that has an English page, and the topic hubs except Network Monitoring & Observability. `x-default` is English when an English page exists. Three guides are published only in Brazilian Portuguese, at `/pt-br/guides/`, and do not get an English hreflang. The OOB Network Design Workshop has no Spanish page. A page has an hreflang alternate only when that locale page exists.",
+    "An English tool page is `/tools/{slug}/`. Its Chinese page is `/tools/{slug}/zh/`, its Spanish page is `/tools/{slug}/es/`, its Indonesian page is `/tools/{slug}/id/` and its Brazilian Portuguese page is `/tools/{slug}/pt-br/`. An English guide is `/guides/{slug}/`. Chinese, Spanish, Indonesian and Brazilian Portuguese guides use `/{locale}/guides/{slug}/`.",
     "",
     "## Tools",
     ""
@@ -841,10 +865,7 @@ function renderLlmsTxt({ siteUrl, toolCatalog, routes, activeLocales }) {
   lines.push(`${tools.length} production calculators. The supplementary tools and workshops below are indexable, but they are not included in this count.`, "");
   for (const tool of tools) {
     const name = tool.translations?.en?.name || tool.id;
-    const locales = activeLocales
-      .filter(locale => locale.id === "en" || tool.translations?.[locale.catalogKey] || tool.translations?.[locale.id])
-      .map(locale => locale.id)
-      .join(", ");
+    const locales = llmsTags(tag => fs.existsSync(llmsToolFile(tool.id, tag))).join(", ");
     lines.push(`- [${name} (${locales})](${siteUrl}/tools/${tool.id}/)`);
   }
   lines.push("", "## Supplementary tools and workshops", "");
@@ -863,28 +884,37 @@ function renderLlmsTxt({ siteUrl, toolCatalog, routes, activeLocales }) {
     lines.push(`- [${name} (${published.join(", ")})](${siteUrl}/tools/${id}/) — ${role}`);
   }
   lines.push("", "## Calculator hubs", "");
-  lines.push(`- [PON and fiber calculators](${siteUrl}/tools/pon-fiber-calculators/)`);
-  lines.push(`- [Switching and bandwidth calculators](${siteUrl}/tools/switching-bandwidth-calculators/)`);
-  lines.push(`- [Data center power and cooling calculators](${siteUrl}/tools/datacenter-power-calculators/)`);
+  for (const [slug, label] of [
+    ["pon-fiber-calculators", "PON and fiber calculators"],
+    ["switching-bandwidth-calculators", "Switching and bandwidth calculators"],
+    ["datacenter-power-calculators", "Data center power and cooling calculators"]
+  ]) {
+    const locales = llmsTags(tag => fs.existsSync(llmsToolFile(slug, tag))).join(", ");
+    lines.push(`- [${label} (${locales})](${siteUrl}/tools/${slug}/)`);
+  }
   lines.push("", "Calculator hubs list tools. Topic hubs explain the design and troubleshooting path. They link to each other and do not share a title.", "");
   lines.push("## Topics", "");
   for (const route of routes.filter(item => item.route.startsWith("topics/") && item.indexable !== false)) {
     const title = route.translations?.en?.title || route.route;
-    lines.push(`- [${title}](${siteUrl}/${route.route})`);
+    const locales = llmsTags(tag => fs.existsSync(llmsPageFile(route.route, tag))).join(", ");
+    lines.push(`- [${title} (${locales})](${siteUrl}/${route.route})`);
   }
   lines.push("", "## Guides", "");
   for (const route of routes.filter(item => item.route.startsWith("guides/") && item.indexable !== false)) {
+    const tags = llmsTags(tag => fs.existsSync(llmsPageFile(route.route, tag)));
     const enTitle = route.translations?.en?.title;
-    if (enTitle) {
-      lines.push(`- [${enTitle}](${siteUrl}/${route.route})`);
+    if (enTitle && tags.includes("en")) {
+      lines.push(`- [${enTitle} (${tags.join(", ")})](${siteUrl}/${route.route})`);
       continue;
     }
     const ptTitle = route.translations?.ptBR?.title;
-    if (ptTitle) {
-      lines.push(`- [${ptTitle}](${siteUrl}/pt-br/${route.route})`);
+    if (ptTitle && tags.includes("pt-br") && !tags.includes("en")) {
+      lines.push(`- [${ptTitle} (${tags.join(", ")})](${siteUrl}/pt-br/${route.route})`);
       continue;
     }
-    lines.push(`- [${route.route}](${siteUrl}/${route.route})`);
+    const title = enTitle || ptTitle || route.route;
+    const url = tags.includes("en") || !tags.includes("pt-br") ? `${siteUrl}/${route.route}` : `${siteUrl}/pt-br/${route.route}`;
+    lines.push(`- [${title}${tags.length ? ` (${tags.join(", ")})` : ""}](${url})`);
   }
   lines.push("", "## Usage notes", "", "Calculations are engineering aids. Validate assumptions, vendor specifications, standards and field conditions before deployment.", "");
   return lines.join("\n");

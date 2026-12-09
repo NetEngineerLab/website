@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dimensionamiento del rectificador de telecomunicaciones: N+1 y recarga | NetEngineerLab</title>
+<meta name="description" content="Dimensione los módulos del rectificador de telecomunicaciones con el crecimiento de la carga, los picos de recarga de la batería, la redundancia N+1/N+2, la reducción de potencia y las comprobaciones de fallo N-1/N-2.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Dimensionamiento del rectificador de telecomunicaciones: N+1 y recarga | NetEngineerLab">
+<meta property="og:description" content="Dimensione los módulos del rectificador de telecomunicaciones con el crecimiento de la carga, los picos de recarga de la batería, la redundancia N+1/N+2, la reducción de potencia y las comprobaciones de fallo N-1/N-2.">
+<meta property="og:url" content="https://netengineerlab.com/es/guides/telecom-rectifier-dc-power-sizing/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dimensionamiento del rectificador de telecomunicaciones: N+1 y recarga | NetEngineerLab">
+<meta name="twitter:description" content="Dimensione los módulos del rectificador de telecomunicaciones con el crecimiento de la carga, los picos de recarga de la batería, la redundancia N+1/N+2, la reducción de potencia y las comprobaciones de fallo N-1/N-2.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Dimensionamiento del rectificador de telecomunicaciones: N+1/N+2, recarga y comprobación de fallo","name":"Dimensionamiento del rectificador de telecomunicaciones: N+1/N+2, recarga y comprobación de fallo","description":"Dimensione los módulos del rectificador de telecomunicaciones con el crecimiento de la carga, los picos de recarga de la batería, la redundancia N+1/N+2, la reducción de potencia y las comprobaciones de fallo N-1/N-2.","url":"https://netengineerlab.com/es/guides/telecom-rectifier-dc-power-sizing/","inLanguage":"es","mainEntityOfPage":"https://netengineerlab.com/es/guides/telecom-rectifier-dc-power-sizing/","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://netengineerlab.com/es/"},{"@type":"ListItem","position":2,"name":"Dimensionamiento del rectificador de telecomunicaciones: N+1/N+2, recarga y comprobación de fallo","item":"https://netengineerlab.com/es/guides/telecom-rectifier-dc-power-sizing/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Dimensionamiento del rectificador de telecomunicaciones: N+1 y recarga | NetEngineerLab","url":"https://netengineerlab.com/es/guides/telecom-rectifier-dc-power-sizing/","description":"Dimensione los módulos del rectificador de telecomunicaciones con el crecimiento de la carga, los picos de recarga de la batería, la redundancia N+1/N+2, la reducción de potencia y las comprobaciones de fallo N-1/N-2.","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"}}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Por qué incluir la corriente de recarga de la batería?","acceptedAnswer":{"@type":"Answer","text":"El rectificador tiene que llevar la carga de telecomunicaciones en servicio y recargar la batería tras el restablecimiento de la red, lo que puede crear la demanda estable más alta."}},{"@type":"Question","name":"¿Cómo se dimensionan los módulos N+1 y N+2?","acceptedAnswer":{"@type":"Answer","text":"Redondee hacia arriba los módulos activos necesarios para la carga, la recarga y el margen, y añada uno o dos módulos redundantes."}},{"@type":"Question","name":"¿Qué demuestra la capacidad de fallo N-1?","acceptedAnswer":{"@type":"Answer","text":"Comprueba si los módulos instalados que quedan siguen llevando la corriente de diseño cuando un módulo no está disponible."}}]}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="es">
+<meta name="nel-route" content="guides/telecom-rectifier-dc-power-sizing/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/es/guides/telecom-rectifier-dc-power-sizing/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/telecom-rectifier-dc-power-sizing/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/telecom-rectifier-dc-power-sizing/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/telecom-rectifier-dc-power-sizing/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/telecom-rectifier-dc-power-sizing/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/telecom-rectifier-dc-power-sizing/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/telecom-rectifier-dc-power-sizing/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=5a8a7563aeff"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+</head>
+<body class="guide-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligencia para ingeniería de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegación"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegación principal">
+      <a href="../../">Inicio</a>
+      <a href="../../../tools/es/">Herramientas</a>
+      <a href="../" aria-current="page">Guías</a>
+      <a href="../../topics/">Temas</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Español</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/telecom-rectifier-dc-power-sizing/" lang="en" hreflang="en"><span>English</span><small>Inglés</small></a><a class="language-option" role="menuitem" href="/zh/guides/telecom-rectifier-dc-power-sizing/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chino simplificado</small></a><a class="language-option" role="menuitem" href="/es/guides/telecom-rectifier-dc-power-sizing/" lang="es" hreflang="es" aria-current="page"><span>Español</span><small>Español</small></a><a class="language-option" role="menuitem" href="/id/guides/telecom-rectifier-dc-power-sizing/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesio</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/telecom-rectifier-dc-power-sizing/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugués de Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="guide-breadcrumb" aria-label="Migas de pan"><a href="../../">Inicio</a> / <a href="../">Guías</a> / <span aria-current="page">Dimensionamiento del rectificador de telecomunicaciones</span></nav>
+<main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">GUÍA DE ENERGÍA DE TELECOMUNICACIONES</p><h1>Dimensionamiento del rectificador de telecomunicaciones: N+1/N+2, recarga y comprobación de fallo</h1><p class="guide-lead">Una planta de CC de -48 V resiliente tiene que aguantar el crecimiento, los picos de recarga de la batería y los fallos de módulo, y permanecer dentro de los límites de bastidor y de utilización.</p><div class="guide-meta"><span>-48 V CC</span><span>Dimensionamiento del rectificador</span><span>N+1/N+2</span><span>N-1/N-2</span></div></section><div class="guide-layout"><article class="guide-article"><h2 id="answer">Respuesta rápida</h2><p>Incluya la carga en servicio y la corriente de recarga, aplique el margen de ingeniería, redondee hacia arriba los módulos activos y añada la redundancia elegida. Compruebe la misma corriente de diseño cuando uno y dos módulos no están disponibles.</p><h2 id="formula">Fórmula de dimensionamiento</h2><div class="guide-callout"><p><strong>I required</strong> = (I load + I recharge) × (1 + headroom)</p><p><strong>I planning,module</strong> = I module × derating × target utilization</p><p><strong>N recommended</strong> = ceil(I required ÷ I planning,module) + N redundancy</p><p><strong>N-1 capacity</strong> = (N installed − 1) × I module × derating</p></div><h2 id="example">Ejemplo de carga de 180 A</h2><p>Para una carga de 180 A, una recarga de 60 A, un margen del 15%, un crecimiento del 15% y un pico de recarga del 25%, el escenario combinado es <strong>(180 × 1.15 + 60 × 1.25) × 1.15 = 324.3 A</strong>. Un módulo de 50 A y una política N+1 deben comprobarse después frente a la utilización objetivo y la reducción de potencia; la calculadora recomienda siete módulos para la línea base actual de 180 A + 60 A.</p><div class="guide-cta"><strong>Ejecute la comprobación de dimensionamiento del rectificador</strong><p>Compare crecimiento, recarga, N+1/N+2 y N-1/N-2, y exporte un informe listo para revisión.</p><a href="../../../tools/telecom-rectifier-dc-power-sizing/es/">Abrir la calculadora del rectificador de telecomunicaciones →</a></div><h2 id="checks">Comprobaciones de diseño que cambian la respuesta</h2><ul><li>Aplique la reducción por temperatura y altitud antes de las comprobaciones de capacidad en fallo.</li><li>Respete el máximo de módulos del bastidor y las ranuras disponibles; informe módulos de ampliación o limitación de recarga cuando el bastidor esté lleno.</li><li>Compare la utilización normal con la capacidad que sobrevive en N-1 y N-2.</li><li>Use la entrada de CA estimada como valor de planificación y verifique la protección, los conductores, la puesta a tierra y los límites del fabricante.</li></ul><h2 id="reports">Haga que la revisión sea trazable</h2><p>La calculadora exporta informes JSON, CSV y de estilo BOM con las entradas, las hipótesis, los escenarios, los márgenes de fallo, los límites del bastidor y la hora de generación. Conserve la curva de reducción del fabricante, la política de carga de la batería y las mediciones de campo junto al registro de diseño.</p><h2 id="faq">Preguntas frecuentes</h2><details><summary>¿Por qué incluir la corriente de recarga de la batería?</summary><p>El rectificador tiene que llevar la carga de telecomunicaciones en servicio y recargar la batería tras el restablecimiento de la red, lo que puede crear la demanda estable más alta.</p></details><details><summary>¿Cómo se dimensionan los módulos N+1 y N+2?</summary><p>Redondee hacia arriba los módulos activos necesarios para la carga, la recarga y el margen, y añada uno o dos módulos redundantes.</p></details><details><summary>¿Qué demuestra la capacidad de fallo N-1?</summary><p>Comprueba si los módulos instalados que quedan siguen llevando la corriente de diseño cuando un módulo no está disponible.</p></details><h2>Referencias de ingeniería y revisión</h2><p>Método de ingeniería · <a href="https://www.itu.int/rec/T-REC-L.1200" rel="noopener">ITU-T L.1200</a> · <a href="https://www.iec.ch/" rel="noopener">IEC</a></p><p>Contenido y fórmulas revisados: 2026-10-05.</p><section class="guide-related"><h2>Siga el tema</h2><div class="guide-related-grid"><a href="../../../tools/telecom-ac-dc-breaker-sizing/es/"><strong>Dimensionamiento de interruptores CA/CC de telecomunicaciones</strong><br>Estime la corriente de alimentador y de derivación alrededor de la planta de CC.</a><a href="../../../tools/48v-battery-runtime/es/"><strong>Autonomía de batería de -48 V</strong><br>Compruebe la autonomía de la batería y los amperios-hora necesarios.</a><a href="../../../tools/dc-plant-efficiency-load-sharing/es/"><strong>Reparto de carga de la planta de CC</strong><br>Revise el equilibrio de módulos y la eficiencia de conversión.</a></div></section></article><aside class="guide-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#answer">Respuesta rápida</a><a href="#formula">Fórmula</a><a href="#example">Ejemplo resuelto</a><a href="#faq">Preguntas</a></aside></div></main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Herramientas profesionales en línea para ingenieros de telecomunicaciones y redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegación del pie de página">
+      <a href="../../about/">Acerca de</a><a href="../../contact/">Contacto</a><a href="../../privacy/">Privacidad</a><a href="../../terms/">Términos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>
