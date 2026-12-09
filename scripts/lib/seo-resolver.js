@@ -818,7 +818,7 @@ function renderLlmsTxt({ siteUrl, toolCatalog, routes, activeLocales }) {
   const lines = [
     "# NetEngineerLab",
     "",
-    "> Free network engineering calculators, topic hubs and guides for fiber, PON, switching, data-center power and telecom planning. Published in English, Chinese (zh-CN) and Spanish. Indonesian and Brazilian Portuguese cover the home page, the tool directory, the pilot calculators including the optical power budget, the application bandwidth, IP camera and asset tools, three calculator hubs, two workshops, the topic hubs, the EVPN case and lab, and the about, contact, privacy and terms pages. Guide articles stay in English.",
+    "> Free network engineering calculators, topic hubs and guides for fiber, PON, switching, data-center power and telecom planning. Published in English, Chinese (zh-CN) and Spanish. Indonesian and Brazilian Portuguese cover the home page, the tool directory, the pilot calculators including the optical power budget, the application bandwidth, IP camera and asset tools, three calculator hubs, two workshops, the topic hubs, the EVPN case and lab, and the about, contact, privacy and terms pages. Guide articles that have an English page stay listed in English. A guide published only in Brazilian Portuguese is listed at its /pt-br/guides/ URL.",
     "",
     `[Canonical site](${siteUrl}/)`,
     `[Chinese homepage](${siteUrl}/zh/)`,
@@ -831,7 +831,7 @@ function renderLlmsTxt({ siteUrl, toolCatalog, routes, activeLocales }) {
     "",
     "## Languages",
     "",
-    "Active locales are English (`en`), Chinese (`zh-CN`) and Spanish (`es`). `x-default` is English. Indonesian (`id`) and Brazilian Portuguese (`pt-BR`) are published for the home page, the tool directory, the pilot calculators including the optical power budget, the application bandwidth, IP camera and asset tools, three calculator hubs, two workshops, the topic hubs, the EVPN case and lab, and the about, contact, privacy and terms pages. Guide articles stay in English. A page has an hreflang alternate only when that locale page exists.",
+    "Active locales are English (`en`), Chinese (`zh-CN`) and Spanish (`es`). `x-default` is English when an English page exists. Indonesian (`id`) and Brazilian Portuguese (`pt-BR`) are published for the home page, the tool directory, the pilot calculators including the optical power budget, the application bandwidth, IP camera and asset tools, three calculator hubs, two workshops, the topic hubs, the EVPN case and lab, and the about, contact, privacy and terms pages. Guide articles that have an English page stay listed in English. A guide published only in Brazilian Portuguese is listed at its /pt-br/guides/ URL and does not get an English hreflang. A page has an hreflang alternate only when that locale page exists.",
     "An English tool page is `/tools/{slug}/`. Its Chinese page is `/tools/{slug}/zh/` and its Spanish page is `/tools/{slug}/es/`.",
     "",
     "## Tools",
@@ -874,8 +874,17 @@ function renderLlmsTxt({ siteUrl, toolCatalog, routes, activeLocales }) {
   }
   lines.push("", "## Guides", "");
   for (const route of routes.filter(item => item.route.startsWith("guides/") && item.indexable !== false)) {
-    const title = route.translations?.en?.title || route.route;
-    lines.push(`- [${title}](${siteUrl}/${route.route})`);
+    const enTitle = route.translations?.en?.title;
+    if (enTitle) {
+      lines.push(`- [${enTitle}](${siteUrl}/${route.route})`);
+      continue;
+    }
+    const ptTitle = route.translations?.ptBR?.title;
+    if (ptTitle) {
+      lines.push(`- [${ptTitle}](${siteUrl}/pt-br/${route.route})`);
+      continue;
+    }
+    lines.push(`- [${route.route}](${siteUrl}/${route.route})`);
   }
   lines.push("", "## Usage notes", "", "Calculations are engineering aids. Validate assumptions, vendor specifications, standards and field conditions before deployment.", "");
   return lines.join("\n");

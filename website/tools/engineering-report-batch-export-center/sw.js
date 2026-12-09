@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-engineering-report-batch-export-center-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-97483d0e9397-ceded1ecc129";
+const CACHE = "nel-engineering-report-batch-export-center-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-d5ad549b982b-59eadef3ab26";
 const CORE = [
   "./index.html",
   "./",
@@ -18,7 +18,7 @@ const CORE = [
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
   "../../assets/css/pilot-locale-toc.css?v=20261206toc",
-  "../../data/locales.js?v=55407e64dd99",
+  "../../data/locales.js?v=5a8a7563aeff",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",
