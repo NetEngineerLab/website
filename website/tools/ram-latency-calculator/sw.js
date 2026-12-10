@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-ram-latency-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-d5ad549b982b-7bc867f4ac72";
+"use strict";const CACHE = "nel-ram-latency-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-d9828e547b5c-8cfb32a8ef4e";
 const CORE = [
   "./",
   "./index.html",
@@ -16,11 +16,11 @@ const CORE = [
   "../../assets/images/logo.svg",
   "./js/engine.js?v=f95b292bd3a5",
   "./js/pwa.js",
-  "../../assets/js/result-workspace.js?v=07bae30978f0",
+  "../../assets/js/result-workspace.js?v=38d1791494b0",
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
-  "../../data/locales.js?v=5a8a7563aeff",
+  "../../data/locales.js?v=c0045b8d87e9",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",

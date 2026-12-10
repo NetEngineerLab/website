@@ -223,6 +223,7 @@
     "memory-bandwidth-calculator": 1,
     "ram-latency-calculator": 1,
     "server-hardware-planner": 1,
+    "kubernetes-memory-planner": 1,
     "48v-battery-runtime": 1,
     "all-reduce-traffic-estimator": 1,
     "bandwidth-calculator": 1,

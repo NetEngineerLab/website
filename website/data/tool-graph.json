@@ -3124,6 +3124,13 @@
           "total": 3,
           "previous": null,
           "next": "memory-bandwidth-calculator"
+        },
+        {
+          "workflowId": "kubernetes-memory-planning",
+          "step": 2,
+          "total": 2,
+          "previous": "kubernetes-memory-planner",
+          "next": null
         }
       ],
       "primaryWorkflow": "memory-planning",
@@ -3280,6 +3287,54 @@
       "primaryWorkflow": "server-hardware-assessment",
       "previous": null,
       "next": "raid-storage-capacity-calculator"
+    },
+    "kubernetes-memory-planner": {
+      "id": "kubernetes-memory-planner",
+      "routes": {
+        "en": "/tools/kubernetes-memory-planner/",
+        "zh-CN": "/tools/kubernetes-memory-planner/zh/",
+        "es": "/tools/kubernetes-memory-planner/es/",
+        "id": "/tools/kubernetes-memory-planner/id/",
+        "pt-BR": "/tools/kubernetes-memory-planner/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "Kubernetes Memory Planner",
+          "description": "Plan one Kubernetes node from allocatable memory, pod requests, pod limits and replica counts."
+        },
+        "zh": {
+          "name": "Kubernetes 内存规划",
+          "description": "按一台节点的可分配内存、Pod 请求、Pod 限制和副本数，规划 Kubernetes 内存。"
+        },
+        "es": {
+          "name": "Planificador de memoria de Kubernetes",
+          "description": "Planifique un nodo de Kubernetes a partir de la memoria asignable, las solicitudes, los límites y las réplicas."
+        },
+        "id": {
+          "name": "Perencana memori Kubernetes",
+          "description": "Rencanakan satu node Kubernetes dari memori allocatable, request pod, limit pod, dan jumlah replika."
+        },
+        "ptBR": {
+          "name": "Planejador de memória Kubernetes",
+          "description": "Planeje um nó Kubernetes a partir da memória alocável, dos requests, dos limits e das réplicas."
+        }
+      },
+      "related": [
+        "ram-capacity-calculator",
+        "server-hardware-planner"
+      ],
+      "workflows": [
+        {
+          "workflowId": "kubernetes-memory-planning",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "ram-capacity-calculator"
+        }
+      ],
+      "primaryWorkflow": "kubernetes-memory-planning",
+      "previous": null,
+      "next": "ram-capacity-calculator"
     }
   },
   "workflows": {
@@ -5445,6 +5500,76 @@
             },
             "ptBR": {
               "action": "Abra o mesmo plano de discos na calculadora de RAID"
+            }
+          }
+        }
+      ]
+    },
+    "kubernetes-memory-planning": {
+      "id": "kubernetes-memory-planning",
+      "domain": "power-datacenter",
+      "translations": {
+        "en": {
+          "name": "Kubernetes memory requests and limits",
+          "description": "Compare pod requests and limits with one node's allocatable memory, then size the physical RAM behind that node."
+        },
+        "zh": {
+          "name": "Kubernetes 内存请求与限制",
+          "description": "把 Pod 的请求和限制与一台节点的可分配内存对照，再去规划这台节点背后的物理内存。"
+        },
+        "es": {
+          "name": "Solicitudes y límites de memoria de Kubernetes",
+          "description": "Compare las solicitudes y los límites de los pods con la memoria asignable de un nodo y después dimensione la RAM física de ese nodo."
+        },
+        "id": {
+          "name": "Request dan limit memori Kubernetes",
+          "description": "Bandingkan request dan limit pod dengan memori allocatable satu node, lalu ukur RAM fisik di belakang node itu."
+        },
+        "ptBR": {
+          "name": "Requests e limits de memória Kubernetes",
+          "description": "Compare requests e limits dos pods com a memória alocável de um nó e depois dimensione a RAM física desse nó."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "kubernetes-memory-planner",
+          "translations": {
+            "en": {
+              "action": "Compare requests and limits with allocatable memory"
+            },
+            "zh": {
+              "action": "把请求和限制与可分配内存对照"
+            },
+            "es": {
+              "action": "Compare solicitudes y límites con la memoria asignable"
+            },
+            "id": {
+              "action": "Bandingkan request dan limit dengan memori allocatable"
+            },
+            "ptBR": {
+              "action": "Compare requests e limits com a memória alocável"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "ram-capacity-calculator",
+          "translations": {
+            "en": {
+              "action": "Size the physical modules behind this node"
+            },
+            "zh": {
+              "action": "规划这台节点背后的物理内存条"
+            },
+            "es": {
+              "action": "Dimensione los módulos físicos de este nodo"
+            },
+            "id": {
+              "action": "Ukur modul fisik di belakang node ini"
+            },
+            "ptBR": {
+              "action": "Dimensione os módulos físicos deste nó"
             }
           }
         }
