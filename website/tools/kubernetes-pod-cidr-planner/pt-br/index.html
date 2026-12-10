@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr" data-nel-locale="pt-BR" data-nel-route="tools/kubernetes-pod-cidr-planner/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planejador de CIDR de pods do Kubernetes | NetEngineerLab</title>
+<meta name="description" content="O bloco do nó é a próxima potência de dois que comporta os pods por nó mais uma reserva que você digita. Os blocos que cabem são uma potência de dois da diferença de comprimento. Um endereço é um pod. Sem máscara de nó padrão.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Planejador de CIDR de pods do Kubernetes | NetEngineerLab">
+<meta property="og:description" content="O bloco do nó é a próxima potência de dois que comporta os pods por nó mais uma reserva que você digita. Os blocos que cabem são uma potência de dois da diferença de comprimento. Um endereço é um pod. Sem máscara de nó padrão.">
+<meta property="og:url" content="https://netengineerlab.com/tools/kubernetes-pod-cidr-planner/pt-br/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Planejador de CIDR de pods do Kubernetes | NetEngineerLab">
+<meta name="twitter:description" content="O bloco do nó é a próxima potência de dois que comporta os pods por nó mais uma reserva que você digita. Os blocos que cabem são uma potência de dois da diferença de comprimento. Um endereço é um pod. Sem máscara de nó padrão.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="theme-color" content="#176ff2">
+<meta name="app-base" content="../">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="../css/style.css?v=61d32abf81c9">
+<link rel="stylesheet" href="/assets/css/result-workspace.css?v=5258447fed29">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Planejador de CIDR de pods do Kubernetes | NetEngineerLab","url":"https://netengineerlab.com/tools/kubernetes-pod-cidr-planner/pt-br/","description":"O bloco do nó é a próxima potência de dois que comporta os pods por nó mais uma reserva que você digita. Os blocos que cabem são uma potência de dois da diferença de comprimento. Um endereço é um pod. Sem máscara de nó padrão.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Ferramentas","item":"https://netengineerlab.com/tools/pt-br/"},{"@type":"ListItem","position":3,"name":"Planejador de CIDR de pods do Kubernetes","item":"https://netengineerlab.com/tools/kubernetes-pod-cidr-planner/pt-br/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Planejador de CIDR de pods do Kubernetes","url":"https://netengineerlab.com/tools/kubernetes-pod-cidr-planner/pt-br/","description":"O bloco do nó é a próxima potência de dois que comporta os pods por nó mais uma reserva que você digita. Os blocos que cabem são uma potência de dois da diferença de comprimento. Um endereço é um pod. Sem máscara de nó padrão.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Network Engineering Calculator","operatingSystem":"Any","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Planejador de CIDR de pods do Kubernetes | NetEngineerLab","url":"https://netengineerlab.com/tools/kubernetes-pod-cidr-planner/pt-br/","description":"O bloco do nó é a próxima potência de dois que comporta os pods por nó mais uma reserva que você digita. Os blocos que cabem são uma potência de dois da diferença de comprimento. Um endereço é um pod. Sem máscara de nó padrão.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="tools/kubernetes-pod-cidr-planner/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/kubernetes-pod-cidr-planner/pt-br/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/kubernetes-pod-cidr-planner/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/kubernetes-pod-cidr-planner/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/kubernetes-pod-cidr-planner/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/kubernetes-pod-cidr-planner/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/kubernetes-pod-cidr-planner/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/kubernetes-pod-cidr-planner/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O que é a reserva?","acceptedAnswer":{"@type":"Answer","text":"Um inteiro que você digita e soma aos pods por nó. A página não escolhe um valor de CNI."}},{"@type":"Question","name":"Por que 112 vira 128?","acceptedAnswer":{"@type":"Answer","text":"Um bloco de nó derivado é a próxima potência de dois. 64 já é. 112 não é, então o bloco é 128."}},{"@type":"Question","name":"Esta página aplica uma máscara de nó padrão do Kubernetes?","acceptedAnswer":{"@type":"Answer","text":"Não. Um prefixo em branco sai da contagem de endereços. Um prefixo digitado é o comprimento que você informou."}},{"@type":"Question","name":"E se a quantidade de nós não couber?","acceptedAnswer":{"@type":"Answer","text":"A página continua informando quantos blocos existem e lista só os que cabem."}},{"@type":"Question","name":"Isto é igual ao planejador de CIDR de VPC?","acceptedAnswer":{"@type":"Answer","text":"Não. O planejador de VPC corta prefixos iguais que você escolhe. Esta página dimensiona um bloco de nó a partir de uma contagem de pods dentro de um prefixo."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=2be24442a391"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+<script defer src="../../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-pt-br.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3 plan-page" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../pt-br/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../../pt-br/">Início</a>
+      <a href="../../pt-br/" aria-current="page">Ferramentas</a>
+      <a href="../../../pt-br/guides/">Guias</a>
+      <a href="../../../pt-br/topics/">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/kubernetes-pod-cidr-planner/" lang="en" hreflang="en"><span>English</span><small>Inglês</small></a><a class="language-option" role="menuitem" href="/tools/kubernetes-pod-cidr-planner/zh/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinês simplificado</small></a><a class="language-option" role="menuitem" href="/tools/kubernetes-pod-cidr-planner/es/" lang="es" hreflang="es"><span>Español</span><small>Espanhol</small></a><a class="language-option" role="menuitem" href="/tools/kubernetes-pod-cidr-planner/id/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonésio</small></a><a class="language-option" role="menuitem" href="/tools/kubernetes-pod-cidr-planner/pt-br/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">Começar a calcular</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Trilha de navegação">
+  <a href="../../../pt-br/">Início</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../pt-br/">Ferramentas</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Planejador de CIDR de pods do Kubernetes</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">NETWORK</p><h1>Planejador de CIDR de pods do Kubernetes</h1><p>Os endereços necessários são os pods por nó mais a reserva que você informa. O prefixo do nó sai dessa contagem, a menos que você digite um comprimento.</p></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid plan-tool" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Trilha de navegação"><a href="../../../pt-br/">Início</a> <span aria-hidden="true">/</span> <a class="tool-return-link" href="../../pt-br/">Ferramentas</a> <span aria-hidden="true">/</span> <span aria-current="page">Planejador de CIDR de pods do Kubernetes</span></nav>
+<p aria-level="1" class="tool-page-label" role="heading">Planejador de CIDR de pods do Kubernetes</p>
+<p class="tool-lede">Os endereços necessários são os pods por nó mais a reserva que você informa. O prefixo do nó sai dessa contagem, a menos que você digite um comprimento.</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel"><h2 class="panel-h">Dados de engenharia</h2><div class="preset-row"><button type="button" data-preset="example">10 nós, 64 pods, cluster /16</button><button type="button" data-preset="reserved">110 pods mais 2 reservados</button><button type="button" data-preset="explicit">Prefixo de nó digitado /24</button></div><div class="input-card nel-tool-input fb-panel"><h3>Planejador de CIDR de pods do Kubernetes</h3><div class="raid-fields plan-fields"><div class="field f" data-side="a"><label for="parent">CIDR de pods do cluster</label><div class="inp"><input id="parent" type="text" value="10.244.0.0/16"></div></div><div class="field f" data-side="a"><label for="nodeCount">Quantidade de nós</label><div class="inp"><input id="nodeCount" type="number" min="1" max="1000000" step="1" inputmode="numeric" value="10"></div></div><div class="field f" data-side="a"><label for="podsPerNode">Pods por nó</label><div class="inp"><input id="podsPerNode" type="number" min="1" max="1000000" step="1" inputmode="numeric" value="64"></div></div><div class="field f" data-side="a"><label for="reserve">Endereços reservados por nó</label><div class="inp"><input id="reserve" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="0"></div></div><div class="field f" data-side="a"><label for="nodePrefix">Comprimento do prefixo do nó, opcional</label><div class="inp"><input id="nodePrefix" type="number" min="0" max="32" step="1" inputmode="numeric" value=""></div></div></div></div><p class="field-note">Deixe o prefixo do nó em branco para usar o bloco mais longo, potência de dois, que ainda comporte os endereços necessários. Um comprimento digitado é usado como está e precisa ser grande o bastante. Esta página não aplica uma máscara padrão do Kubernetes.</p><p class="form-error" id="formError" role="status"></p><div class="input-actions"><button class="btn btn-primary" id="calculate" type="button">Calcular</button><button class="btn btn-ghost" id="resetBtn" type="button">Redefinir</button></div></section>
+<section class="result-panel card nel-tool-result readout" aria-live="polite"><h2 class="ro-h">Resultado</h2><p class="formula-line" id="formulaLine"></p><div class="metric-grid"><article class="metric hero"><small>Prefixo do cluster mascarado</small><strong id="network">—</strong></article><article class="metric"><small>Prefixo do nó</small><strong id="nodePrefixOut">—</strong></article><article class="metric"><small>Endereços por nó</small><strong id="blockSize">—</strong></article><article class="metric"><small>Blocos de nó que cabem</small><strong id="nodesFit">—</strong></article><article class="metric"><small>Primeiros blocos de nó</small><strong id="nodeList">—</strong></article></div><p class="status-line"><span class="status-badge" id="statusBadge">—</span></p><div class="flag-list" id="flagList"></div></section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="Nesta página"><h4>Nesta página</h4><a href="#about-scope">O que esta calculadora cobre</a><a href="#methodology">A aritmética desta página</a><a href="#faq">Perguntas frequentes</a><a href="#references">Referências de engenharia</a><a href="#nel-tool-graph">Continuar o fluxo de engenharia</a></nav>
+<div class="prose">
+<details class="fb-fold blk" data-nel-v3-title-normalized="1" id="about-scope"><summary class="fb-fold-sum"><span class="fb-fold-title">O que esta calculadora cobre</span></summary><div class="fb-fold-body"><p>Esta página planeja blocos IPv4 de nó dentro de um prefixo de pods do cluster. Os endereços necessários são os pods por nó mais uma reserva que você digita. A reserva é um inteiro que você escolhe. Não é um preset de CNI nem um padrão do Kubernetes. Se o prefixo do nó fica em branco, o tamanho do bloco é a próxima potência de dois que seja pelo menos a contagem necessária. Uma contagem de 64 continua 64. Uma contagem de 112 vira 128. O comprimento do prefixo do nó é 32 menos o logaritmo de base 2 desse bloco. Se você digita um prefixo de nó, esse comprimento é usado e o bloco ainda precisa comportar a contagem. O endereço do cluster é mascarado primeiro, então 10.244.1.5/16 fica guardado como 10.244.0.0/16. Os blocos que cabem são 2 elevado ao comprimento do nó menos o comprimento do cluster. A página lista os primeiros blocos, no máximo 16, e no máximo a quantidade de nós pedida. Cada pod é um endereço. Isto não é o planejador de VPC, que corta prefixos filhos iguais e depois sub-redes opcionais. Não é o verificador de conflito, que compara faixas. Não é a calculadora de sub-rede, que imprime o broadcast de um prefixo. O documento de rede do Kubernetes fica como contexto do produto para CIDRs de pod. Esta página não copia desse documento uma máscara de nó padrão.</p></div></details>
+<details class="fb-fold blk" data-nel-v3-title-normalized="1" id="methodology"><summary class="fb-fold-sum"><span class="fb-fold-title">A aritmética desta página</span></summary><div class="fb-fold-body"><div class="eq">necessários = pods por nó + endereços reservados<br>bloco derivado = próxima potência de dois ≥ necessários<br>comprimento do nó = 32 − log2(bloco)<br>blocos que cabem = 2^(comprimento do nó − comprimento do cluster)<br>conta-se um endereço por pod</div><p>Exemplo: 10.244.0.0/16, 10 nós, 64 pods, reserva 0. Necessários = 64. O bloco continua 64, então o prefixo do nó é /26. Blocos que cabem = 2^(26−16) = 1024. Os dois primeiros são 10.244.0.0/26 e 10.244.0.64/26. Com 110 pods e reserva 2, necessários = 112 e o bloco vira 128, prefixo /25. Um /24 digitado tem 256 endereços.</p></div></details>
+<div class="blk faq" id="faq"><h2>Perguntas frequentes</h2><details><summary>O que é a reserva?</summary><p>Um inteiro que você digita e soma aos pods por nó. A página não escolhe um valor de CNI.</p></details><details><summary>Por que 112 vira 128?</summary><p>Um bloco de nó derivado é a próxima potência de dois. 64 já é. 112 não é, então o bloco é 128.</p></details><details><summary>Esta página aplica uma máscara de nó padrão do Kubernetes?</summary><p>Não. Um prefixo em branco sai da contagem de endereços. Um prefixo digitado é o comprimento que você informou.</p></details><details><summary>E se a quantidade de nós não couber?</summary><p>A página continua informando quantos blocos existem e lista só os que cabem.</p></details><details><summary>Isto é igual ao planejador de CIDR de VPC?</summary><p>Não. O planejador de VPC corta prefixos iguais que você escolhe. Esta página dimensiona um bloco de nó a partir de uma contagem de pods dentro de um prefixo.</p></details></div>
+<section class="blk" id="references"><h2>Referências de engenharia</h2><p><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc4632" rel="noopener">RFC 4632</a></p><p><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc791" rel="noopener">RFC 791</a></p><p><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc3021" rel="noopener">RFC 3021</a></p><p><a class="std-chip" href="https://kubernetes.io/docs/concepts/cluster-administration/networking/" rel="noopener">Kubernetes cluster networking</a></p><p>Conteúdo revisado: 2026-12-10. 64 pods em 10.244.0.0/16 derivam um /26, e 2^(26−16) é 1024. Nenhuma máscara de nó padrão do Kubernetes é aplicada.</p></section>
+<nav class="nel-content-associations" aria-label="Conexões de engenharia verificadas"><h2>Conexões de engenharia verificadas</h2><ul><li><a href="../../vpc-cidr-planner/pt-br/">Planejador de CIDR de VPC</a></li><li><a href="../../multi-vpc-cidr-conflict-checker/pt-br/">Verificador de conflito de CIDR entre VPCs</a></li><li><a href="../../subnet-calculator/pt-br/">Calculadora de sub-rede IP</a></li></ul></nav>
+<p class="hub-return">Listada no <a href="../../pt-br/">diretório de ferramentas</a>.</p>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="kubernetes-pod-cidr-planner" data-primary-workflow="pod-cidr-and-conflict-check">
+<div class="section-heading"><div><p class="eyebrow">FLUXO DE ENGENHARIA</p><h2 id="nel-tool-graph-title">Continuar o fluxo de engenharia</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Fluxo atual</span><strong>Blocos de nó de pods e sobreposição</strong><p>Derive blocos de nó de uma contagem de pods e depois compare prefixos. O tamanho do nó e a sobreposição não compartilham fórmula.</p></div><div class="nel-workflow-step"><strong>Etapa 1 de 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Etapa 1 de 2" aria-label="Etapa 1 de 2"><span style="width:50%"></span></div></div></div>
+<div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">Anterior</span><strong>Início do fluxo</strong></div><a class="nel-tool-graph-card" href="/tools/multi-vpc-cidr-conflict-checker/pt-br/"><span class="nel-tool-graph-label">Próxima</span><strong>Verificador de conflito de CIDR entre VPCs</strong><span class="nel-tool-graph-description">Mascare cada prefixo IPv4 e compare as faixas inclusivas em pares. Sobreposições iguais, contidas e parciais são conflitos. Esta página não resume a lista em um prefixo de cobertura.</span></a></div>
+<h3 class="nel-tool-graph-subtitle">Ferramentas relacionadas</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/vpc-cidr-planner/pt-br/"><strong>Planejador de CIDR de VPC</strong><span class="nel-tool-graph-description">Corte blocos IPv4 iguais de um prefixo pai. A quantidade de blocos é uma potência de dois da diferença de comprimento. Os endereços utilizáveis dos comprimentos 0 a 30 subtraem 2. IPv6 e a sumarização de rotas ficam nas próprias páginas.</span></a><a class="nel-tool-graph-card" href="/tools/multi-vpc-cidr-conflict-checker/pt-br/"><strong>Verificador de conflito de CIDR entre VPCs</strong><span class="nel-tool-graph-description">Mascare cada prefixo IPv4 e compare as faixas inclusivas em pares. Sobreposições iguais, contidas e parciais são conflitos. Esta página não resume a lista em um prefixo de cobertura.</span></a><a class="nel-tool-graph-card" href="/tools/subnet-calculator/pt-br/"><strong>Calculadora de sub-rede IP</strong><span class="nel-tool-graph-description">Calcular IPv4, IPv6, CIDR, máscaras, faixas de transmissão e capacidade de host, com planejamento VLSM.</span></a></div>
+
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../../pt-br/about/">Sobre</a><a href="../../../pt-br/contact/">Contato</a><a href="../../../pt-br/privacy/">Privacidade</a><a href="../../../pt-br/terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="../js/engine.js?v=a940d2010127"></script>
+<script src="../js/app.js?v=779b1be9c008"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="/assets/js/result-workspace.js?v=ed4c5b8e3833"></script>
+</body>
+</html>
