@@ -3483,6 +3483,104 @@
       "primaryWorkflow": "memory-capacity-cost",
       "previous": "ram-capacity-calculator",
       "next": null
+    },
+    "database-memory-planner": {
+      "id": "database-memory-planner",
+      "routes": {
+        "en": "/tools/database-memory-planner/",
+        "zh-CN": "/tools/database-memory-planner/zh/",
+        "es": "/tools/database-memory-planner/es/",
+        "id": "/tools/database-memory-planner/id/",
+        "pt-BR": "/tools/database-memory-planner/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "Database Memory Planner",
+          "description": "Add the buffer pool, other cache, connection count times memory per connection, and any reserve you type. If you also enter available server memory, see what remains and whether the demand fits. No database-engine preset."
+        },
+        "zh": {
+          "name": "数据库内存规划",
+          "description": "把缓冲池、其他缓存、连接数乘以每条连接内存，以及你填入的预留加在一起。如果再填可用服务器内存，可以看出剩余和需求是否放得下。没有数据库引擎预设。"
+        },
+        "es": {
+          "name": "Planificador de memoria de base de datos",
+          "description": "Sume el grupo de búferes, la otra caché, las conexiones por la memoria de cada una y cualquier reserva que usted escriba. Si también introduce la memoria de servidor disponible, vea el resto y si la demanda cabe. Sin preset de motor de base de datos."
+        },
+        "id": {
+          "name": "Perencana memori basis data",
+          "description": "Jumlahkan buffer pool, cache lain, jumlah koneksi kali memori per koneksi, dan cadangan yang Anda ketik. Jika Anda juga mengisi memori server yang tersedia, lihat sisanya dan apakah kebutuhan itu muat. Tanpa preset mesin basis data."
+        },
+        "ptBR": {
+          "name": "Planejador de memória de banco de dados",
+          "description": "Some o buffer pool, o outro cache, a quantidade de conexões vezes a memória de cada uma e qualquer reserva que você digitar. Se também informar a memória de servidor disponível, veja o restante e se a demanda cabe. Sem preset de mecanismo de banco."
+        }
+      },
+      "related": [
+        "server-memory-planner",
+        "vm-memory-planner",
+        "memory-utilization-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "database-memory-and-rank-population",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "memory-rank-configuration"
+        }
+      ],
+      "primaryWorkflow": "database-memory-and-rank-population",
+      "previous": null,
+      "next": "memory-rank-configuration"
+    },
+    "memory-rank-configuration": {
+      "id": "memory-rank-configuration",
+      "routes": {
+        "en": "/tools/memory-rank-configuration/",
+        "zh-CN": "/tools/memory-rank-configuration/zh/",
+        "es": "/tools/memory-rank-configuration/es/",
+        "id": "/tools/memory-rank-configuration/id/",
+        "pt-BR": "/tools/memory-rank-configuration/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "Memory Rank, DIMM, and Channel Configuration",
+          "description": "Count free DIMM slots, modules per channel and ranks per channel from the slot, module, rank and channel counts you enter. A warning appears when the installed modules do not divide evenly by the channel count."
+        },
+        "zh": {
+          "name": "内存 Rank、DIMM 与通道配置",
+          "description": "按你填入的插槽数、内存条数、每条 rank 和通道数，计算空闲插槽、每通道内存条和每通道 rank。已装内存条不能被通道数整除时给出提示。"
+        },
+        "es": {
+          "name": "Configuración de rank, DIMM y canales de memoria",
+          "description": "Cuente las ranuras DIMM libres, los módulos por canal y los ranks por canal a partir de los recuentos que usted introduce. Aparece un aviso cuando los módulos instalados no se dividen de forma exacta entre los canales."
+        },
+        "id": {
+          "name": "Konfigurasi rank, DIMM, dan kanal memori",
+          "description": "Hitung slot DIMM kosong, modul per kanal, dan rank per kanal dari jumlah slot, modul, rank, dan kanal yang Anda isi. Peringatan muncul bila modul terpasang tidak habis dibagi jumlah kanal."
+        },
+        "ptBR": {
+          "name": "Configuração de rank, DIMM e canais de memória",
+          "description": "Conte os soquetes DIMM livres, os módulos por canal e os ranks por canal a partir das quantidades que você informa. Um aviso aparece quando os módulos instalados não dividem exatamente pela quantidade de canais."
+        }
+      },
+      "related": [
+        "server-memory-planner",
+        "memory-bandwidth-calculator",
+        "ram-capacity-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "database-memory-and-rank-population",
+          "step": 2,
+          "total": 2,
+          "previous": "database-memory-planner",
+          "next": null
+        }
+      ],
+      "primaryWorkflow": "database-memory-and-rank-population",
+      "previous": "database-memory-planner",
+      "next": null
     }
   },
   "workflows": {
@@ -5809,6 +5907,76 @@
             },
             "ptBR": {
               "action": "Multiplique a capacidade total pelo preço unitário que você informa"
+            }
+          }
+        }
+      ]
+    },
+    "database-memory-and-rank-population": {
+      "id": "database-memory-and-rank-population",
+      "domain": "power-datacenter",
+      "translations": {
+        "en": {
+          "name": "Database memory and rank population",
+          "description": "Add the database memory pieces you enter, then count how modules, ranks and channels are populated. The two checks do not share a formula."
+        },
+        "zh": {
+          "name": "数据库内存与 rank 插法",
+          "description": "先把你填入的数据库内存各项相加，再数内存条、rank 和通道怎么排布。两项核对不共用公式。"
+        },
+        "es": {
+          "name": "Memoria de base de datos y población de ranks",
+          "description": "Sume las piezas de memoria de base de datos que introduzca y después cuente cómo se pueblan módulos, ranks y canales. Las dos comprobaciones no comparten fórmula."
+        },
+        "id": {
+          "name": "Memori basis data dan populasi rank",
+          "description": "Jumlahkan bagian memori basis data yang Anda isi, lalu hitung bagaimana modul, rank, dan kanal terisi. Dua pemeriksaan ini tidak memakai rumus yang sama."
+        },
+        "ptBR": {
+          "name": "Memória de banco e população de ranks",
+          "description": "Some as partes de memória de banco que você informa e depois conte como módulos, ranks e canais estão povoados. As duas conferências não compartilham fórmula."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "database-memory-planner",
+          "translations": {
+            "en": {
+              "action": "Add buffer pool, cache, connection memory and the reserve you type"
+            },
+            "zh": {
+              "action": "把缓冲池、缓存、连接内存和你填入的预留加起来"
+            },
+            "es": {
+              "action": "Sume el grupo de búferes, la caché, la memoria de conexiones y la reserva"
+            },
+            "id": {
+              "action": "Jumlahkan buffer pool, cache, memori koneksi, dan cadangan yang Anda ketik"
+            },
+            "ptBR": {
+              "action": "Some o buffer pool, o cache, a memória de conexões e a reserva que você digita"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "memory-rank-configuration",
+          "translations": {
+            "en": {
+              "action": "Count free slots, modules per channel and ranks per channel"
+            },
+            "zh": {
+              "action": "数空闲插槽、每通道内存条和每通道 rank"
+            },
+            "es": {
+              "action": "Cuente ranuras libres, módulos por canal y ranks por canal"
+            },
+            "id": {
+              "action": "Hitung slot kosong, modul per kanal, dan rank per kanal"
+            },
+            "ptBR": {
+              "action": "Conte soquetes livres, módulos por canal e ranks por canal"
             }
           }
         }

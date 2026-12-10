@@ -77,7 +77,9 @@ const intentByTool=Object.freeze({
   "vm-memory-planner":"planning",
   "server-memory-planner":"planning",
   "memory-utilization-calculator":"calculation",
-  "memory-cost-calculator":"calculation"
+  "memory-cost-calculator":"calculation",
+  "database-memory-planner":"planning",
+  "memory-rank-configuration":"planning"
 });
 const intentLabels=Object.freeze({
   calculation:{en:"calculation",zh:"计算",es:"cálculo"},

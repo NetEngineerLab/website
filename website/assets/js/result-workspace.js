@@ -227,6 +227,8 @@
     "server-memory-planner": 1,
     "memory-utilization-calculator": 1,
     "memory-cost-calculator": 1,
+    "database-memory-planner": 1,
+    "memory-rank-configuration": 1,
     "48v-battery-runtime": 1,
     "all-reduce-traffic-estimator": 1,
     "bandwidth-calculator": 1,
