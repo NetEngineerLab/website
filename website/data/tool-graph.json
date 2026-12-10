@@ -3280,6 +3280,153 @@
       "primaryWorkflow": "server-hardware-assessment",
       "previous": null,
       "next": "raid-storage-capacity-calculator"
+    },
+    "vm-memory-planner": {
+      "id": "vm-memory-planner",
+      "routes": {
+        "en": "/tools/vm-memory-planner/",
+        "zh-CN": "/tools/vm-memory-planner/zh/",
+        "es": "/tools/vm-memory-planner/es/",
+        "id": "/tools/vm-memory-planner/id/",
+        "pt-BR": "/tools/vm-memory-planner/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "VM Memory Planner",
+          "description": "Plan VM memory with the reserves you enter: usable memory, allocated memory, overcommit ratio against physical memory, and density without overcommit."
+        },
+        "zh": {
+          "name": "虚拟机内存规划",
+          "description": "用你填写的预留规划虚拟机内存：可用内存、已分配内存、相对物理内存的超分比，以及不超分时的密度。"
+        },
+        "es": {
+          "name": "Planificador de memoria de VM",
+          "description": "Planifique la memoria de VM con las reservas que introduzca: usable, asignada, relación de sobreasignación frente a la física y densidad sin sobreasignación."
+        },
+        "id": {
+          "name": "Perencana memori VM",
+          "description": "Rencanakan memori VM dengan cadangan yang Anda isi: memori yang dapat dipakai, memori teralokasi, rasio overcommit terhadap memori fisik, dan kepadatan tanpa overcommit."
+        },
+        "ptBR": {
+          "name": "Planejador de memória de VM",
+          "description": "Planeje a memória de VM com as reservas que você informa: utilizável, alocada, razão de overcommit contra a memória física e densidade sem overcommit."
+        }
+      },
+      "related": [
+        "server-memory-planner",
+        "memory-utilization-calculator",
+        "ram-capacity-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "vm-server-cluster-memory",
+          "step": 1,
+          "total": 3,
+          "previous": null,
+          "next": "server-memory-planner"
+        }
+      ],
+      "primaryWorkflow": "vm-server-cluster-memory",
+      "previous": null,
+      "next": "server-memory-planner"
+    },
+    "server-memory-planner": {
+      "id": "server-memory-planner",
+      "routes": {
+        "en": "/tools/server-memory-planner/",
+        "zh-CN": "/tools/server-memory-planner/zh/",
+        "es": "/tools/server-memory-planner/es/",
+        "id": "/tools/server-memory-planner/id/",
+        "pt-BR": "/tools/server-memory-planner/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "Server Memory Planner",
+          "description": "Plan one server's DIMM population: installed capacity, the full-slot ceiling at the same module size, free slots, channel balance and usable memory after the reserves you enter."
+        },
+        "zh": {
+          "name": "服务器内存规划",
+          "description": "规划一台服务器的内存条插法：已装容量、按同一单条装满插槽的上限、空闲插槽、通道是否均匀，以及扣除你填写的预留后的可用内存。"
+        },
+        "es": {
+          "name": "Planificador de memoria de servidor",
+          "description": "Planifique la población de DIMM de un servidor: capacidad instalada, techo con todas las ranuras al mismo tamaño, ranuras libres, equilibrio de canales y memoria usable tras las reservas."
+        },
+        "id": {
+          "name": "Perencana memori server",
+          "description": "Rencanakan populasi DIMM satu server: kapasitas terpasang, batas jika semua slot terisi ukuran modul yang sama, slot kosong, keseimbangan kanal, dan memori yang dapat dipakai setelah cadangan."
+        },
+        "ptBR": {
+          "name": "Planejador de memória de servidor",
+          "description": "Planeje a população de DIMM de um servidor: capacidade instalada, teto com todos os soquetes no mesmo tamanho, soquetes livres, equilíbrio de canais e memória utilizável após as reservas."
+        }
+      },
+      "related": [
+        "vm-memory-planner",
+        "memory-utilization-calculator",
+        "ram-capacity-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "vm-server-cluster-memory",
+          "step": 2,
+          "total": 3,
+          "previous": "vm-memory-planner",
+          "next": "memory-utilization-calculator"
+        }
+      ],
+      "primaryWorkflow": "vm-server-cluster-memory",
+      "previous": "vm-memory-planner",
+      "next": "memory-utilization-calculator"
+    },
+    "memory-utilization-calculator": {
+      "id": "memory-utilization-calculator",
+      "routes": {
+        "en": "/tools/memory-utilization-calculator/",
+        "zh-CN": "/tools/memory-utilization-calculator/zh/",
+        "es": "/tools/memory-utilization-calculator/es/",
+        "id": "/tools/memory-utilization-calculator/id/",
+        "pt-BR": "/tools/memory-utilization-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "Memory Utilization Calculator",
+          "description": "Add used and total memory across nodes. Read each node's utilization, then cluster used, cluster total, cluster utilization and remaining memory."
+        },
+        "zh": {
+          "name": "内存利用率计算器",
+          "description": "把多台节点的已用内存和总内存加起来。查看每台利用率，以及集群已用、集群总量、集群利用率和剩余内存。"
+        },
+        "es": {
+          "name": "Calculadora de utilización de memoria",
+          "description": "Sume la memoria usada y la total de varios nodos. Lea la utilización de cada nodo, y después la usada, el total, la utilización y el resto del clúster."
+        },
+        "id": {
+          "name": "Kalkulator utilisasi memori",
+          "description": "Jumlahkan memori terpakai dan total di beberapa node. Baca utilisasi tiap node, lalu terpakai klaster, total klaster, utilisasi klaster, dan sisa memori."
+        },
+        "ptBR": {
+          "name": "Calculadora de utilização de memória",
+          "description": "Some a memória usada e a total de vários nós. Leia a utilização de cada nó e depois a usada, o total, a utilização e o restante do cluster."
+        }
+      },
+      "related": [
+        "vm-memory-planner",
+        "server-memory-planner",
+        "ram-capacity-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "vm-server-cluster-memory",
+          "step": 3,
+          "total": 3,
+          "previous": "server-memory-planner",
+          "next": null
+        }
+      ],
+      "primaryWorkflow": "vm-server-cluster-memory",
+      "previous": "server-memory-planner",
+      "next": null
     }
   },
   "workflows": {
@@ -5445,6 +5592,97 @@
             },
             "ptBR": {
               "action": "Abra o mesmo plano de discos na calculadora de RAID"
+            }
+          }
+        }
+      ]
+    },
+    "vm-server-cluster-memory": {
+      "id": "vm-server-cluster-memory",
+      "domain": "power-datacenter",
+      "translations": {
+        "en": {
+          "name": "VM, server and cluster memory",
+          "description": "Plan VM overcommit against physical memory, then one server's DIMM population, then the utilization of memory already in use across nodes."
+        },
+        "zh": {
+          "name": "虚拟机、服务器与集群内存",
+          "description": "先按物理内存规划虚拟机超分，再看一台服务器的内存条插法，最后看各节点已经在用的内存利用率。"
+        },
+        "es": {
+          "name": "Memoria de VM, servidor y clúster",
+          "description": "Planifique la sobreasignación de VM frente a la memoria física, después la población DIMM de un servidor y al final la utilización de la memoria ya en uso."
+        },
+        "id": {
+          "name": "Memori VM, server, dan klaster",
+          "description": "Rencanakan overcommit VM terhadap memori fisik, lalu populasi DIMM satu server, lalu utilisasi memori yang sudah terpakai di beberapa node."
+        },
+        "ptBR": {
+          "name": "Memória de VM, servidor e cluster",
+          "description": "Planeje o overcommit de VM contra a memória física, depois a população de DIMM de um servidor e por fim a utilização da memória já em uso."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "vm-memory-planner",
+          "translations": {
+            "en": {
+              "action": "Read usable memory, the overcommit ratio and density without overcommit"
+            },
+            "zh": {
+              "action": "查看可用内存、超分比和不超分时的密度"
+            },
+            "es": {
+              "action": "Lea la memoria usable, la relación de sobreasignación y la densidad"
+            },
+            "id": {
+              "action": "Baca memori yang dapat dipakai, rasio overcommit, dan kepadatan"
+            },
+            "ptBR": {
+              "action": "Leia a memória utilizável, a razão de overcommit e a densidade"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "server-memory-planner",
+          "translations": {
+            "en": {
+              "action": "Check DIMM population, free slots and usable memory after reserves"
+            },
+            "zh": {
+              "action": "核对内存条插法、空闲插槽和扣除预留后的可用内存"
+            },
+            "es": {
+              "action": "Revise la población DIMM, las ranuras libres y la usable tras las reservas"
+            },
+            "id": {
+              "action": "Periksa populasi DIMM, slot kosong, dan memori yang dapat dipakai setelah cadangan"
+            },
+            "ptBR": {
+              "action": "Confira a população de DIMM, os soquetes livres e a utilizável após as reservas"
+            }
+          }
+        },
+        {
+          "order": 3,
+          "toolId": "memory-utilization-calculator",
+          "translations": {
+            "en": {
+              "action": "Add used and total memory across nodes"
+            },
+            "zh": {
+              "action": "把各节点的已用内存和总内存加起来"
+            },
+            "es": {
+              "action": "Sume la memoria usada y la total de los nodos"
+            },
+            "id": {
+              "action": "Jumlahkan memori terpakai dan total di beberapa node"
+            },
+            "ptBR": {
+              "action": "Some a memória usada e a total dos nós"
             }
           }
         }

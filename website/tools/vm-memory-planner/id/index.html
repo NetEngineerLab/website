@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-nel-locale="id" data-nel-route="tools/vm-memory-planner/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perencana memori VM | Rasio overcommit dan kepadatan</title>
+<meta name="description" content="Rencanakan memori VM dari kapasitas fisik dan cadangan yang Anda isi. Baca memori yang dapat dipakai, memori teralokasi, rasio overcommit terhadap memori fisik, dan berapa VM yang muat tanpa overcommit.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Perencana memori VM | Rasio overcommit dan kepadatan">
+<meta property="og:description" content="Rencanakan memori VM dari kapasitas fisik dan cadangan yang Anda isi. Baca memori yang dapat dipakai, memori teralokasi, rasio overcommit terhadap memori fisik, dan berapa VM yang muat tanpa overcommit.">
+<meta property="og:url" content="https://netengineerlab.com/tools/vm-memory-planner/id/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Perencana memori VM | Rasio overcommit dan kepadatan">
+<meta name="twitter:description" content="Rencanakan memori VM dari kapasitas fisik dan cadangan yang Anda isi. Baca memori yang dapat dipakai, memori teralokasi, rasio overcommit terhadap memori fisik, dan berapa VM yang muat tanpa overcommit.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="theme-color" content="#176ff2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="../css/style.css?v=718ef6582a02">
+<link rel="stylesheet" href="/assets/css/result-workspace.css?v=5258447fed29">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Perencana memori VM | Rasio overcommit dan kepadatan","url":"https://netengineerlab.com/tools/vm-memory-planner/id/","description":"Rencanakan memori VM dari kapasitas fisik dan cadangan yang Anda isi. Baca memori yang dapat dipakai, memori teralokasi, rasio overcommit terhadap memori fisik, dan berapa VM yang muat tanpa overcommit.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Alat","item":"https://netengineerlab.com/tools/id/"},{"@type":"ListItem","position":3,"name":"Perencana memori VM","item":"https://netengineerlab.com/tools/vm-memory-planner/id/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Perencana memori VM","url":"https://netengineerlab.com/tools/vm-memory-planner/id/","description":"Rencanakan memori VM dari kapasitas fisik dan cadangan yang Anda isi. Baca memori yang dapat dipakai, memori teralokasi, rasio overcommit terhadap memori fisik, dan berapa VM yang muat tanpa overcommit.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Network Engineering Calculator","operatingSystem":"Any","inLanguage":"id","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Perencana memori VM | Rasio overcommit dan kepadatan","url":"https://netengineerlab.com/tools/vm-memory-planner/id/","description":"Rencanakan memori VM dari kapasitas fisik dan cadangan yang Anda isi. Baca memori yang dapat dipakai, memori teralokasi, rasio overcommit terhadap memori fisik, dan berapa VM yang muat tanpa overcommit.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="tools/vm-memory-planner/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/vm-memory-planner/id/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/vm-memory-planner/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/vm-memory-planner/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/vm-memory-planner/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/vm-memory-planner/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/vm-memory-planner/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/vm-memory-planner/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Penyebut rasio overcommit adalah angka yang mana?","acceptedAnswer":{"@type":"Answer","text":"Memori fisik. Memori teralokasi dibagi memori yang dapat dipakai bukan rasio di halaman ini."}},{"@type":"Question","name":"Apakah rasio di atas 1 berarti rencana gagal?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Itu berarti memori yang dijanjikan ke VM lebih besar daripada memori fisik. Anggap itu risiko. Baris kecocokan secara terpisah menyatakan apakah alokasi masih di dalam memori yang dapat dipakai."}},{"@type":"Question","name":"Cadangan berasal dari mana?","acceptedAnswer":{"@type":"Answer","text":"Anda yang mengisi. Gunakan 0 untuk cadangan yang tidak disisihkan. Halaman ini tidak punya bawaan hypervisor atau guest."}},{"@type":"Question","name":"Apa beda kepadatan dan jumlah VM?","acceptedAnswer":{"@type":"Answer","text":"Kepadatan adalah berapa VM ukuran itu yang muat di memori yang dapat dipakai tanpa overcommit. Jumlah VM adalah alokasi yang sedang direncanakan."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=8b559b29674e"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+<script defer src="../../../assets/js/id-launch-runtime.js?v=15e82e115f7b"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-id.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3 mem-page" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-v3-migrated="1">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../id/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../../id/">Beranda</a>
+      <a href="../../id/" aria-current="page">Alat</a>
+      <a href="../../../id/guides/">Panduan</a>
+      <a href="../../../id/topics/">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/vm-memory-planner/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/tools/vm-memory-planner/zh/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/tools/vm-memory-planner/es/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/tools/vm-memory-planner/id/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/tools/vm-memory-planner/pt-br/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">Mulai menghitung</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Breadcrumb">
+  <a href="../../../id/">Beranda</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../id/">Alat</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Perencana memori VM</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">MEMORI</p><h1>Perencana memori VM</h1><p>Isi memori fisik dan kedua cadangan, lalu lihat apakah alokasi VM muat tanpa overcommit. Rasio membagi memori VM yang dialokasikan dengan memori fisik.</p></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid mem-tool" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../id/">Beranda</a> <span aria-hidden="true">/</span> <a class="tool-return-link" href="../../id/">Alat</a> <span aria-hidden="true">/</span> <span aria-current="page">Perencana memori VM</span></nav>
+<p aria-level="1" class="tool-page-label" role="heading">Perencana memori VM</p>
+<p class="tool-lede">Isi memori fisik dan kedua cadangan, lalu lihat apakah alokasi VM muat tanpa overcommit. Rasio membagi memori VM yang dialokasikan dengan memori fisik.</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel"><h2 class="panel-h">Masukan rekayasa</h2><div class="preset-row"><button type="button" data-preset="overcommit">20 VM pada 256 GB</button><button type="button" data-preset="fits">12 VM yang muat</button></div><div class="input-card nel-tool-input fb-panel"><h3>Memori fisik dan cadangan</h3><div class="raid-fields mem-fields"><div class="field f"><label for="physical">Memori fisik</label><div class="inp"><input id="physical" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" value="256"></div></div><div class="field span-2 f"><label for="capacityUnit">Satuan kapasitas</label><div class="inp"><select id="capacityUnit"><option value="gb" selected>GB (desimal)</option><option value="gib">GiB (biner)</option><option value="mb">MB (desimal)</option><option value="mib">MiB (biner)</option><option value="tb">TB (desimal)</option><option value="tib">TiB (biner)</option></select></div></div><div class="field f"><label for="systemReserve">Cadangan sistem</label><div class="inp"><input id="systemReserve" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" value="8"></div></div><div class="field f"><label for="workloadReserve">Cadangan beban atau hypervisor</label><div class="inp"><input id="workloadReserve" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" value="16"></div></div></div></div><div class="input-card nel-tool-input fb-panel"><h3>Mesin virtual</h3><div class="raid-fields mem-fields"><div class="field f"><label for="vmCount">Jumlah VM</label><div class="inp"><input id="vmCount" type="number" min="0" max="10000" step="1" inputmode="numeric" value="20"></div></div><div class="field f"><label for="vmMemory">Memori per VM</label><div class="inp"><input id="vmMemory" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" value="16"></div></div></div></div><p class="form-error" id="formError" role="status"></p><div class="input-actions"><button class="btn btn-primary" id="calculate" type="button">Hitung</button><button class="btn btn-ghost" id="resetBtn" type="button">Atur ulang</button></div></section>
+<section class="result-panel card nel-tool-result readout" aria-live="polite"><h2 class="ro-h">Hasil</h2><p class="formula-line" id="formulaLine"></p><div class="metric-grid"><article class="metric hero"><small>Rasio · teralokasi / fisik</small><strong id="overcommitRatio">—</strong></article><article class="metric"><small>Dapat dipakai setelah cadangan</small><strong id="usable">—</strong></article><article class="metric"><small>Memori VM teralokasi</small><strong id="allocated">—</strong></article><article class="metric"><small>Kepadatan tanpa overcommit</small><strong id="density">—</strong></article><article class="metric"><small>Muat tanpa overcommit</small><strong id="fitLine">—</strong></article></div><p class="status-line"><span class="status-badge" id="statusBadge">—</span></p><div class="flag-list" id="flagList"></div></section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="Di halaman ini"><h4>Di halaman ini</h4><a href="#about-scope">Cakupan kalkulator ini</a><a href="#methodology">Metode overcommit dan kepadatan</a><a href="#faq">Tanya jawab</a><a href="#references">Referensi rekayasa</a><a href="#nel-tool-graph">Lanjutkan alur rekayasa</a></nav>
+<div class="prose">
+<details class="fb-fold blk" id="about-scope" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">Cakupan kalkulator ini</span></summary><div class="fb-fold-body"><p>Halaman ini merencanakan memori mesin virtual dengan overcommit dan kepadatan. Memori yang dapat dipakai adalah memori fisik dikurangi cadangan sistem dan cadangan beban atau hypervisor. Kedua cadangan adalah angka yang Anda ketik. Halaman ini tidak mengarang overhead hypervisor.</p><p>Memori VM yang dialokasikan adalah jumlah VM kali memori per VM. Rasio overcommit membagi alokasi itu dengan memori fisik, bukan dengan memori yang dapat dipakai. Rasio di atas 1 berarti memori yang dijanjikan ke VM lebih besar daripada memori fisik. Itu risiko. Itu bukan kegagalan otomatis. Kepadatan adalah berapa VM ukuran itu yang muat di memori yang dapat dipakai tanpa overcommit.</p><p>Kalkulator kapasitas RAM mengalikan modul dengan kapasitas dan membandingkan kebutuhan VM sederhana dengan RAM yang dapat dipakai. Kalkulator itu tidak memodelkan overcommit. Halaman ini tidak menghitung DIMM dan tidak membaca request Kubernetes.</p></div></details>
+<details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">Metode overcommit dan kepadatan</span></summary><div class="fb-fold-body"><p>Semua kapasitas memakai satuan yang dipilih. Hasil kapasitas mencetak GB desimal dan GiB biner untuk jumlah byte yang sama.</p><div class="eq">dapat dipakai = fisik − cadangan sistem − cadangan beban<br>teralokasi = jumlah VM × memori per VM<br>rasio overcommit = teralokasi / memori fisik<br>kepadatan = floor(dapat dipakai / memori per VM)<br>muat tanpa overcommit bila teralokasi ≤ dapat dipakai</div><p>Penyebut rasio overcommit adalah memori fisik. Memori yang dapat dipakai adalah hasil terpisah. Rasio di atas 1 dilaporkan sebagai risiko, bersama dengan apakah alokasi muat di memori yang dapat dipakai.</p></div></details>
+<div class="blk faq" id="faq"><h2>Tanya jawab</h2><details><summary>Penyebut rasio overcommit adalah angka yang mana?</summary><p>Memori fisik. Memori teralokasi dibagi memori yang dapat dipakai bukan rasio di halaman ini.</p></details><details><summary>Apakah rasio di atas 1 berarti rencana gagal?</summary><p>Tidak. Itu berarti memori yang dijanjikan ke VM lebih besar daripada memori fisik. Anggap itu risiko. Baris kecocokan secara terpisah menyatakan apakah alokasi masih di dalam memori yang dapat dipakai.</p></details><details><summary>Cadangan berasal dari mana?</summary><p>Anda yang mengisi. Gunakan 0 untuk cadangan yang tidak disisihkan. Halaman ini tidak punya bawaan hypervisor atau guest.</p></details><details><summary>Apa beda kepadatan dan jumlah VM?</summary><p>Kepadatan adalah berapa VM ukuran itu yang muat di memori yang dapat dipakai tanpa overcommit. Jumlah VM adalah alokasi yang sedang direncanakan.</p></details></div>
+<section class="blk" id="references"><h2>Referensi rekayasa</h2><p><a class="std-chip" href="https://www.iso.org/standard/31897.html" rel="noopener">ISO/IEC 80000-13 — prefiks biner</a></p><p>Konten ditinjau: 2026-12-10. GB, MB, dan TB desimal adalah pangkat 10. GiB, MiB, dan TiB biner adalah pangkat 2. Cadangan adalah angka yang Anda isi. Halaman ini tidak memakai bawaan vendor.</p></section>
+<nav class="nel-content-associations" aria-label="Koneksi rekayasa yang diverifikasi"><h2>Koneksi rekayasa yang diverifikasi</h2><ul><li><a href="../../server-memory-planner/id/">Rencanakan populasi DIMM yang menyediakan memori fisik ini.</a></li><li><a href="../../memory-utilization-calculator/id/">Baca utilisasi klaster dari memori yang sudah terpakai.</a></li><li><a href="../../ram-capacity-calculator/id/">Ukur modul dan kebutuhan VM sederhana. Halaman itu tidak memodelkan overcommit.</a></li></ul></nav>
+<p class="hub-return">Bagian dari hub <a href="../../datacenter-power-calculators/id/">kalkulator daya dan pendinginan pusat data</a> .</p>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="vm-memory-planner" data-primary-workflow="vm-server-cluster-memory">
+<div class="section-heading"><div><p class="eyebrow">ALUR REKAYASA</p><h2 id="nel-tool-graph-title">Lanjutkan alur rekayasa</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Alur saat ini</span><strong>Memori VM, server, dan klaster</strong><p>Rencanakan overcommit VM terhadap memori fisik, lalu populasi DIMM satu server, lalu utilisasi memori yang sudah terpakai di beberapa node.</p></div><div class="nel-workflow-step"><strong>Langkah 1 dari 3</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="Langkah 1 dari 3" aria-label="Langkah 1 dari 3"><span style="width:33%"></span></div></div></div>
+<div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">Sebelumnya</span><strong>Awal alur</strong></div><a class="nel-tool-graph-card" href="/tools/server-memory-planner/id/"><span class="nel-tool-graph-label">Berikutnya</span><strong>Perencana memori server</strong><span class="nel-tool-graph-description">Rencanakan populasi DIMM satu server: kapasitas terpasang, batas jika semua slot terisi ukuran modul yang sama, slot kosong, keseimbangan kanal, dan memori yang dapat dipakai setelah cadangan.</span></a></div>
+<h3 class="nel-tool-graph-subtitle">Alat terkait</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/server-memory-planner/id/"><strong>Perencana memori server</strong><span class="nel-tool-graph-description">Rencanakan populasi DIMM satu server: kapasitas terpasang, batas jika semua slot terisi ukuran modul yang sama, slot kosong, keseimbangan kanal, dan memori yang dapat dipakai setelah cadangan.</span></a><a class="nel-tool-graph-card" href="/tools/memory-utilization-calculator/id/"><strong>Kalkulator utilisasi memori</strong><span class="nel-tool-graph-description">Jumlahkan memori terpakai dan total di beberapa node. Baca utilisasi tiap node, lalu terpakai klaster, total klaster, utilisasi klaster, dan sisa memori.</span></a><a class="nel-tool-graph-card" href="/tools/ram-capacity-calculator/id/"><strong>Kalkulator kapasitas RAM</strong><span class="nel-tool-graph-description">Rencanakan memori desktop, NAS, dan server: jumlah modul kali kapasitas, batas papan, utilisasi, sisa, jumlah beberapa server, dan kebutuhan VM dasar.</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../../id/about/">Tentang</a><a href="../../../id/contact/">Kontak</a><a href="../../../id/privacy/">Privasi</a><a href="../../../id/terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="../js/engine.js?v=0f9152e14ffc"></script>
+<script src="../js/app.js?v=2478a7c0a780"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="/assets/js/result-workspace.js?v=6c9e1d2c3332"></script>
+</body>
+</html>

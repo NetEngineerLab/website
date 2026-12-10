@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-raid-storage-capacity-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-d5ad549b982b-5ad2a82bb516";
+"use strict";const CACHE = "nel-raid-storage-capacity-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb143c05009a-920507eba09c";
 const CORE = [
   "./",
   "./index.html",
@@ -16,11 +16,11 @@ const CORE = [
   "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
   "../../assets/images/logo.svg",
   "./js/engine.js?v=a2128d707c58",
-  "../../assets/js/result-workspace.js?v=07bae30978f0",
+  "../../assets/js/result-workspace.js?v=6c9e1d2c3332",
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
-  "../../data/locales.js?v=5a8a7563aeff",
+  "../../data/locales.js?v=8b559b29674e",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",

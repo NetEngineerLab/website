@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-nel-locale="id" data-nel-route="tools/server-memory-planner/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perencana memori server | Populasi DIMM dan cadangan</title>
+<meta name="description" content="Rencanakan populasi DIMM satu server dari slot, modul terpasang, kanal, dan cadangan yang Anda isi. Baca kapasitas terpasang, batas slot penuh, slot kosong, dan memori yang dapat dipakai. Overhead ECC tidak dikurangi.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Perencana memori server | Populasi DIMM dan cadangan">
+<meta property="og:description" content="Rencanakan populasi DIMM satu server dari slot, modul terpasang, kanal, dan cadangan yang Anda isi. Baca kapasitas terpasang, batas slot penuh, slot kosong, dan memori yang dapat dipakai. Overhead ECC tidak dikurangi.">
+<meta property="og:url" content="https://netengineerlab.com/tools/server-memory-planner/id/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Perencana memori server | Populasi DIMM dan cadangan">
+<meta name="twitter:description" content="Rencanakan populasi DIMM satu server dari slot, modul terpasang, kanal, dan cadangan yang Anda isi. Baca kapasitas terpasang, batas slot penuh, slot kosong, dan memori yang dapat dipakai. Overhead ECC tidak dikurangi.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="theme-color" content="#176ff2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="../css/style.css?v=718ef6582a02">
+<link rel="stylesheet" href="/assets/css/result-workspace.css?v=5258447fed29">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Perencana memori server | Populasi DIMM dan cadangan","url":"https://netengineerlab.com/tools/server-memory-planner/id/","description":"Rencanakan populasi DIMM satu server dari slot, modul terpasang, kanal, dan cadangan yang Anda isi. Baca kapasitas terpasang, batas slot penuh, slot kosong, dan memori yang dapat dipakai. Overhead ECC tidak dikurangi.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Alat","item":"https://netengineerlab.com/tools/id/"},{"@type":"ListItem","position":3,"name":"Perencana memori server","item":"https://netengineerlab.com/tools/server-memory-planner/id/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Perencana memori server","url":"https://netengineerlab.com/tools/server-memory-planner/id/","description":"Rencanakan populasi DIMM satu server dari slot, modul terpasang, kanal, dan cadangan yang Anda isi. Baca kapasitas terpasang, batas slot penuh, slot kosong, dan memori yang dapat dipakai. Overhead ECC tidak dikurangi.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Network Engineering Calculator","operatingSystem":"Any","inLanguage":"id","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Perencana memori server | Populasi DIMM dan cadangan","url":"https://netengineerlab.com/tools/server-memory-planner/id/","description":"Rencanakan populasi DIMM satu server dari slot, modul terpasang, kanal, dan cadangan yang Anda isi. Baca kapasitas terpasang, batas slot penuh, slot kosong, dan memori yang dapat dipakai. Overhead ECC tidak dikurangi.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="tools/server-memory-planner/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/server-memory-planner/id/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/server-memory-planner/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/server-memory-planner/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/server-memory-planner/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/server-memory-planner/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/server-memory-planner/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/server-memory-planner/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah ECC mengurangi kapasitas yang ditampilkan?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Modul berlabel 32 GB dihitung 32 GB pada satuan yang dipilih. Halaman ini tidak mengurangi overhead ECC."}},{"@type":"Question","name":"Apa yang diasumsikan maksimum slot penuh?","acceptedAnswer":{"@type":"Answer","text":"Setiap slot diisi kapasitas per modul yang Anda masukkan. Itu bukan modul terbesar yang mungkin diterima papan."}},{"@type":"Question","name":"Kapan peringatan kanal muncul?","acceptedAnswer":{"@type":"Answer","text":"Ketika jumlah modul terpasang tidak habis dibagi jumlah kanal. Jumlah byte tetap sama."}},{"@type":"Question","name":"Mengapa CPU, disk, dan daya tidak ada?","acceptedAnswer":{"@type":"Answer","text":"Bagian itu ada di perencana perangkat keras server. Halaman ini hanya populasi memori dan dua cadangan."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=8b559b29674e"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+<script defer src="../../../assets/js/id-launch-runtime.js?v=15e82e115f7b"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-id.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3 mem-page" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-v3-migrated="1">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../id/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../../id/">Beranda</a>
+      <a href="../../id/" aria-current="page">Alat</a>
+      <a href="../../../id/guides/">Panduan</a>
+      <a href="../../../id/topics/">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/server-memory-planner/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/tools/server-memory-planner/zh/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/tools/server-memory-planner/es/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/tools/server-memory-planner/id/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/tools/server-memory-planner/pt-br/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">Mulai menghitung</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Breadcrumb">
+  <a href="../../../id/">Beranda</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../id/">Alat</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Perencana memori server</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">MEMORI</p><h1>Perencana memori server</h1><p>Ukur populasi memori satu server dan dua cadangan yang disisihkan. Batas slot penuh memakai ukuran modul yang sama di setiap slot.</p></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid mem-tool" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../id/">Beranda</a> <span aria-hidden="true">/</span> <a class="tool-return-link" href="../../id/">Alat</a> <span aria-hidden="true">/</span> <span aria-current="page">Perencana memori server</span></nav>
+<p aria-level="1" class="tool-page-label" role="heading">Perencana memori server</p>
+<p class="tool-lede">Ukur populasi memori satu server dan dua cadangan yang disisihkan. Batas slot penuh memakai ukuran modul yang sama di setiap slot.</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel"><h2 class="panel-h">Masukan rekayasa</h2><div class="preset-row"><button type="button" data-preset="partial">12 dari 16 slot</button><button type="button" data-preset="balanced">Populasi penuh 8 kanal</button></div><div class="input-card nel-tool-input fb-panel"><h3>Slot dan modul</h3><div class="raid-fields mem-fields"><div class="field f"><label for="slotCount">Slot DIMM</label><div class="inp"><input id="slotCount" type="number" min="1" max="64" step="1" inputmode="numeric" value="16"></div></div><div class="field f"><label for="moduleCount">Modul terpasang</label><div class="inp"><input id="moduleCount" type="number" min="0" max="64" step="1" inputmode="numeric" value="12"></div></div><div class="field f"><label for="moduleCapacity">Kapasitas per modul</label><div class="inp"><input id="moduleCapacity" type="number" min="0.01" max="4096" step="0.01" inputmode="decimal" value="32"></div></div><div class="field span-2 f"><label for="capacityUnit">Satuan kapasitas</label><div class="inp"><select id="capacityUnit"><option value="gb" selected>GB (desimal)</option><option value="gib">GiB (biner)</option><option value="mb">MB (desimal)</option><option value="mib">MiB (biner)</option><option value="tb">TB (desimal)</option><option value="tib">TiB (biner)</option></select></div></div></div></div><div class="input-card nel-tool-input fb-panel"><h3>Kanal dan cadangan</h3><div class="raid-fields mem-fields"><div class="field f"><label for="channels">Kanal memori</label><div class="inp"><select id="channels"><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="8" selected>8</option><option value="12">12</option></select></div></div><div class="field f"><label for="systemReserve">Cadangan sistem</label><div class="inp"><input id="systemReserve" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" value="16"></div></div><div class="field f"><label for="workloadReserve">Cadangan bisnis atau beban</label><div class="inp"><input id="workloadReserve" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" value="32"></div></div></div></div><p class="form-error" id="formError" role="status"></p><div class="input-actions"><button class="btn btn-primary" id="calculate" type="button">Hitung</button><button class="btn btn-ghost" id="resetBtn" type="button">Atur ulang</button></div></section>
+<section class="result-panel card nel-tool-result readout" aria-live="polite"><h2 class="ro-h">Hasil</h2><p class="formula-line" id="formulaLine"></p><div class="metric-grid"><article class="metric hero"><small>Kapasitas terpasang</small><strong id="installed">—</strong></article><article class="metric"><small>Maksimum slot penuh</small><strong id="maximum">—</strong></article><article class="metric"><small>Slot kosong</small><strong id="freeSlots">—</strong></article><article class="metric"><small>Dapat dipakai setelah cadangan</small><strong id="usable">—</strong></article><article class="metric"><small>Modul per kanal</small><strong id="perChannel">—</strong></article></div><p class="status-line"><span class="status-badge" id="statusBadge">—</span></p><div class="flag-list" id="flagList"></div></section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="Di halaman ini"><h4>Di halaman ini</h4><a href="#about-scope">Cakupan kalkulator ini</a><a href="#methodology">Metode populasi dan cadangan</a><a href="#faq">Tanya jawab</a><a href="#references">Referensi rekayasa</a><a href="#nel-tool-graph">Lanjutkan alur rekayasa</a></nav>
+<div class="prose">
+<details class="fb-fold blk" id="about-scope" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">Cakupan kalkulator ini</span></summary><div class="fb-fold-body"><p>Halaman ini merencanakan populasi memori satu server. Kapasitas terpasang adalah jumlah modul kali kapasitas yang tercetak pada modul. Maksimum slot penuh mengisi setiap slot DIMM dengan ukuran modul yang sama. Slot kosong adalah jumlah slot dikurangi modul terpasang.</p><p>Memori yang dapat dipakai mengurangi cadangan sistem dan cadangan bisnis atau beban yang Anda isi. Kapasitas pada label tidak dikurangi overhead ECC. Peringatan muncul ketika jumlah terpasang tidak habis dibagi kanal, atau ketika jumlah itu lebih tinggi daripada jumlah slot. Peringatan itu tidak mengubah jumlah byte.</p><p>Ini bukan daftar bahan satu server. Soket CPU, disk, RAID, dan daya tidak ada di halaman ini. Kalkulator kapasitas RAM juga mengukur modul, lalu menambahkan batas papan, kapasitas terpakai, jumlah armada, dan kebutuhan VM sederhana. Perencana perangkat keras server menggabungkan bagian-bagian itu. Gunakan halaman ini ketika pertanyaannya adalah populasi DIMM dan dua cadangan.</p></div></details>
+<details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">Metode populasi dan cadangan</span></summary><div class="fb-fold-body"><p>Hasil kapasitas mencetak GB desimal dan GiB biner untuk jumlah byte yang sama. Slot kosong dan modul per kanal adalah hitungan, bukan kapasitas.</p><div class="eq">terpasang = jumlah modul × kapasitas per modul<br>maksimum slot penuh = jumlah slot × kapasitas per modul<br>slot kosong = jumlah slot − jumlah modul<br>dapat dipakai = terpasang − cadangan sistem − cadangan bisnis</div><p>Maksimum menganggap setiap slot memakai ukuran modul yang diisi. Itu bukan modul lain yang lebih besar. Overhead ECC tidak dikurangi dari kapasitas pada label. Jika jumlah modul tidak habis dibagi kanal, muncul tanda dan jumlah byte tetap dihitung utuh.</p></div></details>
+<div class="blk faq" id="faq"><h2>Tanya jawab</h2><details><summary>Apakah ECC mengurangi kapasitas yang ditampilkan?</summary><p>Tidak. Modul berlabel 32 GB dihitung 32 GB pada satuan yang dipilih. Halaman ini tidak mengurangi overhead ECC.</p></details><details><summary>Apa yang diasumsikan maksimum slot penuh?</summary><p>Setiap slot diisi kapasitas per modul yang Anda masukkan. Itu bukan modul terbesar yang mungkin diterima papan.</p></details><details><summary>Kapan peringatan kanal muncul?</summary><p>Ketika jumlah modul terpasang tidak habis dibagi jumlah kanal. Jumlah byte tetap sama.</p></details><details><summary>Mengapa CPU, disk, dan daya tidak ada?</summary><p>Bagian itu ada di perencana perangkat keras server. Halaman ini hanya populasi memori dan dua cadangan.</p></details></div>
+<section class="blk" id="references"><h2>Referensi rekayasa</h2><p><a class="std-chip" href="https://www.iso.org/standard/31897.html" rel="noopener">ISO/IEC 80000-13 — prefiks biner</a></p><p>Konten ditinjau: 2026-12-10. GB, MB, dan TB desimal adalah pangkat 10. GiB, MiB, dan TiB biner adalah pangkat 2. Cadangan adalah angka yang Anda isi. Halaman ini tidak memakai bawaan vendor.</p></section>
+<nav class="nel-content-associations" aria-label="Koneksi rekayasa yang diverifikasi"><h2>Koneksi rekayasa yang diverifikasi</h2><ul><li><a href="../../vm-memory-planner/id/">Bawa memori fisik ini ke rencana overcommit VM.</a></li><li><a href="../../memory-utilization-calculator/id/">Bandingkan memori terpakai dan total di beberapa node.</a></li><li><a href="../../ram-capacity-calculator/id/">Buka kalkulator modul, batas papan, dan kebutuhan VM sederhana.</a></li></ul></nav>
+<p class="hub-return">Bagian dari hub <a href="../../datacenter-power-calculators/id/">kalkulator daya dan pendinginan pusat data</a> .</p>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="server-memory-planner" data-primary-workflow="vm-server-cluster-memory">
+<div class="section-heading"><div><p class="eyebrow">ALUR REKAYASA</p><h2 id="nel-tool-graph-title">Lanjutkan alur rekayasa</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Alur saat ini</span><strong>Memori VM, server, dan klaster</strong><p>Rencanakan overcommit VM terhadap memori fisik, lalu populasi DIMM satu server, lalu utilisasi memori yang sudah terpakai di beberapa node.</p></div><div class="nel-workflow-step"><strong>Langkah 2 dari 3</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="2" aria-valuetext="Langkah 2 dari 3" aria-label="Langkah 2 dari 3"><span style="width:67%"></span></div></div></div>
+<div class="nel-tool-graph-nav"><a class="nel-tool-graph-card" href="/tools/vm-memory-planner/id/"><span class="nel-tool-graph-label">Sebelumnya</span><strong>Perencana memori VM</strong><span class="nel-tool-graph-description">Rencanakan memori VM dengan cadangan yang Anda isi: memori yang dapat dipakai, memori teralokasi, rasio overcommit terhadap memori fisik, dan kepadatan tanpa overcommit.</span></a><a class="nel-tool-graph-card" href="/tools/memory-utilization-calculator/id/"><span class="nel-tool-graph-label">Berikutnya</span><strong>Kalkulator utilisasi memori</strong><span class="nel-tool-graph-description">Jumlahkan memori terpakai dan total di beberapa node. Baca utilisasi tiap node, lalu terpakai klaster, total klaster, utilisasi klaster, dan sisa memori.</span></a></div>
+<h3 class="nel-tool-graph-subtitle">Alat terkait</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/vm-memory-planner/id/"><strong>Perencana memori VM</strong><span class="nel-tool-graph-description">Rencanakan memori VM dengan cadangan yang Anda isi: memori yang dapat dipakai, memori teralokasi, rasio overcommit terhadap memori fisik, dan kepadatan tanpa overcommit.</span></a><a class="nel-tool-graph-card" href="/tools/memory-utilization-calculator/id/"><strong>Kalkulator utilisasi memori</strong><span class="nel-tool-graph-description">Jumlahkan memori terpakai dan total di beberapa node. Baca utilisasi tiap node, lalu terpakai klaster, total klaster, utilisasi klaster, dan sisa memori.</span></a><a class="nel-tool-graph-card" href="/tools/ram-capacity-calculator/id/"><strong>Kalkulator kapasitas RAM</strong><span class="nel-tool-graph-description">Rencanakan memori desktop, NAS, dan server: jumlah modul kali kapasitas, batas papan, utilisasi, sisa, jumlah beberapa server, dan kebutuhan VM dasar.</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../../id/about/">Tentang</a><a href="../../../id/contact/">Kontak</a><a href="../../../id/privacy/">Privasi</a><a href="../../../id/terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="../js/engine.js?v=e56b769ac80d"></script>
+<script src="../js/app.js?v=472fb7c08b7c"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="/assets/js/result-workspace.js?v=6c9e1d2c3332"></script>
+</body>
+</html>
