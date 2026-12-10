@@ -38,7 +38,7 @@ const summary = workspace.buildFieldSummary({
 });
 assert.match(summary, /^光纤链路损耗计算器\n\n距离: 12\.5 km\n\n物理损耗: 3\.00 dB\n\nhttps:\/\/netengineerlab\.com\/tools\/fiber-loss\/#nel=abc$/);
 assert.doesNotMatch(summary, /空值/);
-assert.equal(Object.keys(workspace.CORE_TOOLS).length, 60);
+assert.equal(Object.keys(workspace.CORE_TOOLS).length, 63);
 
 assert.equal(workspace.localeId({ documentElement: { lang: "zh-CN", getAttribute() { return null; } } }), "zh");
 assert.equal(workspace.localeId({ documentElement: { lang: "pt-BR", getAttribute() { return null; } } }), "pt-BR");
@@ -120,7 +120,7 @@ for (const slug of Object.keys(workspace.CORE_TOOLS)) {
     pages.push(file);
   }
 }
-assert.equal(pages.length, 300);
+assert.equal(pages.length, 315);
 for (const slug of skipped) {
   assert.equal(workspace.CORE_TOOLS[slug], undefined, slug + " stays outside the workspace");
   const text = fs.readFileSync(path.join(root, "website/tools", slug, "index.html"), "utf8");

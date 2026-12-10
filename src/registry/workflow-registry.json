@@ -2237,5 +2237,69 @@
         }
       }
     ]
+  },
+  {
+    "id": "vm-server-cluster-memory",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "power-datacenter",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "VM, server and cluster memory",
+        "description": "Plan VM overcommit against physical memory, then one server's DIMM population, then the utilization of memory already in use across nodes."
+      },
+      "zh": {
+        "name": "虚拟机、服务器与集群内存",
+        "description": "先按物理内存规划虚拟机超分，再看一台服务器的内存条插法，最后看各节点已经在用的内存利用率。"
+      },
+      "es": {
+        "name": "Memoria de VM, servidor y clúster",
+        "description": "Planifique la sobreasignación de VM frente a la memoria física, después la población DIMM de un servidor y al final la utilización de la memoria ya en uso."
+      },
+      "id": {
+        "name": "Memori VM, server, dan klaster",
+        "description": "Rencanakan overcommit VM terhadap memori fisik, lalu populasi DIMM satu server, lalu utilisasi memori yang sudah terpakai di beberapa node."
+      },
+      "ptBR": {
+        "name": "Memória de VM, servidor e cluster",
+        "description": "Planeje o overcommit de VM contra a memória física, depois a população de DIMM de um servidor e por fim a utilização da memória já em uso."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "vm-memory-planner",
+        "translations": {
+          "en": { "action": "Read usable memory, the overcommit ratio and density without overcommit" },
+          "zh": { "action": "查看可用内存、超分比和不超分时的密度" },
+          "es": { "action": "Lea la memoria usable, la relación de sobreasignación y la densidad" },
+          "id": { "action": "Baca memori yang dapat dipakai, rasio overcommit, dan kepadatan" },
+          "ptBR": { "action": "Leia a memória utilizável, a razão de overcommit e a densidade" }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "server-memory-planner",
+        "translations": {
+          "en": { "action": "Check DIMM population, free slots and usable memory after reserves" },
+          "zh": { "action": "核对内存条插法、空闲插槽和扣除预留后的可用内存" },
+          "es": { "action": "Revise la población DIMM, las ranuras libres y la usable tras las reservas" },
+          "id": { "action": "Periksa populasi DIMM, slot kosong, dan memori yang dapat dipakai setelah cadangan" },
+          "ptBR": { "action": "Confira a população de DIMM, os soquetes livres e a utilizável após as reservas" }
+        }
+      },
+      {
+        "order": 3,
+        "toolId": "memory-utilization-calculator",
+        "translations": {
+          "en": { "action": "Add used and total memory across nodes" },
+          "zh": { "action": "把各节点的已用内存和总内存加起来" },
+          "es": { "action": "Sume la memoria usada y la total de los nodos" },
+          "id": { "action": "Jumlahkan memori terpakai dan total di beberapa node" },
+          "ptBR": { "action": "Some a memória usada e a total dos nós" }
+        }
+      }
+    ]
   }
 ]

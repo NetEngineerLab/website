@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr" data-nel-locale="pt-BR" data-nel-route="tools/vm-memory-planner/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planejador de memória de VM | Overcommit e densidade</title>
+<meta name="description" content="Planeje a memória de VM a partir da capacidade física e das reservas que você informa. Leia a utilizável, a alocada, a razão de overcommit contra a memória física e quantas VMs cabem sem overcommit.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Planejador de memória de VM | Overcommit e densidade">
+<meta property="og:description" content="Planeje a memória de VM a partir da capacidade física e das reservas que você informa. Leia a utilizável, a alocada, a razão de overcommit contra a memória física e quantas VMs cabem sem overcommit.">
+<meta property="og:url" content="https://netengineerlab.com/tools/vm-memory-planner/pt-br/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Planejador de memória de VM | Overcommit e densidade">
+<meta name="twitter:description" content="Planeje a memória de VM a partir da capacidade física e das reservas que você informa. Leia a utilizável, a alocada, a razão de overcommit contra a memória física e quantas VMs cabem sem overcommit.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="theme-color" content="#176ff2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="../css/style.css?v=718ef6582a02">
+<link rel="stylesheet" href="/assets/css/result-workspace.css?v=5258447fed29">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Planejador de memória de VM | Overcommit e densidade","url":"https://netengineerlab.com/tools/vm-memory-planner/pt-br/","description":"Planeje a memória de VM a partir da capacidade física e das reservas que você informa. Leia a utilizável, a alocada, a razão de overcommit contra a memória física e quantas VMs cabem sem overcommit.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Ferramentas","item":"https://netengineerlab.com/tools/pt-br/"},{"@type":"ListItem","position":3,"name":"Planejador de memória de VM","item":"https://netengineerlab.com/tools/vm-memory-planner/pt-br/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Planejador de memória de VM","url":"https://netengineerlab.com/tools/vm-memory-planner/pt-br/","description":"Planeje a memória de VM a partir da capacidade física e das reservas que você informa. Leia a utilizável, a alocada, a razão de overcommit contra a memória física e quantas VMs cabem sem overcommit.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Network Engineering Calculator","operatingSystem":"Any","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Planejador de memória de VM | Overcommit e densidade","url":"https://netengineerlab.com/tools/vm-memory-planner/pt-br/","description":"Planeje a memória de VM a partir da capacidade física e das reservas que você informa. Leia a utilizável, a alocada, a razão de overcommit contra a memória física e quantas VMs cabem sem overcommit.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="tools/vm-memory-planner/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/vm-memory-planner/pt-br/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/vm-memory-planner/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/vm-memory-planner/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/vm-memory-planner/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/vm-memory-planner/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/vm-memory-planner/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/vm-memory-planner/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qual número é o denominador da razão de overcommit?","acceptedAnswer":{"@type":"Answer","text":"A memória física. A alocada dividida pela utilizável não é a razão desta página."}},{"@type":"Question","name":"Uma razão acima de 1 significa que o plano falhou?","acceptedAnswer":{"@type":"Answer","text":"Não. Significa que se promete às VMs mais memória do que a física. Trate isso como um risco. A linha de encaixe diz separadamente se a alocação cabe na utilizável."}},{"@type":"Question","name":"De onde vêm as reservas?","acceptedAnswer":{"@type":"Answer","text":"Você as informa. Use 0 para uma reserva que não será mantida. A página não tem um padrão de hipervisor ou de convidado."}},{"@type":"Question","name":"Em que a densidade difere da quantidade de VMs?","acceptedAnswer":{"@type":"Answer","text":"A densidade é quantas VMs desse tamanho cabem na utilizável sem overcommit. A quantidade de VMs é a alocação que está sendo planejada."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=8b559b29674e"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+<script defer src="../../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-pt-br.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3 mem-page" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-v3-migrated="1">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../pt-br/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../../pt-br/">Início</a>
+      <a href="../../pt-br/" aria-current="page">Ferramentas</a>
+      <a href="../../../pt-br/guides/">Guias</a>
+      <a href="../../../pt-br/topics/">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/vm-memory-planner/" lang="en" hreflang="en"><span>English</span><small>Inglês</small></a><a class="language-option" role="menuitem" href="/tools/vm-memory-planner/zh/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinês simplificado</small></a><a class="language-option" role="menuitem" href="/tools/vm-memory-planner/es/" lang="es" hreflang="es"><span>Español</span><small>Espanhol</small></a><a class="language-option" role="menuitem" href="/tools/vm-memory-planner/id/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonésio</small></a><a class="language-option" role="menuitem" href="/tools/vm-memory-planner/pt-br/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">Começar a calcular</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Breadcrumb">
+  <a href="../../../pt-br/">Início</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../pt-br/">Ferramentas</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Planejador de memória de VM</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">MEMÓRIA</p><h1>Planejador de memória de VM</h1><p>Informe a memória física e as duas reservas e veja se a alocação de VM cabe sem overcommit. A razão divide a memória alocada pela memória física.</p></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid mem-tool" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../pt-br/">Início</a> <span aria-hidden="true">/</span> <a class="tool-return-link" href="../../pt-br/">Ferramentas</a> <span aria-hidden="true">/</span> <span aria-current="page">Planejador de memória de VM</span></nav>
+<p aria-level="1" class="tool-page-label" role="heading">Planejador de memória de VM</p>
+<p class="tool-lede">Informe a memória física e as duas reservas e veja se a alocação de VM cabe sem overcommit. A razão divide a memória alocada pela memória física.</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel"><h2 class="panel-h">Dados de engenharia</h2><div class="preset-row"><button type="button" data-preset="overcommit">20 VMs em 256 GB</button><button type="button" data-preset="fits">12 VMs que cabem</button></div><div class="input-card nel-tool-input fb-panel"><h3>Memória física e reservas</h3><div class="raid-fields mem-fields"><div class="field f"><label for="physical">Memória física</label><div class="inp"><input id="physical" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" value="256"></div></div><div class="field span-2 f"><label for="capacityUnit">Unidade de capacidade</label><div class="inp"><select id="capacityUnit"><option value="gb" selected>GB (decimal)</option><option value="gib">GiB (binário)</option><option value="mb">MB (decimal)</option><option value="mib">MiB (binário)</option><option value="tb">TB (decimal)</option><option value="tib">TiB (binário)</option></select></div></div><div class="field f"><label for="systemReserve">Reserva do sistema</label><div class="inp"><input id="systemReserve" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" value="8"></div></div><div class="field f"><label for="workloadReserve">Reserva de carga ou hipervisor</label><div class="inp"><input id="workloadReserve" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" value="16"></div></div></div></div><div class="input-card nel-tool-input fb-panel"><h3>Máquinas virtuais</h3><div class="raid-fields mem-fields"><div class="field f"><label for="vmCount">Quantidade de VMs</label><div class="inp"><input id="vmCount" type="number" min="0" max="10000" step="1" inputmode="numeric" value="20"></div></div><div class="field f"><label for="vmMemory">Memória por VM</label><div class="inp"><input id="vmMemory" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" value="16"></div></div></div></div><p class="form-error" id="formError" role="status"></p><div class="input-actions"><button class="btn btn-primary" id="calculate" type="button">Calcular</button><button class="btn btn-ghost" id="resetBtn" type="button">Redefinir</button></div></section>
+<section class="result-panel card nel-tool-result readout" aria-live="polite"><h2 class="ro-h">Resultado</h2><p class="formula-line" id="formulaLine"></p><div class="metric-grid"><article class="metric hero"><small>Razão · alocada / física</small><strong id="overcommitRatio">—</strong></article><article class="metric"><small>Utilizável após as reservas</small><strong id="usable">—</strong></article><article class="metric"><small>Memória de VM alocada</small><strong id="allocated">—</strong></article><article class="metric"><small>Densidade sem overcommit</small><strong id="density">—</strong></article><article class="metric"><small>Cabe sem overcommit</small><strong id="fitLine">—</strong></article></div><p class="status-line"><span class="status-badge" id="statusBadge">—</span></p><div class="flag-list" id="flagList"></div></section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="Nesta página"><h4>Nesta página</h4><a href="#about-scope">O que esta calculadora cobre</a><a href="#methodology">Método de overcommit e densidade</a><a href="#faq">Perguntas frequentes</a><a href="#references">Referências de engenharia</a><a href="#nel-tool-graph">Continuar o fluxo de engenharia</a></nav>
+<div class="prose">
+<details class="fb-fold blk" id="about-scope" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">O que esta calculadora cobre</span></summary><div class="fb-fold-body"><p>Esta página planeja a memória das máquinas virtuais com overcommit e densidade. A utilizável é a memória física menos a reserva do sistema e a reserva de carga ou do hipervisor. As duas reservas são números que você digita. A página não inventa uma sobrecarga de hipervisor.</p><p>A memória alocada é a quantidade de VMs vezes a memória de cada uma. A razão de overcommit divide essa alocação pela memória física, não pela utilizável. Uma razão acima de 1 significa que se promete às VMs mais memória do que a física. Isso é um risco. Não é uma falha automática. A densidade é quantas VMs desse tamanho cabem na utilizável sem overcommit.</p><p>A calculadora de capacidade de RAM multiplica módulos pela capacidade e compara uma demanda simples de VM com a RAM utilizável. Ela não modela overcommit. Esta página não conta DIMMs e não lê requests de Kubernetes.</p></div></details>
+<details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">Método de overcommit e densidade</span></summary><div class="fb-fold-body"><p>Toda capacidade usa a unidade escolhida. Um resultado de capacidade imprime GB decimais e GiB binários para a mesma quantidade de bytes.</p><div class="eq">utilizável = física − reserva do sistema − reserva de carga<br>alocada = quantidade de VMs × memória por VM<br>razão de overcommit = alocada / memória física<br>densidade = floor(utilizável / memória por VM)<br>cabe sem overcommit quando alocada ≤ utilizável</div><p>O denominador da razão é a memória física. A utilizável é outro resultado. Uma razão acima de 1 é informada como risco, junto com o fato de a alocação caber ou não na utilizável.</p></div></details>
+<div class="blk faq" id="faq"><h2>Perguntas frequentes</h2><details><summary>Qual número é o denominador da razão de overcommit?</summary><p>A memória física. A alocada dividida pela utilizável não é a razão desta página.</p></details><details><summary>Uma razão acima de 1 significa que o plano falhou?</summary><p>Não. Significa que se promete às VMs mais memória do que a física. Trate isso como um risco. A linha de encaixe diz separadamente se a alocação cabe na utilizável.</p></details><details><summary>De onde vêm as reservas?</summary><p>Você as informa. Use 0 para uma reserva que não será mantida. A página não tem um padrão de hipervisor ou de convidado.</p></details><details><summary>Em que a densidade difere da quantidade de VMs?</summary><p>A densidade é quantas VMs desse tamanho cabem na utilizável sem overcommit. A quantidade de VMs é a alocação que está sendo planejada.</p></details></div>
+<section class="blk" id="references"><h2>Referências de engenharia</h2><p><a class="std-chip" href="https://www.iso.org/standard/31897.html" rel="noopener">ISO/IEC 80000-13 — prefixos binários</a></p><p>Conteúdo revisado: 2026-12-10. GB, MB e TB decimais são potências de 10. GiB, MiB e TiB binários são potências de 2. As reservas são os números que você informa. Esta página não aplica um padrão de fabricante.</p></section>
+<nav class="nel-content-associations" aria-label="Conexões de engenharia verificadas"><h2>Conexões de engenharia verificadas</h2><ul><li><a href="../../server-memory-planner/pt-br/">Planeje a população de DIMM que fornece esta memória física.</a></li><li><a href="../../memory-utilization-calculator/pt-br/">Leia a utilização do cluster da memória que já está em uso.</a></li><li><a href="../../ram-capacity-calculator/pt-br/">Dimensione os módulos e uma demanda simples de VM. Essa página não modela overcommit.</a></li></ul></nav>
+<p class="hub-return">Parte do hub de <a href="../../datacenter-power-calculators/pt-br/">calculadoras de energia e resfriamento do data center</a> .</p>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="vm-memory-planner" data-primary-workflow="vm-server-cluster-memory">
+<div class="section-heading"><div><p class="eyebrow">FLUXO DE ENGENHARIA</p><h2 id="nel-tool-graph-title">Continuar o fluxo de engenharia</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Fluxo atual</span><strong>Memória de VM, servidor e cluster</strong><p>Planeje o overcommit de VM contra a memória física, depois a população de DIMM de um servidor e por fim a utilização da memória já em uso.</p></div><div class="nel-workflow-step"><strong>Etapa 1 de 3</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="Etapa 1 de 3" aria-label="Etapa 1 de 3"><span style="width:33%"></span></div></div></div>
+<div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">Anterior</span><strong>Início do fluxo</strong></div><a class="nel-tool-graph-card" href="/tools/server-memory-planner/pt-br/"><span class="nel-tool-graph-label">Próxima</span><strong>Planejador de memória de servidor</strong><span class="nel-tool-graph-description">Planeje a população de DIMM de um servidor: capacidade instalada, teto com todos os soquetes no mesmo tamanho, soquetes livres, equilíbrio de canais e memória utilizável após as reservas.</span></a></div>
+<h3 class="nel-tool-graph-subtitle">Ferramentas relacionadas</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/server-memory-planner/pt-br/"><strong>Planejador de memória de servidor</strong><span class="nel-tool-graph-description">Planeje a população de DIMM de um servidor: capacidade instalada, teto com todos os soquetes no mesmo tamanho, soquetes livres, equilíbrio de canais e memória utilizável após as reservas.</span></a><a class="nel-tool-graph-card" href="/tools/memory-utilization-calculator/pt-br/"><strong>Calculadora de utilização de memória</strong><span class="nel-tool-graph-description">Some a memória usada e a total de vários nós. Leia a utilização de cada nó e depois a usada, o total, a utilização e o restante do cluster.</span></a><a class="nel-tool-graph-card" href="/tools/ram-capacity-calculator/pt-br/"><strong>Calculadora de capacidade de RAM</strong><span class="nel-tool-graph-description">Planeje a memória de desktop, NAS e servidor: módulos vezes a capacidade, máximo da placa, utilização, restante, soma de vários servidores e demanda básica de VM.</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../../pt-br/about/">Sobre</a><a href="../../../pt-br/contact/">Contato</a><a href="../../../pt-br/privacy/">Privacidade</a><a href="../../../pt-br/terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="../js/engine.js?v=0f9152e14ffc"></script>
+<script src="../js/app.js?v=2478a7c0a780"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="/assets/js/result-workspace.js?v=6c9e1d2c3332"></script>
+</body>
+</html>
