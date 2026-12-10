@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-telecom-rectifier-dc-power-sizing-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-4e4f8a5a5f8b-a262733589e8";
+"use strict";const CACHE = "nel-telecom-rectifier-dc-power-sizing-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-99c802642bef-fd55e45883bb";
 const CORE = [
   "./",
   "./index.html",
@@ -18,10 +18,10 @@ const CORE = [
   "../../assets/css/pilot-locale-toc.css?v=20261206toc",
   "../../assets/css/result-workspace.css?v=5258447fed29",
   "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
-  "../../assets/js/result-workspace.js?v=6c9e1d2c3332",
+  "../../assets/js/result-workspace.js?v=5f9b07f09753",
   "../../assets/css/tool-handoff.css?v=21234a1e7e7d",
   "../../assets/js/tool-handoff.js?v=c0aded89eb68",
-  "../../data/locales.js?v=1172dcb94d17",
+  "../../data/locales.js?v=fcf66c6a30de",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",

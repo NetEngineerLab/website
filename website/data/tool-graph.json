@@ -3124,6 +3124,13 @@
           "total": 3,
           "previous": null,
           "next": "memory-bandwidth-calculator"
+        },
+        {
+          "workflowId": "memory-capacity-cost",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "memory-cost-calculator"
         }
       ],
       "primaryWorkflow": "memory-planning",
@@ -3426,6 +3433,55 @@
       ],
       "primaryWorkflow": "vm-server-cluster-memory",
       "previous": "server-memory-planner",
+      "next": null
+    },
+    "memory-cost-calculator": {
+      "id": "memory-cost-calculator",
+      "routes": {
+        "en": "/tools/memory-cost-calculator/",
+        "zh-CN": "/tools/memory-cost-calculator/zh/",
+        "es": "/tools/memory-cost-calculator/es/",
+        "id": "/tools/memory-cost-calculator/id/",
+        "pt-BR": "/tools/memory-cost-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "Memory Cost Calculator",
+          "description": "Multiply total memory capacity by the unit price you enter. Capacity is module count times capacity per module, or one total. Decimal GB and binary GiB stay distinct. No tax, discount, or currency conversion."
+        },
+        "zh": {
+          "name": "内存成本计算器",
+          "description": "用总容量乘以你填入的单价。容量可以是条数乘以单条容量，也可以直接填总量。十进制 GB 和二进制 GiB 分开。不含税、折扣或货币换算。"
+        },
+        "es": {
+          "name": "Calculadora de coste de memoria",
+          "description": "Multiplique la capacidad total de memoria por el precio unitario que introduzca. La capacidad es el número de módulos por la capacidad de cada uno, o un total. GB decimal y GiB binario siguen distintos. Sin impuesto, descuento ni conversión de moneda."
+        },
+        "id": {
+          "name": "Kalkulator biaya memori",
+          "description": "Kalikan kapasitas memori total dengan harga satuan yang Anda isi. Kapasitas adalah jumlah modul kali kapasitas per modul, atau satu total. GB desimal dan GiB biner tetap berbeda. Tanpa pajak, diskon, atau konversi mata uang."
+        },
+        "ptBR": {
+          "name": "Calculadora de custo de memória",
+          "description": "Multiplique a capacidade total de memória pelo preço unitário que você informa. A capacidade é a quantidade de módulos vezes a capacidade de cada um, ou um total. GB decimal e GiB binário continuam distintos. Sem imposto, desconto ou conversão de moeda."
+        }
+      },
+      "related": [
+        "ram-capacity-calculator",
+        "server-memory-planner",
+        "memory-utilization-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "memory-capacity-cost",
+          "step": 2,
+          "total": 2,
+          "previous": "ram-capacity-calculator",
+          "next": null
+        }
+      ],
+      "primaryWorkflow": "memory-capacity-cost",
+      "previous": "ram-capacity-calculator",
       "next": null
     }
   },
@@ -5683,6 +5739,76 @@
             },
             "ptBR": {
               "action": "Some a memória usada e a total dos nós"
+            }
+          }
+        }
+      ]
+    },
+    "memory-capacity-cost": {
+      "id": "memory-capacity-cost",
+      "domain": "power-datacenter",
+      "translations": {
+        "en": {
+          "name": "Memory capacity and cost",
+          "description": "Size installed RAM from the modules or the total, then multiply that capacity by the unit price you enter."
+        },
+        "zh": {
+          "name": "内存容量与成本",
+          "description": "先按内存条或总量算出已装容量，再把这份容量乘以你填入的单价。"
+        },
+        "es": {
+          "name": "Capacidad y coste de memoria",
+          "description": "Dimensione la RAM instalada por módulos o por el total, y multiplique esa capacidad por el precio unitario que introduzca."
+        },
+        "id": {
+          "name": "Kapasitas dan biaya memori",
+          "description": "Ukur RAM terpasang dari modul atau dari total, lalu kalikan kapasitas itu dengan harga satuan yang Anda isi."
+        },
+        "ptBR": {
+          "name": "Capacidade e custo de memória",
+          "description": "Dimensione a RAM instalada pelos módulos ou pelo total e multiplique essa capacidade pelo preço unitário que você informa."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "ram-capacity-calculator",
+          "translations": {
+            "en": {
+              "action": "Size installed RAM from module count times capacity"
+            },
+            "zh": {
+              "action": "用条数乘以单条容量计算已装内存"
+            },
+            "es": {
+              "action": "Dimensione la RAM instalada como módulos por capacidad"
+            },
+            "id": {
+              "action": "Ukur RAM terpasang dari jumlah modul kali kapasitas"
+            },
+            "ptBR": {
+              "action": "Dimensione a RAM instalada como módulos vezes a capacidade"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "memory-cost-calculator",
+          "translations": {
+            "en": {
+              "action": "Multiply total capacity by the unit price you enter"
+            },
+            "zh": {
+              "action": "把总容量乘以你填入的单价"
+            },
+            "es": {
+              "action": "Multiplique la capacidad total por el precio unitario que introduzca"
+            },
+            "id": {
+              "action": "Kalikan kapasitas total dengan harga satuan yang Anda isi"
+            },
+            "ptBR": {
+              "action": "Multiplique a capacidade total pelo preço unitário que você informa"
             }
           }
         }

@@ -73,7 +73,11 @@ const intentByTool=Object.freeze({
   "ram-latency-calculator":"calculation",
   "ftth-cascade-splitter-topology-calculator":"planning",
   "raid-storage-capacity-calculator":"calculation",
-  "server-hardware-planner":"planning"
+  "server-hardware-planner":"planning",
+  "vm-memory-planner":"planning",
+  "server-memory-planner":"planning",
+  "memory-utilization-calculator":"calculation",
+  "memory-cost-calculator":"calculation"
 });
 const intentLabels=Object.freeze({
   calculation:{en:"calculation",zh:"计算",es:"cálculo"},
