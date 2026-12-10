@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr" data-nel-locale="pt-BR" data-nel-route="topics/memory-planning/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planejamento de memória e servidores | NetEngineerLab</title>
+<meta name="description" content="Planeje a RAM instalada, a largura de banda dos canais, a latência DDR, a população de DIMM, a demanda de VM e a utilização dos nós antes de pedir memória.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Planejamento de memória e servidores | NetEngineerLab">
+<meta property="og:description" content="Planeje a RAM instalada, a largura de banda dos canais, a latência DDR, a população de DIMM, a demanda de VM e a utilização dos nós antes de pedir memória.">
+<meta property="og:url" content="https://netengineerlab.com/pt-br/topics/memory-planning/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
+<link rel="stylesheet" href="../../../assets/css/pilot-locale-toc.css?v=20261206toc">
+<meta name="twitter:title" content="Planejamento de memória e servidores | NetEngineerLab">
+<meta name="twitter:description" content="Planeje a RAM instalada, a largura de banda dos canais, a latência DDR, a população de DIMM, a demanda de VM e a utilização dos nós antes de pedir memória.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Tópicos","item":"https://netengineerlab.com/pt-br/topics/"},{"@type":"ListItem","position":3,"name":"Planejamento de memória e servidores","item":"https://netengineerlab.com/pt-br/topics/memory-planning/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Planejamento de memória e servidores | NetEngineerLab","url":"https://netengineerlab.com/pt-br/topics/memory-planning/","description":"Planeje a RAM instalada, a largura de banda dos canais, a latência DDR, a população de DIMM, a demanda de VM e a utilização dos nós antes de pedir memória.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="topics/memory-planning/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/pt-br/topics/memory-planning/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/memory-planning/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/memory-planning/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/memory-planning/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/memory-planning/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/memory-planning/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/memory-planning/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Uma taxa DDR mais alta significa sempre latência menor?","acceptedAnswer":{"@type":"Answer","text":"Não. O tempo em nanossegundos é a quantidade de ciclos vezes 2000, dividido pela taxa. Uma taxa maior com um CAS de muito mais ciclos pode ser mais lenta em nanossegundos. Confira os dois na calculadora de latência."}},{"@type":"Question","name":"A largura de banda teórica do canal é a velocidade que uma aplicação vai ver?","acceptedAnswer":{"@type":"Answer","text":"Não. A calculadora de largura de banda é a taxa vezes a largura do barramento vezes a quantidade de canais, dividido por 8. A vazão medida pode ser menor. Informe um MB/s medido para ver a utilização contra essa taxa teórica."}},{"@type":"Question","name":"Sobra de soquete DIMM significa que posso acrescentar máquinas virtuais?","acceptedAnswer":{"@type":"Answer","text":"Só depois de conferir a memória utilizável, as reservas que você informa e a razão de overcommit. A capacidade instalada não é a memória que os convidados podem usar."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=1172dcb94d17"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../">Início</a>
+      <a href="../../../tools/pt-br/">Ferramentas</a>
+      <a href="../../guides/">Guias</a>
+      <a href="../" aria-current="page">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/memory-planning/" lang="en" hreflang="en"><span>English</span><small>Inglês</small></a><a class="language-option" role="menuitem" href="/zh/topics/memory-planning/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinês simplificado</small></a><a class="language-option" role="menuitem" href="/es/topics/memory-planning/" lang="es" hreflang="es"><span>Español</span><small>Espanhol</small></a><a class="language-option" role="menuitem" href="/id/topics/memory-planning/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonésio</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/memory-planning/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Trilha de navegação"><a href="../../">Início</a><span aria-hidden="true">›</span><a href="../">Tópicos</a><span aria-hidden="true">›</span><span aria-current="page">Planejamento de memória e servidores</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">MEMÓRIA DE SERVIDOR</p>
+  <h1>Planejamento de memória e servidores</h1>
+  <p class="guide-lead">Dimensione a RAM instalada, a largura de banda dos canais, a latência DDR, a população de DIMM, a demanda de máquinas virtuais e a utilização dos nós antes de pedir módulos. Energia, espaço e refrigeração desses servidores ficam no <a href="../data-center-capacity/">tópico de capacidade de data center</a>.</p>
+  <div class="guide-meta"><span>Capacidade</span><span>Largura de banda</span><span>Latência</span><span>VMs</span><span>População</span></div>
+</section>
+<section class="topic-tools" aria-label="Ferramentas relacionadas">
+  <div><span class="eyebrow">FERRAMENTA</span><strong>Planejador de memória de servidor</strong><p>Capacidade instalada, teto com todos os soquetes no mesmo tamanho, soquetes livres, equilíbrio de canais e memória utilizável após as reservas que você informa.</p></div>
+  <a href="../../../tools/server-memory-planner/pt-br/">Abrir ferramenta →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="checks">O que um plano de memória confere junto</h2>
+  <p><strong>Capacidade instalada.</strong> Multiplique a quantidade de módulos pelo tamanho de cada um. Separe GB decimal e GiB binário e compare o resultado com o máximo da placa e com a capacidade que ainda está livre.</p>
+  <p><strong>Largura de banda dos canais.</strong> Os bytes por segundo teóricos são a taxa em MT/s, vezes a largura do barramento em bits, vezes a quantidade de canais, dividido por 8. Esse número não é a vazão que uma aplicação vai ver.</p>
+  <p><strong>Latência.</strong> CAS, tRCD, tRP e tRAS em nanossegundos são a quantidade de ciclos vezes 2000, dividido pela taxa. O clock da memória em MHz é a taxa dividida por 2.</p>
+  <p><strong>População do servidor.</strong> Leia a capacidade instalada, o teto se todos os soquetes usarem o mesmo tamanho, os soquetes livres e se a quantidade de módulos divide exatamente pela quantidade de canais.</p>
+  <p><strong>Máquinas virtuais.</strong> A memória utilizável é a física menos as reservas que você informa. A memória alocada é a quantidade de VMs vezes a memória de cada uma. A razão de overcommit usa a memória física como denominador.</p>
+  <p><strong>Utilização entre nós.</strong> Leia a usada de cada nó dividida pelo total dele e, depois, a soma da usada dividida pela soma do total.</p>
+  <p><strong>O servidor inteiro.</strong> Soquetes, módulos, discos RAID e uma carga de TI estimada ficam numa folha de hardware. Essa folha não substitui as conferências de memória acima.</p>
+  <h2 id="sequence">Em que ordem conferir</h2>
+  <ol>
+    <li>Escreva o limite: um servidor ou um conjunto de nós, a unidade (GB ou GiB) e quais números são medidos, de rótulo ou supostos.</li>
+    <li>Conte a capacidade instalada e compare com o teto da placa ou dos soquetes.</li>
+    <li>Confira a quantidade de canais, a largura de banda teórica e os tempos do kit em nanossegundos.</li>
+    <li>Encaixe os DIMMs. Anote os soquetes livres e se a população fica equilibrada entre os canais.</li>
+    <li>Subtraia as reservas que você informa e compare a alocação das VMs com a memória utilizável.</li>
+    <li>Se vários nós dividem a carga, some a memória usada e a total e leia a utilização conjunta.</li>
+  </ol>
+  <p>O limite do plano é a conferência mais apertada, não o maior número no rótulo do módulo.</p>
+  <h2 id="example">Exemplo resolvido: doze módulos em oito canais</h2>
+  <p>A conta é a mesma das calculadoras desta página. É um exemplo, não uma auditoria do servidor nem um pedido de compra.</p>
+  <p>Dezesseis soquetes recebem doze módulos de 32 GB em oito canais. A capacidade instalada é 12 × 32 = 384 GB decimais. Encher cada soquete com o mesmo módulo de 32 GB seria 16 × 32 = 512 GB, então quatro soquetes ficam livres. Doze não divide por oito, então a população não está equilibrada entre os canais.</p>
+  <p>Uma reserva de sistema de 16 GB e uma reserva de carga de 32 GB deixam 384 − 16 − 32 = 336 GB utilizáveis. Dezoito convidados de 16 GB cada um alocam 18 × 16 = 288 GB. Isso cabe nos 336 GB sem overcommit. A razão de overcommit contra os 384 GB físicos é 288 / 384 = 0.75. A densidade sem overcommit é de 21 convidados.</p>
+  <p>Em DDR4-3200, barramento de 64 bits e esses oito canais, a largura de banda teórica é 3200 × 64 × 8 / 8 = 204800 MB/s, ou 204.8 GB/s. CL16 a 3200 MT/s é 16 × 2000 / 3200 = 10 ns, e o clock da memória é 1600 MHz. Informe também tRCD, tRP e tRAS do kit. Uma taxa mais alta não significa, por si só, uma latência menor em nanossegundos.</p>
+  <h2 id="calculators">Abra a calculadora de cada conferência</h2>
+  <div class="guide-related-grid">
+    <a href="../../../tools/ram-capacity-calculator/pt-br/"><strong>Calculadora de capacidade de RAM</strong><br>Módulos vezes a capacidade, máximo da placa e capacidade que ainda está livre.</a>
+    <a href="../../../tools/memory-bandwidth-calculator/pt-br/"><strong>Calculadora de largura de banda e canais de memória</strong><br>Taxa, largura do barramento e canais em GB/s teóricos.</a>
+    <a href="../../../tools/ram-latency-calculator/pt-br/"><strong>Calculadora de latência de RAM e velocidade DDR</strong><br>CAS e os outros tempos em nanossegundos, e o clock da memória.</a>
+    <a href="../../../tools/vm-memory-planner/pt-br/"><strong>Planejador de memória de VM</strong><br>Memória utilizável, alocação e overcommit contra a memória física.</a>
+    <a href="../../../tools/server-memory-planner/pt-br/"><strong>Planejador de memória de servidor</strong><br>População de DIMM, soquetes livres, equilíbrio de canais e as reservas que você informa.</a>
+    <a href="../../../tools/memory-utilization-calculator/pt-br/"><strong>Calculadora de utilização de memória</strong><br>Memória usada e total de vários nós, e a utilização conjunta.</a>
+    <a href="../../../tools/server-hardware-planner/pt-br/"><strong>Planejador de hardware de servidor</strong><br>Soquetes, módulos, discos RAID e uma carga de TI estimada.</a>
+  </div>
+  <h2 id="boundary">Limite de engenharia</h2>
+  <p>Use esta página para triar um plano. Ela não é uma regra de população do fabricante, um projeto certificado nem um substituto do guia de memória da plataforma. GB, MB e TB decimais são potências de 10. GiB, MiB e TiB binários são potências de 2. As reservas são os números que você informa. Energia, espaço em rack e refrigeração desses servidores ficam no tópico de capacidade de data center.</p>
+  <h2 id="faq">Perguntas frequentes</h2>
+  <details>
+    <summary>Uma taxa DDR mais alta significa sempre latência menor?</summary>
+    <p>Não. O tempo em nanossegundos é a quantidade de ciclos vezes 2000, dividido pela taxa. Uma taxa maior com um CAS de muito mais ciclos pode ser mais lenta em nanossegundos. Confira os dois na calculadora de latência.</p>
+  </details>
+  <details>
+    <summary>A largura de banda teórica do canal é a velocidade que uma aplicação vai ver?</summary>
+    <p>Não. A calculadora de largura de banda é a taxa vezes a largura do barramento vezes a quantidade de canais, dividido por 8. A vazão medida pode ser menor. Informe um MB/s medido para ver a utilização contra essa taxa teórica.</p>
+  </details>
+  <details>
+    <summary>Sobra de soquete DIMM significa que posso acrescentar máquinas virtuais?</summary>
+    <p>Só depois de conferir a memória utilizável, as reservas que você informa e a razão de overcommit. A capacidade instalada não é a memória que os convidados podem usar.</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="Neste tópico">
+  <strong>Neste tópico</strong>
+  <a href="#main">Visão geral</a>
+  <a href="#checks">O que conferir</a>
+  <a href="#sequence">Ordem</a>
+  <a href="#example">Exemplo</a>
+  <a href="#calculators">Calculadoras</a>
+  <a href="#boundary">Limite</a>
+  <a href="#faq">Perguntas</a>
+</aside>
+</div>
+<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../data-center-capacity/"><strong>Planejamento de capacidade de data center</strong></a> Energia, espaço e refrigeração dos mesmos servidores.</p></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../about/">Sobre</a><a href="../../contact/">Contato</a><a href="../../privacy/">Privacidade</a><a href="../../terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

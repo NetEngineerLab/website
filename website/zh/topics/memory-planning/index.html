@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr" data-nel-locale="zh" data-nel-route="topics/memory-planning/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>服务器与内存规划专题 | NetEngineerLab</title>
+<meta name="description" content="在订购内存之前，核对已装容量、通道带宽、DDR 时延、内存条插法、虚拟机需求和节点利用率。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="服务器与内存规划专题 | NetEngineerLab">
+<meta property="og:description" content="在订购内存之前，核对已装容量、通道带宽、DDR 时延、内存条插法、虚拟机需求和节点利用率。">
+<meta property="og:url" content="https://netengineerlab.com/zh/topics/memory-planning/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
+<meta name="twitter:title" content="服务器与内存规划专题 | NetEngineerLab">
+<meta name="twitter:description" content="在订购内存之前，核对已装容量、通道带宽、DDR 时延、内存条插法、虚拟机需求和节点利用率。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"专题","item":"https://netengineerlab.com/zh/topics/"},{"@type":"ListItem","position":3,"name":"服务器与内存规划","item":"https://netengineerlab.com/zh/topics/memory-planning/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"服务器与内存规划专题 | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/memory-planning/","description":"在订购内存之前，核对已装容量、通道带宽、DDR 时延、内存条插法、虚拟机需求和节点利用率。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="topics/memory-planning/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/zh/topics/memory-planning/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/memory-planning/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/memory-planning/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/memory-planning/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/memory-planning/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/memory-planning/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/memory-planning/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"DDR 传输速率更高，时延就一定更低吗？","acceptedAnswer":{"@type":"Answer","text":"不一定。纳秒时间等于周期数乘以 2000，再除以传输速率。速率更高但 CAS 周期数高得多时，纳秒时延可能反而更长。两项都要在时延计算器里看。"}},{"@type":"Question","name":"通道理论带宽就是应用程序能达到的速度吗？","acceptedAnswer":{"@type":"Answer","text":"不是。带宽计算器是传输速率乘以总线位宽乘以通道数，再除以 8。实测吞吐可以更低。填入实测 MB/s，才能看相对该理论速率的利用率。"}},{"@type":"Question","name":"插槽还有余量，就可以加虚拟机吗？","acceptedAnswer":{"@type":"Answer","text":"先核对可用内存、你填写的预留和超分比。已装容量不等于虚拟机可以用的内存。"}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=1172dcb94d17"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../../guides/">工程指南</a>
+      <a href="../" aria-current="page">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/memory-planning/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/topics/memory-planning/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/es/topics/memory-planning/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/id/topics/memory-planning/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/memory-planning/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">专题</a><span aria-hidden="true">›</span><span aria-current="page">服务器与内存规划</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">服务器内存</p>
+  <h1>服务器与内存规划</h1>
+  <p class="guide-lead">在订购内存条之前，先核对已装容量、通道带宽、DDR 时延、插法、虚拟机需求和节点利用率。同一批服务器的电力、空间和制冷仍放在<a href="../data-center-capacity/">数据中心整体容量规划</a>专题。</p>
+  <div class="guide-meta"><span>容量</span><span>带宽</span><span>时延</span><span>虚拟机</span><span>插法</span></div>
+</section>
+<section class="topic-tools" aria-label="相关工具">
+  <div><span class="eyebrow">相关工具</span><strong>服务器内存规划</strong><p>已装容量、按同一单条装满插槽的上限、空闲插槽、通道是否均匀，以及扣除你填写的预留后的可用内存。</p></div>
+  <a href="../../../tools/server-memory-planner/zh/">打开工具 →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="checks">内存规划要同时核对什么</h2>
+  <p><strong>已装容量。</strong> 用内存条数量乘以单条容量。十进制 GB 和二进制 GiB 分开计，再对照主板上限和仍空着的容量。</p>
+  <p><strong>通道带宽。</strong> 理论字节每秒等于传输速率（MT/s）乘以总线位宽（比特）乘以通道数，再除以 8。这个数不是应用程序能看到的吞吐。</p>
+  <p><strong>时延。</strong> CAS、tRCD、tRP 和 tRAS 的纳秒数等于周期数乘以 2000，再除以传输速率。内存时钟（MHz）等于传输速率除以 2。</p>
+  <p><strong>服务器插法。</strong> 看已装容量、所有插槽都用同一单条时的上限、空闲插槽，以及条数能否被通道数整除。</p>
+  <p><strong>虚拟机。</strong> 可用内存等于物理内存减去你填写的预留。已分配内存等于虚拟机数量乘以每台内存。超分比用物理内存作分母。</p>
+  <p><strong>多节点利用率。</strong> 先看每台的已用除以总量，再看已用之和除以总量之和。</p>
+  <p><strong>整机硬件。</strong> 插槽、内存条、RAID 硬盘和估算的 IT 负载放在同一张硬件表上。这张表不能代替上面的内存核对。</p>
+  <h2 id="sequence">按什么顺序核对</h2>
+  <ol>
+    <li>写清边界：一台服务器还是一组节点，单位用 GB 还是 GiB，以及每个数是实测、标称还是假设。</li>
+    <li>计算已装容量，并对照主板或插槽上限。</li>
+    <li>核对通道数、理论带宽，以及套条时序的纳秒数。</li>
+    <li>安排内存条。记下空闲插槽，以及各通道是否均匀。</li>
+    <li>扣掉你填写的预留，再把虚拟机分配和可用内存比较。</li>
+    <li>若多台节点分担同一负载，把已用和总量加总，再看合计利用率。</li>
+  </ol>
+  <p>规划上限是这些核对里最紧的一项，不是内存条上最大的标称值。</p>
+  <h2 id="example">演算示例：八通道上的十二条内存</h2>
+  <p>下面的算法与本专题计算器一致。这是示例，不是服务器审计，也不是采购结论。</p>
+  <p>16 个插槽装入 12 条 32 GB 内存，通道数为 8。已装容量为 12 × 32 = 384 GB（十进制）。若每个插槽都用同样的 32 GB 内存条，上限是 16 × 32 = 512 GB，因此仍有 4 个空槽。12 不能被 8 整除，所以各通道并不均匀。</p>
+  <p>系统预留 16 GB、业务预留 32 GB 之后，可用内存为 384 − 16 − 32 = 336 GB。18 台虚拟机、每台 16 GB，分配量为 18 × 16 = 288 GB，可以放进 336 GB 而不超分。相对 384 GB 物理内存的超分比是 288 / 384 = 0.75。不超分时的密度是 21 台。</p>
+  <p>DDR4-3200、64 位总线、同样的 8 个通道，理论带宽为 3200 × 64 × 8 / 8 = 204800 MB/s，即 204.8 GB/s。3200 MT/s 上的 CL16 为 16 × 2000 / 3200 = 10 ns，内存时钟为 1600 MHz。套条的 tRCD、tRP 和 tRAS 仍要另行填入。传输速率更高，并不单独意味着纳秒时延更低。</p>
+  <h2 id="calculators">每一项核对打开对应计算器</h2>
+  <div class="guide-related-grid">
+    <a href="../../../tools/ram-capacity-calculator/zh/"><strong>内存容量计算器</strong><br>条数乘以单条容量、主板上限，以及仍空着的容量。</a>
+    <a href="../../../tools/memory-bandwidth-calculator/zh/"><strong>内存带宽与通道计算器</strong><br>用传输速率、总线位宽和通道数得到理论 GB/s。</a>
+    <a href="../../../tools/ram-latency-calculator/zh/"><strong>内存延迟与 DDR 速率计算器</strong><br>把 CAS 和其他时序换成纳秒，并得到内存时钟。</a>
+    <a href="../../../tools/vm-memory-planner/zh/"><strong>虚拟机内存规划</strong><br>可用内存、已分配内存，以及相对物理内存的超分。</a>
+    <a href="../../../tools/server-memory-planner/zh/"><strong>服务器内存规划</strong><br>内存条插法、空闲插槽、通道是否均匀，以及你填写的预留。</a>
+    <a href="../../../tools/memory-utilization-calculator/zh/"><strong>内存利用率计算器</strong><br>多台节点的已用和总量，以及合计利用率。</a>
+    <a href="../../../tools/server-hardware-planner/zh/"><strong>服务器硬件规划</strong><br>插槽、内存条、RAID 硬盘和估算的 IT 负载。</a>
+  </div>
+  <h2 id="boundary">工程边界</h2>
+  <p>本页用于筛查方案。它不是厂商插法规则，不是认证设计，也不能代替平台内存指南。十进制 GB、MB、TB 是 10 的幂。二进制 GiB、MiB、TiB 是 2 的幂。预留用你填入的数。同一批服务器的电力、机柜空间和制冷仍在数据中心容量专题里核对。</p>
+  <h2 id="faq">问答</h2>
+  <details>
+    <summary>DDR 传输速率更高，时延就一定更低吗？</summary>
+    <p>不一定。纳秒时间等于周期数乘以 2000，再除以传输速率。速率更高但 CAS 周期数高得多时，纳秒时延可能反而更长。两项都要在时延计算器里看。</p>
+  </details>
+  <details>
+    <summary>通道理论带宽就是应用程序能达到的速度吗？</summary>
+    <p>不是。带宽计算器是传输速率乘以总线位宽乘以通道数，再除以 8。实测吞吐可以更低。填入实测 MB/s，才能看相对该理论速率的利用率。</p>
+  </details>
+  <details>
+    <summary>插槽还有余量，就可以加虚拟机吗？</summary>
+    <p>先核对可用内存、你填写的预留和超分比。已装容量不等于虚拟机可以用的内存。</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="本页内容">
+  <strong>本页内容</strong>
+  <a href="#main">概览</a>
+  <a href="#checks">核对内容</a>
+  <a href="#sequence">核对顺序</a>
+  <a href="#example">演算示例</a>
+  <a href="#calculators">计算器</a>
+  <a href="#boundary">边界</a>
+  <a href="#faq">问答</a>
+</aside>
+</div>
+<section class="content-section"><h2>相关页面</h2><p><a href="../data-center-capacity/"><strong>数据中心整体容量规划</strong></a> 同一批服务器的电力、空间和制冷。</p></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

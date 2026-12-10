@@ -45,7 +45,7 @@ for (const file of walk(site)) {
   assert.ok(allowedShell.has(shell) || pilots.has(tool) || topicShell || caseShell || guideShell, `unpublished locale file is still in the publish directory: ${path.relative(root, file)}`);
   published.push(path.relative(root, file));
 }
-assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 265);
+assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 267);
 
 const sitemap = fs.readFileSync(path.join(site, "sitemap.xml"), "utf8");
 for (const url of [
@@ -188,7 +188,9 @@ for (const url of [
   "https://netengineerlab.com/id/topics/switch-oversubscription/",
   "https://netengineerlab.com/pt-br/topics/switch-oversubscription/",
   "https://netengineerlab.com/id/topics/telecom-power-energy/",
-  "https://netengineerlab.com/pt-br/topics/telecom-power-energy/"
+  "https://netengineerlab.com/pt-br/topics/telecom-power-energy/",
+  "https://netengineerlab.com/id/topics/memory-planning/",
+  "https://netengineerlab.com/pt-br/topics/memory-planning/"
 ]) assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
 for (const url of [
   "https://netengineerlab.com/id/",

@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-mm1-queue-delay-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb143c05009a-99f4b987e958";
+const CACHE = "nel-mm1-queue-delay-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-4e4f8a5a5f8b-87386a40d200";
 const CORE = [
   "./",
   "./index.html",
@@ -21,7 +21,7 @@ const CORE = [
   "../../assets/css/result-workspace.css?v=5258447fed29",
   "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
   "../../assets/js/result-workspace.js?v=6c9e1d2c3332",
-  "../../data/locales.js?v=8b559b29674e",
+  "../../data/locales.js?v=1172dcb94d17",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",

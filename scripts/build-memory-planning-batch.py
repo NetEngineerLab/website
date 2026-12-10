@@ -153,7 +153,7 @@ def render_page(slug, spec, form_fn, ids, locale):
         f'<div class="preset-row">{presets_html}</div>{form_fn(key)}{actions}</section>'
     )
     links = "".join(f'<li><a href="{href_for(target, locale)}">{e(label)}</a></li>' for target, label in spec["links"][key])
-    hub = f'{e(shell["hub"])} <a href="{href_for("datacenter-power-calculators", locale)}">{e(shell["hubName"])}</a> {e(shell["hubTail"])}'
+    hub = mem.hub_sentence(shell, locale)
     faq_schema = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
