@@ -151,7 +151,7 @@ for (const locale of ["id", "pt-br"]) {
   assert.equal(fs.existsSync(path.join(root, "website", locale, "troubleshoot", "evpn-control-plane-up-data-plane-down", "index.html")), true, `${locale} evpn troubleshoot`);
   assert.equal(fs.existsSync(path.join(root, "website", "tools", "oob-network-design-planner", "es", "index.html")), false, "Spanish OOB workshop stays unpublished");
   assert.equal(fs.existsSync(path.join(root, "website", locale, "topics", "index.html")), true, `${locale} topic directory`);
-  for (const slug of ["data-center-capacity", "data-center-cooling-capacity", "ip-camera-network-bandwidth-poe", "network-monitoring-observability", "pon-optical", "switch-oversubscription", "telecom-power-energy"]) {
+  for (const slug of ["data-center-capacity", "data-center-cooling-capacity", "ip-camera-network-bandwidth-poe", "network-monitoring-observability", "pon-optical", "switch-oversubscription", "telecom-power-energy", "memory-planning"]) {
     assert.equal(fs.existsSync(path.join(root, "website", locale, "topics", slug, "index.html")), true, `${locale} topic ${slug}`);
   }
 }
