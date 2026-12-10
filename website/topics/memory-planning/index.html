@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../data/locales.js?v=fcf66c6a30de"></script>
+<script defer src="../../data/locales.js?v=6b797a90ac0c"></script>
 <script defer src="../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -89,6 +89,8 @@
   <p><strong>Server population.</strong> Read installed capacity, the ceiling if every slot uses the same module size, the free slots, and whether the module count divides evenly by the channel count.</p>
   <p><strong>Virtual machines.</strong> Usable memory is physical memory minus the reserves you enter. Allocated memory is the VM count times the memory per VM. The overcommit ratio uses physical memory as the denominator.</p>
   <p><strong>Utilization across nodes.</strong> Read each node's used memory divided by its total, then the sum of used memory divided by the sum of total memory.</p>
+  <p><strong>Database memory.</strong> Add the buffer pool, the other cache, connection count times memory per connection, and any reserve you type. If you also enter available server memory, remaining memory shows whether that demand fits.</p>
+  <p><strong>Ranks, DIMMs and channels.</strong> Free slots are the slot count minus the installed modules. Modules per channel and ranks per channel appear when those counts divide evenly. A warning appears when the installed modules are not balanced across the channel count.</p>
   <p><strong>The whole server.</strong> Sockets, memory modules, RAID disks and an estimated IT load belong on one hardware sheet. That sheet does not replace the memory checks above.</p>
   <h2 id="sequence">How to run the checks</h2>
   <ol>
@@ -114,6 +116,8 @@
     <a href="../../tools/server-memory-planner/"><strong>Server Memory Planner</strong><br>DIMM population, free slots, channel balance and the reserves you enter.</a>
     <a href="../../tools/memory-utilization-calculator/"><strong>Memory Utilization Calculator</strong><br>Used and total memory across nodes, then the combined utilization.</a>
     <a href="../../tools/memory-cost-calculator/"><strong>Memory Cost Calculator</strong><br>Total capacity times the unit price you enter. No tax, discount, or currency conversion.</a>
+    <a href="../../tools/database-memory-planner/"><strong>Database Memory Planner</strong><br>Buffer pool, other cache, connection memory and a reserve you type. Remaining memory if you enter what the server has.</a>
+    <a href="../../tools/memory-rank-configuration/"><strong>Memory Rank, DIMM, and Channel Configuration</strong><br>Free slots, modules per channel and ranks per channel. A warning when the modules are not balanced.</a>
     <a href="../../tools/server-hardware-planner/"><strong>Server Hardware Planner</strong><br>Sockets, modules, RAID disks and an estimated IT load.</a>
   </div>
   <h2 id="boundary">Engineering boundary</h2>

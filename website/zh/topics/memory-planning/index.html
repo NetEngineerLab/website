@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../../data/locales.js?v=fcf66c6a30de"></script>
+<script defer src="../../../data/locales.js?v=6b797a90ac0c"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -89,6 +89,8 @@
   <p><strong>服务器插法。</strong> 看已装容量、所有插槽都用同一单条时的上限、空闲插槽，以及条数能否被通道数整除。</p>
   <p><strong>虚拟机。</strong> 可用内存等于物理内存减去你填写的预留。已分配内存等于虚拟机数量乘以每台内存。超分比用物理内存作分母。</p>
   <p><strong>多节点利用率。</strong> 先看每台的已用除以总量，再看已用之和除以总量之和。</p>
+  <p><strong>数据库内存。</strong> 把缓冲池、其他缓存、连接数乘以每条连接内存，以及你填入的预留加在一起。如果再填可用服务器内存，剩余内存会说明这份需求是否放得下。</p>
+  <p><strong>Rank、DIMM 与通道。</strong> 空闲插槽等于插槽数减去已装内存条。每通道内存条和每通道 rank 只在数量能整除时给出。已装内存条在所选通道上不均匀时给出提示。</p>
   <p><strong>整机硬件。</strong> 插槽、内存条、RAID 硬盘和估算的 IT 负载放在同一张硬件表上。这张表不能代替上面的内存核对。</p>
   <h2 id="sequence">按什么顺序核对</h2>
   <ol>
@@ -114,6 +116,8 @@
     <a href="../../../tools/server-memory-planner/zh/"><strong>服务器内存规划</strong><br>内存条插法、空闲插槽、通道是否均匀，以及你填写的预留。</a>
     <a href="../../../tools/memory-utilization-calculator/zh/"><strong>内存利用率计算器</strong><br>多台节点的已用和总量，以及合计利用率。</a>
     <a href="../../../tools/memory-cost-calculator/zh/"><strong>内存成本计算器</strong><br>总容量乘以你填入的单价。不含税、折扣或货币换算。</a>
+    <a href="../../../tools/database-memory-planner/zh/"><strong>数据库内存规划</strong><br>缓冲池、其他缓存、连接内存，以及你填入的预留。填写服务器可用内存后可以看到剩余。</a>
+    <a href="../../../tools/memory-rank-configuration/zh/"><strong>内存 Rank、DIMM 与通道配置</strong><br>空闲插槽、每通道内存条和每通道 rank。内存条在通道上不均匀时给出提示。</a>
     <a href="../../../tools/server-hardware-planner/zh/"><strong>服务器硬件规划</strong><br>插槽、内存条、RAID 硬盘和估算的 IT 负载。</a>
   </div>
   <h2 id="boundary">工程边界</h2>

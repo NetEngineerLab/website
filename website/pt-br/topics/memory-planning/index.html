@@ -41,7 +41,7 @@
 <link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../../data/locales.js?v=fcf66c6a30de"></script>
+<script defer src="../../../data/locales.js?v=6b797a90ac0c"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -90,6 +90,8 @@
   <p><strong>População do servidor.</strong> Leia a capacidade instalada, o teto se todos os soquetes usarem o mesmo tamanho, os soquetes livres e se a quantidade de módulos divide exatamente pela quantidade de canais.</p>
   <p><strong>Máquinas virtuais.</strong> A memória utilizável é a física menos as reservas que você informa. A memória alocada é a quantidade de VMs vezes a memória de cada uma. A razão de overcommit usa a memória física como denominador.</p>
   <p><strong>Utilização entre nós.</strong> Leia a usada de cada nó dividida pelo total dele e, depois, a soma da usada dividida pela soma do total.</p>
+  <p><strong>Memória do banco.</strong> Some o buffer pool, o outro cache, a quantidade de conexões vezes a memória de cada uma e qualquer reserva que você digitar. Se também informar a memória de servidor disponível, a memória restante mostra se essa demanda cabe.</p>
+  <p><strong>Ranks, DIMM e canais.</strong> Soquetes livres são os soquetes menos os módulos instalados. Módulos por canal e ranks por canal aparecem quando essas quantidades dividem exatamente. Um aviso aparece quando os módulos instalados não estão equilibrados na quantidade de canais.</p>
   <p><strong>O servidor inteiro.</strong> Soquetes, módulos, discos RAID e uma carga de TI estimada ficam numa folha de hardware. Essa folha não substitui as conferências de memória acima.</p>
   <h2 id="sequence">Em que ordem conferir</h2>
   <ol>
@@ -115,6 +117,8 @@
     <a href="../../../tools/server-memory-planner/pt-br/"><strong>Planejador de memória de servidor</strong><br>População de DIMM, soquetes livres, equilíbrio de canais e as reservas que você informa.</a>
     <a href="../../../tools/memory-utilization-calculator/pt-br/"><strong>Calculadora de utilização de memória</strong><br>Memória usada e total de vários nós, e a utilização conjunta.</a>
     <a href="../../../tools/memory-cost-calculator/pt-br/"><strong>Calculadora de custo de memória</strong><br>Capacidade total vezes o preço unitário que você informa. Sem imposto, desconto ou conversão de moeda.</a>
+    <a href="../../../tools/database-memory-planner/pt-br/"><strong>Planejador de memória de banco de dados</strong><br>Buffer pool, outro cache, memória de conexões e uma reserva que você digita. O restante, se informar o que o servidor tem.</a>
+    <a href="../../../tools/memory-rank-configuration/pt-br/"><strong>Configuração de rank, DIMM e canais de memória</strong><br>Soquetes livres, módulos por canal e ranks por canal. Um aviso quando os módulos não estão equilibrados.</a>
     <a href="../../../tools/server-hardware-planner/pt-br/"><strong>Planejador de hardware de servidor</strong><br>Soquetes, módulos, discos RAID e uma carga de TI estimada.</a>
   </div>
   <h2 id="boundary">Limite de engenharia</h2>
