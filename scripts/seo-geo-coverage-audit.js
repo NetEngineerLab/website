@@ -79,7 +79,10 @@ const intentByTool=Object.freeze({
   "memory-utilization-calculator":"calculation",
   "memory-cost-calculator":"calculation",
   "database-memory-planner":"planning",
-  "memory-rank-configuration":"planning"
+  "memory-rank-configuration":"planning",
+  "kubernetes-service-cidr-planner":"planning",
+  "netconf-rpc-builder":"planning",
+  "restconf-request-builder":"planning"
 });
 const intentLabels=Object.freeze({
   calculation:{en:"calculation",zh:"计算",es:"cálculo"},

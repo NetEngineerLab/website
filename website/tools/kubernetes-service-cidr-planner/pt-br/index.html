@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr" data-nel-locale="pt-BR" data-nel-route="tools/kubernetes-service-cidr-planner/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planejador de CIDR de serviço do Kubernetes | Faixa ClusterIP e faixa estática</title>
+<meta name="description" content="Conte os endereços IPv4 de Service como 2^(32−prefixo)−2 e divida essa contagem com min(max(16, cidrSize/16), 256). O primeiro endereço utilizável pode ser reservado para o Service kubernetes. CIDRs opcionais são conferidos por sobreposição. Nada é enviado a um cluster.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Planejador de CIDR de serviço do Kubernetes | Faixa ClusterIP e faixa estática">
+<meta property="og:description" content="Conte os endereços IPv4 de Service como 2^(32−prefixo)−2 e divida essa contagem com min(max(16, cidrSize/16), 256). O primeiro endereço utilizável pode ser reservado para o Service kubernetes. CIDRs opcionais são conferidos por sobreposição. Nada é enviado a um cluster.">
+<meta property="og:url" content="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/pt-br/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Planejador de CIDR de serviço do Kubernetes | Faixa ClusterIP e faixa estática">
+<meta name="twitter:description" content="Conte os endereços IPv4 de Service como 2^(32−prefixo)−2 e divida essa contagem com min(max(16, cidrSize/16), 256). O primeiro endereço utilizável pode ser reservado para o Service kubernetes. CIDRs opcionais são conferidos por sobreposição. Nada é enviado a um cluster.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="theme-color" content="#176ff2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="../css/style.css?v=3db98bc188fa">
+<link rel="stylesheet" href="/assets/css/result-workspace.css?v=5258447fed29">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Planejador de CIDR de serviço do Kubernetes | Faixa ClusterIP e faixa estática","url":"https://netengineerlab.com/tools/kubernetes-service-cidr-planner/pt-br/","description":"Conte os endereços IPv4 de Service como 2^(32−prefixo)−2 e divida essa contagem com min(max(16, cidrSize/16), 256). O primeiro endereço utilizável pode ser reservado para o Service kubernetes. CIDRs opcionais são conferidos por sobreposição. Nada é enviado a um cluster.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Ferramentas","item":"https://netengineerlab.com/tools/pt-br/"},{"@type":"ListItem","position":3,"name":"Planejador de CIDR de serviço do Kubernetes","item":"https://netengineerlab.com/tools/kubernetes-service-cidr-planner/pt-br/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Planejador de CIDR de serviço do Kubernetes","url":"https://netengineerlab.com/tools/kubernetes-service-cidr-planner/pt-br/","description":"Conte os endereços IPv4 de Service como 2^(32−prefixo)−2 e divida essa contagem com min(max(16, cidrSize/16), 256). O primeiro endereço utilizável pode ser reservado para o Service kubernetes. CIDRs opcionais são conferidos por sobreposição. Nada é enviado a um cluster.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Network Engineering Calculator","operatingSystem":"Any","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Planejador de CIDR de serviço do Kubernetes | Faixa ClusterIP e faixa estática","url":"https://netengineerlab.com/tools/kubernetes-service-cidr-planner/pt-br/","description":"Conte os endereços IPv4 de Service como 2^(32−prefixo)−2 e divida essa contagem com min(max(16, cidrSize/16), 256). O primeiro endereço utilizável pode ser reservado para o Service kubernetes. CIDRs opcionais são conferidos por sobreposição. Nada é enviado a um cluster.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="tools/kubernetes-service-cidr-planner/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/pt-br/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"De onde vem subtrair 2?","acceptedAnswer":{"@type":"Answer","text":"A página do Kubernetes Estender faixas de IP de Service escreve 2^(32−28)−2 = 14 para 10.96.0.0/28. Esta página usa essa mesma subtração em cada prefixo IPv4 de /0 a /30."}},{"@type":"Question","name":"Qual é a faixa estática de 10.96.0.0/24?","acceptedAnswer":{"@type":"Answer","text":"A alocação de ClusterIP dá tamanho 254 e deslocamento min(max(16, 256/16), 256) = 16. A faixa estática é 10.96.0.1 a 10.96.0.16. A contagem dinâmica é 238, até 10.96.0.254."}},{"@type":"Question","name":"Por que 10.96.0.1 pode ser reservado?","acceptedAnswer":{"@type":"Answer","text":"Estender faixas de IP de Service mostra o Service kubernetes em 10.96.0.1 para 10.96.0.0/28 e diz que esse Service sempre é criado. Desmarque a caixa para contar cada endereço utilizável como vaga."}},{"@type":"Question","name":"Um prefixo IPv6 também perde dois endereços?","acceptedAnswer":{"@type":"Answer","text":"Não. O exemplo citado de subtrair 2 é IPv4. Esta página mantém cada endereço IPv6 do prefixo e não atribui kubernetes.default a ele."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=551a882e3dd4"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+<script defer src="../../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-pt-br.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3 net-page" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../pt-br/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../../pt-br/">Início</a>
+      <a href="../../pt-br/" aria-current="page">Ferramentas</a>
+      <a href="../../../pt-br/guides/">Guias</a>
+      <a href="../../../pt-br/topics/">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/kubernetes-service-cidr-planner/" lang="en" hreflang="en"><span>English</span><small>Inglês</small></a><a class="language-option" role="menuitem" href="/tools/kubernetes-service-cidr-planner/zh/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinês simplificado</small></a><a class="language-option" role="menuitem" href="/tools/kubernetes-service-cidr-planner/es/" lang="es" hreflang="es"><span>Español</span><small>Espanhol</small></a><a class="language-option" role="menuitem" href="/tools/kubernetes-service-cidr-planner/id/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonésio</small></a><a class="language-option" role="menuitem" href="/tools/kubernetes-service-cidr-planner/pt-br/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">Começar a calcular</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Trilha de navegação">
+  <a href="../../../pt-br/">Início</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../pt-br/">Ferramentas</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Planejador de CIDR de serviço do Kubernetes</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">REDE EM NUVEM</p><h1>Planejador de CIDR de serviço do Kubernetes</h1><p>Os endereços IPv4 utilizáveis são o tamanho do prefixo menos 2. A faixa estática usa o deslocamento publicado, e o primeiro endereço utilizável fica reservado para o Service kubernetes enquanto a caixa permanece marcada.</p><div class="hero-tags"><span>CIDR de Service</span><span>ClusterIP</span><span>Faixa estática</span></div></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid net-tool" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Trilha de navegação"><a href="../../../pt-br/">Início</a> <span aria-hidden="true">/</span> <a class="tool-return-link" href="../../pt-br/">Ferramentas</a> <span aria-hidden="true">/</span> <span aria-current="page">Planejador de CIDR de serviço do Kubernetes</span></nav>
+<p aria-level="1" class="tool-page-label" role="heading">Planejador de CIDR de serviço do Kubernetes</p>
+<p class="tool-lede">Os endereços IPv4 utilizáveis são o tamanho do prefixo menos 2. A faixa estática usa o deslocamento publicado, e o primeiro endereço utilizável fica reservado para o Service kubernetes enquanto a caixa permanece marcada.</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel"><h2 class="panel-h">Entradas de engenharia</h2><div class="preset-row"><button type="button" data-preset="example">Exemplo documentado 10.96.0.0/24</button><button type="button" data-preset="narrow">10.96.0.0/28 deixa 13 outros serviços</button><button type="button" data-preset="overlap">Prefixo de pilha dupla com uma sobreposição</button></div><div class="input-card nel-tool-input fb-panel"><h3>Prefixos de serviço</h3><div class="raid-fields mem-fields"><div class="field f"><label for="serviceCidr">CIDR de serviço</label><div class="inp"><input id="serviceCidr" type="text" value="10.96.0.0/24" autocomplete="off" spellcheck="false"></div></div><div class="field f"><label for="secondCidr">Segundo CIDR de serviço, opcional</label><div class="inp"><input id="secondCidr" type="text" value="" autocomplete="off" spellcheck="false"></div></div><div class="field span-2 f"><label for="otherCidrs">Outros CIDRs para conferir, opcionais</label><div class="inp"><textarea id="otherCidrs" rows="3" spellcheck="false"></textarea></div></div><div class="field f"><label for="planned">Quantidade planejada de serviços, opcional</label><div class="inp"><input id="planned" type="number" min="0" max="1000000000000000" step="1" inputmode="numeric" value=""></div></div><div class="field f"><label for="reserveKubernetes">Reservar o primeiro endereço IPv4 utilizável para kubernetes.default</label><div class="inp checkline"><input id="reserveKubernetes" type="checkbox" checked></div></div></div></div><p class="field-note">A subtração de 2 e o deslocamento da faixa são a conta publicada para faixas IPv4 de Service. O IPv6 mantém cada endereço do prefixo. Esta página não se conecta a um cluster.</p><p class="form-error" id="formError" role="status"></p><div class="input-actions"><button class="btn btn-primary" id="calculate" type="button">Calcular</button><button class="btn btn-ghost" id="resetBtn" type="button">Redefinir</button></div></section>
+<section class="result-panel card nel-tool-result readout" aria-live="polite"><h2 class="ro-h">Resultado</h2><p class="formula-line" id="formulaLine"></p><div class="metric-grid"><article class="metric hero"><small>Endereços utilizáveis</small><strong id="usableOut">—</strong></article><article class="metric"><small>Vagas após a reserva do kubernetes</small><strong id="slotsOut">—</strong></article><article class="metric"><small>Faixa estática</small><strong id="staticOut">—</strong></article><article class="metric"><small>Faixa dinâmica</small><strong id="dynamicOut">—</strong></article><article class="metric"><small>Endereço de kubernetes.default</small><strong id="kubernetesOut">—</strong></article><article class="metric"><small>Segundo CIDR de serviço</small><strong id="secondOut">—</strong></article></div><p class="status-line"><span class="status-badge" id="statusBadge">—</span></p><div class="flag-list" id="flagList"></div></section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="Nesta página"><h4>Nesta página</h4><a href="#about-scope">O que este planejador conta</a><a href="#methodology">Conta publicada da faixa de Service</a><a href="#faq">Perguntas frequentes</a><a href="#references">Referências de engenharia</a><a href="#nel-tool-graph">Continuar o fluxo de engenharia</a></nav>
+<div class="prose">
+<details class="fb-fold blk" data-nel-v3-title-normalized="1" id="about-scope"><summary class="fb-fold-sum"><span class="fb-fold-title">O que este planejador conta</span></summary><div class="fb-fold-body"><p>Esta página conta os endereços de um CIDR de Service que você digita. No IPv4 ela usa o exemplo da página do Kubernetes Estender faixas de IP de Service: 10.96.0.0/28 tem 2^(32−28)−2 = 14 endereços disponíveis. A mesma página mostra o Service kubernetes em 10.96.0.1, o primeiro endereço depois do endereço de rede, e diz que esse Service sempre é criado, deixando 13 outros Services nesse exemplo.</p><p>As faixas estática e dinâmica seguem a alocação de ClusterIP. O deslocamento é min(max(16, cidrSize/16), 256), em que cidrSize é a potência de dois antes de subtrair 2. Para 10.96.0.0/24 o tamanho da faixa é 254, o deslocamento é 16, a faixa estática vai de 10.96.0.1 a 10.96.0.16 e a contagem dinâmica é 238.</p><p>Um prefixo IPv6 é contado como 2^(128−prefixo), sem subtração. Esta página não atribui kubernetes.default no IPv6 porque o exemplo citado é IPv4. CIDRs extras são comparados por sobreposição comum de faixas. O texto do kube-apiserver diz que a faixa de Service não deve se sobrepor a faixas de nós ou pods; você digita essas faixas. Nada é enviado a um cluster, e isto não é um planejador de CIDR de pods.</p></div></details>
+<details class="fb-fold blk" data-nel-v3-title-normalized="1" id="methodology"><summary class="fb-fold-sum"><span class="fb-fold-title">Conta publicada da faixa de Service</span></summary><div class="fb-fold-body"><p>Campos opcionais em branco ficam de fora. Quando o deslocamento é maior que a contagem utilizável, a faixa estática fica limitada a essa contagem e a dinâmica é 0. Assim um /28 continua informando 14 endereços utilizáveis.</p><div class="eq">utilizáveis IPv4 = 2^(32 − prefixo) − 2<br>deslocamento = min(max(16, 2^(32 − prefixo) / 16), 256)<br>quantidade estática = min(deslocamento, utilizáveis)<br>quantidade dinâmica = utilizáveis − quantidade estática<br>outras vagas = utilizáveis − 1 quando a reserva IPv4 do kubernetes está ligada<br>quantidade IPv6 = 2^(128 − prefixo)</div></div></details>
+<div class="blk faq" id="faq"><h2>Perguntas frequentes</h2><details><summary>De onde vem subtrair 2?</summary><p>A página do Kubernetes Estender faixas de IP de Service escreve 2^(32−28)−2 = 14 para 10.96.0.0/28. Esta página usa essa mesma subtração em cada prefixo IPv4 de /0 a /30.</p></details><details><summary>Qual é a faixa estática de 10.96.0.0/24?</summary><p>A alocação de ClusterIP dá tamanho 254 e deslocamento min(max(16, 256/16), 256) = 16. A faixa estática é 10.96.0.1 a 10.96.0.16. A contagem dinâmica é 238, até 10.96.0.254.</p></details><details><summary>Por que 10.96.0.1 pode ser reservado?</summary><p>Estender faixas de IP de Service mostra o Service kubernetes em 10.96.0.1 para 10.96.0.0/28 e diz que esse Service sempre é criado. Desmarque a caixa para contar cada endereço utilizável como vaga.</p></details><details><summary>Um prefixo IPv6 também perde dois endereços?</summary><p>Não. O exemplo citado de subtrair 2 é IPv4. Esta página mantém cada endereço IPv6 do prefixo e não atribui kubernetes.default a ele.</p></details></div>
+<section class="blk" id="references"><h2>Referências de engenharia</h2><p><a class="std-chip" href="https://kubernetes.io/docs/tasks/network/extend-service-ip-ranges/" rel="noopener">Kubernetes — estender faixas de IP de Service</a></p><p><a class="std-chip" href="https://kubernetes.io/docs/concepts/services-networking/cluster-ip-allocation/" rel="noopener">Kubernetes — alocação de ClusterIP de Service</a></p><p><a class="std-chip" href="https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/" rel="noopener">Kubernetes — service-cluster-ip-range do kube-apiserver</a></p><p><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc4632" rel="noopener">RFC 4632 — roteamento entre domínios sem classes</a></p><p>Conteúdo revisado: 2026-12-11. As contagens IPv4 seguem os exemplos do Kubernetes citados. O IPv6 usa o tamanho do prefixo sem subtração. A sobreposição é a interseção das faixas dos CIDRs que você digita.</p></section>
+<nav class="nel-content-associations" aria-label="Conexões de engenharia verificadas"><h2>Conexões de engenharia verificadas</h2><ul><li><a href="../../vlan-ip-capacity-planner/pt-br/">Planejador de capacidade de VLAN e sub-rede IP</a></li><li><a href="../../route-summarization-calculator/pt-br/">Calculadora de sumarização de rotas</a></li></ul></nav>
+<p class="hub-return">Parte do diretório de <a href="../../pt-br/">ferramentas de rede</a>.</p>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="kubernetes-service-cidr-planner" data-primary-workflow="kubernetes-service-cidr-check">
+<div class="section-heading"><div><p class="eyebrow">FLUXO DE ENGENHARIA</p><h2 id="nel-tool-graph-title">Continuar o fluxo de engenharia</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Fluxo atual</span><strong>CIDR de serviço e conferência de sub-rede</strong><p>Conte os endereços de Service utilizáveis no CIDR que você digita e depois abra a calculadora de sub-rede para o mesmo prefixo. As duas páginas não compartilham fórmula.</p></div><div class="nel-workflow-step"><strong>Passo 1 de 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Passo 1 de 2" aria-label="Passo 1 de 2"><span style="width:50%"></span></div></div></div>
+<div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">Anterior</span><strong>Início do fluxo</strong></div><a class="nel-tool-graph-card" href="/tools/subnet-calculator/pt-br/"><span class="nel-tool-graph-label">Próximo</span><strong>Calculadora de sub-rede IP</strong><span class="nel-tool-graph-description">Calcular IPv4, IPv6, CIDR, máscaras, faixas de transmissão e capacidade de host, com planejamento VLSM.</span></a></div>
+<h3 class="nel-tool-graph-subtitle">Ferramentas relacionadas</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/vlan-ip-capacity-planner/pt-br/"><strong>Planejador de capacidade de VLAN e sub-rede IP</strong><span class="nel-tool-graph-description">Planeje a quantidade de VLANs, o prefixo IPv4, a capacidade de endereços e a folga de crescimento.</span></a><a class="nel-tool-graph-card" href="/tools/route-summarization-calculator/pt-br/"><strong>Calculadora de sumarização de rotas</strong><span class="nel-tool-graph-description">Dobre prefixos IPv4 ou IPv6 em menos resumos e marque o espaço de endereço coberto que não foi listado.</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../../pt-br/about/">Sobre</a><a href="../../../pt-br/contact/">Contato</a><a href="../../../pt-br/privacy/">Privacidade</a><a href="../../../pt-br/terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="../js/engine.js?v=576ad44a799b"></script>
+<script src="../js/app.js?v=b783fa61cca8"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="/assets/js/result-workspace.js?v=9d8d809d0d37"></script>
+</body>
+</html>
