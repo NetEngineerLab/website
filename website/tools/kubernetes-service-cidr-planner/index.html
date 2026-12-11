@@ -48,7 +48,7 @@
 <link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
 <link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../data/locales.js?v=8212f623cae2"></script>
+<script defer src="../../data/locales.js?v=7e306584ae07"></script>
 <script defer src="../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -107,7 +107,7 @@
 <div class="blk faq" id="faq"><h2>FAQ</h2><details><summary>Where does the minus 2 come from?</summary><p>The Kubernetes page Extend Service IP Ranges writes 2^(32−28)−2 = 14 for 10.96.0.0/28. This page uses that same subtraction for every IPv4 prefix from /0 through /30.</p></details><details><summary>What is the static band on 10.96.0.0/24?</summary><p>Service ClusterIP allocation gives range size 254 and offset min(max(16, 256/16), 256) = 16. The static band is 10.96.0.1 through 10.96.0.16. The dynamic count is 238, through 10.96.0.254.</p></details><details><summary>Why can 10.96.0.1 be reserved?</summary><p>Extend Service IP Ranges shows the kubernetes Service at 10.96.0.1 for 10.96.0.0/28 and says that Service is always created. Uncheck the box to count every usable address as a slot.</p></details><details><summary>Does an IPv6 prefix also lose two addresses?</summary><p>No. The cited minus-2 example is IPv4. This page keeps every IPv6 address in the prefix and does not assign a kubernetes.default address for it.</p></details></div>
 <section class="blk" id="references"><h2>Engineering references</h2><p><a class="std-chip" href="https://kubernetes.io/docs/tasks/network/extend-service-ip-ranges/" rel="noopener">Kubernetes — Extend Service IP ranges</a></p><p><a class="std-chip" href="https://kubernetes.io/docs/concepts/services-networking/cluster-ip-allocation/" rel="noopener">Kubernetes — Service ClusterIP allocation</a></p><p><a class="std-chip" href="https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/" rel="noopener">Kubernetes — kube-apiserver service-cluster-ip-range</a></p><p><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc4632" rel="noopener">RFC 4632 — Classless Inter-domain Routing</a></p><p>Content reviewed: 2026-12-11. The IPv4 counts follow the Kubernetes examples cited above. IPv6 uses the prefix size with no subtraction. Overlap is range intersection of the CIDRs you type.</p></section>
 <nav class="nel-content-associations" aria-label="Verified Engineering Connections"><h2>Verified Engineering Connections</h2><ul><li><a href="../vlan-ip-capacity-planner/">VLAN &amp; IP Subnet Capacity Planner</a></li><li><a href="../route-summarization-calculator/">Route Summarization Calculator</a></li></ul></nav>
-<p class="hub-return">Part of the <a href="../">network tools</a> directory.</p>
+<p class="hub-return">Part of the <a href="../../topics/cloud-kubernetes-addressing/">cloud and Kubernetes address planning</a> topic.</p>
 <!-- NEL_TOOL_GRAPH_START -->
 <section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="kubernetes-service-cidr-planner" data-primary-workflow="kubernetes-service-cidr-check">
 <div class="section-heading"><div><p class="eyebrow">ENGINEERING WORKFLOW</p><h2 id="nel-tool-graph-title">Continue the engineering workflow</h2></div></div>
