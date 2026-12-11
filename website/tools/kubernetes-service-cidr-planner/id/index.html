@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-nel-locale="id" data-nel-route="tools/kubernetes-service-cidr-planner/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perencana CIDR layanan Kubernetes | Rentang ClusterIP dan pita statis</title>
+<meta name="description" content="Hitung alamat Service IPv4 sebagai 2^(32−prefiks)−2, lalu bagi jumlah terpakai dengan min(max(16, cidrSize/16), 256). Alamat terpakai pertama dapat dicadangkan untuk Service kubernetes. CIDR opsional diperiksa tumpang tindihnya. Tidak ada yang dikirim ke klaster.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Perencana CIDR layanan Kubernetes | Rentang ClusterIP dan pita statis">
+<meta property="og:description" content="Hitung alamat Service IPv4 sebagai 2^(32−prefiks)−2, lalu bagi jumlah terpakai dengan min(max(16, cidrSize/16), 256). Alamat terpakai pertama dapat dicadangkan untuk Service kubernetes. CIDR opsional diperiksa tumpang tindihnya. Tidak ada yang dikirim ke klaster.">
+<meta property="og:url" content="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/id/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Perencana CIDR layanan Kubernetes | Rentang ClusterIP dan pita statis">
+<meta name="twitter:description" content="Hitung alamat Service IPv4 sebagai 2^(32−prefiks)−2, lalu bagi jumlah terpakai dengan min(max(16, cidrSize/16), 256). Alamat terpakai pertama dapat dicadangkan untuk Service kubernetes. CIDR opsional diperiksa tumpang tindihnya. Tidak ada yang dikirim ke klaster.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="theme-color" content="#176ff2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="../css/style.css?v=3db98bc188fa">
+<link rel="stylesheet" href="/assets/css/result-workspace.css?v=5258447fed29">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Perencana CIDR layanan Kubernetes | Rentang ClusterIP dan pita statis","url":"https://netengineerlab.com/tools/kubernetes-service-cidr-planner/id/","description":"Hitung alamat Service IPv4 sebagai 2^(32−prefiks)−2, lalu bagi jumlah terpakai dengan min(max(16, cidrSize/16), 256). Alamat terpakai pertama dapat dicadangkan untuk Service kubernetes. CIDR opsional diperiksa tumpang tindihnya. Tidak ada yang dikirim ke klaster.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Alat","item":"https://netengineerlab.com/tools/id/"},{"@type":"ListItem","position":3,"name":"Perencana CIDR layanan Kubernetes","item":"https://netengineerlab.com/tools/kubernetes-service-cidr-planner/id/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Perencana CIDR layanan Kubernetes","url":"https://netengineerlab.com/tools/kubernetes-service-cidr-planner/id/","description":"Hitung alamat Service IPv4 sebagai 2^(32−prefiks)−2, lalu bagi jumlah terpakai dengan min(max(16, cidrSize/16), 256). Alamat terpakai pertama dapat dicadangkan untuk Service kubernetes. CIDR opsional diperiksa tumpang tindihnya. Tidak ada yang dikirim ke klaster.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Network Engineering Calculator","operatingSystem":"Any","inLanguage":"id","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Perencana CIDR layanan Kubernetes | Rentang ClusterIP dan pita statis","url":"https://netengineerlab.com/tools/kubernetes-service-cidr-planner/id/","description":"Hitung alamat Service IPv4 sebagai 2^(32−prefiks)−2, lalu bagi jumlah terpakai dengan min(max(16, cidrSize/16), 256). Alamat terpakai pertama dapat dicadangkan untuk Service kubernetes. CIDR opsional diperiksa tumpang tindihnya. Tidak ada yang dikirim ke klaster.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="tools/kubernetes-service-cidr-planner/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/id/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Dari mana pengurangan 2 berasal?","acceptedAnswer":{"@type":"Answer","text":"Halaman Kubernetes Perluas rentang IP Service menulis 2^(32−28)−2 = 14 untuk 10.96.0.0/28. Halaman ini memakai pengurangan yang sama untuk setiap prefiks IPv4 dari /0 sampai /30."}},{"@type":"Question","name":"Apa pita statis 10.96.0.0/24?","acceptedAnswer":{"@type":"Answer","text":"Alokasi ClusterIP memberi ukuran rentang 254 dan offset min(max(16, 256/16), 256) = 16. Pita statis adalah 10.96.0.1 sampai 10.96.0.16. Jumlah dinamis 238, sampai 10.96.0.254."}},{"@type":"Question","name":"Mengapa 10.96.0.1 dapat dicadangkan?","acceptedAnswer":{"@type":"Answer","text":"Perluas rentang IP Service menempatkan Service kubernetes di 10.96.0.1 untuk 10.96.0.0/28 dan menyatakan Service itu selalu dibuat. Hapus centang untuk menghitung setiap alamat terpakai sebagai slot."}},{"@type":"Question","name":"Apakah prefiks IPv6 juga kehilangan dua alamat?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Contoh pengurangan 2 yang dikutip adalah IPv4. Halaman ini menyimpan setiap alamat IPv6 dalam prefiks dan tidak menetapkan kubernetes.default untuknya."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=8212f623cae2"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+<script defer src="../../../assets/js/id-launch-runtime.js?v=15e82e115f7b"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-id.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3 net-page" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../id/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../../id/">Beranda</a>
+      <a href="../../id/" aria-current="page">Alat</a>
+      <a href="../../../id/guides/">Panduan</a>
+      <a href="../../../id/topics/">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/kubernetes-service-cidr-planner/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/tools/kubernetes-service-cidr-planner/zh/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/tools/kubernetes-service-cidr-planner/es/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/tools/kubernetes-service-cidr-planner/id/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/tools/kubernetes-service-cidr-planner/pt-br/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">Mulai menghitung</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Jejak navigasi">
+  <a href="../../../id/">Beranda</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../id/">Alat</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Perencana CIDR layanan Kubernetes</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">JARINGAN CLOUD</p><h1>Perencana CIDR layanan Kubernetes</h1><p>Alamat IPv4 yang dapat dipakai adalah ukuran prefiks dikurangi 2. Pita statis memakai offset yang dipublikasikan, dan alamat terpakai pertama dicadangkan untuk Service kubernetes bila kotak itu tetap aktif.</p><div class="hero-tags"><span>CIDR Service</span><span>ClusterIP</span><span>Pita statis</span></div></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid net-tool" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Jejak navigasi"><a href="../../../id/">Beranda</a> <span aria-hidden="true">/</span> <a class="tool-return-link" href="../../id/">Alat</a> <span aria-hidden="true">/</span> <span aria-current="page">Perencana CIDR layanan Kubernetes</span></nav>
+<p aria-level="1" class="tool-page-label" role="heading">Perencana CIDR layanan Kubernetes</p>
+<p class="tool-lede">Alamat IPv4 yang dapat dipakai adalah ukuran prefiks dikurangi 2. Pita statis memakai offset yang dipublikasikan, dan alamat terpakai pertama dicadangkan untuk Service kubernetes bila kotak itu tetap aktif.</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel"><h2 class="panel-h">Masukan rekayasa</h2><div class="preset-row"><button type="button" data-preset="example">Contoh terdokumentasi 10.96.0.0/24</button><button type="button" data-preset="narrow">10.96.0.0/28 menyisakan 13 layanan lain</button><button type="button" data-preset="overlap">Prefiks tumpukan ganda dengan satu tumpang tindih</button></div><div class="input-card nel-tool-input fb-panel"><h3>Prefiks layanan</h3><div class="raid-fields mem-fields"><div class="field f"><label for="serviceCidr">CIDR layanan</label><div class="inp"><input id="serviceCidr" type="text" value="10.96.0.0/24" autocomplete="off" spellcheck="false"></div></div><div class="field f"><label for="secondCidr">CIDR layanan kedua, opsional</label><div class="inp"><input id="secondCidr" type="text" value="" autocomplete="off" spellcheck="false"></div></div><div class="field span-2 f"><label for="otherCidrs">CIDR lain untuk diperiksa, opsional</label><div class="inp"><textarea id="otherCidrs" rows="3" spellcheck="false"></textarea></div></div><div class="field f"><label for="planned">Jumlah layanan yang direncanakan, opsional</label><div class="inp"><input id="planned" type="number" min="0" max="1000000000000000" step="1" inputmode="numeric" value=""></div></div><div class="field f"><label for="reserveKubernetes">Cadangkan alamat IPv4 terpakai pertama untuk kubernetes.default</label><div class="inp checkline"><input id="reserveKubernetes" type="checkbox" checked></div></div></div></div><p class="field-note">Pengurangan 2 dan offset pita adalah hitungan yang dipublikasikan untuk rentang Service IPv4. IPv6 menyimpan setiap alamat dalam prefiks. Halaman ini tidak terhubung ke klaster.</p><p class="form-error" id="formError" role="status"></p><div class="input-actions"><button class="btn btn-primary" id="calculate" type="button">Hitung</button><button class="btn btn-ghost" id="resetBtn" type="button">Atur ulang</button></div></section>
+<section class="result-panel card nel-tool-result readout" aria-live="polite"><h2 class="ro-h">Hasil</h2><p class="formula-line" id="formulaLine"></p><div class="metric-grid"><article class="metric hero"><small>Alamat yang dapat dipakai</small><strong id="usableOut">—</strong></article><article class="metric"><small>Slot setelah cadangan kubernetes</small><strong id="slotsOut">—</strong></article><article class="metric"><small>Pita statis</small><strong id="staticOut">—</strong></article><article class="metric"><small>Pita dinamis</small><strong id="dynamicOut">—</strong></article><article class="metric"><small>Alamat kubernetes.default</small><strong id="kubernetesOut">—</strong></article><article class="metric"><small>CIDR layanan kedua</small><strong id="secondOut">—</strong></article></div><p class="status-line"><span class="status-badge" id="statusBadge">—</span></p><div class="flag-list" id="flagList"></div></section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="Di halaman ini"><h4>Di halaman ini</h4><a href="#about-scope">Apa yang dihitung perencana ini</a><a href="#methodology">Hitungan rentang Service yang dipublikasikan</a><a href="#faq">Tanya jawab</a><a href="#references">Referensi rekayasa</a><a href="#nel-tool-graph">Lanjutkan alur kerja rekayasa</a></nav>
+<div class="prose">
+<details class="fb-fold blk" data-nel-v3-title-normalized="1" id="about-scope"><summary class="fb-fold-sum"><span class="fb-fold-title">Apa yang dihitung perencana ini</span></summary><div class="fb-fold-body"><p>Halaman ini menghitung alamat dalam CIDR Service yang Anda ketik. Untuk IPv4, halaman memakai contoh Kubernetes Perluas rentang IP Service: 10.96.0.0/28 memiliki 2^(32−28)−2 = 14 alamat tersedia. Halaman yang sama menempatkan Service kubernetes di 10.96.0.1, alamat pertama setelah alamat jaringan, dan menyatakan Service itu selalu dibuat sehingga contoh itu menyisakan 13 Service lain.</p><p>Pita statis dan dinamis mengikuti alokasi ClusterIP. Offset adalah min(max(16, cidrSize/16), 256), dengan cidrSize sebagai pangkat dua sebelum dikurangi 2. Untuk 10.96.0.0/24 ukuran rentang adalah 254, offset 16, pita statis 10.96.0.1 sampai 10.96.0.16, dan jumlah dinamis 238.</p><p>Prefiks IPv6 dihitung sebagai 2^(128−prefiks) tanpa pengurangan. Halaman ini tidak menetapkan kubernetes.default untuk IPv6 karena contoh cadangan yang dikutip adalah IPv4. CIDR tambahan dibandingkan dengan tumpang tindih rentang biasa. Teks kube-apiserver menyatakan rentang Service tidak boleh tumpang tindih dengan rentang node atau pod; rentang itu Anda yang mengetik. Tidak ada yang dikirim ke klaster, dan ini bukan perencana CIDR pod.</p></div></details>
+<details class="fb-fold blk" data-nel-v3-title-normalized="1" id="methodology"><summary class="fb-fold-sum"><span class="fb-fold-title">Hitungan rentang Service yang dipublikasikan</span></summary><div class="fb-fold-body"><p>Bidang opsional yang kosong tidak dihitung. Bila offset lebih besar daripada jumlah terpakai, pita statis dibatasi pada jumlah itu dan pita dinamis 0. Karena itu /28 tetap melaporkan 14 alamat terpakai.</p><div class="eq">terpakai IPv4 = 2^(32 − prefiks) − 2<br>offset = min(max(16, 2^(32 − prefiks) / 16), 256)<br>jumlah statis = min(offset, terpakai)<br>jumlah dinamis = terpakai − jumlah statis<br>slot lain = terpakai − 1 bila cadangan kubernetes IPv4 aktif<br>jumlah IPv6 = 2^(128 − prefiks)</div></div></details>
+<div class="blk faq" id="faq"><h2>Tanya jawab</h2><details><summary>Dari mana pengurangan 2 berasal?</summary><p>Halaman Kubernetes Perluas rentang IP Service menulis 2^(32−28)−2 = 14 untuk 10.96.0.0/28. Halaman ini memakai pengurangan yang sama untuk setiap prefiks IPv4 dari /0 sampai /30.</p></details><details><summary>Apa pita statis 10.96.0.0/24?</summary><p>Alokasi ClusterIP memberi ukuran rentang 254 dan offset min(max(16, 256/16), 256) = 16. Pita statis adalah 10.96.0.1 sampai 10.96.0.16. Jumlah dinamis 238, sampai 10.96.0.254.</p></details><details><summary>Mengapa 10.96.0.1 dapat dicadangkan?</summary><p>Perluas rentang IP Service menempatkan Service kubernetes di 10.96.0.1 untuk 10.96.0.0/28 dan menyatakan Service itu selalu dibuat. Hapus centang untuk menghitung setiap alamat terpakai sebagai slot.</p></details><details><summary>Apakah prefiks IPv6 juga kehilangan dua alamat?</summary><p>Tidak. Contoh pengurangan 2 yang dikutip adalah IPv4. Halaman ini menyimpan setiap alamat IPv6 dalam prefiks dan tidak menetapkan kubernetes.default untuknya.</p></details></div>
+<section class="blk" id="references"><h2>Referensi rekayasa</h2><p><a class="std-chip" href="https://kubernetes.io/docs/tasks/network/extend-service-ip-ranges/" rel="noopener">Kubernetes — memperluas rentang IP Service</a></p><p><a class="std-chip" href="https://kubernetes.io/docs/concepts/services-networking/cluster-ip-allocation/" rel="noopener">Kubernetes — alokasi ClusterIP Service</a></p><p><a class="std-chip" href="https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/" rel="noopener">Kubernetes — service-cluster-ip-range pada kube-apiserver</a></p><p><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc4632" rel="noopener">RFC 4632 — Classless Inter-domain Routing</a></p><p>Konten ditinjau: 2026-12-11. Jumlah IPv4 mengikuti contoh Kubernetes yang dikutip. IPv6 memakai ukuran prefiks tanpa pengurangan. Tumpang tindih adalah irisan rentang CIDR yang Anda ketik.</p></section>
+<nav class="nel-content-associations" aria-label="Sambungan rekayasa yang diperiksa"><h2>Sambungan rekayasa yang diperiksa</h2><ul><li><a href="../../vlan-ip-capacity-planner/id/">Perencana kapasitas VLAN dan subnet IP</a></li><li><a href="../../route-summarization-calculator/id/">Kalkulator ringkasan rute</a></li></ul></nav>
+<p class="hub-return">Bagian dari direktori <a href="../../id/">alat jaringan</a>.</p>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="kubernetes-service-cidr-planner" data-primary-workflow="kubernetes-service-cidr-check">
+<div class="section-heading"><div><p class="eyebrow">ALUR KERJA REKAYASA</p><h2 id="nel-tool-graph-title">Lanjutkan alur kerja rekayasa</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Alur saat ini</span><strong>CIDR layanan dan pemeriksaan subnet</strong><p>Hitung alamat Service yang dapat dipakai pada CIDR yang Anda ketik, lalu buka kalkulator subnet untuk prefiks yang sama. Dua halaman ini tidak memakai rumus yang sama.</p></div><div class="nel-workflow-step"><strong>Langkah 1 dari 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Langkah 1 dari 2" aria-label="Langkah 1 dari 2"><span style="width:50%"></span></div></div></div>
+<div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">Sebelumnya</span><strong>Awal alur</strong></div><a class="nel-tool-graph-card" href="/tools/subnet-calculator/id/"><span class="nel-tool-graph-label">Berikutnya</span><strong>Kalkulator subnet IP</strong><span class="nel-tool-graph-description">Hitung prefiks IPv4 dan IPv6, CIDR, mask, host yang dapat dipakai, dan rencana VLSM.</span></a></div>
+<h3 class="nel-tool-graph-subtitle">Alat terkait</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/vlan-ip-capacity-planner/id/"><strong>Perencana kapasitas VLAN dan subnet IP</strong><span class="nel-tool-graph-description">Rencanakan jumlah VLAN, prefiks IPv4, kapasitas alamat, dan sisa pertumbuhan.</span></a><a class="nel-tool-graph-card" href="/tools/route-summarization-calculator/id/"><strong>Kalkulator ringkasan rute</strong><span class="nel-tool-graph-description">Lipat prefiks IPv4 atau IPv6 menjadi lebih sedikit ringkasan dan tandai ruang alamat yang tercakup tetapi tidak tercantum.</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../../id/about/">Tentang</a><a href="../../../id/contact/">Kontak</a><a href="../../../id/privacy/">Privasi</a><a href="../../../id/terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="../js/engine.js?v=576ad44a799b"></script>
+<script src="../js/app.js?v=b783fa61cca8"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="/assets/js/result-workspace.js?v=c1779842c3c5"></script>
+</body>
+</html>

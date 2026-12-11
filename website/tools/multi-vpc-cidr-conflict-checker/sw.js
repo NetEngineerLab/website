@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-multi-vpc-cidr-conflict-checker-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-cb402bdb9093-dfbb16d5bd90";
+"use strict";const CACHE = "nel-multi-vpc-cidr-conflict-checker-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-d8923eaa13cb-e4fedd334ad7";
 const CORE = [
   "./",
   "./index.html",
@@ -16,11 +16,11 @@ const CORE = [
   "../../assets/images/logo.svg",
   "./js/engine.js?v=f765abf34cf0",
   "./js/pwa.js",
-  "../../assets/js/result-workspace.js?v=ed4c5b8e3833",
+  "../../assets/js/result-workspace.js?v=c1779842c3c5",
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
-  "../../data/locales.js?v=2be24442a391",
+  "../../data/locales.js?v=8212f623cae2",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",
@@ -33,7 +33,7 @@ const CORE = [
   "../../assets/js/tool-detail-v3.js?v=6f38212f00f3",
   "../../assets/js/analytics.js?v=1156b7864023",
   "../../assets/js/adsense.js?v=55f27581dc4a",
-  "../../assets/js/site.js?v=3feb9dda55e8",
+  "../../assets/js/site.js?v=3a8a80d18714",
   "../../assets/js/tool-integration.js?v=05f7934f4687",
   "../../assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870",
   "../../assets/css/cookie-consent.css?v=2f2c8ab643e6",

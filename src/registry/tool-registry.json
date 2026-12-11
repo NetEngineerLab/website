@@ -6904,4 +6904,286 @@
       ]
     }
   }
+,
+  {
+    "id": "kubernetes-service-cidr-planner",
+    "publishedAt": "2026-12-11",
+    "order": 76,
+    "status": "active",
+    "category": "network",
+    "icon": "KS",
+    "translations": {
+      "en": {
+        "name": "Kubernetes Service CIDR Planner",
+        "description": "Count usable Service addresses as 2^(32−prefix)−2 and split the static band with the published Kubernetes offset. An optional second CIDR and extra prefixes are checked for overlap.",
+        "tags": [
+          "Service CIDR",
+          "ClusterIP",
+          "Static band"
+        ]
+      },
+      "zh": {
+        "name": "Kubernetes Service CIDR 规划",
+        "description": "按 2^(32−前缀)−2 计算可用服务地址，并用 Kubernetes 文档里的偏移划分静态段。可选的第二个 CIDR 和额外前缀会检查是否重叠。",
+        "tags": [
+          "Service CIDR",
+          "ClusterIP",
+          "静态段"
+        ]
+      },
+      "es": {
+        "name": "Planificador de CIDR de servicio de Kubernetes",
+        "description": "Cuente las direcciones de Service utilizables como 2^(32−prefijo)−2 y divida la banda estática con el desplazamiento publicado por Kubernetes. Un segundo CIDR y otros prefijos se comprueban por solapamiento.",
+        "tags": [
+          "CIDR de Service",
+          "ClusterIP",
+          "Banda estática"
+        ]
+      },
+      "id": {
+        "name": "Perencana CIDR layanan Kubernetes",
+        "description": "Hitung alamat Service yang dapat dipakai sebagai 2^(32−prefiks)−2 dan bagi pita statis dengan offset Kubernetes yang dipublikasikan. CIDR kedua dan prefiks tambahan diperiksa tumpang tindihnya.",
+        "tags": [
+          "CIDR Service",
+          "ClusterIP",
+          "Pita statis"
+        ]
+      },
+      "ptBR": {
+        "name": "Planejador de CIDR de serviço do Kubernetes",
+        "description": "Conte os endereços de Service utilizáveis como 2^(32−prefixo)−2 e divida a faixa estática com o deslocamento publicado pelo Kubernetes. Um segundo CIDR e prefixos extras são conferidos por sobreposição.",
+        "tags": [
+          "CIDR de Service",
+          "ClusterIP",
+          "Faixa estática"
+        ]
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "domain": "cloud",
+    "capabilities": [
+      "calculate",
+      "plan"
+    ],
+    "maturity": "production",
+    "routes": {
+      "en": "/tools/kubernetes-service-cidr-planner/",
+      "zh-CN": "/tools/kubernetes-service-cidr-planner/zh/",
+      "es": "/tools/kubernetes-service-cidr-planner/es/",
+      "id": "/tools/kubernetes-service-cidr-planner/id/",
+      "pt-BR": "/tools/kubernetes-service-cidr-planner/pt-br/"
+    },
+    "relationships": {
+      "related": [
+        "vlan-ip-capacity-planner",
+        "route-summarization-calculator"
+      ]
+    },
+    "pageContent": {
+      "searchIntent": {
+        "en": "Count IPv4 Service addresses as 2^(32−prefix)−2, then split that usable count with min(max(16, cidrSize/16), 256). The first usable address can be reserved for the kubernetes Service. Optional CIDRs are checked for overlap. Nothing is sent to a cluster.",
+        "zh": "IPv4 服务地址按 2^(32−前缀)−2 计算，再用 min(max(16, cidrSize/16), 256) 划分可用数量。第一个可用地址可以留给 kubernetes Service。可选 CIDR 会做重叠检查。不会连接集群。",
+        "es": "Cuente las direcciones IPv4 de Service como 2^(32−prefijo)−2 y divida ese recuento con min(max(16, cidrSize/16), 256). La primera dirección utilizable puede reservarse para el Service kubernetes. Los CIDR opcionales se comprueban por solapamiento. No se envía nada a un clúster.",
+        "id": "Hitung alamat Service IPv4 sebagai 2^(32−prefiks)−2, lalu bagi jumlah terpakai dengan min(max(16, cidrSize/16), 256). Alamat terpakai pertama dapat dicadangkan untuk Service kubernetes. CIDR opsional diperiksa tumpang tindihnya. Tidak ada yang dikirim ke klaster.",
+        "ptBR": "Conte os endereços IPv4 de Service como 2^(32−prefixo)−2 e divida essa contagem com min(max(16, cidrSize/16), 256). O primeiro endereço utilizável pode ser reservado para o Service kubernetes. CIDRs opcionais são conferidos por sobreposição. Nada é enviado a um cluster."
+      },
+      "reviewedAt": {
+        "en": "2026-12-11",
+        "zh": "2026-12-11",
+        "es": "2026-12-11",
+        "id": "2026-12-11",
+        "ptBR": "2026-12-11"
+      },
+      "sources": [
+        "https://kubernetes.io/docs/tasks/network/extend-service-ip-ranges/",
+        "https://kubernetes.io/docs/concepts/services-networking/cluster-ip-allocation/",
+        "https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/",
+        "https://www.rfc-editor.org/rfc/rfc4632"
+      ]
+    }
+  },
+  {
+    "id": "netconf-rpc-builder",
+    "publishedAt": "2026-12-11",
+    "order": 77,
+    "status": "active",
+    "category": "operations",
+    "icon": "NC",
+    "translations": {
+      "en": {
+        "name": "NETCONF RPC Builder",
+        "description": "Write an RFC 6241 rpc element from the operation, datastore, and XML fragment you enter. The text stays in the browser and is not sent.",
+        "tags": [
+          "NETCONF",
+          "RFC 6241",
+          "RPC"
+        ]
+      },
+      "zh": {
+        "name": "NETCONF RPC 生成",
+        "description": "按你选择的操作、数据存储和 XML 片段写出 RFC 6241 的 rpc 元素。文本留在浏览器里，不会发送。",
+        "tags": [
+          "NETCONF",
+          "RFC 6241",
+          "RPC"
+        ]
+      },
+      "es": {
+        "name": "Generador de RPC NETCONF",
+        "description": "Escriba un elemento rpc de RFC 6241 a partir de la operación, el almacén y el fragmento XML que introduzca. El texto permanece en el navegador y no se envía.",
+        "tags": [
+          "NETCONF",
+          "RFC 6241",
+          "RPC"
+        ]
+      },
+      "id": {
+        "name": "Pembuat RPC NETCONF",
+        "description": "Tulis elemen rpc RFC 6241 dari operasi, datastore, dan fragmen XML yang Anda isi. Teks tetap di browser dan tidak dikirim.",
+        "tags": [
+          "NETCONF",
+          "RFC 6241",
+          "RPC"
+        ]
+      },
+      "ptBR": {
+        "name": "Gerador de RPC NETCONF",
+        "description": "Escreva um elemento rpc do RFC 6241 a partir da operação, do datastore e do fragmento XML que você informa. O texto fica no navegador e não é enviado.",
+        "tags": [
+          "NETCONF",
+          "RFC 6241",
+          "RPC"
+        ]
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "domain": "operations",
+    "capabilities": [
+      "generate"
+    ],
+    "maturity": "production",
+    "routes": {
+      "en": "/tools/netconf-rpc-builder/",
+      "zh-CN": "/tools/netconf-rpc-builder/zh/",
+      "es": "/tools/netconf-rpc-builder/es/",
+      "id": "/tools/netconf-rpc-builder/id/",
+      "pt-BR": "/tools/netconf-rpc-builder/pt-br/"
+    },
+    "relationships": {
+      "related": [
+        "restconf-request-builder"
+      ]
+    },
+    "pageContent": {
+      "searchIntent": {
+        "en": "Build a NETCONF rpc element for get, get-config, edit-config, copy-config, lock, commit, and the other base operations in RFC 6241. The result is XML text in this browser. This page does not open a session.",
+        "zh": "为 RFC 6241 中的 get、get-config、edit-config、copy-config、lock、commit 以及其他基础操作生成 NETCONF rpc 元素。结果是留在浏览器里的 XML 文本。本页不建立会话。",
+        "es": "Construya un elemento rpc de NETCONF para get, get-config, edit-config, copy-config, lock, commit y las demás operaciones base de RFC 6241. El resultado es texto XML en este navegador. Esta página no abre una sesión.",
+        "id": "Bangun elemen rpc NETCONF untuk get, get-config, edit-config, copy-config, lock, commit, dan operasi dasar lain dalam RFC 6241. Hasilnya teks XML di browser ini. Halaman ini tidak membuka sesi.",
+        "ptBR": "Monte um elemento rpc NETCONF para get, get-config, edit-config, copy-config, lock, commit e as outras operações de base do RFC 6241. O resultado é texto XML neste navegador. Esta página não abre uma sessão."
+      },
+      "reviewedAt": {
+        "en": "2026-12-11",
+        "zh": "2026-12-11",
+        "es": "2026-12-11",
+        "id": "2026-12-11",
+        "ptBR": "2026-12-11"
+      },
+      "sources": [
+        "https://www.rfc-editor.org/rfc/rfc6241"
+      ]
+    }
+  },
+  {
+    "id": "restconf-request-builder",
+    "publishedAt": "2026-12-11",
+    "order": 78,
+    "status": "active",
+    "category": "operations",
+    "icon": "RC",
+    "translations": {
+      "en": {
+        "name": "RESTCONF Request Builder",
+        "description": "Write an HTTP/1.1 RESTCONF request from the method, root, path, and media type you enter. The text stays in the browser and is not sent.",
+        "tags": [
+          "RESTCONF",
+          "RFC 8040",
+          "HTTP"
+        ]
+      },
+      "zh": {
+        "name": "RESTCONF 请求生成",
+        "description": "按你填入的方法、根路径、资源路径和媒体类型写出 HTTP/1.1 RESTCONF 请求。文本留在浏览器里，不会发送。",
+        "tags": [
+          "RESTCONF",
+          "RFC 8040",
+          "HTTP"
+        ]
+      },
+      "es": {
+        "name": "Generador de solicitudes RESTCONF",
+        "description": "Escriba una solicitud HTTP/1.1 de RESTCONF a partir del método, la raíz, la ruta y el tipo de medio que introduzca. El texto permanece en el navegador y no se envía.",
+        "tags": [
+          "RESTCONF",
+          "RFC 8040",
+          "HTTP"
+        ]
+      },
+      "id": {
+        "name": "Pembuat permintaan RESTCONF",
+        "description": "Tulis permintaan HTTP/1.1 RESTCONF dari metode, akar, jalur, dan jenis media yang Anda isi. Teks tetap di browser dan tidak dikirim.",
+        "tags": [
+          "RESTCONF",
+          "RFC 8040",
+          "HTTP"
+        ]
+      },
+      "ptBR": {
+        "name": "Gerador de requisições RESTCONF",
+        "description": "Escreva uma requisição HTTP/1.1 RESTCONF a partir do método, da raiz, do caminho e do tipo de mídia que você informa. O texto fica no navegador e não é enviado.",
+        "tags": [
+          "RESTCONF",
+          "RFC 8040",
+          "HTTP"
+        ]
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "domain": "operations",
+    "capabilities": [
+      "generate"
+    ],
+    "maturity": "production",
+    "routes": {
+      "en": "/tools/restconf-request-builder/",
+      "zh-CN": "/tools/restconf-request-builder/zh/",
+      "es": "/tools/restconf-request-builder/es/",
+      "id": "/tools/restconf-request-builder/id/",
+      "pt-BR": "/tools/restconf-request-builder/pt-br/"
+    },
+    "relationships": {
+      "related": [
+        "netconf-rpc-builder"
+      ]
+    },
+    "pageContent": {
+      "searchIntent": {
+        "en": "Write an HTTP/1.1 request for a RESTCONF resource. The default root /restconf and the example-jukebox path are examples from RFC 8040. The media types are application/yang-data+json and application/yang-data+xml. This page does not send the request.",
+        "zh": "为 RESTCONF 资源写出一条 HTTP/1.1 请求。默认根路径 /restconf 和 example-jukebox 路径是 RFC 8040 里的示例。媒体类型是 application/yang-data+json 和 application/yang-data+xml。本页不发送请求。",
+        "es": "Escriba una solicitud HTTP/1.1 para un recurso RESTCONF. La raíz predeterminada /restconf y la ruta example-jukebox son ejemplos de RFC 8040. Los tipos de medio son application/yang-data+json y application/yang-data+xml. Esta página no envía la solicitud.",
+        "id": "Tulis permintaan HTTP/1.1 untuk sumber daya RESTCONF. Akar bawaan /restconf dan jalur example-jukebox adalah contoh dari RFC 8040. Jenis media adalah application/yang-data+json dan application/yang-data+xml. Halaman ini tidak mengirim permintaan.",
+        "ptBR": "Escreva uma requisição HTTP/1.1 para um recurso RESTCONF. A raiz padrão /restconf e o caminho example-jukebox são exemplos do RFC 8040. Os tipos de mídia são application/yang-data+json e application/yang-data+xml. Esta página não envia a requisição."
+      },
+      "reviewedAt": {
+        "en": "2026-12-11",
+        "zh": "2026-12-11",
+        "es": "2026-12-11",
+        "id": "2026-12-11",
+        "ptBR": "2026-12-11"
+      },
+      "sources": [
+        "https://www.rfc-editor.org/rfc/rfc8040"
+      ]
+    }
+  }
 ]

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr" data-nel-locale="zh" data-nel-route="tools/kubernetes-service-cidr-planner/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kubernetes Service CIDR 规划 | ClusterIP 范围与静态段</title>
+<meta name="description" content="IPv4 服务地址按 2^(32−前缀)−2 计算，再用 min(max(16, cidrSize/16), 256) 划分可用数量。第一个可用地址可以留给 kubernetes Service。可选 CIDR 会做重叠检查。不会连接集群。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Kubernetes Service CIDR 规划 | ClusterIP 范围与静态段">
+<meta property="og:description" content="IPv4 服务地址按 2^(32−前缀)−2 计算，再用 min(max(16, cidrSize/16), 256) 划分可用数量。第一个可用地址可以留给 kubernetes Service。可选 CIDR 会做重叠检查。不会连接集群。">
+<meta property="og:url" content="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/zh/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kubernetes Service CIDR 规划 | ClusterIP 范围与静态段">
+<meta name="twitter:description" content="IPv4 服务地址按 2^(32−前缀)−2 计算，再用 min(max(16, cidrSize/16), 256) 划分可用数量。第一个可用地址可以留给 kubernetes Service。可选 CIDR 会做重叠检查。不会连接集群。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="theme-color" content="#176ff2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="../css/style.css?v=3db98bc188fa">
+<link rel="stylesheet" href="/assets/css/result-workspace.css?v=5258447fed29">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Kubernetes Service CIDR 规划 | ClusterIP 范围与静态段","url":"https://netengineerlab.com/tools/kubernetes-service-cidr-planner/zh/","description":"IPv4 服务地址按 2^(32−前缀)−2 计算，再用 min(max(16, cidrSize/16), 256) 划分可用数量。第一个可用地址可以留给 kubernetes Service。可选 CIDR 会做重叠检查。不会连接集群。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"工具","item":"https://netengineerlab.com/tools/zh/"},{"@type":"ListItem","position":3,"name":"Kubernetes Service CIDR 规划","item":"https://netengineerlab.com/tools/kubernetes-service-cidr-planner/zh/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kubernetes Service CIDR 规划","url":"https://netengineerlab.com/tools/kubernetes-service-cidr-planner/zh/","description":"IPv4 服务地址按 2^(32−前缀)−2 计算，再用 min(max(16, cidrSize/16), 256) 划分可用数量。第一个可用地址可以留给 kubernetes Service。可选 CIDR 会做重叠检查。不会连接集群。","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Network Engineering Calculator","operatingSystem":"Any","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Kubernetes Service CIDR 规划 | ClusterIP 范围与静态段","url":"https://netengineerlab.com/tools/kubernetes-service-cidr-planner/zh/","description":"IPv4 服务地址按 2^(32−前缀)−2 计算，再用 min(max(16, cidrSize/16), 256) 划分可用数量。第一个可用地址可以留给 kubernetes Service。可选 CIDR 会做重叠检查。不会连接集群。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="tools/kubernetes-service-cidr-planner/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/zh/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/kubernetes-service-cidr-planner/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"减去 2 从哪里来？","acceptedAnswer":{"@type":"Answer","text":"Kubernetes 文档《扩展 Service IP 范围》对 10.96.0.0/28 写出 2^(32−28)−2 = 14。本页对 /0 到 /30 的每个 IPv4 前缀使用同一种减法。"}},{"@type":"Question","name":"10.96.0.0/24 的静态段是什么？","acceptedAnswer":{"@type":"Answer","text":"Service ClusterIP 分配文档给出范围大小 254，偏移 min(max(16, 256/16), 256) = 16。静态段是 10.96.0.1 到 10.96.0.16。动态数量是 238，直到 10.96.0.254。"}},{"@type":"Question","name":"为什么可以预留 10.96.0.1？","acceptedAnswer":{"@type":"Answer","text":"《扩展 Service IP 范围》把 10.96.0.0/28 的 kubernetes Service 放在 10.96.0.1，并说明该 Service 总会创建。取消勾选后，每个可用地址都计入名额。"}},{"@type":"Question","name":"IPv6 前缀也会少两个地址吗？","acceptedAnswer":{"@type":"Answer","text":"不会。被引用的减 2 例子是 IPv4。本页保留 IPv6 前缀里的每一个地址，也不为它指定 kubernetes.default。"}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=8212f623cae2"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-zh.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3 net-page" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../zh/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../../zh/">首页</a>
+      <a href="../../zh/" aria-current="page">工具中心</a>
+      <a href="../../../zh/guides/">工程指南</a>
+      <a href="../../../zh/topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/kubernetes-service-cidr-planner/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/tools/kubernetes-service-cidr-planner/zh/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/tools/kubernetes-service-cidr-planner/es/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/tools/kubernetes-service-cidr-planner/id/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/tools/kubernetes-service-cidr-planner/pt-br/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">开始计算</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="面包屑">
+  <a href="../../../zh/">首页</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../zh/">工具</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Kubernetes Service CIDR 规划</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">云网络</p><h1>Kubernetes Service CIDR 规划</h1><p>IPv4 可用地址是前缀大小减去 2。静态段使用 Kubernetes 文档里的偏移；勾选保留时，第一个可用地址留给 kubernetes Service。</p><div class="hero-tags"><span>Service CIDR</span><span>ClusterIP</span><span>静态段</span></div></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid net-tool" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="面包屑"><a href="../../../zh/">首页</a> <span aria-hidden="true">/</span> <a class="tool-return-link" href="../../zh/">工具</a> <span aria-hidden="true">/</span> <span aria-current="page">Kubernetes Service CIDR 规划</span></nav>
+<p aria-level="1" class="tool-page-label" role="heading">Kubernetes Service CIDR 规划</p>
+<p class="tool-lede">IPv4 可用地址是前缀大小减去 2。静态段使用 Kubernetes 文档里的偏移；勾选保留时，第一个可用地址留给 kubernetes Service。</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel"><h2 class="panel-h">工程输入</h2><div class="preset-row"><button type="button" data-preset="example">文档示例 10.96.0.0/24</button><button type="button" data-preset="narrow">10.96.0.0/28 还剩 13 个其他服务</button><button type="button" data-preset="overlap">双栈前缀并检查一处重叠</button></div><div class="input-card nel-tool-input fb-panel"><h3>服务前缀</h3><div class="raid-fields mem-fields"><div class="field f"><label for="serviceCidr">服务 CIDR</label><div class="inp"><input id="serviceCidr" type="text" value="10.96.0.0/24" autocomplete="off" spellcheck="false"></div></div><div class="field f"><label for="secondCidr">第二个服务 CIDR，可选</label><div class="inp"><input id="secondCidr" type="text" value="" autocomplete="off" spellcheck="false"></div></div><div class="field span-2 f"><label for="otherCidrs">要检查的其他 CIDR，可选</label><div class="inp"><textarea id="otherCidrs" rows="3" spellcheck="false"></textarea></div></div><div class="field f"><label for="planned">计划的服务数，可选</label><div class="inp"><input id="planned" type="number" min="0" max="1000000000000000" step="1" inputmode="numeric" value=""></div></div><div class="field f"><label for="reserveKubernetes">把第一个可用 IPv4 地址留给 kubernetes.default</label><div class="inp checkline"><input id="reserveKubernetes" type="checkbox" checked></div></div></div></div><p class="field-note">减去 2 和带宽偏移是 IPv4 服务范围文档里的算法。IPv6 保留前缀里的每一个地址。本页不连接集群。</p><p class="form-error" id="formError" role="status"></p><div class="input-actions"><button class="btn btn-primary" id="calculate" type="button">计算</button><button class="btn btn-ghost" id="resetBtn" type="button">重置</button></div></section>
+<section class="result-panel card nel-tool-result readout" aria-live="polite"><h2 class="ro-h">结果</h2><p class="formula-line" id="formulaLine"></p><div class="metric-grid"><article class="metric hero"><small>可用地址</small><strong id="usableOut">—</strong></article><article class="metric"><small>扣除 kubernetes 预留后的名额</small><strong id="slotsOut">—</strong></article><article class="metric"><small>静态段</small><strong id="staticOut">—</strong></article><article class="metric"><small>动态段</small><strong id="dynamicOut">—</strong></article><article class="metric"><small>kubernetes.default 地址</small><strong id="kubernetesOut">—</strong></article><article class="metric"><small>第二个服务 CIDR</small><strong id="secondOut">—</strong></article></div><p class="status-line"><span class="status-badge" id="statusBadge">—</span></p><div class="flag-list" id="flagList"></div></section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="本页导航"><h4>本页导航</h4><a href="#about-scope">这个规划器计算什么</a><a href="#methodology">文档中的服务范围算法</a><a href="#faq">问答</a><a href="#references">工程参考</a><a href="#nel-tool-graph">继续下一步工程任务</a></nav>
+<div class="prose">
+<details class="fb-fold blk" data-nel-v3-title-normalized="1" id="about-scope"><summary class="fb-fold-sum"><span class="fb-fold-title">这个规划器计算什么</span></summary><div class="fb-fold-body"><p>本页计算你填入的服务 CIDR 里有多少地址。IPv4 采用 Kubernetes 文档《扩展 Service IP 范围》里的例子：10.96.0.0/28 有 2^(32−28)−2 = 14 个可用地址。同一页把 kubernetes Service 放在 10.96.0.1，也就是网络地址之后的第一个地址，并说明这个 Service 总会创建，因此该例子还剩 13 个其他 Service。</p><p>静态段和动态段遵循 Service ClusterIP 分配文档。偏移是 min(max(16, cidrSize/16), 256)，其中 cidrSize 是减去 2 之前的 2 的幂。对 10.96.0.0/24，文档给出的范围大小是 254，偏移是 16，静态段从 10.96.0.1 到 10.96.0.16，动态数量是 238。</p><p>IPv6 前缀按 2^(128−前缀) 计算，不减去地址。引用的预留例子是 IPv4，所以本页不为 IPv6 指定 kubernetes.default。额外 CIDR 按普通范围重叠比较。kube-apiserver 的说明要求服务范围不要与分配给节点或 Pod 的范围重叠；那些范围由你自己填写。本页不连接集群，也不是 Pod CIDR 规划。</p></div></details>
+<details class="fb-fold blk" data-nel-v3-title-normalized="1" id="methodology"><summary class="fb-fold-sum"><span class="fb-fold-title">文档中的服务范围算法</span></summary><div class="fb-fold-body"><p>可选字段留空就不参与。偏移大于可用数量时，静态段被限制为可用数量，动态段为 0。因此 /28 仍然报告 14 个可用地址。</p><div class="eq">IPv4 可用 = 2^(32 − 前缀) − 2<br>偏移 = min(max(16, 2^(32 − 前缀) / 16), 256)<br>静态数量 = min(偏移, 可用)<br>动态数量 = 可用 − 静态数量<br>勾选 IPv4 kubernetes 预留时，其余名额 = 可用 − 1<br>IPv6 数量 = 2^(128 − 前缀)</div></div></details>
+<div class="blk faq" id="faq"><h2>问答</h2><details><summary>减去 2 从哪里来？</summary><p>Kubernetes 文档《扩展 Service IP 范围》对 10.96.0.0/28 写出 2^(32−28)−2 = 14。本页对 /0 到 /30 的每个 IPv4 前缀使用同一种减法。</p></details><details><summary>10.96.0.0/24 的静态段是什么？</summary><p>Service ClusterIP 分配文档给出范围大小 254，偏移 min(max(16, 256/16), 256) = 16。静态段是 10.96.0.1 到 10.96.0.16。动态数量是 238，直到 10.96.0.254。</p></details><details><summary>为什么可以预留 10.96.0.1？</summary><p>《扩展 Service IP 范围》把 10.96.0.0/28 的 kubernetes Service 放在 10.96.0.1，并说明该 Service 总会创建。取消勾选后，每个可用地址都计入名额。</p></details><details><summary>IPv6 前缀也会少两个地址吗？</summary><p>不会。被引用的减 2 例子是 IPv4。本页保留 IPv6 前缀里的每一个地址，也不为它指定 kubernetes.default。</p></details></div>
+<section class="blk" id="references"><h2>工程参考</h2><p><a class="std-chip" href="https://kubernetes.io/docs/tasks/network/extend-service-ip-ranges/" rel="noopener">Kubernetes — 扩展 Service IP 范围</a></p><p><a class="std-chip" href="https://kubernetes.io/docs/concepts/services-networking/cluster-ip-allocation/" rel="noopener">Kubernetes — Service ClusterIP 分配</a></p><p><a class="std-chip" href="https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/" rel="noopener">Kubernetes — kube-apiserver 的 service-cluster-ip-range</a></p><p><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc4632" rel="noopener">RFC 4632 — 无类域间路由</a></p><p>内容复核：2026-12-11。IPv4 数量遵循上面引用的 Kubernetes 例子。IPv6 使用前缀大小，不减地址。重叠是你填入的 CIDR 的范围相交。</p></section>
+<nav class="nel-content-associations" aria-label="已核对的工程连接"><h2>已核对的工程连接</h2><ul><li><a href="../../vlan-ip-capacity-planner/zh/">VLAN与IP子网容量规划器</a></li><li><a href="../../route-summarization-calculator/zh/">路由汇总计算器</a></li></ul></nav>
+<p class="hub-return">属于<a href="../../zh/">网络工具</a>目录。</p>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="kubernetes-service-cidr-planner" data-primary-workflow="kubernetes-service-cidr-check">
+<div class="section-heading"><div><p class="eyebrow">工程工作流</p><h2 id="nel-tool-graph-title">继续下一步工程任务</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">当前流程</span><strong>服务 CIDR 与子网核对</strong><p>先按你填入的 CIDR 计算可用服务地址，再用子网计算器查看同一前缀。两个页面不共用公式。</p></div><div class="nel-workflow-step"><strong>步骤 1 / 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="步骤 1 / 2" aria-label="步骤 1 / 2"><span style="width:50%"></span></div></div></div><div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">上一步</span><strong>流程起点</strong></div><a class="nel-tool-graph-card" href="/tools/subnet-calculator/zh/"><span class="nel-tool-graph-label">下一步</span><strong>IP子网计算器</strong><span class="nel-tool-graph-description">计算IPv4、IPv6、CIDR、掩码、广播地址、主机容量，并支持VLSM地址规划。</span></a></div>
+<h3 class="nel-tool-graph-subtitle">相关工具</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/vlan-ip-capacity-planner/zh/"><strong>VLAN与IP子网容量规划器</strong><span class="nel-tool-graph-description">规划VLAN数量、IPv4前缀、地址容量与扩容余量。</span></a><a class="nel-tool-graph-card" href="/tools/route-summarization-calculator/zh/"><strong>路由汇总计算器</strong><span class="nel-tool-graph-description">把多条 IPv4 或 IPv6 前缀收成更少的汇总路由，并标出已被覆盖的重复前缀。</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../../zh/about/">关于</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私政策</a><a href="../../../zh/terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="../js/engine.js?v=576ad44a799b"></script>
+<script src="../js/app.js?v=b783fa61cca8"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="/assets/js/result-workspace.js?v=c1779842c3c5"></script>
+</body>
+</html>

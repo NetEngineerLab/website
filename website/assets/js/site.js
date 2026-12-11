@@ -56,7 +56,7 @@ function initNetEngineerLabSite(){
  })[locale?.id]||{more:"Show more",remaining:"{shown} of {total} · {n} more"};
  function ensureToolsShowMore(){
   if(!isToolsDirectory)return null;
-  const grid=document.querySelector("[data-tool-grid]");
+  const grid=document.querySelector("[data-tool-grid], .tool-grid");
   if(!grid)return null;
   let wrap=document.querySelector("[data-tools-show-more-wrap]");
   if(!wrap){

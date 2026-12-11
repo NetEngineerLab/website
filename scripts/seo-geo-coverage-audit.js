@@ -84,7 +84,10 @@ const intentByTool=Object.freeze({
   "ai-training-fabric-capacity-planner":"planning",
   "vpc-cidr-planner":"planning",
   "multi-vpc-cidr-conflict-checker":"validation",
-  "kubernetes-pod-cidr-planner":"planning"
+  "kubernetes-pod-cidr-planner":"planning",
+  "kubernetes-service-cidr-planner":"planning",
+  "netconf-rpc-builder":"planning",
+  "restconf-request-builder":"planning"
 });
 const intentLabels=Object.freeze({
   calculation:{en:"calculation",zh:"计算",es:"cálculo"},

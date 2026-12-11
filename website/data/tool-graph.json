@@ -426,6 +426,13 @@
           "total": 12,
           "previous": null,
           "next": "ipv6-nat-planner"
+        },
+        {
+          "workflowId": "kubernetes-service-cidr-check",
+          "step": 2,
+          "total": 2,
+          "previous": "kubernetes-service-cidr-planner",
+          "next": null
         }
       ],
       "primaryWorkflow": "enterprise-lan-ip-planning",
@@ -3833,6 +3840,148 @@
       "primaryWorkflow": "pod-cidr-and-conflict-check",
       "previous": null,
       "next": "multi-vpc-cidr-conflict-checker"
+    },
+    "kubernetes-service-cidr-planner": {
+      "id": "kubernetes-service-cidr-planner",
+      "routes": {
+        "en": "/tools/kubernetes-service-cidr-planner/",
+        "zh-CN": "/tools/kubernetes-service-cidr-planner/zh/",
+        "es": "/tools/kubernetes-service-cidr-planner/es/",
+        "id": "/tools/kubernetes-service-cidr-planner/id/",
+        "pt-BR": "/tools/kubernetes-service-cidr-planner/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "Kubernetes Service CIDR Planner",
+          "description": "Count usable Service addresses as 2^(32−prefix)−2 and split the static band with the published Kubernetes offset. An optional second CIDR and extra prefixes are checked for overlap."
+        },
+        "zh": {
+          "name": "Kubernetes Service CIDR 规划",
+          "description": "按 2^(32−前缀)−2 计算可用服务地址，并用 Kubernetes 文档里的偏移划分静态段。可选的第二个 CIDR 和额外前缀会检查是否重叠。"
+        },
+        "es": {
+          "name": "Planificador de CIDR de servicio de Kubernetes",
+          "description": "Cuente las direcciones de Service utilizables como 2^(32−prefijo)−2 y divida la banda estática con el desplazamiento publicado por Kubernetes. Un segundo CIDR y otros prefijos se comprueban por solapamiento."
+        },
+        "id": {
+          "name": "Perencana CIDR layanan Kubernetes",
+          "description": "Hitung alamat Service yang dapat dipakai sebagai 2^(32−prefiks)−2 dan bagi pita statis dengan offset Kubernetes yang dipublikasikan. CIDR kedua dan prefiks tambahan diperiksa tumpang tindihnya."
+        },
+        "ptBR": {
+          "name": "Planejador de CIDR de serviço do Kubernetes",
+          "description": "Conte os endereços de Service utilizáveis como 2^(32−prefixo)−2 e divida a faixa estática com o deslocamento publicado pelo Kubernetes. Um segundo CIDR e prefixos extras são conferidos por sobreposição."
+        }
+      },
+      "related": [
+        "vlan-ip-capacity-planner",
+        "route-summarization-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "kubernetes-service-cidr-check",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "subnet-calculator"
+        }
+      ],
+      "primaryWorkflow": "kubernetes-service-cidr-check",
+      "previous": null,
+      "next": "subnet-calculator"
+    },
+    "netconf-rpc-builder": {
+      "id": "netconf-rpc-builder",
+      "routes": {
+        "en": "/tools/netconf-rpc-builder/",
+        "zh-CN": "/tools/netconf-rpc-builder/zh/",
+        "es": "/tools/netconf-rpc-builder/es/",
+        "id": "/tools/netconf-rpc-builder/id/",
+        "pt-BR": "/tools/netconf-rpc-builder/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "NETCONF RPC Builder",
+          "description": "Write an RFC 6241 rpc element from the operation, datastore, and XML fragment you enter. The text stays in the browser and is not sent."
+        },
+        "zh": {
+          "name": "NETCONF RPC 生成",
+          "description": "按你选择的操作、数据存储和 XML 片段写出 RFC 6241 的 rpc 元素。文本留在浏览器里，不会发送。"
+        },
+        "es": {
+          "name": "Generador de RPC NETCONF",
+          "description": "Escriba un elemento rpc de RFC 6241 a partir de la operación, el almacén y el fragmento XML que introduzca. El texto permanece en el navegador y no se envía."
+        },
+        "id": {
+          "name": "Pembuat RPC NETCONF",
+          "description": "Tulis elemen rpc RFC 6241 dari operasi, datastore, dan fragmen XML yang Anda isi. Teks tetap di browser dan tidak dikirim."
+        },
+        "ptBR": {
+          "name": "Gerador de RPC NETCONF",
+          "description": "Escreva um elemento rpc do RFC 6241 a partir da operação, do datastore e do fragmento XML que você informa. O texto fica no navegador e não é enviado."
+        }
+      },
+      "related": [
+        "restconf-request-builder"
+      ],
+      "workflows": [
+        {
+          "workflowId": "netconf-restconf-request-text",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "restconf-request-builder"
+        }
+      ],
+      "primaryWorkflow": "netconf-restconf-request-text",
+      "previous": null,
+      "next": "restconf-request-builder"
+    },
+    "restconf-request-builder": {
+      "id": "restconf-request-builder",
+      "routes": {
+        "en": "/tools/restconf-request-builder/",
+        "zh-CN": "/tools/restconf-request-builder/zh/",
+        "es": "/tools/restconf-request-builder/es/",
+        "id": "/tools/restconf-request-builder/id/",
+        "pt-BR": "/tools/restconf-request-builder/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "RESTCONF Request Builder",
+          "description": "Write an HTTP/1.1 RESTCONF request from the method, root, path, and media type you enter. The text stays in the browser and is not sent."
+        },
+        "zh": {
+          "name": "RESTCONF 请求生成",
+          "description": "按你填入的方法、根路径、资源路径和媒体类型写出 HTTP/1.1 RESTCONF 请求。文本留在浏览器里，不会发送。"
+        },
+        "es": {
+          "name": "Generador de solicitudes RESTCONF",
+          "description": "Escriba una solicitud HTTP/1.1 de RESTCONF a partir del método, la raíz, la ruta y el tipo de medio que introduzca. El texto permanece en el navegador y no se envía."
+        },
+        "id": {
+          "name": "Pembuat permintaan RESTCONF",
+          "description": "Tulis permintaan HTTP/1.1 RESTCONF dari metode, akar, jalur, dan jenis media yang Anda isi. Teks tetap di browser dan tidak dikirim."
+        },
+        "ptBR": {
+          "name": "Gerador de requisições RESTCONF",
+          "description": "Escreva uma requisição HTTP/1.1 RESTCONF a partir do método, da raiz, do caminho e do tipo de mídia que você informa. O texto fica no navegador e não é enviado."
+        }
+      },
+      "related": [
+        "netconf-rpc-builder"
+      ],
+      "workflows": [
+        {
+          "workflowId": "netconf-restconf-request-text",
+          "step": 2,
+          "total": 2,
+          "previous": "netconf-rpc-builder",
+          "next": null
+        }
+      ],
+      "primaryWorkflow": "netconf-restconf-request-text",
+      "previous": "netconf-rpc-builder",
+      "next": null
     }
   },
   "workflows": {
@@ -6439,6 +6588,146 @@
             },
             "ptBR": {
               "action": "Compare as faixas mascaradas"
+            }
+          }
+        }
+      ]
+    },
+    "kubernetes-service-cidr-check": {
+      "id": "kubernetes-service-cidr-check",
+      "domain": "cloud",
+      "translations": {
+        "en": {
+          "name": "Service CIDR and subnet check",
+          "description": "Count usable Service addresses in the CIDR you type, then open the subnet calculator for the same prefix. The two pages do not share a formula."
+        },
+        "zh": {
+          "name": "服务 CIDR 与子网核对",
+          "description": "先按你填入的 CIDR 计算可用服务地址，再用子网计算器查看同一前缀。两个页面不共用公式。"
+        },
+        "es": {
+          "name": "CIDR de servicio y comprobación de subred",
+          "description": "Cuente las direcciones de Service utilizables en el CIDR que escriba y después abra la calculadora de subredes para el mismo prefijo. Las dos páginas no comparten fórmula."
+        },
+        "id": {
+          "name": "CIDR layanan dan pemeriksaan subnet",
+          "description": "Hitung alamat Service yang dapat dipakai pada CIDR yang Anda ketik, lalu buka kalkulator subnet untuk prefiks yang sama. Dua halaman ini tidak memakai rumus yang sama."
+        },
+        "ptBR": {
+          "name": "CIDR de serviço e conferência de sub-rede",
+          "description": "Conte os endereços de Service utilizáveis no CIDR que você digita e depois abra a calculadora de sub-rede para o mesmo prefixo. As duas páginas não compartilham fórmula."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "kubernetes-service-cidr-planner",
+          "translations": {
+            "en": {
+              "action": "Count usable Service addresses and the static band"
+            },
+            "zh": {
+              "action": "计算可用服务地址和静态段"
+            },
+            "es": {
+              "action": "Cuente las direcciones de Service utilizables y la banda estática"
+            },
+            "id": {
+              "action": "Hitung alamat Service yang dapat dipakai dan pita statis"
+            },
+            "ptBR": {
+              "action": "Conte os endereços de Service utilizáveis e a faixa estática"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "subnet-calculator",
+          "translations": {
+            "en": {
+              "action": "Check the same prefix in the subnet calculator"
+            },
+            "zh": {
+              "action": "在子网计算器里查看同一前缀"
+            },
+            "es": {
+              "action": "Compruebe el mismo prefijo en la calculadora de subredes"
+            },
+            "id": {
+              "action": "Periksa prefiks yang sama di kalkulator subnet"
+            },
+            "ptBR": {
+              "action": "Confira o mesmo prefixo na calculadora de sub-rede"
+            }
+          }
+        }
+      ]
+    },
+    "netconf-restconf-request-text": {
+      "id": "netconf-restconf-request-text",
+      "domain": "operations",
+      "translations": {
+        "en": {
+          "name": "NETCONF and RESTCONF request text",
+          "description": "Write a NETCONF rpc element, then write the RESTCONF request for a resource you name. Neither page sends the text."
+        },
+        "zh": {
+          "name": "NETCONF 与 RESTCONF 请求文本",
+          "description": "先写出 NETCONF rpc 元素，再为你填写的资源写出 RESTCONF 请求。两个页面都不发送文本。"
+        },
+        "es": {
+          "name": "Texto de solicitud NETCONF y RESTCONF",
+          "description": "Escriba un elemento rpc de NETCONF y después la solicitud RESTCONF del recurso que nombre. Ninguna de las dos páginas envía el texto."
+        },
+        "id": {
+          "name": "Teks permintaan NETCONF dan RESTCONF",
+          "description": "Tulis elemen rpc NETCONF, lalu tulis permintaan RESTCONF untuk sumber daya yang Anda sebut. Kedua halaman tidak mengirim teks."
+        },
+        "ptBR": {
+          "name": "Texto de requisição NETCONF e RESTCONF",
+          "description": "Escreva um elemento rpc NETCONF e depois a requisição RESTCONF do recurso que você nomeia. Nenhuma das duas páginas envia o texto."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "netconf-rpc-builder",
+          "translations": {
+            "en": {
+              "action": "Write the NETCONF rpc element"
+            },
+            "zh": {
+              "action": "写出 NETCONF rpc 元素"
+            },
+            "es": {
+              "action": "Escriba el elemento rpc de NETCONF"
+            },
+            "id": {
+              "action": "Tulis elemen rpc NETCONF"
+            },
+            "ptBR": {
+              "action": "Escreva o elemento rpc NETCONF"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "restconf-request-builder",
+          "translations": {
+            "en": {
+              "action": "Write the RESTCONF request line"
+            },
+            "zh": {
+              "action": "写出 RESTCONF 请求行"
+            },
+            "es": {
+              "action": "Escriba la línea de solicitud RESTCONF"
+            },
+            "id": {
+              "action": "Tulis baris permintaan RESTCONF"
+            },
+            "ptBR": {
+              "action": "Escreva a linha da requisição RESTCONF"
             }
           }
         }

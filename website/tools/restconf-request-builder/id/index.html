@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-nel-locale="id" data-nel-route="tools/restconf-request-builder/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pembuat permintaan RESTCONF | Teks permintaan RFC 8040</title>
+<meta name="description" content="Tulis permintaan HTTP/1.1 untuk sumber daya RESTCONF. Akar bawaan /restconf dan jalur example-jukebox adalah contoh dari RFC 8040. Jenis media adalah application/yang-data+json dan application/yang-data+xml. Halaman ini tidak mengirim permintaan.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Pembuat permintaan RESTCONF | Teks permintaan RFC 8040">
+<meta property="og:description" content="Tulis permintaan HTTP/1.1 untuk sumber daya RESTCONF. Akar bawaan /restconf dan jalur example-jukebox adalah contoh dari RFC 8040. Jenis media adalah application/yang-data+json dan application/yang-data+xml. Halaman ini tidak mengirim permintaan.">
+<meta property="og:url" content="https://netengineerlab.com/tools/restconf-request-builder/id/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pembuat permintaan RESTCONF | Teks permintaan RFC 8040">
+<meta name="twitter:description" content="Tulis permintaan HTTP/1.1 untuk sumber daya RESTCONF. Akar bawaan /restconf dan jalur example-jukebox adalah contoh dari RFC 8040. Jenis media adalah application/yang-data+json dan application/yang-data+xml. Halaman ini tidak mengirim permintaan.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="theme-color" content="#176ff2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="../css/style.css?v=3db98bc188fa">
+<link rel="stylesheet" href="/assets/css/result-workspace.css?v=5258447fed29">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pembuat permintaan RESTCONF | Teks permintaan RFC 8040","url":"https://netengineerlab.com/tools/restconf-request-builder/id/","description":"Tulis permintaan HTTP/1.1 untuk sumber daya RESTCONF. Akar bawaan /restconf dan jalur example-jukebox adalah contoh dari RFC 8040. Jenis media adalah application/yang-data+json dan application/yang-data+xml. Halaman ini tidak mengirim permintaan.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Alat","item":"https://netengineerlab.com/tools/id/"},{"@type":"ListItem","position":3,"name":"Pembuat permintaan RESTCONF","item":"https://netengineerlab.com/tools/restconf-request-builder/id/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pembuat permintaan RESTCONF","url":"https://netengineerlab.com/tools/restconf-request-builder/id/","description":"Tulis permintaan HTTP/1.1 untuk sumber daya RESTCONF. Akar bawaan /restconf dan jalur example-jukebox adalah contoh dari RFC 8040. Jenis media adalah application/yang-data+json dan application/yang-data+xml. Halaman ini tidak mengirim permintaan.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Network Engineering Calculator","operatingSystem":"Any","inLanguage":"id","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Pembuat permintaan RESTCONF | Teks permintaan RFC 8040","url":"https://netengineerlab.com/tools/restconf-request-builder/id/","description":"Tulis permintaan HTTP/1.1 untuk sumber daya RESTCONF. Akar bawaan /restconf dan jalur example-jukebox adalah contoh dari RFC 8040. Jenis media adalah application/yang-data+json dan application/yang-data+xml. Halaman ini tidak mengirim permintaan.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="tools/restconf-request-builder/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/restconf-request-builder/id/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/restconf-request-builder/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/restconf-request-builder/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/restconf-request-builder/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/restconf-request-builder/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/restconf-request-builder/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/restconf-request-builder/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah halaman ini mengirim permintaan?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Halaman menulis teks permintaan di browser. Host hanya satu baris header."}},{"@type":"Question","name":"Mengapa akarnya /restconf?","acceptedAnswer":{"@type":"Answer","text":"RFC 8040 memakai /restconf dalam contohnya. Ubah bidang ini bila server yang Anda maksud memakai akar lain. Halaman ini tidak menemukan akar."}},{"@type":"Question","name":"Jenis media mana yang dapat dipilih?","acceptedAnswer":{"@type":"Answer","text":"application/yang-data+json dan application/yang-data+xml, jenis media yang-data yang disebut RFC 8040."}},{"@type":"Question","name":"Apa itu example-jukebox?","acceptedAnswer":{"@type":"Answer","text":"Itu modul YANG contoh yang dipakai RFC 8040. Jalur bawaan adalah contoh itu, bukan model perangkat. Ganti jalur dengan sumber daya yang ingin Anda tulis."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=8212f623cae2"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+<script defer src="../../../assets/js/id-launch-runtime.js?v=15e82e115f7b"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-id.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3 net-page" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../id/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../../id/">Beranda</a>
+      <a href="../../id/" aria-current="page">Alat</a>
+      <a href="../../../id/guides/">Panduan</a>
+      <a href="../../../id/topics/">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/restconf-request-builder/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/tools/restconf-request-builder/zh/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/tools/restconf-request-builder/es/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/tools/restconf-request-builder/id/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/tools/restconf-request-builder/pt-br/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">Mulai menghitung</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Jejak navigasi">
+  <a href="../../../id/">Beranda</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../id/">Alat</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Pembuat permintaan RESTCONF</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">OTOMASI JARINGAN</p><h1>Pembuat permintaan RESTCONF</h1><p>Ketik metode, akar, dan jalur sumber daya. Halaman ini menulis permintaan HTTP/1.1. Akar bawaan dan jalur example-jukebox adalah contoh dalam RFC 8040. Permintaan tidak dikirim.</p><div class="hero-tags"><span>RESTCONF</span><span>RFC 8040</span><span>HTTP</span></div></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid net-tool" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Jejak navigasi"><a href="../../../id/">Beranda</a> <span aria-hidden="true">/</span> <a class="tool-return-link" href="../../id/">Alat</a> <span aria-hidden="true">/</span> <span aria-current="page">Pembuat permintaan RESTCONF</span></nav>
+<p aria-level="1" class="tool-page-label" role="heading">Pembuat permintaan RESTCONF</p>
+<p class="tool-lede">Ketik metode, akar, dan jalur sumber daya. Halaman ini menulis permintaan HTTP/1.1. Akar bawaan dan jalur example-jukebox adalah contoh dalam RFC 8040. Permintaan tidak dikirim.</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel"><h2 class="panel-h">Masukan permintaan</h2><div class="preset-row"><button type="button" data-preset="get">GET contoh jukebox RFC 8040</button><button type="button" data-preset="post">POST isi JSON di bawah library</button></div><div class="input-card nel-tool-input fb-panel"><h3>Baris permintaan</h3><div class="raid-fields mem-fields"><div class="field f"><label for="method">Metode</label><div class="inp"><select id="method"><option value="GET" selected>GET</option><option value="HEAD">HEAD</option><option value="POST">POST</option><option value="PUT">PUT</option><option value="PATCH">PATCH</option><option value="DELETE">DELETE</option><option value="OPTIONS">OPTIONS</option></select></div></div><div class="field f"><label for="root">Akar RESTCONF</label><div class="inp"><input id="root" type="text" value="/restconf" autocomplete="off" spellcheck="false"></div></div><div class="field span-2 f"><label for="path">Jalur sumber daya</label><div class="inp"><input id="path" type="text" value="/data/example-jukebox:jukebox" autocomplete="off" spellcheck="false"></div></div><div class="field f"><label for="query">Kueri, opsional</label><div class="inp"><input id="query" type="text" value="" autocomplete="off" spellcheck="false"></div></div><div class="field f"><label for="host">Host</label><div class="inp"><input id="host" type="text" value="example.com" autocomplete="off" spellcheck="false"></div></div><div class="field f"><label for="accept">Accept</label><div class="inp"><select id="accept"><option value="application/yang-data+json" selected>application/yang-data+json</option><option value="application/yang-data+xml">application/yang-data+xml</option></select></div></div><div class="field f"><label for="contentType">Content-Type</label><div class="inp"><select id="contentType"><option value="application/yang-data+json" selected>application/yang-data+json</option><option value="application/yang-data+xml">application/yang-data+xml</option></select></div></div><div class="field span-2 f" data-show="body" hidden><label for="body">Isi, untuk POST, PUT, atau PATCH</label><div class="inp"><textarea id="body" rows="5" spellcheck="false"></textarea></div></div></div></div><p class="field-note">RFC 8040 memakai /restconf dalam contohnya dan menamai jenis application/yang-data+json serta application/yang-data+xml. example-jukebox adalah modul contoh dalam RFC itu, bukan perangkat. Server sungguhan menemukan akarnya; ubah bidang ini bila akar Anda berbeda.</p><p class="form-error" id="formError" role="status"></p><div class="input-actions"><button class="btn btn-primary" id="calculate" type="button">Hitung</button><button class="btn btn-ghost" id="resetBtn" type="button">Atur ulang</button><button class="btn btn-ghost" id="copyBtn" type="button">Salin</button></div></section>
+<section class="result-panel card nel-tool-result readout" aria-live="polite"><h2 class="ro-h">Hasil</h2><p class="formula-line" id="formulaLine"></p><pre class="request-out" id="requestOut"></pre><p class="status-line"><span class="status-badge" id="statusBadge">—</span></p></section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="Di halaman ini"><h4>Di halaman ini</h4><a href="#about-scope">Apa yang ditulis pembuat ini</a><a href="#methodology">Bagaimana baris permintaan disusun</a><a href="#faq">Tanya jawab</a><a href="#references">Referensi rekayasa</a><a href="#nel-tool-graph">Lanjutkan alur kerja rekayasa</a></nav>
+<div class="prose">
+<details class="fb-fold blk" data-nel-v3-title-normalized="1" id="about-scope"><summary class="fb-fold-sum"><span class="fb-fold-title">Apa yang ditulis pembuat ini</span></summary><div class="fb-fold-body"><p>Halaman ini menulis satu permintaan HTTP/1.1 untuk metode RESTCONF dalam RFC 8040: OPTIONS, HEAD, GET, POST, PUT, PATCH, dan DELETE. Target permintaan adalah akar yang Anda ketik ditambah jalur sumber daya. Akar bawaan adalah /restconf karena itulah akar dalam contoh RFC 8040. Server menemukan akar yang sebenarnya; halaman ini tidak menemukannya untuk Anda.</p><p>Accept adalah application/yang-data+json atau application/yang-data+xml, jenis media yang disebut RFC 8040. Isi hanya ditambahkan untuk POST, PUT, dan PATCH, dengan Content-Type yang Anda pilih. Jalur bawaan /data/example-jukebox:jukebox adalah modul contoh RFC 8040, bukan klaim tentang perangkat.</p><p>Host adalah nama hos yang Anda ketik, bawaan example.com seperti contoh RFC. Karakter .. ditolak di jalur. Teks yang selesai tidak dikirim.</p></div></details>
+<details class="fb-fold blk" data-nel-v3-title-normalized="1" id="methodology"><summary class="fb-fold-sum"><span class="fb-fold-title">Bagaimana baris permintaan disusun</span></summary><div class="fb-fold-body"><p>Target permintaan adalah akar ditambah jalur sumber daya, dengan satu garis miring di antaranya. Kueri ditambahkan setelah ?. Isi dihilangkan kecuali metodenya POST, PUT, atau PATCH.</p><div class="eq">target = akar + jalur sumber daya + kueri opsional<br>metode = OPTIONS, HEAD, GET, POST, PUT, PATCH, atau DELETE<br>Accept = application/yang-data+json atau application/yang-data+xml<br>Content-Type ditulis hanya bila ada isi</div></div></details>
+<div class="blk faq" id="faq"><h2>Tanya jawab</h2><details><summary>Apakah halaman ini mengirim permintaan?</summary><p>Tidak. Halaman menulis teks permintaan di browser. Host hanya satu baris header.</p></details><details><summary>Mengapa akarnya /restconf?</summary><p>RFC 8040 memakai /restconf dalam contohnya. Ubah bidang ini bila server yang Anda maksud memakai akar lain. Halaman ini tidak menemukan akar.</p></details><details><summary>Jenis media mana yang dapat dipilih?</summary><p>application/yang-data+json dan application/yang-data+xml, jenis media yang-data yang disebut RFC 8040.</p></details><details><summary>Apa itu example-jukebox?</summary><p>Itu modul YANG contoh yang dipakai RFC 8040. Jalur bawaan adalah contoh itu, bukan model perangkat. Ganti jalur dengan sumber daya yang ingin Anda tulis.</p></details></div>
+<section class="blk" id="references"><h2>Referensi rekayasa</h2><p><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc8040" rel="noopener">RFC 8040 — protokol RESTCONF</a></p><p>Konten ditinjau: 2026-12-11. Metode, akar contoh, jalur example-jukebox, dan jenis media yang-data mengikuti RFC 8040. Halaman hanya menulis teks.</p></section>
+<nav class="nel-content-associations" aria-label="Sambungan rekayasa yang diperiksa"><h2>Sambungan rekayasa yang diperiksa</h2><ul><li><a href="../../netconf-rpc-builder/id/">Pembuat RPC NETCONF</a></li></ul></nav>
+<p class="hub-return">Bagian dari direktori <a href="../../id/">alat jaringan</a>.</p>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="restconf-request-builder" data-primary-workflow="netconf-restconf-request-text">
+<div class="section-heading"><div><p class="eyebrow">ALUR KERJA REKAYASA</p><h2 id="nel-tool-graph-title">Lanjutkan alur kerja rekayasa</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Alur saat ini</span><strong>Teks permintaan NETCONF dan RESTCONF</strong><p>Tulis elemen rpc NETCONF, lalu tulis permintaan RESTCONF untuk sumber daya yang Anda sebut. Kedua halaman tidak mengirim teks.</p></div><div class="nel-workflow-step"><strong>Langkah 2 dari 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="2" aria-valuetext="Langkah 2 dari 2" aria-label="Langkah 2 dari 2"><span style="width:100%"></span></div></div></div>
+<div class="nel-tool-graph-nav"><a class="nel-tool-graph-card" href="/tools/netconf-rpc-builder/id/"><span class="nel-tool-graph-label">Sebelumnya</span><strong>Pembuat RPC NETCONF</strong><span class="nel-tool-graph-description">Tulis elemen rpc RFC 6241 dari operasi, datastore, dan fragmen XML yang Anda isi. Teks tetap di browser dan tidak dikirim.</span></a><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">Berikutnya</span><strong>Akhir alur</strong></div></div>
+<h3 class="nel-tool-graph-subtitle">Alat terkait</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/netconf-rpc-builder/id/"><strong>Pembuat RPC NETCONF</strong><span class="nel-tool-graph-description">Tulis elemen rpc RFC 6241 dari operasi, datastore, dan fragmen XML yang Anda isi. Teks tetap di browser dan tidak dikirim.</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../../id/about/">Tentang</a><a href="../../../id/contact/">Kontak</a><a href="../../../id/privacy/">Privasi</a><a href="../../../id/terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="../js/engine.js?v=917ac0ae03a1"></script>
+<script src="../js/app.js?v=af97c0ecb0e9"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="/assets/js/result-workspace.js?v=c1779842c3c5"></script>
+</body>
+</html>
