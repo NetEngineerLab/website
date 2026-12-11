@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr" data-nel-locale="pt-BR" data-nel-route="tools/multi-vpc-cidr-conflict-checker/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verificador de conflito de CIDR entre VPCs | NetEngineerLab</title>
+<meta name="description" content="Mascare cada prefixo IPv4 e compare as faixas inclusivas em pares. Sobreposições iguais, contidas e parciais são conflitos. Esta página não resume a lista em um prefixo de cobertura.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Verificador de conflito de CIDR entre VPCs | NetEngineerLab">
+<meta property="og:description" content="Mascare cada prefixo IPv4 e compare as faixas inclusivas em pares. Sobreposições iguais, contidas e parciais são conflitos. Esta página não resume a lista em um prefixo de cobertura.">
+<meta property="og:url" content="https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/pt-br/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Verificador de conflito de CIDR entre VPCs | NetEngineerLab">
+<meta name="twitter:description" content="Mascare cada prefixo IPv4 e compare as faixas inclusivas em pares. Sobreposições iguais, contidas e parciais são conflitos. Esta página não resume a lista em um prefixo de cobertura.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="theme-color" content="#176ff2">
+<meta name="app-base" content="../">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="../css/style.css?v=61d32abf81c9">
+<link rel="stylesheet" href="/assets/css/result-workspace.css?v=5258447fed29">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Verificador de conflito de CIDR entre VPCs | NetEngineerLab","url":"https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/pt-br/","description":"Mascare cada prefixo IPv4 e compare as faixas inclusivas em pares. Sobreposições iguais, contidas e parciais são conflitos. Esta página não resume a lista em um prefixo de cobertura.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Ferramentas","item":"https://netengineerlab.com/tools/pt-br/"},{"@type":"ListItem","position":3,"name":"Verificador de conflito de CIDR entre VPCs","item":"https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/pt-br/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Verificador de conflito de CIDR entre VPCs","url":"https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/pt-br/","description":"Mascare cada prefixo IPv4 e compare as faixas inclusivas em pares. Sobreposições iguais, contidas e parciais são conflitos. Esta página não resume a lista em um prefixo de cobertura.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Network Engineering Calculator","operatingSystem":"Any","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Verificador de conflito de CIDR entre VPCs | NetEngineerLab","url":"https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/pt-br/","description":"Mascare cada prefixo IPv4 e compare as faixas inclusivas em pares. Sobreposições iguais, contidas e parciais são conflitos. Esta página não resume a lista em um prefixo de cobertura.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="tools/multi-vpc-cidr-conflict-checker/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/pt-br/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A contenção conta como conflito?","acceptedAnswer":{"@type":"Answer","text":"Sim. Se uma faixa mascarada contém a outra, o par se sobrepõe."}},{"@type":"Question","name":"O que acontece com os bits de host?","acceptedAnswer":{"@type":"Answer","text":"Eles são mascarados antes de a faixa ser montada. 10.1.1.9/16 e 10.1.0.0/16 são o mesmo bloco."}},{"@type":"Question","name":"Esta página propõe uma rota resumida?","acceptedAnswer":{"@type":"Answer","text":"Não. A calculadora de sumarização faz isso. Esta página lista os pares que se sobrepõem."}},{"@type":"Question","name":"Quantos prefixos posso colar?","acceptedAnswer":{"@type":"Answer","text":"Até 64. Linhas em branco não contam."}},{"@type":"Question","name":"Uma duplicata exata entra em conflito?","acceptedAnswer":{"@type":"Answer","text":"Sim. Faixas iguais se sobrepõem. A relação se chama equal."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=8212f623cae2"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+<script defer src="../../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-pt-br.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3 plan-page" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../pt-br/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../../pt-br/">Início</a>
+      <a href="../../pt-br/" aria-current="page">Ferramentas</a>
+      <a href="../../../pt-br/guides/">Guias</a>
+      <a href="../../../pt-br/topics/">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/multi-vpc-cidr-conflict-checker/" lang="en" hreflang="en"><span>English</span><small>Inglês</small></a><a class="language-option" role="menuitem" href="/tools/multi-vpc-cidr-conflict-checker/zh/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinês simplificado</small></a><a class="language-option" role="menuitem" href="/tools/multi-vpc-cidr-conflict-checker/es/" lang="es" hreflang="es"><span>Español</span><small>Espanhol</small></a><a class="language-option" role="menuitem" href="/tools/multi-vpc-cidr-conflict-checker/id/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonésio</small></a><a class="language-option" role="menuitem" href="/tools/multi-vpc-cidr-conflict-checker/pt-br/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">Começar a calcular</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Trilha de navegação">
+  <a href="../../../pt-br/">Início</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../pt-br/">Ferramentas</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Verificador de conflito de CIDR entre VPCs</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">NETWORK</p><h1>Verificador de conflito de CIDR entre VPCs</h1><p>Um prefixo por linha, com um nome se quiser. Dois prefixos entram em conflito quando as faixas mascaradas se sobrepõem.</p></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid plan-tool" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Trilha de navegação"><a href="../../../pt-br/">Início</a> <span aria-hidden="true">/</span> <a class="tool-return-link" href="../../pt-br/">Ferramentas</a> <span aria-hidden="true">/</span> <span aria-current="page">Verificador de conflito de CIDR entre VPCs</span></nav>
+<p aria-level="1" class="tool-page-label" role="heading">Verificador de conflito de CIDR entre VPCs</p>
+<p class="tool-lede">Um prefixo por linha, com um nome se quiser. Dois prefixos entram em conflito quando as faixas mascaradas se sobrepõem.</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel"><h2 class="panel-h">Dados de engenharia</h2><div class="preset-row"><button type="button" data-preset="example">10.1.0.0/16 contém 10.1.2.0/24</button><button type="button" data-preset="clear">Três prefixos, sem sobreposição</button></div><div class="input-card nel-tool-input fb-panel"><h3>Verificador de conflito de CIDR entre VPCs</h3><div class="raid-fields plan-fields"><label for="cidrList">Prefixos, um por linha</label><textarea id="cidrList">vpc-a 10.1.0.0/16
+vpc-b 10.1.2.0/24
+vpc-c 10.2.0.0/16</textarea></div></div><p class="field-note">Uma linha pode ser só um CIDR ou um nome mais um CIDR. Uma vírgula entre o nome e o CIDR também vale. No máximo 64 prefixos.</p><p class="form-error" id="formError" role="status"></p><div class="input-actions"><button class="btn btn-primary" id="calculate" type="button">Calcular</button><button class="btn btn-ghost" id="resetBtn" type="button">Redefinir</button></div></section>
+<section class="result-panel card nel-tool-result readout" aria-live="polite"><h2 class="ro-h">Resultado</h2><p class="formula-line" id="formulaLine"></p><div class="metric-grid"><article class="metric hero"><small>Prefixos verificados</small><strong id="prefixCount">—</strong></article><article class="metric"><small>Pares que se sobrepõem</small><strong id="conflictCount">—</strong></article><article class="metric"><small>Detalhe do conflito</small><strong id="pairList">—</strong></article></div><p class="status-line"><span class="status-badge" id="statusBadge">—</span></p><div class="flag-list" id="flagList"></div></section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="Nesta página"><h4>Nesta página</h4><a href="#about-scope">O que esta calculadora cobre</a><a href="#methodology">A aritmética desta página</a><a href="#faq">Perguntas frequentes</a><a href="#references">Referências de engenharia</a><a href="#nel-tool-graph">Continuar o fluxo de engenharia</a></nav>
+<div class="prose">
+<details class="fb-fold blk" data-nel-v3-title-normalized="1" id="about-scope"><summary class="fb-fold-sum"><span class="fb-fold-title">O que esta calculadora cobre</span></summary><div class="fb-fold-body"><p>Esta página confere uma lista de prefixos IPv4 em busca de sobreposição. Cada endereço é mascarado no comprimento do prefixo, então 10.1.1.9/16 fica guardado como 10.1.0.0/16. A faixa vai desse endereço de rede até o último endereço do bloco, e as duas pontas entram. Dois prefixos entram em conflito quando essas faixas se sobrepõem. A relação tem nome: equal quando as faixas coincidem, contains quando a primeira contém a segunda, inside quando a primeira fica dentro da segunda, e partial quando elas se sobrepõem sem uma conter a outra. Cada par é informado uma vez, com a linha anterior primeiro. Linhas em branco são puladas. Uma linha que não é um prefixo IPv4 interrompe a conferência e aponta a linha. Isto não é sumarização de rotas. A sumarização procura um prefixo que cubra uma lista. Esta página só diz quais pares se sobrepõem. Não é a calculadora de sub-rede, que descreve um único prefixo. Ela não aloca blocos novos; o planejador de CIDR de VPC faz isso. Linhas IPv6 são recusadas.</p></div></details>
+<details class="fb-fold blk" data-nel-v3-title-normalized="1" id="methodology"><summary class="fb-fold-sum"><span class="fb-fold-title">A aritmética desta página</span></summary><div class="fb-fold-body"><div class="eq">início = endereço AND máscara<br>fim = início + 2^(32 − comprimento) − 1<br>há sobreposição quando início A ≤ fim B e início B ≤ fim A<br>equal quando as duas pontas coincidem<br>contains quando A tem cada endereço de B</div><p>Exemplo: vpc-a 10.1.0.0/16, vpc-b 10.1.2.0/24, vpc-c 10.2.0.0/16. O /16 vai de 10.1.0.0 a 10.1.255.255, então contém 10.1.2.0/24. 10.2.0.0/16 não se sobrepõe a nenhum dos dois. Um par é informado. Uma segunda linha escrita como 10.1.1.9/16 é mascarada na mesma faixa de vpc-a e é um conflito equal.</p></div></details>
+<div class="blk faq" id="faq"><h2>Perguntas frequentes</h2><details><summary>A contenção conta como conflito?</summary><p>Sim. Se uma faixa mascarada contém a outra, o par se sobrepõe.</p></details><details><summary>O que acontece com os bits de host?</summary><p>Eles são mascarados antes de a faixa ser montada. 10.1.1.9/16 e 10.1.0.0/16 são o mesmo bloco.</p></details><details><summary>Esta página propõe uma rota resumida?</summary><p>Não. A calculadora de sumarização faz isso. Esta página lista os pares que se sobrepõem.</p></details><details><summary>Quantos prefixos posso colar?</summary><p>Até 64. Linhas em branco não contam.</p></details><details><summary>Uma duplicata exata entra em conflito?</summary><p>Sim. Faixas iguais se sobrepõem. A relação se chama equal.</p></details></div>
+<section class="blk" id="references"><h2>Referências de engenharia</h2><p><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc4632" rel="noopener">RFC 4632</a></p><p><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc791" rel="noopener">RFC 791</a></p><p><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc3021" rel="noopener">RFC 3021</a></p><p>Conteúdo revisado: 2026-12-10. 10.1.0.0/16 contém 10.1.2.0/24, e 10.2.0.0/16 não se sobrepõe a nenhum dos dois. As faixas seguem o mascaramento de prefixo da RFC 4632.</p></section>
+<nav class="nel-content-associations" aria-label="Conexões de engenharia verificadas"><h2>Conexões de engenharia verificadas</h2><ul><li><a href="../../vpc-cidr-planner/pt-br/">Planejador de CIDR de VPC</a></li><li><a href="../../route-summarization-calculator/pt-br/">Calculadora de sumarização de rotas</a></li><li><a href="../../subnet-calculator/pt-br/">Calculadora de sub-rede IP</a></li></ul></nav>
+<p class="hub-return">Listada no <a href="../../pt-br/">diretório de ferramentas</a>.</p>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="multi-vpc-cidr-conflict-checker" data-primary-workflow="vpc-cidr-and-conflict-check">
+<div class="section-heading"><div><p class="eyebrow">FLUXO DE ENGENHARIA</p><h2 id="nel-tool-graph-title">Continuar o fluxo de engenharia</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Fluxo atual</span><strong>Blocos de VPC e conferência de sobreposição</strong><p>Corte blocos IPv4 iguais de um pai e depois compare uma lista de prefixos. O corte e a sobreposição não compartilham fórmula.</p></div><div class="nel-workflow-step"><strong>Etapa 2 de 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="2" aria-valuetext="Etapa 2 de 2" aria-label="Etapa 2 de 2"><span style="width:100%"></span></div></div></div>
+<div class="nel-tool-graph-nav"><a class="nel-tool-graph-card" href="/tools/vpc-cidr-planner/pt-br/"><span class="nel-tool-graph-label">Anterior</span><strong>Planejador de CIDR de VPC</strong><span class="nel-tool-graph-description">Corte blocos IPv4 iguais de um prefixo pai. A quantidade de blocos é uma potência de dois da diferença de comprimento. Os endereços utilizáveis dos comprimentos 0 a 30 subtraem 2. IPv6 e a sumarização de rotas ficam nas próprias páginas.</span></a><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">Próxima</span><strong>Fim do fluxo</strong></div></div>
+<h3 class="nel-tool-graph-subtitle">Ferramentas relacionadas</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/vpc-cidr-planner/pt-br/"><strong>Planejador de CIDR de VPC</strong><span class="nel-tool-graph-description">Corte blocos IPv4 iguais de um prefixo pai. A quantidade de blocos é uma potência de dois da diferença de comprimento. Os endereços utilizáveis dos comprimentos 0 a 30 subtraem 2. IPv6 e a sumarização de rotas ficam nas próprias páginas.</span></a><a class="nel-tool-graph-card" href="/tools/route-summarization-calculator/pt-br/"><strong>Calculadora de sumarização de rotas</strong><span class="nel-tool-graph-description">Dobre prefixos IPv4 ou IPv6 em menos resumos e marque o espaço de endereço coberto que não foi listado.</span></a><a class="nel-tool-graph-card" href="/tools/subnet-calculator/pt-br/"><strong>Calculadora de sub-rede IP</strong><span class="nel-tool-graph-description">Calcular IPv4, IPv6, CIDR, máscaras, faixas de transmissão e capacidade de host, com planejamento VLSM.</span></a></div>
+<div class="nel-workflow-memberships"><span class="nel-workflow-memberships-label">Também usada em</span><span class="nel-workflow-chip">Blocos de nó de pods e sobreposição</span></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../../pt-br/about/">Sobre</a><a href="../../../pt-br/contact/">Contato</a><a href="../../../pt-br/privacy/">Privacidade</a><a href="../../../pt-br/terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="../js/engine.js?v=f765abf34cf0"></script>
+<script src="../js/app.js?v=84b5df9c3682"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="/assets/js/result-workspace.js?v=c1779842c3c5"></script>
+</body>
+</html>

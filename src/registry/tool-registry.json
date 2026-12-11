@@ -6419,12 +6419,496 @@
       },
       "sources": ["https://www.iso.org/standard/31897.html"]
     }
+  },
+  {
+    "id": "gpu-cluster-network-bandwidth",
+    "publishedAt": "2026-12-10",
+    "order": 71,
+    "status": "active",
+    "category": "network",
+    "icon": "GN",
+    "translations": {
+      "en": {
+        "name": "GPU Cluster Network Bandwidth Calculator",
+        "description": "Multiply the NIC count by the line rate you enter. Server count is the GPU count divided by GPUs per server, rounded up. Decimal GB/s is that total divided by 8. No GPU model table and no all-reduce.",
+        "tags": [
+          "GPU",
+          "NIC",
+          "Line rate"
+        ]
+      },
+      "zh": {
+        "name": "GPU 集群网络带宽计算器",
+        "description": "用网卡数乘以你填入的线速。服务器数是 GPU 数除以每台 GPU 数后向上取整。十进制 GB/s 是这个合计除以 8。没有 GPU 型号表，也不是 All-Reduce。",
+        "tags": [
+          "GPU",
+          "网卡",
+          "线速"
+        ]
+      },
+      "es": {
+        "name": "Calculadora de ancho de banda de red de un clúster de GPU",
+        "description": "Multiplique la cantidad de NIC por la tasa de línea que usted escribe. Los servidores son las GPU divididas por las GPU por servidor, redondeadas hacia arriba. GB/s decimal es ese total dividido por 8. Sin tabla de modelos de GPU y sin all-reduce.",
+        "tags": [
+          "GPU",
+          "NIC",
+          "Tasa de línea"
+        ]
+      },
+      "id": {
+        "name": "Kalkulator bandwidth jaringan klaster GPU",
+        "description": "Kalikan jumlah NIC dengan laju jalur yang Anda isi. Jumlah server adalah jumlah GPU dibagi GPU per server, dibulatkan ke atas. GB/s desimal adalah total itu dibagi 8. Tanpa tabel model GPU dan bukan all-reduce.",
+        "tags": [
+          "GPU",
+          "NIC",
+          "Laju jalur"
+        ]
+      },
+      "ptBR": {
+        "name": "Calculadora de largura de banda de rede de um cluster de GPU",
+        "description": "Multiplique a quantidade de NICs pela taxa de linha que você informa. A quantidade de servidores é a quantidade de GPUs dividida pelas GPUs por servidor, arredondada para cima. GB/s decimal é esse total dividido por 8. Sem tabela de modelos de GPU e sem all-reduce.",
+        "tags": [
+          "GPU",
+          "NIC",
+          "Taxa de linha"
+        ]
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "domain": "cloud",
+    "capabilities": [
+      "calculate"
+    ],
+    "maturity": "production",
+    "routes": {
+      "en": "/tools/gpu-cluster-network-bandwidth/",
+      "zh-CN": "/tools/gpu-cluster-network-bandwidth/zh/",
+      "es": "/tools/gpu-cluster-network-bandwidth/es/",
+      "id": "/tools/gpu-cluster-network-bandwidth/id/",
+      "pt-BR": "/tools/gpu-cluster-network-bandwidth/pt-br/"
+    },
+    "relationships": {
+      "related": [
+        "all-reduce-traffic-estimator",
+        "ai-training-fabric-capacity-planner",
+        "bandwidth-calculator"
+      ]
+    },
+    "pageContent": {
+      "searchIntent": {
+        "en": "See the NIC line-rate total, decimal GB/s, the per-GPU share, and the balanced rate per rail.",
+        "zh": "查看网卡线速合计、十进制 GB/s、每 GPU 份额，以及每轨均衡速率。",
+        "es": "Vea el total de tasa de línea de las NIC, los GB/s decimales, la parte por GPU y la tasa equilibrada por rail.",
+        "id": "Lihat total laju jalur NIC, GB/s desimal, bagian per GPU, dan laju seimbang per rail.",
+        "ptBR": "Veja o total da taxa de linha das NICs, os GB/s decimais, a parcela por GPU e a taxa equilibrada por rail."
+      },
+      "reviewedAt": {
+        "en": "2026-12-10",
+        "zh": "2026-12-10",
+        "es": "2026-12-10",
+        "id": "2026-12-10",
+        "ptBR": "2026-12-10"
+      },
+      "sources": [
+        "https://www.bipm.org/en/publications/si-brochure",
+        "https://www.nist.gov/pml/owm/metric-si-prefixes",
+        "https://www.iso.org/standard/31897.html"
+      ]
+    }
+  },
+  {
+    "id": "ai-training-fabric-capacity-planner",
+    "publishedAt": "2026-12-10",
+    "order": 72,
+    "status": "active",
+    "category": "network",
+    "icon": "TF",
+    "translations": {
+      "en": {
+        "name": "AI Training Fabric Capacity Planner",
+        "description": "Divide host NIC demand by the leaf uplink capacity you enter. Hosts that fit are the downlink ports divided by NICs per host. N-1 removes one uplink from every leaf. No switch catalog and no all-reduce.",
+        "tags": [
+          "Leaf",
+          "Spine",
+          "Oversubscription"
+        ]
+      },
+      "zh": {
+        "name": "AI 训练网络容量规划",
+        "description": "用你填入的叶上联容量去除主机网卡需求。放得下的主机数是下联端口除以每台网卡数。N-1 是每台叶去掉一条上联。没有交换机目录，也不是 All-Reduce。",
+        "tags": [
+          "叶",
+          "脊",
+          "超分"
+        ]
+      },
+      "es": {
+        "name": "Planificador de capacidad de fabric de entrenamiento de IA",
+        "description": "Divide la demanda de NIC de los hosts entre la capacidad de uplink de los leaf que usted escribe. Los hosts que caben son los puertos de downlink divididos por las NIC por host. N-1 quita un uplink de cada leaf. Sin catálogo de switches y sin all-reduce.",
+        "tags": [
+          "Leaf",
+          "Spine",
+          "Sobresuscripción"
+        ]
+      },
+      "id": {
+        "name": "Perencana kapasitas fabric pelatihan AI",
+        "description": "Bagi kebutuhan NIC host dengan kapasitas uplink leaf yang Anda isi. Host yang muat adalah port downlink dibagi NIC per host. N-1 menghapus satu uplink dari setiap leaf. Tanpa katalog switch dan bukan all-reduce.",
+        "tags": [
+          "Leaf",
+          "Spine",
+          "Oversubscription"
+        ]
+      },
+      "ptBR": {
+        "name": "Planejador de capacidade de fabric de treinamento de IA",
+        "description": "Divida a demanda de NIC dos hosts pela capacidade de uplink dos leaves que você informa. Os hosts que cabem são as portas de downlink divididas pelas NICs por host. N-1 remove um uplink de cada leaf. Sem catálogo de switches e sem all-reduce.",
+        "tags": [
+          "Leaf",
+          "Spine",
+          "Sobressubscrição"
+        ]
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "domain": "cloud",
+    "capabilities": [
+      "plan",
+      "calculate"
+    ],
+    "maturity": "production",
+    "routes": {
+      "en": "/tools/ai-training-fabric-capacity-planner/",
+      "zh-CN": "/tools/ai-training-fabric-capacity-planner/zh/",
+      "es": "/tools/ai-training-fabric-capacity-planner/es/",
+      "id": "/tools/ai-training-fabric-capacity-planner/id/",
+      "pt-BR": "/tools/ai-training-fabric-capacity-planner/pt-br/"
+    },
+    "relationships": {
+      "related": [
+        "gpu-cluster-network-bandwidth",
+        "data-center-network-convergence-fabric-capacity-planner",
+        "all-reduce-traffic-estimator"
+      ]
+    },
+    "pageContent": {
+      "searchIntent": {
+        "en": "See host NIC demand, leaf uplink capacity, oversubscription, and the N-1 case of one uplink removed per leaf.",
+        "zh": "查看主机网卡需求、叶上联容量、超分比，以及每台叶去掉一条上联的 N-1。",
+        "es": "Vea la demanda de NIC de los hosts, la capacidad de uplink de los leaf, la sobresuscripción y el caso N-1.",
+        "id": "Lihat kebutuhan NIC host, kapasitas uplink leaf, oversubscription, dan kasus N-1.",
+        "ptBR": "Veja a demanda de NIC dos hosts, a capacidade de uplink dos leaves, a sobressubscrição e o caso N-1."
+      },
+      "reviewedAt": {
+        "en": "2026-12-10",
+        "zh": "2026-12-10",
+        "es": "2026-12-10",
+        "id": "2026-12-10",
+        "ptBR": "2026-12-10"
+      },
+      "sources": [
+        "https://www.bipm.org/en/publications/si-brochure",
+        "https://www.nist.gov/pml/owm/metric-si-prefixes",
+        "https://www.iso.org/standard/31897.html"
+      ]
+    }
+  },
+  {
+    "id": "vpc-cidr-planner",
+    "publishedAt": "2026-12-10",
+    "order": 73,
+    "status": "active",
+    "category": "network",
+    "icon": "VP",
+    "translations": {
+      "en": {
+        "name": "VPC CIDR Planner",
+        "description": "Cut equal IPv4 blocks from a parent prefix. The block count is a power of two of the prefix-length difference. Usable hosts for lengths 0 through 30 subtract 2. IPv6 and route summarization stay on their own pages.",
+        "tags": [
+          "VPC",
+          "CIDR",
+          "IPv4"
+        ]
+      },
+      "zh": {
+        "name": "VPC CIDR 规划",
+        "description": "从一个父前缀切出大小相同的 IPv4 地址块。块数是前缀长度差的 2 的幂。长度 0 到 30 的可用地址减去 2。IPv6 和路由汇总各自在自己的页面。",
+        "tags": [
+          "VPC",
+          "CIDR",
+          "IPv4"
+        ]
+      },
+      "es": {
+        "name": "Planificador de CIDR de VPC",
+        "description": "Corte bloques IPv4 iguales de un prefijo padre. La cantidad de bloques es una potencia de dos de la diferencia de longitud. Las direcciones utilizables de longitud 0 a 30 restan 2. IPv6 y la sumarización de rutas siguen en sus páginas.",
+        "tags": [
+          "VPC",
+          "CIDR",
+          "IPv4"
+        ]
+      },
+      "id": {
+        "name": "Perencana CIDR VPC",
+        "description": "Potong blok IPv4 yang sama dari prefiks induk. Jumlah blok adalah pangkat dua dari selisih panjang prefiks. Alamat yang dapat dipakai untuk panjang 0 sampai 30 dikurangi 2. IPv6 dan ringkasan rute tetap di halamannya sendiri.",
+        "tags": [
+          "VPC",
+          "CIDR",
+          "IPv4"
+        ]
+      },
+      "ptBR": {
+        "name": "Planejador de CIDR de VPC",
+        "description": "Corte blocos IPv4 iguais de um prefixo pai. A quantidade de blocos é uma potência de dois da diferença de comprimento. Os endereços utilizáveis dos comprimentos 0 a 30 subtraem 2. IPv6 e a sumarização de rotas ficam nas próprias páginas.",
+        "tags": [
+          "VPC",
+          "CIDR",
+          "IPv4"
+        ]
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "domain": "cloud",
+    "capabilities": [
+      "plan",
+      "calculate"
+    ],
+    "maturity": "production",
+    "routes": {
+      "en": "/tools/vpc-cidr-planner/",
+      "zh-CN": "/tools/vpc-cidr-planner/zh/",
+      "es": "/tools/vpc-cidr-planner/es/",
+      "id": "/tools/vpc-cidr-planner/id/",
+      "pt-BR": "/tools/vpc-cidr-planner/pt-br/"
+    },
+    "relationships": {
+      "related": [
+        "subnet-calculator",
+        "multi-vpc-cidr-conflict-checker",
+        "vlan-ip-capacity-planner"
+      ]
+    },
+    "pageContent": {
+      "searchIntent": {
+        "en": "Slice equal IPv4 VPC blocks from a parent prefix and optional equal subnets from the first block.",
+        "zh": "从一个父前缀切出相同的 IPv4 VPC 地址块，并可从第一块再切相同的子网。",
+        "es": "Corte bloques VPC IPv4 iguales de un prefijo padre y subredes iguales opcionales del primer bloque.",
+        "id": "Potong blok VPC IPv4 yang sama dari prefiks induk dan subnet sama opsional dari blok pertama.",
+        "ptBR": "Fatie blocos de VPC IPv4 iguais de um prefixo pai e sub-redes iguais opcionais do primeiro bloco."
+      },
+      "reviewedAt": {
+        "en": "2026-12-10",
+        "zh": "2026-12-10",
+        "es": "2026-12-10",
+        "id": "2026-12-10",
+        "ptBR": "2026-12-10"
+      },
+      "sources": [
+        "https://www.rfc-editor.org/rfc/rfc4632",
+        "https://www.rfc-editor.org/rfc/rfc791",
+        "https://www.rfc-editor.org/rfc/rfc3021"
+      ]
+    }
+  },
+  {
+    "id": "multi-vpc-cidr-conflict-checker",
+    "publishedAt": "2026-12-10",
+    "order": 74,
+    "status": "active",
+    "category": "network",
+    "icon": "CC",
+    "translations": {
+      "en": {
+        "name": "Multi-VPC CIDR Conflict Checker",
+        "description": "Mask each IPv4 prefix and compare the inclusive ranges in pairs. Equal, contained, and partial overlaps are all conflicts. This page does not summarize the list into one covering prefix.",
+        "tags": [
+          "Overlap",
+          "CIDR",
+          "IPv4"
+        ]
+      },
+      "zh": {
+        "name": "多 VPC CIDR 冲突检查",
+        "description": "把每个 IPv4 前缀做掩码，再两两比较闭区间。相同、包含和部分重叠都算冲突。本页不会把列表汇总成一个覆盖前缀。",
+        "tags": [
+          "重叠",
+          "CIDR",
+          "IPv4"
+        ]
+      },
+      "es": {
+        "name": "Comprobador de conflictos de CIDR entre VPC",
+        "description": "Enmascare cada prefijo IPv4 y compare los rangos inclusivos por pares. Los solapes iguales, contenidos y parciales son conflictos. Esta página no resume la lista en un prefijo que cubra.",
+        "tags": [
+          "Solape",
+          "CIDR",
+          "IPv4"
+        ]
+      },
+      "id": {
+        "name": "Pemeriksa konflik CIDR multi-VPC",
+        "description": "Mask setiap prefiks IPv4 dan bandingkan rentang inklusif berpasangan. Tumpang tindih yang sama, termuat, dan sebagian semuanya konflik. Halaman ini tidak meringkas daftar menjadi satu prefiks penutup.",
+        "tags": [
+          "Tumpang tindih",
+          "CIDR",
+          "IPv4"
+        ]
+      },
+      "ptBR": {
+        "name": "Verificador de conflito de CIDR entre VPCs",
+        "description": "Mascare cada prefixo IPv4 e compare as faixas inclusivas em pares. Sobreposições iguais, contidas e parciais são conflitos. Esta página não resume a lista em um prefixo de cobertura.",
+        "tags": [
+          "Sobreposição",
+          "CIDR",
+          "IPv4"
+        ]
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "domain": "cloud",
+    "capabilities": [
+      "validate"
+    ],
+    "maturity": "production",
+    "routes": {
+      "en": "/tools/multi-vpc-cidr-conflict-checker/",
+      "zh-CN": "/tools/multi-vpc-cidr-conflict-checker/zh/",
+      "es": "/tools/multi-vpc-cidr-conflict-checker/es/",
+      "id": "/tools/multi-vpc-cidr-conflict-checker/id/",
+      "pt-BR": "/tools/multi-vpc-cidr-conflict-checker/pt-br/"
+    },
+    "relationships": {
+      "related": [
+        "vpc-cidr-planner",
+        "route-summarization-calculator",
+        "subnet-calculator"
+      ]
+    },
+    "pageContent": {
+      "searchIntent": {
+        "en": "Check which masked IPv4 prefixes overlap, including equal and contained ranges.",
+        "zh": "检查哪些做了掩码的 IPv4 前缀重叠，包括相同和包含的范围。",
+        "es": "Compruebe qué prefijos IPv4 enmascarados se solapan, incluidos los rangos iguales y contenidos.",
+        "id": "Periksa prefiks IPv4 yang sudah dimask mana yang tumpang tindih, termasuk rentang yang sama dan termuat.",
+        "ptBR": "Confira quais prefixos IPv4 mascarados se sobrepõem, inclusive faixas iguais e contidas."
+      },
+      "reviewedAt": {
+        "en": "2026-12-10",
+        "zh": "2026-12-10",
+        "es": "2026-12-10",
+        "id": "2026-12-10",
+        "ptBR": "2026-12-10"
+      },
+      "sources": [
+        "https://www.rfc-editor.org/rfc/rfc4632",
+        "https://www.rfc-editor.org/rfc/rfc791",
+        "https://www.rfc-editor.org/rfc/rfc3021"
+      ]
+    }
+  },
+  {
+    "id": "kubernetes-pod-cidr-planner",
+    "publishedAt": "2026-12-10",
+    "order": 75,
+    "status": "active",
+    "category": "network",
+    "icon": "KP",
+    "translations": {
+      "en": {
+        "name": "Kubernetes Pod CIDR Planner",
+        "description": "Size a node block as the next power of two that holds the pods per node plus a reserve you type. Blocks that fit are a power of two of the prefix-length difference. One address is one pod. No default node mask.",
+        "tags": [
+          "Pod",
+          "CIDR",
+          "Node"
+        ]
+      },
+      "zh": {
+        "name": "Kubernetes Pod CIDR 规划",
+        "description": "节点地址块取能装下每节点 Pod 数加你填入的预留的下一个 2 的幂。放得下的块数是前缀长度差的 2 的幂。一个地址算一个 Pod。没有默认节点掩码。",
+        "tags": [
+          "Pod",
+          "CIDR",
+          "节点"
+        ]
+      },
+      "es": {
+        "name": "Planificador de CIDR de pods de Kubernetes",
+        "description": "El bloque de nodo es la siguiente potencia de dos que cabe a los pods por nodo más una reserva que usted escribe. Los bloques que caben son una potencia de dos de la diferencia de longitud. Una dirección es un pod. Sin máscara de nodo predeterminada.",
+        "tags": [
+          "Pod",
+          "CIDR",
+          "Nodo"
+        ]
+      },
+      "id": {
+        "name": "Perencana CIDR pod Kubernetes",
+        "description": "Ukuran blok node adalah pangkat dua berikutnya yang memuat pod per node ditambah cadangan yang Anda ketik. Blok yang muat adalah pangkat dua dari selisih panjang prefiks. Satu alamat adalah satu pod. Tanpa mask node bawaan.",
+        "tags": [
+          "Pod",
+          "CIDR",
+          "Node"
+        ]
+      },
+      "ptBR": {
+        "name": "Planejador de CIDR de pods do Kubernetes",
+        "description": "O bloco do nó é a próxima potência de dois que comporta os pods por nó mais uma reserva que você digita. Os blocos que cabem são uma potência de dois da diferença de comprimento. Um endereço é um pod. Sem máscara de nó padrão.",
+        "tags": [
+          "Pod",
+          "CIDR",
+          "Nó"
+        ]
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "domain": "cloud",
+    "capabilities": [
+      "plan",
+      "calculate"
+    ],
+    "maturity": "production",
+    "routes": {
+      "en": "/tools/kubernetes-pod-cidr-planner/",
+      "zh-CN": "/tools/kubernetes-pod-cidr-planner/zh/",
+      "es": "/tools/kubernetes-pod-cidr-planner/es/",
+      "id": "/tools/kubernetes-pod-cidr-planner/id/",
+      "pt-BR": "/tools/kubernetes-pod-cidr-planner/pt-br/"
+    },
+    "relationships": {
+      "related": [
+        "vpc-cidr-planner",
+        "multi-vpc-cidr-conflict-checker",
+        "subnet-calculator"
+      ]
+    },
+    "pageContent": {
+      "searchIntent": {
+        "en": "Derive a node prefix from pods per node plus a reserve, and see how many node blocks fit in the cluster prefix.",
+        "zh": "由每节点 Pod 数加预留推出节点前缀，并查看集群前缀里能放下多少节点块。",
+        "es": "Derive un prefijo de nodo de los pods por nodo más una reserva y vea cuántos bloques caben.",
+        "id": "Turunkan prefiks node dari pod per node ditambah cadangan, dan lihat berapa blok node yang muat.",
+        "ptBR": "Derive um prefixo de nó dos pods por nó mais uma reserva e veja quantos blocos cabem."
+      },
+      "reviewedAt": {
+        "en": "2026-12-10",
+        "zh": "2026-12-10",
+        "es": "2026-12-10",
+        "id": "2026-12-10",
+        "ptBR": "2026-12-10"
+      },
+      "sources": [
+        "https://www.rfc-editor.org/rfc/rfc4632",
+        "https://www.rfc-editor.org/rfc/rfc791",
+        "https://www.rfc-editor.org/rfc/rfc3021",
+        "https://kubernetes.io/docs/concepts/cluster-administration/networking/"
+      ]
+    }
   }
 ,
   {
     "id": "kubernetes-service-cidr-planner",
     "publishedAt": "2026-12-11",
-    "order": 71,
+    "order": 76,
     "status": "active",
     "category": "network",
     "icon": "KS",
@@ -6521,7 +7005,7 @@
   {
     "id": "netconf-rpc-builder",
     "publishedAt": "2026-12-11",
-    "order": 72,
+    "order": 77,
     "status": "active",
     "category": "operations",
     "icon": "NC",
@@ -6613,7 +7097,7 @@
   {
     "id": "restconf-request-builder",
     "publishedAt": "2026-12-11",
-    "order": 73,
+    "order": 78,
     "status": "active",
     "category": "operations",
     "icon": "RC",

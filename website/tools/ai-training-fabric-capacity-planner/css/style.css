@@ -1,0 +1,454 @@
+/* Memory calculator workbench. Header and footer stay on the shared shell. */
+.plan-tool { color: #0f172a; }
+.plan-tool .input-panel { position: relative; }
+.plan-tool .workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: 20px;
+  align-items: start;
+  width: min(1400px, 100%);
+  margin: 0 auto;
+}
+.plan-tool .mode-tabs,
+.plan-tool .preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.plan-tool .mode-tabs button,
+.plan-tool .preset-row button,
+.plan-tool .input-actions button,
+.plan-tool .result-actions button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #c7d8e8;
+  background: #fff;
+  color: #0f172a;
+  font-weight: 650;
+  cursor: pointer;
+}
+.plan-tool .preset-row button {
+  padding: 12px 32px;
+}
+.plan-tool .mode-tabs button.active,
+.plan-tool .input-actions .btn-primary {
+  background: #176ff2;
+  border-color: #176ff2;
+  color: #fff;
+}
+.plan-tool .input-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 0 0 10px;
+}
+.plan-tool .input-card h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.plan-tool .raid-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.plan-tool .raid-fields > .field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.plan-tool .raid-fields > .field.span-2,
+.plan-tool .raid-fields > .field.wide { grid-column: 1 / -1; }
+.plan-tool .field[hidden],
+.plan-tool [hidden] { display: none !important; }
+.plan-tool .field label {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: #0f172a;
+}
+html body.nel-tool-v3 #calculator.plan-tool .inp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #c7d8e8;
+  border-radius: 10px;
+  background: #fff;
+  padding: 0 10px;
+}
+html body.nel-tool-v3 #calculator.plan-tool .inp :is(input, select) {
+  flex: 1 1 auto;
+  width: 100% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  line-height: 44px !important;
+  font-size: 16px !important;
+  color: #0f172a;
+}
+html body.nel-tool-v3 #calculator.plan-tool .inp > span {
+  flex: 0 0 auto;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 650;
+}
+.plan-tool .choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 650;
+}
+.plan-tool .choice input {
+  width: 20px;
+  height: 20px;
+}
+.plan-tool .mode-proxy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.plan-tool .form-error {
+  min-height: 1.2em;
+  margin: 8px 0 0;
+  color: #9f1239;
+  font-weight: 650;
+}
+.plan-tool .kpi-grid,
+.plan-tool .metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.plan-tool .metric {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  min-width: 0;
+}
+.plan-tool .metric.hero {
+  grid-column: 1 / -1;
+  background: #f8fbff;
+}
+.plan-tool .metric small,
+.plan-tool .metric .lbl {
+  display: block;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 650;
+}
+.plan-tool .metric strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 18px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.plan-tool .metric.hero strong { font-size: 28px; }
+.plan-tool .capacity-bar {
+  display: flex;
+  width: 100%;
+  height: 18px;
+  margin: 12px 0 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+.plan-tool .bar-seg { display: block; height: 100%; min-width: 2px; }
+.plan-tool .bar-seg.usable { background: #176ff2; }
+.plan-tool .bar-seg.parity { background: #f59e0b; }
+.plan-tool .bar-seg.spare { background: #64748b; }
+.plan-tool .bar-seg.fs { background: #c4b5fd; }
+.plan-tool .bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.plan-tool .swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-radius: 2px;
+  vertical-align: baseline;
+}
+.plan-tool .status-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.plan-tool .risk-low { background: #dcfce7; color: #166534; }
+.plan-tool .risk-moderate { background: #fef3c7; color: #92400e; }
+.plan-tool .risk-high { background: #ffedd5; color: #9a3412; }
+.plan-tool .risk-critical { background: #ffe4e6; color: #9f1239; }
+.plan-tool .unit-note,
+.plan-tool .risk-note {
+  margin: 8px 0 0;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.plan-tool .table-scroll { overflow-x: auto; max-width: 100%; }
+.plan-tool table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.plan-tool th,
+.plan-tool td {
+  padding: 8px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  white-space: nowrap;
+}
+.plan-tool .result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.plan-tool .below {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 22px;
+  width: min(1400px, 100%);
+  margin: 20px auto 0;
+}
+html body.nel-tool-v3.v3 #calculator > .below > .toc {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+html body.nel-tool-v3.v3 #calculator > .below > .toc h4 {
+  margin: 0 0 8px;
+  color: #0f172a !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}
+html body.nel-tool-v3.v3 #calculator > .below > .toc a {
+  color: #0f172a !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+}
+.plan-tool .nel-content-associations {
+  background: #ffffff;
+  border: 1px solid #d7e3f1;
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin: 0 0 12px;
+}
+.plan-tool .nel-content-associations h2 { margin: 0 0 8px; font-size: 18px; }
+.plan-tool .nel-content-associations ul { margin: 0; padding-left: 18px; }
+.plan-tool .eq { font-family: ui-monospace, monospace; line-height: 1.6; }
+@media (max-width: 960px) {
+  .plan-tool .workspace,
+  .plan-tool .below { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 768px) {
+  .plan-tool .workspace { gap: 12px; }
+  .plan-tool .raid-fields,
+  .plan-tool .kpi-grid,
+  .plan-tool .metric-grid { grid-template-columns: minmax(0, 1fr); }
+  .plan-tool .metric.hero strong { font-size: 22px; }
+}
+
+/* The shared workbench grid reserves a 440px side track. This tool's own
+   workspace already holds both columns, so the page uses the full width. */
+html body.nel-tool-v3 #calculator.plan-tool.nel-tool-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+html body.nel-tool-v3 #calculator.plan-tool > .tool-head,
+html body.nel-tool-v3 #calculator.plan-tool > .workspace,
+html body.nel-tool-v3 #calculator.plan-tool > .below,
+html body.nel-tool-v3 #calculator.plan-tool > .nel-result-workspace,
+html body.nel-tool-v3 #calculator.plan-tool > .nel-tool-handoff {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+html body.nel-tool-v3 #calculator.plan-tool > .workspace {
+  display: grid !important;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr) !important;
+  gap: 20px !important;
+  align-items: start !important;
+}
+html body.nel-tool-v3.v3 #calculator.plan-tool > .tool-head {
+  padding-top: 8px;
+}
+html body.nel-tool-v3.v3 #calculator.plan-tool > .tool-head .tool-page-label {
+  display: block;
+  margin: 8px 0 0;
+  padding: 0.12em 0 0;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  font-size: clamp(30px, 3.4vw, 40px);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  overflow: visible;
+}
+html body.nel-tool-v3 #calculator.plan-tool .mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+html body.nel-tool-v3 #calculator.plan-tool .mode-tabs button {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+}
+html body.nel-tool-v3 #calculator.plan-tool .preset-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+html body.nel-tool-v3 #calculator.plan-tool .preset-row button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  /* 32px is a clear gap past the 10px corner. 16px still looked flush against the curve. */
+  padding: 12px 32px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  line-height: 1.3;
+  overflow: visible;
+}
+html body.nel-tool-v3 #calculator.plan-tool .metric-grid,
+html body.nel-tool-v3 #calculator.plan-tool .metric-grid.grp {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+html body.nel-tool-v3 #calculator.plan-tool .metric,
+html body.nel-tool-v3 #calculator.plan-tool .metric.row {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  grid-template-columns: none !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  padding: 14px 16px !important;
+  overflow: visible !important;
+}
+html body.nel-tool-v3 #calculator.plan-tool .metric > small,
+html body.nel-tool-v3 #calculator.plan-tool .metric > .lbl,
+html body.nel-tool-v3 #calculator.plan-tool .metric > strong {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  max-width: 100%;
+}
+html body.nel-tool-v3 #calculator.plan-tool .metric.hero {
+  grid-column: 1 / -1 !important;
+}
+html body.nel-tool-v3 #calculator.plan-tool .metric small,
+html body.nel-tool-v3 #calculator.plan-tool .metric .lbl {
+  display: block !important;
+  max-width: none !important;
+  line-height: 1.35 !important;
+  white-space: normal !important;
+}
+html body.nel-tool-v3 #calculator.plan-tool .readout .metric strong {
+  display: block !important;
+  width: 100%;
+  margin-top: 0 !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+  white-space: normal !important;
+  text-align: left !important;
+  line-height: 1.3 !important;
+}
+html body.nel-tool-v3 #calculator.plan-tool .readout .metric.hero strong {
+  font-size: clamp(22px, 2vw, 30px) !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 960px) {
+  html body.nel-tool-v3 #calculator.plan-tool > .workspace {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+@media (max-width: 768px) {
+  html body.nel-tool-v3 #calculator.plan-tool .metric-grid,
+  html body.nel-tool-v3 #calculator.plan-tool .metric-grid.grp {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html body.nel-tool-v3 #calculator.plan-tool .readout .metric.hero strong {
+    white-space: normal !important;
+    font-size: 22px !important;
+  }
+}
+
+html body.nel-tool-v3 #calculator.plan-tool .inp > span,
+html body.nel-tool-v3 #calculator.plan-tool .unit-pair {
+  white-space: nowrap;
+}
+/* Side inset belongs to the card. Preset borders then share the field edge. */
+html body.nel-tool-v3 #calculator.plan-tool > .workspace > .input-panel {
+  box-sizing: border-box;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+html body.nel-tool-v3 #calculator.plan-tool .input-card {
+  padding: 16px 0;
+}
+html body.nel-tool-v3 #calculator.plan-tool .metric,
+html body.nel-tool-v3 #calculator.plan-tool .metric.row {
+  padding: 16px 18px !important;
+}
+html body.nel-tool-v3.v3 #calculator.plan-tool > .tool-head {
+  padding-top: 12px;
+}
+html body.nel-tool-v3.v3 #calculator.plan-tool > .tool-head .tool-page-label {
+  line-height: 1.28;
+  padding-top: 0.14em;
+  overflow: visible;
+  scroll-margin-top: 112px;
+}
+html body.nel-tool-v3 #calculator.plan-tool .status-ok { background: #dcfce7; color: #166534; }
+html body.nel-tool-v3 #calculator.plan-tool .status-check { background: #ffedd5; color: #9a3412; }
+html body.nel-tool-v3 #calculator.plan-tool .flag-list ul { margin: 8px 0 0; padding-left: 18px; }
+html body.nel-tool-v3 #calculator.plan-tool tr.is-active td { background: #eff6ff; font-weight: 700; }
+html body.nel-tool-v3 #calculator.plan-tool .formula-line {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid #d7e3f1;
+  border-radius: 12px;
+  background: #f8fbff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+html body.nel-tool-v3 #calculator.plan-tool #nodeMetrics { display: contents; }
+
+.plan-tool .field-note{margin:0 0 12px;color:#334155;font-size:0.92rem;line-height:1.45}
+
+.plan-tool textarea{width:100%;min-height:148px;box-sizing:border-box;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.45}

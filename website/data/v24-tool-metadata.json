@@ -870,6 +870,66 @@
       "inputContext": [],
       "outputContext": []
     },
+    "gpu-cluster-network-bandwidth": {
+      "id": "gpu-cluster-network-bandwidth",
+      "toolLevel": "calculator",
+      "supportedJobs": [],
+      "nextTools": [
+        "all-reduce-traffic-estimator",
+        "ai-training-fabric-capacity-planner",
+        "bandwidth-calculator"
+      ],
+      "inputContext": [],
+      "outputContext": []
+    },
+    "ai-training-fabric-capacity-planner": {
+      "id": "ai-training-fabric-capacity-planner",
+      "toolLevel": "planner",
+      "supportedJobs": [],
+      "nextTools": [
+        "gpu-cluster-network-bandwidth",
+        "data-center-network-convergence-fabric-capacity-planner",
+        "all-reduce-traffic-estimator"
+      ],
+      "inputContext": [],
+      "outputContext": []
+    },
+    "vpc-cidr-planner": {
+      "id": "vpc-cidr-planner",
+      "toolLevel": "planner",
+      "supportedJobs": [],
+      "nextTools": [
+        "subnet-calculator",
+        "multi-vpc-cidr-conflict-checker",
+        "vlan-ip-capacity-planner"
+      ],
+      "inputContext": [],
+      "outputContext": []
+    },
+    "multi-vpc-cidr-conflict-checker": {
+      "id": "multi-vpc-cidr-conflict-checker",
+      "toolLevel": "calculator",
+      "supportedJobs": [],
+      "nextTools": [
+        "vpc-cidr-planner",
+        "route-summarization-calculator",
+        "subnet-calculator"
+      ],
+      "inputContext": [],
+      "outputContext": []
+    },
+    "kubernetes-pod-cidr-planner": {
+      "id": "kubernetes-pod-cidr-planner",
+      "toolLevel": "planner",
+      "supportedJobs": [],
+      "nextTools": [
+        "vpc-cidr-planner",
+        "multi-vpc-cidr-conflict-checker",
+        "subnet-calculator"
+      ],
+      "inputContext": [],
+      "outputContext": []
+    },
     "kubernetes-service-cidr-planner": {
       "id": "kubernetes-service-cidr-planner",
       "toolLevel": "planner",

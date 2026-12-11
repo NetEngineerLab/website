@@ -80,6 +80,11 @@ const intentByTool=Object.freeze({
   "memory-cost-calculator":"calculation",
   "database-memory-planner":"planning",
   "memory-rank-configuration":"planning",
+  "gpu-cluster-network-bandwidth":"calculation",
+  "ai-training-fabric-capacity-planner":"planning",
+  "vpc-cidr-planner":"planning",
+  "multi-vpc-cidr-conflict-checker":"validation",
+  "kubernetes-pod-cidr-planner":"planning",
   "kubernetes-service-cidr-planner":"planning",
   "netconf-rpc-builder":"planning",
   "restconf-request-builder":"planning"

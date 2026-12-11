@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr" data-nel-locale="zh" data-nel-route="tools/gpu-cluster-network-bandwidth/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPU 集群网络带宽计算器 | NetEngineerLab</title>
+<meta name="description" content="用网卡数乘以你填入的线速。服务器数是 GPU 数除以每台 GPU 数后向上取整。十进制 GB/s 是这个合计除以 8。没有 GPU 型号表，也不是 All-Reduce。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="GPU 集群网络带宽计算器 | NetEngineerLab">
+<meta property="og:description" content="用网卡数乘以你填入的线速。服务器数是 GPU 数除以每台 GPU 数后向上取整。十进制 GB/s 是这个合计除以 8。没有 GPU 型号表，也不是 All-Reduce。">
+<meta property="og:url" content="https://netengineerlab.com/tools/gpu-cluster-network-bandwidth/zh/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GPU 集群网络带宽计算器 | NetEngineerLab">
+<meta name="twitter:description" content="用网卡数乘以你填入的线速。服务器数是 GPU 数除以每台 GPU 数后向上取整。十进制 GB/s 是这个合计除以 8。没有 GPU 型号表，也不是 All-Reduce。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="theme-color" content="#176ff2">
+<meta name="app-base" content="../">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="../css/style.css?v=61d32abf81c9">
+<link rel="stylesheet" href="/assets/css/result-workspace.css?v=5258447fed29">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GPU 集群网络带宽计算器 | NetEngineerLab","url":"https://netengineerlab.com/tools/gpu-cluster-network-bandwidth/zh/","description":"用网卡数乘以你填入的线速。服务器数是 GPU 数除以每台 GPU 数后向上取整。十进制 GB/s 是这个合计除以 8。没有 GPU 型号表，也不是 All-Reduce。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"工具","item":"https://netengineerlab.com/tools/zh/"},{"@type":"ListItem","position":3,"name":"GPU 集群网络带宽计算器","item":"https://netengineerlab.com/tools/gpu-cluster-network-bandwidth/zh/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GPU 集群网络带宽计算器","url":"https://netengineerlab.com/tools/gpu-cluster-network-bandwidth/zh/","description":"用网卡数乘以你填入的线速。服务器数是 GPU 数除以每台 GPU 数后向上取整。十进制 GB/s 是这个合计除以 8。没有 GPU 型号表，也不是 All-Reduce。","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Network Engineering Calculator","operatingSystem":"Any","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"GPU 集群网络带宽计算器 | NetEngineerLab","url":"https://netengineerlab.com/tools/gpu-cluster-network-bandwidth/zh/","description":"用网卡数乘以你填入的线速。服务器数是 GPU 数除以每台 GPU 数后向上取整。十进制 GB/s 是这个合计除以 8。没有 GPU 型号表，也不是 All-Reduce。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="tools/gpu-cluster-network-bandwidth/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/gpu-cluster-network-bandwidth/zh/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/gpu-cluster-network-bandwidth/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/gpu-cluster-network-bandwidth/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/gpu-cluster-network-bandwidth/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/gpu-cluster-network-bandwidth/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/gpu-cluster-network-bandwidth/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/gpu-cluster-network-bandwidth/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"服务器数是什么？","acceptedAnswer":{"@type":"Answer","text":"GPU 数除以每台 GPU 数，再向上取整。"}},{"@type":"Question","name":"不满配的服务器会少算网卡吗？","acceptedAnswer":{"@type":"Answer","text":"不会。每一台被计入的服务器，包括不满配的最后一台，都使用你填入的网卡数。"}},{"@type":"Question","name":"十进制 GB/s 是什么意思？","acceptedAnswer":{"@type":"Answer","text":"吉比特每秒除以 8。十进制吉字节是 10^9 字节。本页不把这个数字换成 GiB。"}},{"@type":"Question","name":"这是 All-Reduce 估算吗？","acceptedAnswer":{"@type":"Answer","text":"不是。All-Reduce 估算器用梯度大小和环形系数 2(N−1)/N。本页只用网卡数和线速。"}},{"@type":"Question","name":"例子里的 400 Gbps 从哪来？","acceptedAnswer":{"@type":"Answer","text":"它是填进例子里、用来核对算术的数字。请换成你打算使用的线速。"}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=8212f623cae2"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-zh.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3 plan-page" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../zh/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../../zh/">首页</a>
+      <a href="../../zh/" aria-current="page">工具中心</a>
+      <a href="../../../zh/guides/">工程指南</a>
+      <a href="../../../zh/topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/gpu-cluster-network-bandwidth/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/tools/gpu-cluster-network-bandwidth/zh/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/tools/gpu-cluster-network-bandwidth/es/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/tools/gpu-cluster-network-bandwidth/id/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/tools/gpu-cluster-network-bandwidth/pt-br/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">开始计算</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="面包屑">
+  <a href="../../../zh/">首页</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../zh/">工具</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">GPU 集群网络带宽计算器</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">NETWORK</p><h1>GPU 集群网络带宽计算器</h1><p>合计线速是网卡数乘以你填入的 Gbps。不满配的最后一台服务器仍按整台网卡数计算。</p></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid plan-tool" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="面包屑"><a href="../../../zh/">首页</a> <span aria-hidden="true">/</span> <a class="tool-return-link" href="../../zh/">工具</a> <span aria-hidden="true">/</span> <span aria-current="page">GPU 集群网络带宽计算器</span></nav>
+<p aria-level="1" class="tool-page-label" role="heading">GPU 集群网络带宽计算器</p>
+<p class="tool-lede">合计线速是网卡数乘以你填入的 Gbps。不满配的最后一台服务器仍按整台网卡数计算。</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel"><h2 class="panel-h">工程输入</h2><div class="preset-row"><button type="button" data-preset="example">64 张 GPU，每台一块 400 Gbps 网卡</button><button type="button" data-preset="rails">8 块网卡、8 条轨</button><button type="button" data-preset="partial">10 张 GPU，效率 80%</button></div><div class="input-card nel-tool-input fb-panel"><h3>GPU 集群网络带宽计算器</h3><div class="raid-fields plan-fields"><div class="field f" data-side="a"><label for="gpuCount">GPU 数量</label><div class="inp"><input id="gpuCount" type="number" min="1" max="1000000" step="1" inputmode="numeric" value="64"></div></div><div class="field f" data-side="a"><label for="gpusPerServer">每台服务器的 GPU 数</label><div class="inp"><input id="gpusPerServer" type="number" min="1" max="1024" step="1" inputmode="numeric" value="8"></div></div><div class="field f" data-side="a"><label for="nicsPerServer">每台服务器的网卡数</label><div class="inp"><input id="nicsPerServer" type="number" min="1" max="64" step="1" inputmode="numeric" value="1"></div></div><div class="field f" data-side="a"><label for="nicGbps">网卡速率（Gbps）</label><div class="inp"><input id="nicGbps" type="number" min="0.001" max="100000" step="0.001" inputmode="decimal" value="400"></div></div><div class="field f" data-side="a"><label for="railCount">轨数</label><div class="inp"><input id="railCount" type="number" min="1" max="256" step="1" inputmode="numeric" value="1"></div></div><div class="field f" data-side="a"><label for="efficiencyPct">效率百分比</label><div class="inp"><input id="efficiencyPct" type="number" min="0.001" max="100" step="0.001" inputmode="decimal" value="100"></div></div></div></div><p class="field-note">效率是你填入的百分比。100 表示就用填入的线速。本页的 GB/s 是十进制：Gbps 除以 8。它不是二进制 GiB/s。</p><p class="form-error" id="formError" role="status"></p><div class="input-actions"><button class="btn btn-primary" id="calculate" type="button">计算</button><button class="btn btn-ghost" id="resetBtn" type="button">重置</button></div></section>
+<section class="result-panel card nel-tool-result readout" aria-live="polite"><h2 class="ro-h">计算结果</h2><p class="formula-line" id="formulaLine"></p><div class="metric-grid"><article class="metric hero"><small>服务器数</small><strong id="servers">—</strong></article><article class="metric"><small>网卡数</small><strong id="nicsOut">—</strong></article><article class="metric"><small>合计线速</small><strong id="aggregate">—</strong></article><article class="metric"><small>每 GPU 份额</small><strong id="perGpu">—</strong></article><article class="metric"><small>有效速率</small><strong id="effective">—</strong></article><article class="metric"><small>每轨均衡速率</small><strong id="perRail">—</strong></article></div><p class="status-line"><span class="status-badge" id="statusBadge">—</span></p><div class="flag-list" id="flagList"></div></section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="本页导航"><h4>本页导航</h4><a href="#about-scope">这个计算器覆盖什么</a><a href="#methodology">本页使用的算术</a><a href="#faq">常见问题</a><a href="#references">工程参考</a><a href="#nel-tool-graph">继续下一步工程任务</a></nav>
+<div class="prose">
+<details class="fb-fold blk" data-nel-v3-title-normalized="1" id="about-scope"><summary class="fb-fold-sum"><span class="fb-fold-title">这个计算器覆盖什么</span></summary><div class="fb-fold-body"><p>本页用你已经知道的数量来计算 GPU 集群的网络接入。GPU 数除以每台服务器的 GPU 数，再向上取整，就是服务器数。再乘以每台服务器的网卡数，再乘以你填入的线速，单位是吉比特每秒。把这个合计除以 8，得到十进制的吉字节每秒。十进制吉字节是 10^9 字节，也就是国际单位制词头。本页不输出二进制 GiB/s。每 GPU 份额是合计除以 GPU 数。它是网卡线速的平均值，不是内存总线数字，也不是厂商的 GPU 规格。轨用普通整数除法拆分网卡数。商是每条轨上均衡的网卡数。余数会显示出来，不会被硬塞进某一条轨。如果 GPU 数不能整除，最后一台服务器是不满配。本页仍按你填入的每台网卡数计算，因为输入是每台服务器的网卡数，不是每张 GPU 的网卡数。这里没有 GPU 板卡、网卡产品或 400/800 吉比特光模块目录。例子里的 400 只是可以改掉的例子。</p></div></details>
+<details class="fb-fold blk" data-nel-v3-title-normalized="1" id="methodology"><summary class="fb-fold-sum"><span class="fb-fold-title">本页使用的算术</span></summary><div class="fb-fold-body"><div class="eq">服务器数 = ceil(GPU 数 / 每台 GPU 数)<br>网卡数 = 服务器数 × 每台网卡数<br>合计 Gbps = 网卡数 × 网卡速率<br>十进制 GB/s = 合计 Gbps / 8<br>每 GPU 的 Gbps = 合计 Gbps / GPU 数<br>有效 Gbps = 合计 Gbps × 效率百分比 / 100<br>每轨均衡网卡 = floor(网卡数 / 轨数)<br>余下网卡 = 网卡数 mod 轨数</div><p>演算例子：64 张 GPU，每台 8 张，每台 1 块网卡，400 Gbps，1 条轨，效率 100%。服务器 = 8。网卡 = 8。合计 = 3200 Gbps = 400 GB/s。每 GPU = 50 Gbps。若每台 8 块网卡、8 条轨，网卡 = 64，合计 = 25600 Gbps，每条轨是 8 × 400 = 3200 Gbps。这不是环形 All-Reduce 估算器。那个页面用 2(N−1)/N 乘以梯度大小。本页不问模型大小。</p></div></details>
+<div class="blk faq" id="faq"><h2>常见问题</h2><details><summary>服务器数是什么？</summary><p>GPU 数除以每台 GPU 数，再向上取整。</p></details><details><summary>不满配的服务器会少算网卡吗？</summary><p>不会。每一台被计入的服务器，包括不满配的最后一台，都使用你填入的网卡数。</p></details><details><summary>十进制 GB/s 是什么意思？</summary><p>吉比特每秒除以 8。十进制吉字节是 10^9 字节。本页不把这个数字换成 GiB。</p></details><details><summary>这是 All-Reduce 估算吗？</summary><p>不是。All-Reduce 估算器用梯度大小和环形系数 2(N−1)/N。本页只用网卡数和线速。</p></details><details><summary>例子里的 400 Gbps 从哪来？</summary><p>它是填进例子里、用来核对算术的数字。请换成你打算使用的线速。</p></details></div>
+<section class="blk" id="references"><h2>工程参考</h2><p><a class="std-chip" href="https://www.bipm.org/en/publications/si-brochure" rel="noopener">BIPM SI Brochure</a></p><p><a class="std-chip" href="https://www.nist.gov/pml/owm/metric-si-prefixes" rel="noopener">NIST SI prefixes</a></p><p><a class="std-chip" href="https://www.iso.org/standard/31897.html" rel="noopener">ISO/IEC 80000-13</a></p><p>内容复核：2026-12-10。例子 64 / 8 × 400 Gbps 等于 3200 Gbps，也就是 400 个十进制 GB/s。没有套用产品速率表。</p></section>
+<nav class="nel-content-associations" aria-label="已核实的工程衔接"><h2>已核实的工程衔接</h2><ul><li><a href="../../all-reduce-traffic-estimator/zh/">All-Reduce 流量估算器</a></li><li><a href="../../ai-training-fabric-capacity-planner/zh/">AI 训练网络容量规划</a></li><li><a href="../../bandwidth-calculator/zh/">带宽与传输时间计算器</a></li></ul></nav>
+<p class="hub-return">列在 <a href="../../zh/">工具目录</a>.</p>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="gpu-cluster-network-bandwidth" data-primary-workflow="gpu-nic-to-training-fabric">
+<div class="section-heading"><div><p class="eyebrow">工程工作流</p><h2 id="nel-tool-graph-title">继续下一步工程任务</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">当前流程</span><strong>从 GPU 网卡合计到训练网络</strong><p>先合计你填入的网卡线速，再把同样由你填入的主机需求除以叶上联容量。两页不共用公式。</p></div><div class="nel-workflow-step"><strong>步骤 1 / 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="步骤 1 / 2" aria-label="步骤 1 / 2"><span style="width:50%"></span></div></div></div><div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">上一步</span><strong>流程起点</strong></div><a class="nel-tool-graph-card" href="/tools/ai-training-fabric-capacity-planner/zh/"><span class="nel-tool-graph-label">下一步</span><strong>AI 训练网络容量规划</strong><span class="nel-tool-graph-description">用你填入的叶上联容量去除主机网卡需求。放得下的主机数是下联端口除以每台网卡数。N-1 是每台叶去掉一条上联。没有交换机目录，也不是 All-Reduce。</span></a></div>
+<h3 class="nel-tool-graph-subtitle">相关工具</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/all-reduce-traffic-estimator/zh/"><strong>All-Reduce 流量估算器</strong><span class="nel-tool-graph-description">估算模型梯度环形 All-Reduce 的每卡与全网流量、单次耗时和总线带宽。</span></a><a class="nel-tool-graph-card" href="/tools/ai-training-fabric-capacity-planner/zh/"><strong>AI 训练网络容量规划</strong><span class="nel-tool-graph-description">用你填入的叶上联容量去除主机网卡需求。放得下的主机数是下联端口除以每台网卡数。N-1 是每台叶去掉一条上联。没有交换机目录，也不是 All-Reduce。</span></a><a class="nel-tool-graph-card" href="/tools/bandwidth-calculator/zh/"><strong>带宽与传输时间计算器</strong><span class="nel-tool-graph-description">计算文件传输时间、所需链路速率、并发用户容量和持续速率对应的数据量。</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../../zh/about/">关于</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私政策</a><a href="../../../zh/terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="../js/engine.js?v=7e798dec843b"></script>
+<script src="../js/app.js?v=22f3fb92faf1"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="/assets/js/result-workspace.js?v=c1779842c3c5"></script>
+</body>
+</html>

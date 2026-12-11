@@ -2407,6 +2407,225 @@
         }
       }
     ]
+  },
+  {
+    "id": "gpu-nic-to-training-fabric",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "cloud",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "GPU NIC total to training fabric",
+        "description": "Total the NIC line rate you enter, then divide that style of host demand by the leaf uplink capacity you enter. The two pages do not share a formula."
+      },
+      "zh": {
+        "name": "从 GPU 网卡合计到训练网络",
+        "description": "先合计你填入的网卡线速，再把同样由你填入的主机需求除以叶上联容量。两页不共用公式。"
+      },
+      "es": {
+        "name": "Del total de NIC de GPU al fabric de entrenamiento",
+        "description": "Sume la tasa de línea de las NIC que usted escribe y después divida esa demanda de host entre la capacidad de uplink de los leaf. Las dos páginas no comparten fórmula."
+      },
+      "id": {
+        "name": "Dari total NIC GPU ke fabric pelatihan",
+        "description": "Jumlahkan laju jalur NIC yang Anda isi, lalu bagi kebutuhan host itu dengan kapasitas uplink leaf yang Anda isi. Dua halaman ini tidak memakai rumus yang sama."
+      },
+      "ptBR": {
+        "name": "Do total de NIC de GPU ao fabric de treinamento",
+        "description": "Some a taxa de linha das NICs que você informa e depois divida essa demanda de host pela capacidade de uplink dos leaves. As duas páginas não compartilham fórmula."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "gpu-cluster-network-bandwidth",
+        "translations": {
+          "en": {
+            "action": "Count servers, NICs, and the aggregate line rate"
+          },
+          "zh": {
+            "action": "数服务器、网卡和合计线速"
+          },
+          "es": {
+            "action": "Cuente servidores, NIC y la tasa agregada"
+          },
+          "id": {
+            "action": "Hitung server, NIC, dan laju agregat"
+          },
+          "ptBR": {
+            "action": "Conte servidores, NICs e a taxa agregada"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "ai-training-fabric-capacity-planner",
+        "translations": {
+          "en": {
+            "action": "Divide host NIC demand by leaf uplink capacity"
+          },
+          "zh": {
+            "action": "用叶上联容量去除主机网卡需求"
+          },
+          "es": {
+            "action": "Divida la demanda de NIC entre la capacidad de uplink"
+          },
+          "id": {
+            "action": "Bagi kebutuhan NIC host dengan kapasitas uplink leaf"
+          },
+          "ptBR": {
+            "action": "Divida a demanda de NIC pela capacidade de uplink dos leaves"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vpc-cidr-and-conflict-check",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "cloud",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "VPC blocks and overlap check",
+        "description": "Cut equal IPv4 blocks from a parent, then compare a list of prefixes for overlap. Slicing and overlap do not share a formula."
+      },
+      "zh": {
+        "name": "VPC 地址块与重叠检查",
+        "description": "先从父前缀切出相同的 IPv4 地址块，再比较一份前缀列表是否重叠。切片和重叠不共用公式。"
+      },
+      "es": {
+        "name": "Bloques VPC y comprobación de solape",
+        "description": "Corte bloques IPv4 iguales de un padre y después compare una lista de prefijos. El corte y el solape no comparten fórmula."
+      },
+      "id": {
+        "name": "Blok VPC dan pemeriksaan tumpang tindih",
+        "description": "Potong blok IPv4 yang sama dari induk, lalu bandingkan daftar prefiks. Pemotongan dan tumpang tindih tidak memakai rumus yang sama."
+      },
+      "ptBR": {
+        "name": "Blocos de VPC e conferência de sobreposição",
+        "description": "Corte blocos IPv4 iguais de um pai e depois compare uma lista de prefixos. O corte e a sobreposição não compartilham fórmula."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "vpc-cidr-planner",
+        "translations": {
+          "en": {
+            "action": "Slice equal VPC blocks from the parent prefix"
+          },
+          "zh": {
+            "action": "从父前缀切出相同的 VPC 地址块"
+          },
+          "es": {
+            "action": "Corte bloques VPC iguales del prefijo padre"
+          },
+          "id": {
+            "action": "Potong blok VPC yang sama dari prefiks induk"
+          },
+          "ptBR": {
+            "action": "Fatie blocos de VPC iguais do prefixo pai"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "multi-vpc-cidr-conflict-checker",
+        "translations": {
+          "en": {
+            "action": "Compare the masked ranges for overlap"
+          },
+          "zh": {
+            "action": "比较掩码后的范围是否重叠"
+          },
+          "es": {
+            "action": "Compare los rangos enmascarados"
+          },
+          "id": {
+            "action": "Bandingkan rentang yang sudah dimask"
+          },
+          "ptBR": {
+            "action": "Compare as faixas mascaradas"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "pod-cidr-and-conflict-check",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "cloud",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Pod node blocks and overlap check",
+        "description": "Derive node blocks from a pod count, then compare prefixes for overlap. The node size and the overlap check do not share a formula."
+      },
+      "zh": {
+        "name": "Pod 节点块与重叠检查",
+        "description": "先按 Pod 数量推出节点块，再比较前缀是否重叠。节点大小和重叠检查不共用公式。"
+      },
+      "es": {
+        "name": "Bloques de nodo de pods y solape",
+        "description": "Derive bloques de nodo de un conteo de pods y después compare prefijos. El tamaño del nodo y el solape no comparten fórmula."
+      },
+      "id": {
+        "name": "Blok node pod dan tumpang tindih",
+        "description": "Turunkan blok node dari jumlah pod, lalu bandingkan prefiks. Ukuran node dan pemeriksaan tumpang tindih tidak memakai rumus yang sama."
+      },
+      "ptBR": {
+        "name": "Blocos de nó de pods e sobreposição",
+        "description": "Derive blocos de nó de uma contagem de pods e depois compare prefixos. O tamanho do nó e a sobreposição não compartilham fórmula."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "kubernetes-pod-cidr-planner",
+        "translations": {
+          "en": {
+            "action": "Size the node block from pods per node plus the reserve"
+          },
+          "zh": {
+            "action": "按每节点 Pod 数加预留来定节点块"
+          },
+          "es": {
+            "action": "Dimensione el bloque de nodo"
+          },
+          "id": {
+            "action": "Ukur blok node dari pod per node plus cadangan"
+          },
+          "ptBR": {
+            "action": "Dimensione o bloco do nó"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "multi-vpc-cidr-conflict-checker",
+        "translations": {
+          "en": {
+            "action": "Compare the masked ranges for overlap"
+          },
+          "zh": {
+            "action": "比较掩码后的范围是否重叠"
+          },
+          "es": {
+            "action": "Compare los rangos enmascarados"
+          },
+          "id": {
+            "action": "Bandingkan rentang yang sudah dimask"
+          },
+          "ptBR": {
+            "action": "Compare as faixas mascaradas"
+          }
+        }
+      }
+    ]
   }
 ,
   {
