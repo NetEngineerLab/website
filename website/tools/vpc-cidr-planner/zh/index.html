@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr" data-nel-locale="zh" data-nel-route="tools/vpc-cidr-planner/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VPC CIDR 规划 | NetEngineerLab</title>
+<meta name="description" content="从一个父前缀切出大小相同的 IPv4 地址块。块数是前缀长度差的 2 的幂。长度 0 到 30 的可用地址减去 2。IPv6 和路由汇总各自在自己的页面。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="VPC CIDR 规划 | NetEngineerLab">
+<meta property="og:description" content="从一个父前缀切出大小相同的 IPv4 地址块。块数是前缀长度差的 2 的幂。长度 0 到 30 的可用地址减去 2。IPv6 和路由汇总各自在自己的页面。">
+<meta property="og:url" content="https://netengineerlab.com/tools/vpc-cidr-planner/zh/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VPC CIDR 规划 | NetEngineerLab">
+<meta name="twitter:description" content="从一个父前缀切出大小相同的 IPv4 地址块。块数是前缀长度差的 2 的幂。长度 0 到 30 的可用地址减去 2。IPv6 和路由汇总各自在自己的页面。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="theme-color" content="#176ff2">
+<meta name="app-base" content="../">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="../css/style.css?v=61d32abf81c9">
+<link rel="stylesheet" href="/assets/css/result-workspace.css?v=5258447fed29">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"VPC CIDR 规划 | NetEngineerLab","url":"https://netengineerlab.com/tools/vpc-cidr-planner/zh/","description":"从一个父前缀切出大小相同的 IPv4 地址块。块数是前缀长度差的 2 的幂。长度 0 到 30 的可用地址减去 2。IPv6 和路由汇总各自在自己的页面。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"工具","item":"https://netengineerlab.com/tools/zh/"},{"@type":"ListItem","position":3,"name":"VPC CIDR 规划","item":"https://netengineerlab.com/tools/vpc-cidr-planner/zh/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"VPC CIDR 规划","url":"https://netengineerlab.com/tools/vpc-cidr-planner/zh/","description":"从一个父前缀切出大小相同的 IPv4 地址块。块数是前缀长度差的 2 的幂。长度 0 到 30 的可用地址减去 2。IPv6 和路由汇总各自在自己的页面。","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Network Engineering Calculator","operatingSystem":"Any","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"VPC CIDR 规划 | NetEngineerLab","url":"https://netengineerlab.com/tools/vpc-cidr-planner/zh/","description":"从一个父前缀切出大小相同的 IPv4 地址块。块数是前缀长度差的 2 的幂。长度 0 到 30 的可用地址减去 2。IPv6 和路由汇总各自在自己的页面。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="tools/vpc-cidr-planner/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/vpc-cidr-planner/zh/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/vpc-cidr-planner/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/vpc-cidr-planner/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/vpc-cidr-planner/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/vpc-cidr-planner/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/vpc-cidr-planner/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/vpc-cidr-planner/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么父地址被改了？","acceptedAnswer":{"@type":"Answer","text":"它按前缀做了掩码。10.1.2.3/8 和 10.0.0.0/8 是同一个地址块。"}},{"@type":"Question","name":"能放进多少个 VPC？","acceptedAnswer":{"@type":"Answer","text":"2 的（VPC 前缀长度减父前缀长度）次方。"}},{"@type":"Question","name":"为什么 /24 显示 254 个可用地址？","acceptedAnswer":{"@type":"Answer","text":"长度 0 到 30 的计数规则减去网络地址和广播地址。/31 保留两个地址。/32 保留它那一个地址。"}},{"@type":"Question","name":"这会做路由汇总吗？","acceptedAnswer":{"@type":"Answer","text":"不会。路由汇总是另一个计算器。本页只从一个父前缀切出相同的地址块。"}},{"@type":"Question","name":"这里能规划 IPv6 吗？","acceptedAnswer":{"@type":"Answer","text":"不能。本页只处理 IPv4。IPv6 与 NAT 规划是另一个工具。"}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=2be24442a391"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-zh.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3 plan-page" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../zh/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../../zh/">首页</a>
+      <a href="../../zh/" aria-current="page">工具中心</a>
+      <a href="../../../zh/guides/">工程指南</a>
+      <a href="../../../zh/topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/vpc-cidr-planner/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/tools/vpc-cidr-planner/zh/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/tools/vpc-cidr-planner/es/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/tools/vpc-cidr-planner/id/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/tools/vpc-cidr-planner/pt-br/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">开始计算</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="面包屑">
+  <a href="../../../zh/">首页</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../zh/">工具</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">VPC CIDR 规划</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">NETWORK</p><h1>VPC CIDR 规划</h1><p>父前缀先按掩码对齐，再切成相同的 VPC 前缀。可选的子网是第一个 VPC 块里的等分切片。</p></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid plan-tool" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="面包屑"><a href="../../../zh/">首页</a> <span aria-hidden="true">/</span> <a class="tool-return-link" href="../../zh/">工具</a> <span aria-hidden="true">/</span> <span aria-current="page">VPC CIDR 规划</span></nav>
+<p aria-level="1" class="tool-page-label" role="heading">VPC CIDR 规划</p>
+<p class="tool-lede">父前缀先按掩码对齐，再切成相同的 VPC 前缀。可选的子网是第一个 VPC 块里的等分切片。</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel"><h2 class="panel-h">工程输入</h2><div class="preset-row"><button type="button" data-preset="example">10.0.0.0/8 切成 /16，再切 /24</button><button type="button" data-preset="parentOnly">172.16.0.0/12 切成两个 /20</button></div><div class="input-card nel-tool-input fb-panel"><h3>VPC CIDR 规划</h3><div class="raid-fields plan-fields"><div class="field f" data-side="a"><label for="parent">父 IPv4 CIDR</label><div class="inp"><input id="parent" type="text" value="10.0.0.0/8"></div></div><div class="field f" data-side="a"><label for="vpcPrefix">VPC 前缀长度</label><div class="inp"><input id="vpcPrefix" type="number" min="0" max="32" step="1" inputmode="numeric" value="16"></div></div><div class="field f" data-side="a"><label for="vpcCount">VPC 数量</label><div class="inp"><input id="vpcCount" type="number" min="1" max="1000000" step="1" inputmode="numeric" value="3"></div></div><div class="field f" data-side="a"><label for="subnetPrefix">子网前缀长度，可选</label><div class="inp"><input id="subnetPrefix" type="number" min="0" max="32" step="1" inputmode="numeric" value="24"></div></div><div class="field f" data-side="a"><label for="subnetCount">要列出的子网数，可选</label><div class="inp"><input id="subnetCount" type="number" min="1" max="1000000" step="1" inputmode="numeric" value="4"></div></div></div></div><p class="field-note">把子网留空，就只算到 VPC 地址块。列表最多显示 32 个 VPC 块和 16 个子网。这里不算 IPv6。</p><p class="form-error" id="formError" role="status"></p><div class="input-actions"><button class="btn btn-primary" id="calculate" type="button">计算</button><button class="btn btn-ghost" id="resetBtn" type="button">重置</button></div></section>
+<section class="result-panel card nel-tool-result readout" aria-live="polite"><h2 class="ro-h">计算结果</h2><p class="formula-line" id="formulaLine"></p><div class="metric-grid"><article class="metric hero"><small>掩码后的父网络</small><strong id="network">—</strong></article><article class="metric"><small>最多 VPC 数</small><strong id="maxVpcs">—</strong></article><article class="metric"><small>每个 VPC 的地址数</small><strong id="vpcSize">—</strong></article><article class="metric"><small>VPC 地址块</small><strong id="vpcList">—</strong></article><article class="metric"><small>每个 VPC 的子网数与可用地址</small><strong id="subnetInfo">—</strong></article><article class="metric"><small>开头的子网</small><strong id="subnetList">—</strong></article></div><p class="status-line"><span class="status-badge" id="statusBadge">—</span></p><div class="flag-list" id="flagList"></div></section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="本页导航"><h4>本页导航</h4><a href="#about-scope">这个计算器覆盖什么</a><a href="#methodology">本页使用的算术</a><a href="#faq">常见问题</a><a href="#references">工程参考</a><a href="#nel-tool-graph">继续下一步工程任务</a></nav>
+<div class="prose">
+<details class="fb-fold blk" data-nel-v3-title-normalized="1" id="about-scope"><summary class="fb-fold-sum"><span class="fb-fold-title">这个计算器覆盖什么</span></summary><div class="fb-fold-body"><p>本页把一个 IPv4 父前缀切成对齐且大小相同的地址块。父地址先按前缀做掩码，所以列出地址块之前，10.1.2.3/8 会变成 10.0.0.0/8。放得下的相同地址块数量是 2 的（VPC 前缀长度减父前缀长度）次方。每个地址块有 2 的（32 减 VPC 前缀长度）次方个地址。本页从掩码后的父网络起，最多列出前 32 块。如果你再填一个更长的子网前缀，同样的规则会切分第一个 VPC 块。可用地址按写明的计数规则，而不是某个云控制台：前缀长度 0 到 30，减去网络地址和广播地址这两个；/31 有 2 个可用地址，RFC 3021 这样描述点对点链路；/32 就是那一个地址。这不是子网计算器，那个工具检查一个前缀并输出广播地址和主机范围。这也不是路由汇总计算器，那个工具寻找覆盖前缀。这也不是 VLAN 容量规划，那个工具把 VLAN 数量和子网大小配在一起。IPv6 留在 IPv6 与 NAT 规划页。</p></div></details>
+<details class="fb-fold blk" data-nel-v3-title-normalized="1" id="methodology"><summary class="fb-fold-sum"><span class="fb-fold-title">本页使用的算术</span></summary><div class="fb-fold-body"><div class="eq">掩码后的父网络 = 地址 AND 前缀掩码<br>一个前缀里的地址数 = 2^(32 − 长度)<br>最多的相同子块 = 2^(子前缀长度 − 父前缀长度)<br>可用地址，长度 0–30 = 地址数 − 2<br>可用地址，/31 = 2<br>可用地址，/32 = 1</div><p>演算例子：父网络 10.0.0.0/8，VPC 长度 16，3 个 VPC，子网长度 24，列出 4 个子网。最多 VPC = 2^(16−8) = 256。每个 VPC 的地址数 = 65536。前三块是 10.0.0.0/16、10.1.0.0/16 和 10.2.0.0/16。一个 /16 里最多有 256 个 /24。一个 /24 的可用地址 = 254。前四个子网是 10.0.0.0/24 到 10.0.3.0/24。</p></div></details>
+<div class="blk faq" id="faq"><h2>常见问题</h2><details><summary>为什么父地址被改了？</summary><p>它按前缀做了掩码。10.1.2.3/8 和 10.0.0.0/8 是同一个地址块。</p></details><details><summary>能放进多少个 VPC？</summary><p>2 的（VPC 前缀长度减父前缀长度）次方。</p></details><details><summary>为什么 /24 显示 254 个可用地址？</summary><p>长度 0 到 30 的计数规则减去网络地址和广播地址。/31 保留两个地址。/32 保留它那一个地址。</p></details><details><summary>这会做路由汇总吗？</summary><p>不会。路由汇总是另一个计算器。本页只从一个父前缀切出相同的地址块。</p></details><details><summary>这里能规划 IPv6 吗？</summary><p>不能。本页只处理 IPv4。IPv6 与 NAT 规划是另一个工具。</p></details></div>
+<section class="blk" id="references"><h2>工程参考</h2><p><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc4632" rel="noopener">RFC 4632</a></p><p><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc791" rel="noopener">RFC 791</a></p><p><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc3021" rel="noopener">RFC 3021</a></p><p>内容复核：2026-12-10。2^(16−8) 是 256。按写明的规则，一个 /24 有 254 个可用地址。编址参考是 RFC 4632、RFC 791 和 RFC 3021。</p></section>
+<nav class="nel-content-associations" aria-label="已核实的工程衔接"><h2>已核实的工程衔接</h2><ul><li><a href="../../subnet-calculator/zh/">IP子网计算器</a></li><li><a href="../../multi-vpc-cidr-conflict-checker/zh/">多 VPC CIDR 冲突检查</a></li><li><a href="../../vlan-ip-capacity-planner/zh/">VLAN与IP子网容量规划器</a></li></ul></nav>
+<p class="hub-return">列在 <a href="../../zh/">工具目录</a>.</p>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="vpc-cidr-planner" data-primary-workflow="vpc-cidr-and-conflict-check">
+<div class="section-heading"><div><p class="eyebrow">工程工作流</p><h2 id="nel-tool-graph-title">继续下一步工程任务</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">当前流程</span><strong>VPC 地址块与重叠检查</strong><p>先从父前缀切出相同的 IPv4 地址块，再比较一份前缀列表是否重叠。切片和重叠不共用公式。</p></div><div class="nel-workflow-step"><strong>步骤 1 / 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="步骤 1 / 2" aria-label="步骤 1 / 2"><span style="width:50%"></span></div></div></div><div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">上一步</span><strong>流程起点</strong></div><a class="nel-tool-graph-card" href="/tools/multi-vpc-cidr-conflict-checker/zh/"><span class="nel-tool-graph-label">下一步</span><strong>多 VPC CIDR 冲突检查</strong><span class="nel-tool-graph-description">把每个 IPv4 前缀做掩码，再两两比较闭区间。相同、包含和部分重叠都算冲突。本页不会把列表汇总成一个覆盖前缀。</span></a></div>
+<h3 class="nel-tool-graph-subtitle">相关工具</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/subnet-calculator/zh/"><strong>IP子网计算器</strong><span class="nel-tool-graph-description">计算IPv4、IPv6、CIDR、掩码、广播地址、主机容量，并支持VLSM地址规划。</span></a><a class="nel-tool-graph-card" href="/tools/multi-vpc-cidr-conflict-checker/zh/"><strong>多 VPC CIDR 冲突检查</strong><span class="nel-tool-graph-description">把每个 IPv4 前缀做掩码，再两两比较闭区间。相同、包含和部分重叠都算冲突。本页不会把列表汇总成一个覆盖前缀。</span></a><a class="nel-tool-graph-card" href="/tools/vlan-ip-capacity-planner/zh/"><strong>VLAN与IP子网容量规划器</strong><span class="nel-tool-graph-description">规划VLAN数量、IPv4前缀、地址容量与扩容余量。</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../../zh/about/">关于</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私政策</a><a href="../../../zh/terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="../js/engine.js?v=a96b90bb2f27"></script>
+<script src="../js/app.js?v=a70d8ba361fb"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="/assets/js/result-workspace.js?v=ed4c5b8e3833"></script>
+</body>
+</html>

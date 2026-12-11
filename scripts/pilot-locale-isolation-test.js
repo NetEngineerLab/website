@@ -10,7 +10,8 @@ const drafts = path.join(root, "drafts", "locale-rollout", "website");
 const pilots = new Set(["bandwidth-calculator", "subnet-calculator", "fiber-latency-calculator", "ethernet-serialization-delay-calculator", "stp-path-cost-calculator", "chromatic-dispersion-calculator", "copper-propagation-delay-calculator", "shannon-capacity-calculator", "tcp-mathis-throughput-estimator", "mm1-queue-delay-calculator", "ethernet-line-coding-calculator", "dc-feeder-voltage-drop-calculator", "itu-dwdm-grid-calculator", "edfa-ase-osnr-estimator", "path-availability-calculator", "fiber-loss", "pmd-budget-calculator", "pon-splitter-loss", "pon-distance", "poe-power-budget-calculator", "poe-voltage-drop-calculator", "pathway-fill-calculator", "ospf-cost-calculator", "route-summarization-calculator", "wireless-link-budget-calculator", "pue-data-center-energy-efficiency", "dns-ttl-propagation-calculator", "switch-uplink-oversubscription-calculator", "vlan-ip-capacity-planner", "telecom-ac-dc-breaker-sizing", "data-center-cooling-load-calculator", "sfp-qsfp-compatibility-calculator", "network-rack-power-cooling-calculator", "dc-plant-efficiency-load-sharing", "telecom-solar-battery-sizing-calculator", "ups-capacity-battery-runtime-calculator", "data-center-airflow-containment-planner", "mtu-calculator", "onu-rx-power", "48v-battery-runtime", "generator-fuel-runtime-calculator", "all-reduce-traffic-estimator", "transmission-ring-optimization-risk-analyzer", "generator-ups-transfer-ride-through-planner", "data-center-network-convergence-fabric-capacity-planner", "odf-odn-resource-planner", "network-capacity-forecast-planner", "otdr-event", "olt-dual-uplink-transport-mse-planner", "network-risk-hidden-hazard-assessment-generator", "telecom-rectifier-dc-power-sizing", "engineering-report-batch-export-center", "ipv6-nat-planner", "wifi-coverage-capacity-planner", "acl-generator-validator", "network-change-planner-mop-generator", "application-bandwidth-analyzer", "ip-camera-network-planner", "network-asset-lifecycle-tracker", "optical-power-budget", "datacenter-power-calculators", "pon-fiber-calculators", "switching-bandwidth-calculators", "data-center-architecture-decision-workshop", "oob-network-design-planner",
   "ftth-cascade-splitter-topology-calculator","raid-storage-capacity-calculator",
   "ram-capacity-calculator","memory-bandwidth-calculator","ram-latency-calculator","server-hardware-planner",
-  "vm-memory-planner","server-memory-planner","memory-utilization-calculator","memory-cost-calculator","database-memory-planner","memory-rank-configuration"]);
+  "vm-memory-planner","server-memory-planner","memory-utilization-calculator","memory-cost-calculator","database-memory-planner","memory-rank-configuration",
+  "gpu-cluster-network-bandwidth","ai-training-fabric-capacity-planner","vpc-cidr-planner","multi-vpc-cidr-conflict-checker","kubernetes-pod-cidr-planner"]);
 const locales = new Set(["id", "pt-br"]);
 
 assert.ok(fs.existsSync(path.join(drafts, "id", "index.html")), "Indonesian home draft must stay outside website/");
@@ -45,7 +46,7 @@ for (const file of walk(site)) {
   assert.ok(allowedShell.has(shell) || pilots.has(tool) || topicShell || caseShell || guideShell, `unpublished locale file is still in the publish directory: ${path.relative(root, file)}`);
   published.push(path.relative(root, file));
 }
-assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 273);
+assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 283);
 
 const sitemap = fs.readFileSync(path.join(site, "sitemap.xml"), "utf8");
 for (const url of [

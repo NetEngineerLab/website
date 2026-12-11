@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-nel-locale="id" data-nel-route="tools/multi-vpc-cidr-conflict-checker/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pemeriksa konflik CIDR multi-VPC | NetEngineerLab</title>
+<meta name="description" content="Mask setiap prefiks IPv4 dan bandingkan rentang inklusif berpasangan. Tumpang tindih yang sama, termuat, dan sebagian semuanya konflik. Halaman ini tidak meringkas daftar menjadi satu prefiks penutup.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Pemeriksa konflik CIDR multi-VPC | NetEngineerLab">
+<meta property="og:description" content="Mask setiap prefiks IPv4 dan bandingkan rentang inklusif berpasangan. Tumpang tindih yang sama, termuat, dan sebagian semuanya konflik. Halaman ini tidak meringkas daftar menjadi satu prefiks penutup.">
+<meta property="og:url" content="https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/id/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pemeriksa konflik CIDR multi-VPC | NetEngineerLab">
+<meta name="twitter:description" content="Mask setiap prefiks IPv4 dan bandingkan rentang inklusif berpasangan. Tumpang tindih yang sama, termuat, dan sebagian semuanya konflik. Halaman ini tidak meringkas daftar menjadi satu prefiks penutup.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="theme-color" content="#176ff2">
+<meta name="app-base" content="../">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="../css/style.css?v=61d32abf81c9">
+<link rel="stylesheet" href="/assets/css/result-workspace.css?v=5258447fed29">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pemeriksa konflik CIDR multi-VPC | NetEngineerLab","url":"https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/id/","description":"Mask setiap prefiks IPv4 dan bandingkan rentang inklusif berpasangan. Tumpang tindih yang sama, termuat, dan sebagian semuanya konflik. Halaman ini tidak meringkas daftar menjadi satu prefiks penutup.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Alat","item":"https://netengineerlab.com/tools/id/"},{"@type":"ListItem","position":3,"name":"Pemeriksa konflik CIDR multi-VPC","item":"https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/id/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pemeriksa konflik CIDR multi-VPC","url":"https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/id/","description":"Mask setiap prefiks IPv4 dan bandingkan rentang inklusif berpasangan. Tumpang tindih yang sama, termuat, dan sebagian semuanya konflik. Halaman ini tidak meringkas daftar menjadi satu prefiks penutup.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Network Engineering Calculator","operatingSystem":"Any","inLanguage":"id","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Pemeriksa konflik CIDR multi-VPC | NetEngineerLab","url":"https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/id/","description":"Mask setiap prefiks IPv4 dan bandingkan rentang inklusif berpasangan. Tumpang tindih yang sama, termuat, dan sebagian semuanya konflik. Halaman ini tidak meringkas daftar menjadi satu prefiks penutup.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="tools/multi-vpc-cidr-conflict-checker/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/id/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/multi-vpc-cidr-conflict-checker/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah pemuatan dihitung sebagai konflik?","acceptedAnswer":{"@type":"Answer","text":"Ya. Jika satu rentang yang sudah dimask memuat yang lain, pasangan itu tumpang tindih."}},{"@type":"Question","name":"Apa yang terjadi pada bit host?","acceptedAnswer":{"@type":"Answer","text":"Bit itu dimask sebelum rentang dibuat. 10.1.1.9/16 dan 10.1.0.0/16 adalah blok yang sama."}},{"@type":"Question","name":"Apakah halaman ini mengusulkan rute ringkas?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Kalkulator ringkasan rute yang melakukan itu. Halaman ini mendaftar pasangan yang tumpang tindih."}},{"@type":"Question","name":"Berapa prefiks yang dapat saya tempel?","acceptedAnswer":{"@type":"Answer","text":"Sampai 64. Baris kosong tidak dihitung."}},{"@type":"Question","name":"Apakah duplikat yang sama persis berkonflik?","acceptedAnswer":{"@type":"Answer","text":"Ya. Rentang yang sama saling tumpang tindih. Hubungannya dinamai equal."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=2be24442a391"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+<script defer src="../../../assets/js/id-launch-runtime.js?v=15e82e115f7b"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-id.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3 plan-page" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../id/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../../id/">Beranda</a>
+      <a href="../../id/" aria-current="page">Alat</a>
+      <a href="../../../id/guides/">Panduan</a>
+      <a href="../../../id/topics/">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/multi-vpc-cidr-conflict-checker/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/tools/multi-vpc-cidr-conflict-checker/zh/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/tools/multi-vpc-cidr-conflict-checker/es/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/tools/multi-vpc-cidr-conflict-checker/id/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/tools/multi-vpc-cidr-conflict-checker/pt-br/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">Mulai menghitung</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Jejak navigasi">
+  <a href="../../../id/">Beranda</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../id/">Alat</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Pemeriksa konflik CIDR multi-VPC</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">NETWORK</p><h1>Pemeriksa konflik CIDR multi-VPC</h1><p>Satu prefiks per baris, nama boleh ditambahkan. Dua prefiks berkonflik bila rentang yang sudah dimask saling tumpang tindih.</p></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid plan-tool" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Jejak navigasi"><a href="../../../id/">Beranda</a> <span aria-hidden="true">/</span> <a class="tool-return-link" href="../../id/">Alat</a> <span aria-hidden="true">/</span> <span aria-current="page">Pemeriksa konflik CIDR multi-VPC</span></nav>
+<p aria-level="1" class="tool-page-label" role="heading">Pemeriksa konflik CIDR multi-VPC</p>
+<p class="tool-lede">Satu prefiks per baris, nama boleh ditambahkan. Dua prefiks berkonflik bila rentang yang sudah dimask saling tumpang tindih.</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel"><h2 class="panel-h">Masukan rekayasa</h2><div class="preset-row"><button type="button" data-preset="example">10.1.0.0/16 memuat 10.1.2.0/24</button><button type="button" data-preset="clear">Tiga prefiks, tidak tumpang tindih</button></div><div class="input-card nel-tool-input fb-panel"><h3>Pemeriksa konflik CIDR multi-VPC</h3><div class="raid-fields plan-fields"><label for="cidrList">Prefiks, satu per baris</label><textarea id="cidrList">vpc-a 10.1.0.0/16
+vpc-b 10.1.2.0/24
+vpc-c 10.2.0.0/16</textarea></div></div><p class="field-note">Satu baris boleh hanya CIDR, atau nama ditambah CIDR. Koma di antara nama dan CIDR juga diterima. Paling banyak 64 prefiks.</p><p class="form-error" id="formError" role="status"></p><div class="input-actions"><button class="btn btn-primary" id="calculate" type="button">Hitung</button><button class="btn btn-ghost" id="resetBtn" type="button">Atur ulang</button></div></section>
+<section class="result-panel card nel-tool-result readout" aria-live="polite"><h2 class="ro-h">Hasil</h2><p class="formula-line" id="formulaLine"></p><div class="metric-grid"><article class="metric hero"><small>Prefiks yang diperiksa</small><strong id="prefixCount">—</strong></article><article class="metric"><small>Pasangan yang tumpang tindih</small><strong id="conflictCount">—</strong></article><article class="metric"><small>Rincian konflik</small><strong id="pairList">—</strong></article></div><p class="status-line"><span class="status-badge" id="statusBadge">—</span></p><div class="flag-list" id="flagList"></div></section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="Di halaman ini"><h4>Di halaman ini</h4><a href="#about-scope">Apa yang dicakup kalkulator ini</a><a href="#methodology">Aritmetika di halaman ini</a><a href="#faq">Pertanyaan umum</a><a href="#references">Referensi rekayasa</a><a href="#nel-tool-graph">Lanjutkan alur rekayasa</a></nav>
+<div class="prose">
+<details class="fb-fold blk" data-nel-v3-title-normalized="1" id="about-scope"><summary class="fb-fold-sum"><span class="fb-fold-title">Apa yang dicakup kalkulator ini</span></summary><div class="fb-fold-body"><p>Halaman ini memeriksa daftar prefiks IPv4 untuk tumpang tindih. Setiap alamat dimask ke panjang prefiksnya, jadi 10.1.1.9/16 disimpan sebagai 10.1.0.0/16. Rentang berjalan dari alamat jaringan itu sampai alamat terakhir blok, dan kedua ujung dihitung. Dua prefiks berkonflik bila rentang itu tumpang tindih. Hubungannya diberi nama: equal bila rentang sama, contains bila rentang pertama memuat yang kedua, inside bila rentang pertama berada di dalam yang kedua, dan partial bila mereka tumpang tindih tanpa yang satu memuat yang lain. Setiap pasangan dilaporkan sekali, dengan baris yang lebih awal di depan. Baris kosong dilewati. Baris yang bukan prefiks IPv4 menghentikan pemeriksaan dan menyebut nomor barisnya. Ini bukan ringkasan rute. Ringkasan mencari satu prefiks yang menutupi daftar. Halaman ini hanya mengatakan pasangan mana yang tumpang tindih. Ini bukan kalkulator subnet, yang menjelaskan satu prefiks. Halaman ini tidak membagikan blok baru; perencana CIDR VPC yang melakukan itu. Baris IPv6 ditolak.</p></div></details>
+<details class="fb-fold blk" data-nel-v3-title-normalized="1" id="methodology"><summary class="fb-fold-sum"><span class="fb-fold-title">Aritmetika di halaman ini</span></summary><div class="fb-fold-body"><div class="eq">awal = alamat AND mask<br>akhir = awal + 2^(32 − panjang) − 1<br>tumpang tindih bila awal A ≤ akhir B dan awal B ≤ akhir A<br>equal bila kedua ujung sama<br>contains bila A memuat setiap alamat B</div><p>Contoh: vpc-a 10.1.0.0/16, vpc-b 10.1.2.0/24, vpc-c 10.2.0.0/16. /16 itu berjalan dari 10.1.0.0 sampai 10.1.255.255, jadi ia memuat 10.1.2.0/24. 10.2.0.0/16 tidak tumpang tindih dengan keduanya. Satu pasangan dilaporkan. Baris lain yang ditulis 10.1.1.9/16 dimask ke rentang yang sama dengan vpc-a dan menjadi konflik equal.</p></div></details>
+<div class="blk faq" id="faq"><h2>Pertanyaan umum</h2><details><summary>Apakah pemuatan dihitung sebagai konflik?</summary><p>Ya. Jika satu rentang yang sudah dimask memuat yang lain, pasangan itu tumpang tindih.</p></details><details><summary>Apa yang terjadi pada bit host?</summary><p>Bit itu dimask sebelum rentang dibuat. 10.1.1.9/16 dan 10.1.0.0/16 adalah blok yang sama.</p></details><details><summary>Apakah halaman ini mengusulkan rute ringkas?</summary><p>Tidak. Kalkulator ringkasan rute yang melakukan itu. Halaman ini mendaftar pasangan yang tumpang tindih.</p></details><details><summary>Berapa prefiks yang dapat saya tempel?</summary><p>Sampai 64. Baris kosong tidak dihitung.</p></details><details><summary>Apakah duplikat yang sama persis berkonflik?</summary><p>Ya. Rentang yang sama saling tumpang tindih. Hubungannya dinamai equal.</p></details></div>
+<section class="blk" id="references"><h2>Referensi rekayasa</h2><p><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc4632" rel="noopener">RFC 4632</a></p><p><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc791" rel="noopener">RFC 791</a></p><p><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc3021" rel="noopener">RFC 3021</a></p><p>Konten ditinjau: 2026-12-10. 10.1.0.0/16 memuat 10.1.2.0/24, dan 10.2.0.0/16 tidak tumpang tindih dengan keduanya. Rentang mengikuti mask prefiks RFC 4632.</p></section>
+<nav class="nel-content-associations" aria-label="Koneksi rekayasa yang diverifikasi"><h2>Koneksi rekayasa yang diverifikasi</h2><ul><li><a href="../../vpc-cidr-planner/id/">Perencana CIDR VPC</a></li><li><a href="../../route-summarization-calculator/id/">Kalkulator ringkasan rute</a></li><li><a href="../../subnet-calculator/id/">Kalkulator subnet IP</a></li></ul></nav>
+<p class="hub-return">Terdaftar di <a href="../../id/">direktori alat</a>.</p>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="multi-vpc-cidr-conflict-checker" data-primary-workflow="vpc-cidr-and-conflict-check">
+<div class="section-heading"><div><p class="eyebrow">ALUR REKAYASA</p><h2 id="nel-tool-graph-title">Lanjutkan alur rekayasa</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Alur saat ini</span><strong>Blok VPC dan pemeriksaan tumpang tindih</strong><p>Potong blok IPv4 yang sama dari induk, lalu bandingkan daftar prefiks. Pemotongan dan tumpang tindih tidak memakai rumus yang sama.</p></div><div class="nel-workflow-step"><strong>Langkah 2 dari 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="2" aria-valuetext="Langkah 2 dari 2" aria-label="Langkah 2 dari 2"><span style="width:100%"></span></div></div></div>
+<div class="nel-tool-graph-nav"><a class="nel-tool-graph-card" href="/tools/vpc-cidr-planner/id/"><span class="nel-tool-graph-label">Sebelumnya</span><strong>Perencana CIDR VPC</strong><span class="nel-tool-graph-description">Potong blok IPv4 yang sama dari prefiks induk. Jumlah blok adalah pangkat dua dari selisih panjang prefiks. Alamat yang dapat dipakai untuk panjang 0 sampai 30 dikurangi 2. IPv6 dan ringkasan rute tetap di halamannya sendiri.</span></a><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">Berikutnya</span><strong>Akhir alur</strong></div></div>
+<h3 class="nel-tool-graph-subtitle">Alat terkait</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/vpc-cidr-planner/id/"><strong>Perencana CIDR VPC</strong><span class="nel-tool-graph-description">Potong blok IPv4 yang sama dari prefiks induk. Jumlah blok adalah pangkat dua dari selisih panjang prefiks. Alamat yang dapat dipakai untuk panjang 0 sampai 30 dikurangi 2. IPv6 dan ringkasan rute tetap di halamannya sendiri.</span></a><a class="nel-tool-graph-card" href="/tools/route-summarization-calculator/id/"><strong>Kalkulator ringkasan rute</strong><span class="nel-tool-graph-description">Lipat prefiks IPv4 atau IPv6 menjadi lebih sedikit ringkasan dan tandai ruang alamat yang tercakup tetapi tidak tercantum.</span></a><a class="nel-tool-graph-card" href="/tools/subnet-calculator/id/"><strong>Kalkulator subnet IP</strong><span class="nel-tool-graph-description">Hitung prefiks IPv4 dan IPv6, CIDR, mask, host yang dapat dipakai, dan rencana VLSM.</span></a></div>
+<div class="nel-workflow-memberships"><span class="nel-workflow-memberships-label">Juga dipakai di</span><span class="nel-workflow-chip">Blok node pod dan tumpang tindih</span></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../../id/about/">Tentang</a><a href="../../../id/contact/">Kontak</a><a href="../../../id/privacy/">Privasi</a><a href="../../../id/terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="../js/engine.js?v=f765abf34cf0"></script>
+<script src="../js/app.js?v=84b5df9c3682"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="/assets/js/result-workspace.js?v=ed4c5b8e3833"></script>
+</body>
+</html>

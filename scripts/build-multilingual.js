@@ -106,7 +106,7 @@ const fieldOpsTools=new Set([
  "dns-ttl-propagation-calculator","edfa-ase-osnr-estimator","ethernet-line-coding-calculator","ethernet-serialization-delay-calculator",
  "fiber-latency-calculator","fiber-loss","ftth-cascade-splitter-topology-calculator","generator-fuel-runtime-calculator",
  "generator-ups-transfer-ride-through-planner","ip-camera-network-planner","ipv6-nat-planner","itu-dwdm-grid-calculator",
- "database-memory-planner","memory-bandwidth-calculator","memory-cost-calculator","memory-rank-configuration","memory-utilization-calculator","mm1-queue-delay-calculator","mtu-calculator","network-capacity-forecast-planner",
+ "database-memory-planner","memory-bandwidth-calculator","memory-cost-calculator","memory-rank-configuration","gpu-cluster-network-bandwidth","ai-training-fabric-capacity-planner","vpc-cidr-planner","multi-vpc-cidr-conflict-checker","kubernetes-pod-cidr-planner","memory-utilization-calculator","mm1-queue-delay-calculator","mtu-calculator","network-capacity-forecast-planner",
  "network-rack-power-cooling-calculator","odf-odn-resource-planner","olt-dual-uplink-transport-mse-planner","onu-rx-power",
  "optical-power-budget","ospf-cost-calculator","otdr-event","path-availability-calculator","pathway-fill-calculator",
  "pmd-budget-calculator","poe-power-budget-calculator","poe-voltage-drop-calculator","pon-distance","pon-splitter-loss",
