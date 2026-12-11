@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-server-hardware-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-d8923eaa13cb-1c55ef88e46b";
+"use strict";const CACHE = "nel-server-hardware-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-85240b0a55fb-3aa150a4c189";
 const CORE = [
   "./",
   "./index.html",
@@ -22,7 +22,7 @@ const CORE = [
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
   "../raid-storage-capacity-calculator/js/engine.js?v=a2128d707c58",
   "../memory-bandwidth-calculator/js/engine.js?v=76ba535e675a",
-  "../../data/locales.js?v=8212f623cae2",
+  "../../data/locales.js?v=7e306584ae07",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",

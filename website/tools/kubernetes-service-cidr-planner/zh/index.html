@@ -48,7 +48,7 @@
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../../data/locales.js?v=8212f623cae2"></script>
+<script defer src="../../../data/locales.js?v=7e306584ae07"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -107,7 +107,7 @@
 <div class="blk faq" id="faq"><h2>问答</h2><details><summary>减去 2 从哪里来？</summary><p>Kubernetes 文档《扩展 Service IP 范围》对 10.96.0.0/28 写出 2^(32−28)−2 = 14。本页对 /0 到 /30 的每个 IPv4 前缀使用同一种减法。</p></details><details><summary>10.96.0.0/24 的静态段是什么？</summary><p>Service ClusterIP 分配文档给出范围大小 254，偏移 min(max(16, 256/16), 256) = 16。静态段是 10.96.0.1 到 10.96.0.16。动态数量是 238，直到 10.96.0.254。</p></details><details><summary>为什么可以预留 10.96.0.1？</summary><p>《扩展 Service IP 范围》把 10.96.0.0/28 的 kubernetes Service 放在 10.96.0.1，并说明该 Service 总会创建。取消勾选后，每个可用地址都计入名额。</p></details><details><summary>IPv6 前缀也会少两个地址吗？</summary><p>不会。被引用的减 2 例子是 IPv4。本页保留 IPv6 前缀里的每一个地址，也不为它指定 kubernetes.default。</p></details></div>
 <section class="blk" id="references"><h2>工程参考</h2><p><a class="std-chip" href="https://kubernetes.io/docs/tasks/network/extend-service-ip-ranges/" rel="noopener">Kubernetes — 扩展 Service IP 范围</a></p><p><a class="std-chip" href="https://kubernetes.io/docs/concepts/services-networking/cluster-ip-allocation/" rel="noopener">Kubernetes — Service ClusterIP 分配</a></p><p><a class="std-chip" href="https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/" rel="noopener">Kubernetes — kube-apiserver 的 service-cluster-ip-range</a></p><p><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc4632" rel="noopener">RFC 4632 — 无类域间路由</a></p><p>内容复核：2026-12-11。IPv4 数量遵循上面引用的 Kubernetes 例子。IPv6 使用前缀大小，不减地址。重叠是你填入的 CIDR 的范围相交。</p></section>
 <nav class="nel-content-associations" aria-label="已核对的工程连接"><h2>已核对的工程连接</h2><ul><li><a href="../../vlan-ip-capacity-planner/zh/">VLAN与IP子网容量规划器</a></li><li><a href="../../route-summarization-calculator/zh/">路由汇总计算器</a></li></ul></nav>
-<p class="hub-return">属于<a href="../../zh/">网络工具</a>目录。</p>
+<p class="hub-return">属于 <a href="../../../zh/topics/cloud-kubernetes-addressing/">云与 Kubernetes 地址规划</a> 专题。</p>
 <!-- NEL_TOOL_GRAPH_START -->
 <section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="kubernetes-service-cidr-planner" data-primary-workflow="kubernetes-service-cidr-check">
 <div class="section-heading"><div><p class="eyebrow">工程工作流</p><h2 id="nel-tool-graph-title">继续下一步工程任务</h2></div></div>

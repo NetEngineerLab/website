@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-nel-locale="id" data-nel-route="topics/ai-gpu-networking/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jaringan AI dan GPU | NetEngineerLab</title>
+<meta name="description" content="Kumpulkan kalkulator yang sudah terbit untuk laju NIC klaster GPU, kapasitas fabric pelatihan AI, dan trafik all-reduce ring. Topik ini hanya mencantumkan kalkulator itu.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Jaringan AI dan GPU | NetEngineerLab">
+<meta property="og:description" content="Kumpulkan kalkulator yang sudah terbit untuk laju NIC klaster GPU, kapasitas fabric pelatihan AI, dan trafik all-reduce ring. Topik ini hanya mencantumkan kalkulator itu.">
+<meta property="og:url" content="https://netengineerlab.com/id/topics/ai-gpu-networking/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
+<link rel="stylesheet" href="../../../assets/css/pilot-locale-toc.css?v=20261206toc">
+<meta name="twitter:title" content="Jaringan AI dan GPU | NetEngineerLab">
+<meta name="twitter:description" content="Kumpulkan kalkulator yang sudah terbit untuk laju NIC klaster GPU, kapasitas fabric pelatihan AI, dan trafik all-reduce ring. Topik ini hanya mencantumkan kalkulator itu.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Topik","item":"https://netengineerlab.com/id/topics/"},{"@type":"ListItem","position":3,"name":"Jaringan AI dan GPU","item":"https://netengineerlab.com/id/topics/ai-gpu-networking/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Jaringan AI dan GPU | NetEngineerLab","url":"https://netengineerlab.com/id/topics/ai-gpu-networking/","description":"Kumpulkan kalkulator yang sudah terbit untuk laju NIC klaster GPU, kapasitas fabric pelatihan AI, dan trafik all-reduce ring. Topik ini hanya mencantumkan kalkulator itu.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="topics/ai-gpu-networking/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/id/topics/ai-gpu-networking/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/ai-gpu-networking/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/ai-gpu-networking/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/ai-gpu-networking/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/ai-gpu-networking/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/ai-gpu-networking/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/ai-gpu-networking/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah topik ini memuat panduan desain?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Topik ini menautkan kalkulator bandwidth jaringan klaster GPU, perencana kapasitas fabric pelatihan AI, dan perkiraan lalu lintas all-reduce."}},{"@type":"Question","name":"Halaman mana yang memperkirakan trafik all-reduce ring?","acceptedAnswer":{"@type":"Answer","text":"Perkiraan lalu lintas all-reduce. Topik ini menautkan halaman itu."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=7e306584ae07"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../">Beranda</a>
+      <a href="../../../tools/id/">Alat</a>
+      <a href="../../guides/">Panduan</a>
+      <a href="../" aria-current="page">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/ai-gpu-networking/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/zh/topics/ai-gpu-networking/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/es/topics/ai-gpu-networking/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/id/topics/ai-gpu-networking/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/ai-gpu-networking/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Jejak navigasi"><a href="../../">Beranda</a><span aria-hidden="true">›</span><a href="../">Topik</a><span aria-hidden="true">›</span><span aria-current="page">Jaringan AI dan GPU</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">JARINGAN AI</p>
+  <h1>Jaringan AI dan GPU</h1>
+  <p class="guide-lead">Kalkulator ini membaca laju jalur NIC, kapasitas leaf-spine, dan trafik all-reduce ring dari angka yang Anda isi. Halaman ini mengelompokkannya dan tidak menambah panduan desain terpisah.</p>
+  <div class="guide-meta"><span>Laju NIC</span><span>Leaf-spine</span><span>All-reduce</span></div>
+</section>
+<section class="topic-tools" aria-label="Alat terkait">
+  <div><span class="eyebrow">ALAT TERKAIT</span><strong>Kalkulator bandwidth jaringan klaster GPU</strong><p>Laju agregat adalah jumlah NIC kali nilai Gbps yang Anda ketik. Server terakhir yang tidak penuh tetap memakai jumlah NIC penuh.</p></div>
+  <a href="../../../tools/gpu-cluster-network-bandwidth/id/">Buka alat →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="checks">Kalkulator pada topik ini</h2>
+  <p>Setiap baris adalah kalkulator yang sudah terbit. Masukan dan hasil ada di halaman kalkulator itu.</p>
+  <p><strong><a href="../../../tools/gpu-cluster-network-bandwidth/id/">Kalkulator bandwidth jaringan klaster GPU</a>.</strong> Laju agregat adalah jumlah NIC kali nilai Gbps yang Anda ketik. Server terakhir yang tidak penuh tetap memakai jumlah NIC penuh.</p>
+  <p><strong><a href="../../../tools/ai-training-fabric-capacity-planner/id/">Perencana kapasitas fabric pelatihan AI</a>.</strong> Oversubscription adalah kebutuhan NIC host dibagi kapasitas uplink leaf. Setiap downlink diasumsikan berjalan pada laju NIC yang Anda isi.</p>
+  <p><strong><a href="../../../tools/all-reduce-traffic-estimator/id/">Perkiraan lalu lintas all-reduce</a>.</strong> Pelatihan data-paralel menyelaraskan gradien dengan all-reduce pada setiap langkah. Pada algoritma ring yang optimal untuk bandwidth, setiap GPU mengirim dan menerima 2(N−1)/N kali buffer gradien, sehingga 8 GPU yang menukar 7 miliar gradien FP16 (14 GB) masing-masing memindahkan 24,5 GB per langkah. Perkiraan ini mengubah besar model, jumlah GPU, dan kecepatan NIC menjadi trafik per GPU, trafik fabric total, waktu langkah, bandwidth algoritma, dan bus bandwidth gaya NCCL.</p>
+  <h2 id="calculators">Buka kalkulator</h2>
+  <div class="guide-related-grid">
+    <a href="../../../tools/gpu-cluster-network-bandwidth/id/"><strong>Kalkulator bandwidth jaringan klaster GPU</strong><br>Laju agregat adalah jumlah NIC kali nilai Gbps yang Anda ketik.</a>
+    <a href="../../../tools/ai-training-fabric-capacity-planner/id/"><strong>Perencana kapasitas fabric pelatihan AI</strong><br>Oversubscription adalah kebutuhan NIC host dibagi kapasitas uplink leaf.</a>
+    <a href="../../../tools/all-reduce-traffic-estimator/id/"><strong>Perkiraan lalu lintas all-reduce</strong><br>Pelatihan data-paralel menyelaraskan gradien dengan all-reduce pada setiap langkah.</a>
+  </div>
+  <h2 id="boundary">Batas</h2>
+  <p>Halaman ini mengelompokkan kalkulator tersebut. Tidak ada contoh hitung baru dan tidak ada panduan desain terpisah. Satuan, masukan, dan hasil ada di halaman kalkulator.</p>
+  <h2 id="faq">Tanya jawab</h2>
+  <details>
+    <summary>Apakah topik ini memuat panduan desain?</summary>
+    <p>Tidak. Topik ini menautkan kalkulator bandwidth jaringan klaster GPU, perencana kapasitas fabric pelatihan AI, dan perkiraan lalu lintas all-reduce.</p>
+  </details>
+  <details>
+    <summary>Halaman mana yang memperkirakan trafik all-reduce ring?</summary>
+    <p>Perkiraan lalu lintas all-reduce. Topik ini menautkan halaman itu.</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="Isi topik">
+  <strong>Isi topik</strong>
+  <a href="#main">Ikhtisar</a>
+  <a href="#checks">Kalkulator pada topik ini</a>
+  <a href="#calculators">Buka kalkulator</a>
+  <a href="#boundary">Batas</a>
+  <a href="#faq">Tanya jawab</a>
+</aside>
+</div>
+<section class="content-section"><h2>Halaman terkait</h2><p><a href="../../../tools/id/"><strong>Direktori alat</strong></a> Kalkulator yang sama tercantum di direktori alat jaringan.</p></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../about/">Tentang</a><a href="../../contact/">Kontak</a><a href="../../privacy/">Privasi</a><a href="../../terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

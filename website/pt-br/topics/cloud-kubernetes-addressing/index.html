@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr" data-nel-locale="pt-BR" data-nel-route="topics/cloud-kubernetes-addressing/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planejamento de endereços na nuvem e no Kubernetes | NetEngineerLab</title>
+<meta name="description" content="Reúna as calculadoras já publicadas que fatiam um prefixo de VPC, verificam sobreposição de CIDR e dimensionam as faixas de pods e de Services do Kubernetes. Este tópico apenas as lista.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Planejamento de endereços na nuvem e no Kubernetes | NetEngineerLab">
+<meta property="og:description" content="Reúna as calculadoras já publicadas que fatiam um prefixo de VPC, verificam sobreposição de CIDR e dimensionam as faixas de pods e de Services do Kubernetes. Este tópico apenas as lista.">
+<meta property="og:url" content="https://netengineerlab.com/pt-br/topics/cloud-kubernetes-addressing/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
+<link rel="stylesheet" href="../../../assets/css/pilot-locale-toc.css?v=20261206toc">
+<meta name="twitter:title" content="Planejamento de endereços na nuvem e no Kubernetes | NetEngineerLab">
+<meta name="twitter:description" content="Reúna as calculadoras já publicadas que fatiam um prefixo de VPC, verificam sobreposição de CIDR e dimensionam as faixas de pods e de Services do Kubernetes. Este tópico apenas as lista.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Tópicos","item":"https://netengineerlab.com/pt-br/topics/"},{"@type":"ListItem","position":3,"name":"Planejamento de endereços na nuvem e no Kubernetes","item":"https://netengineerlab.com/pt-br/topics/cloud-kubernetes-addressing/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Planejamento de endereços na nuvem e no Kubernetes | NetEngineerLab","url":"https://netengineerlab.com/pt-br/topics/cloud-kubernetes-addressing/","description":"Reúna as calculadoras já publicadas que fatiam um prefixo de VPC, verificam sobreposição de CIDR e dimensionam as faixas de pods e de Services do Kubernetes. Este tópico apenas as lista.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="topics/cloud-kubernetes-addressing/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/pt-br/topics/cloud-kubernetes-addressing/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/cloud-kubernetes-addressing/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/cloud-kubernetes-addressing/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/cloud-kubernetes-addressing/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/cloud-kubernetes-addressing/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/cloud-kubernetes-addressing/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/cloud-kubernetes-addressing/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Este tópico inclui um guia de projeto?","acceptedAnswer":{"@type":"Answer","text":"Não. Ele liga o planejador de CIDR de VPC, o verificador de conflito de CIDR entre VPCs, o planejador de CIDR de pods e o planejador de CIDR de serviço."}},{"@type":"Question","name":"Qual calculadora verifica se prefixos de VPC se sobrepõem?","acceptedAnswer":{"@type":"Answer","text":"O verificador de conflito de CIDR entre VPCs."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=7e306584ae07"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../">Início</a>
+      <a href="../../../tools/pt-br/">Ferramentas</a>
+      <a href="../../guides/">Guias</a>
+      <a href="../" aria-current="page">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/cloud-kubernetes-addressing/" lang="en" hreflang="en"><span>English</span><small>Inglês</small></a><a class="language-option" role="menuitem" href="/zh/topics/cloud-kubernetes-addressing/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinês simplificado</small></a><a class="language-option" role="menuitem" href="/es/topics/cloud-kubernetes-addressing/" lang="es" hreflang="es"><span>Español</span><small>Espanhol</small></a><a class="language-option" role="menuitem" href="/id/topics/cloud-kubernetes-addressing/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonésio</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/cloud-kubernetes-addressing/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Trilha de navegação"><a href="../../">Início</a><span aria-hidden="true">›</span><a href="../">Tópicos</a><span aria-hidden="true">›</span><span aria-current="page">Planejamento de endereços na nuvem e no Kubernetes</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">ENDEREÇOS</p>
+  <h1>Planejamento de endereços na nuvem e no Kubernetes</h1>
+  <p class="guide-lead">Estas calculadoras fatiam o prefixo pai que você informa, verificam se os prefixos se sobrepõem e dimensionam uma faixa de pods e uma faixa de Services. Esta página as reúne e não acrescenta um guia de projeto separado.</p>
+  <div class="guide-meta"><span>Prefixo de VPC</span><span>Sobreposição</span><span>CIDR de pods</span><span>CIDR de Service</span></div>
+</section>
+<section class="topic-tools" aria-label="Ferramentas relacionadas">
+  <div><span class="eyebrow">FERRAMENTA</span><strong>Planejador de CIDR de VPC</strong><p>Um prefixo pai é mascarado e depois fatiado em prefixos de VPC iguais. As sub-redes opcionais são fatias iguais do primeiro bloco de VPC.</p></div>
+  <a href="../../../tools/vpc-cidr-planner/pt-br/">Abrir ferramenta →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="checks">Calculadoras neste tópico</h2>
+  <p>Cada linha é uma calculadora já publicada. As entradas e o resultado ficam na página dessa calculadora.</p>
+  <p><strong><a href="../../../tools/vpc-cidr-planner/pt-br/">Planejador de CIDR de VPC</a>.</strong> Um prefixo pai é mascarado e depois fatiado em prefixos de VPC iguais. As sub-redes opcionais são fatias iguais do primeiro bloco de VPC.</p>
+  <p><strong><a href="../../../tools/multi-vpc-cidr-conflict-checker/pt-br/">Verificador de conflito de CIDR entre VPCs</a>.</strong> Um prefixo por linha, com um nome se quiser. Dois prefixos entram em conflito quando as faixas mascaradas se sobrepõem.</p>
+  <p><strong><a href="../../../tools/kubernetes-pod-cidr-planner/pt-br/">Planejador de CIDR de pods do Kubernetes</a>.</strong> Os endereços necessários são os pods por nó mais a reserva que você informa. O prefixo do nó sai dessa contagem, a menos que você digite um comprimento.</p>
+  <p><strong><a href="../../../tools/kubernetes-service-cidr-planner/pt-br/">Planejador de CIDR de serviço do Kubernetes</a>.</strong> Os endereços IPv4 utilizáveis são o tamanho do prefixo menos 2. A faixa estática usa o deslocamento publicado, e o primeiro endereço utilizável fica reservado para o Service kubernetes enquanto a caixa permanece marcada.</p>
+  <h2 id="calculators">Abrir uma calculadora</h2>
+  <div class="guide-related-grid">
+    <a href="../../../tools/vpc-cidr-planner/pt-br/"><strong>Planejador de CIDR de VPC</strong><br>Um prefixo pai é mascarado e depois fatiado em prefixos de VPC iguais.</a>
+    <a href="../../../tools/multi-vpc-cidr-conflict-checker/pt-br/"><strong>Verificador de conflito de CIDR entre VPCs</strong><br>Um prefixo por linha, com um nome se quiser.</a>
+    <a href="../../../tools/kubernetes-pod-cidr-planner/pt-br/"><strong>Planejador de CIDR de pods do Kubernetes</strong><br>Os endereços necessários são os pods por nó mais a reserva que você informa.</a>
+    <a href="../../../tools/kubernetes-service-cidr-planner/pt-br/"><strong>Planejador de CIDR de serviço do Kubernetes</strong><br>Os endereços IPv4 utilizáveis são o tamanho do prefixo menos 2.</a>
+  </div>
+  <h2 id="boundary">Limite</h2>
+  <p>Esta página agrupa essas calculadoras. Não acrescenta um exemplo resolvido nem um guia de projeto separado. Unidades, entradas e o resultado ficam na página da calculadora.</p>
+  <h2 id="faq">Perguntas</h2>
+  <details>
+    <summary>Este tópico inclui um guia de projeto?</summary>
+    <p>Não. Ele liga o planejador de CIDR de VPC, o verificador de conflito de CIDR entre VPCs, o planejador de CIDR de pods e o planejador de CIDR de serviço.</p>
+  </details>
+  <details>
+    <summary>Qual calculadora verifica se prefixos de VPC se sobrepõem?</summary>
+    <p>O verificador de conflito de CIDR entre VPCs.</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="Neste tópico">
+  <strong>Neste tópico</strong>
+  <a href="#main">Visão geral</a>
+  <a href="#checks">Calculadoras neste tópico</a>
+  <a href="#calculators">Abrir uma calculadora</a>
+  <a href="#boundary">Limite</a>
+  <a href="#faq">Perguntas</a>
+</aside>
+</div>
+<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../../../tools/pt-br/"><strong>Diretório de ferramentas</strong></a> As mesmas calculadoras estão no diretório de ferramentas de rede.</p></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../about/">Sobre</a><a href="../../contact/">Contato</a><a href="../../privacy/">Privacidade</a><a href="../../terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>
