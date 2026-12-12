@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>云与 Kubernetes 地址规划专题 | NetEngineerLab</title>
-<meta name="description" content="把已经发布的 VPC 前缀切分、多 VPC 冲突检查，以及 Kubernetes Pod 与 Service 网段计算器放在一起。本专题只列出这些计算器。">
+<title>云与 Kubernetes 地址｜VPC 切分、重叠、Pod、Service | NetEngineerLab</title>
+<meta name="description" content="切分 VPC 前缀、检查网段是否重叠，再按 Pod 数量和 Service 规则核对地址够不够。">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NetEngineerLab">
-<meta property="og:title" content="云与 Kubernetes 地址规划专题 | NetEngineerLab">
-<meta property="og:description" content="把已经发布的 VPC 前缀切分、多 VPC 冲突检查，以及 Kubernetes Pod 与 Service 网段计算器放在一起。本专题只列出这些计算器。">
+<meta property="og:title" content="云与 Kubernetes 地址｜VPC 切分、重叠、Pod、Service | NetEngineerLab">
+<meta property="og:description" content="切分 VPC 前缀、检查网段是否重叠，再按 Pod 数量和 Service 规则核对地址够不够。">
 <meta property="og:url" content="https://netengineerlab.com/zh/topics/cloud-kubernetes-addressing/">
 <meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/css/site.css">
 <link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
-<meta name="twitter:title" content="云与 Kubernetes 地址规划专题 | NetEngineerLab">
-<meta name="twitter:description" content="把已经发布的 VPC 前缀切分、多 VPC 冲突检查，以及 Kubernetes Pod 与 Service 网段计算器放在一起。本专题只列出这些计算器。">
+<meta name="twitter:title" content="云与 Kubernetes 地址｜VPC 切分、重叠、Pod、Service | NetEngineerLab">
+<meta name="twitter:description" content="切分 VPC 前缀、检查网段是否重叠，再按 Pod 数量和 Service 规则核对地址够不够。">
 <meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"专题","item":"https://netengineerlab.com/zh/topics/"},{"@type":"ListItem","position":3,"name":"云与 Kubernetes 地址规划","item":"https://netengineerlab.com/zh/topics/cloud-kubernetes-addressing/"}]}</script>
 <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
 <link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
 <link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
-<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"云与 Kubernetes 地址规划专题 | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/cloud-kubernetes-addressing/","description":"把已经发布的 VPC 前缀切分、多 VPC 冲突检查，以及 Kubernetes Pod 与 Service 网段计算器放在一起。本专题只列出这些计算器。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"云与 Kubernetes 地址｜VPC 切分、重叠、Pod、Service | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/cloud-kubernetes-addressing/","description":"切分 VPC 前缀、检查网段是否重叠，再按 Pod 数量和 Service 规则核对地址够不够。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
 <meta name="nel-locale" content="zh">
 <meta name="nel-route" content="topics/cloud-kubernetes-addressing/">
@@ -36,7 +36,7 @@
 <link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/cloud-kubernetes-addressing/">
 <link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/cloud-kubernetes-addressing/">
 <link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/cloud-kubernetes-addressing/">
-<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"本专题有单独的设计指南吗？","acceptedAnswer":{"@type":"Answer","text":"没有。它链接 VPC CIDR 规划、多 VPC CIDR 冲突检查、Kubernetes Pod CIDR 规划和 Kubernetes Service CIDR 规划。"}},{"@type":"Question","name":"哪一台计算器检查 VPC 前缀是否重叠？","acceptedAnswer":{"@type":"Answer","text":"多 VPC CIDR 冲突检查。"}}]}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么 112 个 Pod 会变成 128？","acceptedAnswer":{"@type":"Answer","text":"导出的节点块是下一个 2 的幂。64 已经是 2 的幂，所以保持 64，前缀是 /26。112 不是，所以块是 128，前缀是 /25。"}},{"@type":"Question","name":"重叠检查会做路由汇总吗？","acceptedAnswer":{"@type":"Answer","text":"不会。汇总是寻找一个能盖住整份清单的前缀。这一项只报告哪些对重叠，而且每一对只报一次。"}},{"@type":"Question","name":"IPv6 的 Service 前缀也会减掉两个地址吗？","acceptedAnswer":{"@type":"Answer","text":"不会。Kubernetes 文档 Extend Service IP Ranges 里的减 2 是 IPv4 例子。本页保留 IPv6 前缀里的每一个地址，也不为它指定 kubernetes.default 地址。"}}]}</script>
 <link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
@@ -73,50 +73,70 @@
 <section class="guide-hero">
   <p class="eyebrow">云地址</p>
   <h1>云与 Kubernetes 地址规划</h1>
-  <p class="guide-lead">这四台计算器处理你填入的 VPC 前缀、前缀重叠，以及 Kubernetes 的 Pod 和 Service 网段。本页把它们放在一起，不另写设计指南。</p>
-  <div class="guide-meta"><span>VPC 前缀</span><span>冲突检查</span><span>Pod</span><span>Service</span></div>
+  <p class="guide-lead">先把父前缀切成相等的 VPC 块，再看哪些前缀重叠，然后定一个节点块和一个 Service 范围。父前缀的切片不是 Pod CIDR，Service 的地址数也不是 VPC 的主机数。</p>
+  <div class="guide-meta"><span>VPC 前缀</span><span>重叠</span><span>Pod CIDR</span><span>Service CIDR</span></div>
 </section>
 <section class="topic-tools" aria-label="相关工具">
-  <div><span class="eyebrow">相关工具</span><strong>VPC CIDR 规划</strong><p>父前缀先按掩码对齐，再切成相同的 VPC 前缀。可选的子网是第一个 VPC 块里的等分切片。</p></div>
+  <div><span class="eyebrow">相关工具</span><strong>VPC CIDR 规划</strong><p>父地址先按前缀掩码对齐，再切成相等、对齐的块。相等子块的个数是 2 的（子前缀长度减父前缀长度）次方。</p></div>
   <a href="../../../tools/vpc-cidr-planner/zh/">打开工具 →</a>
 </section>
 <div class="guide-layout">
 <article class="guide-article">
-  <h2 id="checks">本专题的计算器</h2>
-  <p>每一项都是站上已经发布的计算器。输入和结果在对应页面。</p>
-  <p><strong><a href="../../../tools/vpc-cidr-planner/zh/">VPC CIDR 规划</a>.</strong> 父前缀先按掩码对齐，再切成相同的 VPC 前缀。可选的子网是第一个 VPC 块里的等分切片。</p>
-  <p><strong><a href="../../../tools/multi-vpc-cidr-conflict-checker/zh/">多 VPC CIDR 冲突检查</a>.</strong> 每行一个前缀，可以带名称。两个前缀在掩码后的范围重叠时就算冲突。</p>
-  <p><strong><a href="../../../tools/kubernetes-pod-cidr-planner/zh/">Kubernetes Pod CIDR 规划</a>.</strong> 需要的地址数是每节点 Pod 数加上你填入的预留。除非你自己填长度，否则节点前缀由这个数量推出。</p>
-  <p><strong><a href="../../../tools/kubernetes-service-cidr-planner/zh/">Kubernetes Service CIDR 规划</a>.</strong> IPv4 可用地址是前缀大小减去 2。静态段使用 Kubernetes 文档里的偏移；勾选保留时，第一个可用地址留给 kubernetes Service。</p>
-  <h2 id="calculators">打开计算器</h2>
+  <h2 id="checks">地址规划要同时核对什么</h2>
+  <p><strong>VPC 切块。</strong> 先掩掉父地址，所以 10.1.2.3/8 记成 10.0.0.0/8。一个前缀里的地址数是 2^(32 − 长度)。相等子块的上限是 2^(子长度 − 父长度)。长度 0 到 30 的可用主机数要减 2。/31 有 2 个可用地址，这是 RFC 3021 对点到点链路的说法。/32 就是这一个地址。可选子网对第一个 VPC 块再用同一条等分规则。这是计算器写明的计数规则，不是云控制台的预留。</p>
+  <p><strong>重叠。</strong> 每个地址先按前缀掩码对齐。范围从网络地址到块内最后一个地址，两端都算在内。当 A 的起点不晚于 B 的终点，且 B 的起点不晚于 A 的终点时，两个前缀冲突。关系会标成相等、包含、位于内部或部分重叠。每一对只报一次，先出现的那一行在前。不是 IPv4 前缀的一行会停下检查。本页不去找一个能盖住整份清单的前缀。</p>
+  <p><strong>Pod 范围。</strong> 需要的地址等于每节点 Pod 数加上你填入的预留。预留不会替你选一个 CNI 数值。导出的节点块是不小于这个需求的下一个 2 的幂。节点前缀长度等于 32 减去该块的以 2 为底的对数。如果你填了长度，就用那个长度，而且这一块仍必须容得下需求。集群地址先做掩码。每个 Pod 算一个地址。留空的节点前缀不是 Kubernetes 的默认掩码。</p>
+  <p><strong>Service 范围。</strong> IPv4 可用地址是 2^(32 − 前缀) − 2，这是 Kubernetes 文档 Extend Service IP Ranges 里的减法。静态段偏移是 min(max(16, cidrSize/16), 256)，其中 cidrSize 是做这个减法之前的 2 的幂。保留开关开着时，kubernetes Service 用网络地址之后的第一个地址。IPv6 前缀按 2^(128 − 前缀) 计数，不减 2，也不指定 kubernetes.default 地址。额外 CIDR 按范围重叠比较。不会向集群发送任何内容。</p>
+  <h2 id="sequence">按什么顺序核对</h2>
+  <ol>
+    <li>掩掉父前缀，列出真正要用的 VPC 块，包括从第一块再切出的子网。</li>
+    <li>把这些前缀，以及你填入的节点或 Pod 范围，放进重叠检查。看哪些对冲突、冲突方式是什么。</li>
+    <li>用每节点 Pod 数和你填入的预留来定节点块。如果节点数放不下，先看一共有多少块。</li>
+    <li>用减 2 的规则数 Service 地址，再拆开静态段和动态段。</li>
+    <li>四项结果分开看。VPC 前缀上的可用主机数不是 Service 的动态地址数。</li>
+  </ol>
+  <p>只有块放得下、准备路由的前缀不重叠、静态段扣完之后 Service 仍有余量，这份规划才可用。</p>
+  <h2 id="example">演算示例：三个 /16、一对重叠，以及 /26 节点块</h2>
+  <p>从 10.0.0.0/8 切出三个 /16，再看 10.1.0.0/16 包含 10.1.2.0/24。64 个 Pod 仍是 /26，112 个地址变成 /25。四项分开核对，不要当成同一个云账号的分配结果。</p>
+  <p>VPC 例子：父前缀 10.0.0.0/8，VPC 长度 16，3 个 VPC，子网长度 24，4 个子网。最多 VPC = 2^(16−8) = 256。每个 VPC 的地址数 = 65536。前三块是 10.0.0.0/16、10.1.0.0/16 和 10.2.0.0/16。一个 /16 里最多 256 个 /24。一个 /24 的可用主机数 = 254。前四个子网是 10.0.0.0/24 到 10.0.3.0/24。</p>
+  <p>重叠例子：vpc-a 10.1.0.0/16，vpc-b 10.1.2.0/24，vpc-c 10.2.0.0/16。这个 /16 从 10.1.0.0 到 10.1.255.255，因此包含 10.1.2.0/24。10.2.0.0/16 和两者都不重叠。只报告一对重叠。另一行写成 10.1.1.9/16 时，掩码后与 vpc-a 同一范围，是相等冲突。</p>
+  <p>Pod 例子：10.244.0.0/16，10 个节点，64 个 Pod，预留 0。需求 = 64，已经是 2 的幂，节点前缀是 /26。放得下的块 = 2^(26−16) = 1024。前两块是 10.244.0.0/26 和 10.244.0.64/26。若 110 个 Pod、预留 2，需求 = 112，块变成 128，前缀 /25。</p>
+  <p>Service 例子：10.96.0.0/28 的可用地址是 2^(32−28)−2 = 14。Kubernetes 文档中的例子把 kubernetes Service 放在 10.96.0.1，其余还能放 13 个 Service。10.96.0.0/24 的范围大小是 254，偏移是 16，静态段是 10.96.0.1 到 10.96.0.16，动态数量是 238。</p>
+  <h2 id="calculators">每一项核对打开对应计算器</h2>
   <div class="guide-related-grid">
-    <a href="../../../tools/vpc-cidr-planner/zh/"><strong>VPC CIDR 规划</strong><br>父前缀先按掩码对齐，再切成相同的 VPC 前缀。</a>
-    <a href="../../../tools/multi-vpc-cidr-conflict-checker/zh/"><strong>多 VPC CIDR 冲突检查</strong><br>每行一个前缀，可以带名称。</a>
-    <a href="../../../tools/kubernetes-pod-cidr-planner/zh/"><strong>Kubernetes Pod CIDR 规划</strong><br>需要的地址数是每节点 Pod 数加上你填入的预留。</a>
-    <a href="../../../tools/kubernetes-service-cidr-planner/zh/"><strong>Kubernetes Service CIDR 规划</strong><br>IPv4 可用地址是前缀大小减去 2。</a>
+    <a href="../../../tools/vpc-cidr-planner/zh/"><strong>VPC CIDR 规划</strong><br>掩掉父前缀，切出相等的子前缀，并按写明的规则数可用主机。</a>
+    <a href="../../../tools/multi-vpc-cidr-conflict-checker/zh/"><strong>多 VPC CIDR 冲突检查</strong><br>一行一个前缀。掩码后的范围重叠就冲突。</a>
+    <a href="../../../tools/kubernetes-pod-cidr-planner/zh/"><strong>Kubernetes Pod CIDR 规划</strong><br>每节点 Pod 数加上你填入的预留，再取下一个 2 的幂作为节点块。</a>
+    <a href="../../../tools/kubernetes-service-cidr-planner/zh/"><strong>Kubernetes Service CIDR 规划</strong><br>IPv4 可用数减 2、静态段，以及可选的 kubernetes 保留。</a>
   </div>
-  <h2 id="boundary">范围</h2>
-  <p>本页只把这些计算器归到同一专题。不另附演算示例，也不另写设计指南。单位、输入和结果以计算器页面为准。</p>
+  <h2 id="boundary">工程边界</h2>
+  <p>本页用于筛查地址算术。它不在云控制台里分配地址块，不替你选 CNI 默认值，也不把网段发给集群。可用主机的减法是计算器写明的计数规则。不能和 Service 重叠的节点与 Pod 范围由你填入。冲突检查不做路由汇总。Pod 规划不抄一份 Kubernetes 默认节点掩码。Service 规划不为 IPv6 指定 kubernetes.default 地址。</p>
   <h2 id="faq">问答</h2>
   <details>
-    <summary>本专题有单独的设计指南吗？</summary>
-    <p>没有。它链接 VPC CIDR 规划、多 VPC CIDR 冲突检查、Kubernetes Pod CIDR 规划和 Kubernetes Service CIDR 规划。</p>
+    <summary>为什么 112 个 Pod 会变成 128？</summary>
+    <p>导出的节点块是下一个 2 的幂。64 已经是 2 的幂，所以保持 64，前缀是 /26。112 不是，所以块是 128，前缀是 /25。</p>
   </details>
   <details>
-    <summary>哪一台计算器检查 VPC 前缀是否重叠？</summary>
-    <p>多 VPC CIDR 冲突检查。</p>
+    <summary>重叠检查会做路由汇总吗？</summary>
+    <p>不会。汇总是寻找一个能盖住整份清单的前缀。这一项只报告哪些对重叠，而且每一对只报一次。</p>
+  </details>
+  <details>
+    <summary>IPv6 的 Service 前缀也会减掉两个地址吗？</summary>
+    <p>不会。Kubernetes 文档 Extend Service IP Ranges 里的减 2 是 IPv4 例子。本页保留 IPv6 前缀里的每一个地址，也不为它指定 kubernetes.default 地址。</p>
   </details>
 </article>
 <aside class="guide-toc" aria-label="本页内容">
   <strong>本页内容</strong>
   <a href="#main">概览</a>
-  <a href="#checks">本专题的计算器</a>
-  <a href="#calculators">打开计算器</a>
-  <a href="#boundary">范围</a>
+  <a href="#checks">核对内容</a>
+  <a href="#sequence">核对顺序</a>
+  <a href="#example">演算示例</a>
+  <a href="#calculators">计算器</a>
+  <a href="#boundary">边界</a>
   <a href="#faq">问答</a>
 </aside>
 </div>
-<section class="content-section"><h2>相关页面</h2><p><a href="../../../tools/zh/"><strong>工具目录</strong></a> 这些计算器也列在网络工具目录里。</p></section>
+<section class="content-section"><h2>相关页面</h2><p><a href="../../../tools/subnet-calculator/zh/"><strong>IPv4 子网计算器</strong></a> 切出一块之后，接着读这一块的网络地址、广播地址和可用主机。</p></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">
