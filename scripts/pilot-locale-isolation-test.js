@@ -47,7 +47,7 @@ for (const file of walk(site)) {
   assert.ok(allowedShell.has(shell) || pilots.has(tool) || topicShell || caseShell || guideShell, `unpublished locale file is still in the publish directory: ${path.relative(root, file)}`);
   published.push(path.relative(root, file));
 }
-assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 289);
+assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 319);
 
 const sitemap = fs.readFileSync(path.join(site, "sitemap.xml"), "utf8");
 for (const url of [
@@ -192,7 +192,15 @@ for (const url of [
   "https://netengineerlab.com/id/topics/telecom-power-energy/",
   "https://netengineerlab.com/pt-br/topics/telecom-power-energy/",
   "https://netengineerlab.com/id/topics/memory-planning/",
-  "https://netengineerlab.com/pt-br/topics/memory-planning/"
+  "https://netengineerlab.com/pt-br/topics/memory-planning/",
+  "https://netengineerlab.com/id/topics/optical-transport-dwdm/",
+  "https://netengineerlab.com/pt-br/topics/optical-transport-dwdm/",
+  "https://netengineerlab.com/id/topics/link-delay-latency/",
+  "https://netengineerlab.com/pt-br/topics/link-delay-latency/",
+  "https://netengineerlab.com/id/topics/throughput-channel-capacity/",
+  "https://netengineerlab.com/pt-br/topics/throughput-channel-capacity/",
+  "https://netengineerlab.com/id/topics/path-cost-route-selection/",
+  "https://netengineerlab.com/pt-br/topics/path-cost-route-selection/"
 ]) assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
 for (const url of [
   "https://netengineerlab.com/id/",

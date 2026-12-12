@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-nel-locale="es" data-nel-route="topics/throughput-channel-capacity/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caudal y capacidad de canal | codificación, Mathis, Shannon | NetEngineerLab</title>
+<meta name="description" content="Pase una tasa de carga útil a una tasa de línea codificada, estime el caudal TCP con el modelo de Mathis y lea la capacidad de Shannon del ancho de banda y la SNR que usted escribe.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Caudal y capacidad de canal | codificación, Mathis, Shannon | NetEngineerLab">
+<meta property="og:description" content="Pase una tasa de carga útil a una tasa de línea codificada, estime el caudal TCP con el modelo de Mathis y lea la capacidad de Shannon del ancho de banda y la SNR que usted escribe.">
+<meta property="og:url" content="https://netengineerlab.com/es/topics/throughput-channel-capacity/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
+<meta name="twitter:title" content="Caudal y capacidad de canal | codificación, Mathis, Shannon | NetEngineerLab">
+<meta name="twitter:description" content="Pase una tasa de carga útil a una tasa de línea codificada, estime el caudal TCP con el modelo de Mathis y lea la capacidad de Shannon del ancho de banda y la SNR que usted escribe.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://netengineerlab.com/es/"},{"@type":"ListItem","position":2,"name":"Temas","item":"https://netengineerlab.com/es/topics/"},{"@type":"ListItem","position":3,"name":"Caudal y capacidad de canal","item":"https://netengineerlab.com/es/topics/throughput-channel-capacity/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Caudal y capacidad de canal | codificación, Mathis, Shannon | NetEngineerLab","url":"https://netengineerlab.com/es/topics/throughput-channel-capacity/","description":"Pase una tasa de carga útil a una tasa de línea codificada, estime el caudal TCP con el modelo de Mathis y lea la capacidad de Shannon del ancho de banda y la SNR que usted escribe.","inLanguage":"es","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/ethernet-line-coding-calculator/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/tcp-mathis-throughput-estimator/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/shannon-capacity-calculator/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/es/topics/link-delay-latency/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Caudal y capacidad de canal | codificación, Mathis, Shannon | NetEngineerLab","url":"https://netengineerlab.com/es/topics/throughput-channel-capacity/","description":"Pase una tasa de carga útil a una tasa de línea codificada, estime el caudal TCP con el modelo de Mathis y lea la capacidad de Shannon del ancho de banda y la SNR que usted escribe.","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="es">
+<meta name="nel-route" content="topics/throughput-channel-capacity/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/es/topics/throughput-channel-capacity/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/throughput-channel-capacity/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/throughput-channel-capacity/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/throughput-channel-capacity/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/throughput-channel-capacity/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/throughput-channel-capacity/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/throughput-channel-capacity/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Una carga útil de 10 Gbps ya incluye la sobrecarga 64b/66b?","acceptedAnswer":{"@type":"Answer","text":"No en la página de codificación. Usted escribe la tasa de carga útil. 64b/66b la multiplica por 66/64, así que 10 Gbps de carga útil son 10,3125 Gbps de tasa de línea y un 3,125 por ciento de sobrecarga."}},{"@type":"Question","name":"¿La capacidad de Shannon es el caudal TCP?","acceptedAnswer":{"@type":"Answer","text":"No. Shannon usa el ancho de banda y la SNR que usted escribe. El caso de 20 MHz y 20 dB es 133,16423 Mbps. La estimación de Mathis usa MSS, RTT y pérdida. La misma página no mezcla esas entradas."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=5baa06cab2dc"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligencia para ingeniería de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegación"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegación principal">
+      <a href="../../">Inicio</a>
+      <a href="../../../tools/es/">Herramientas</a>
+      <a href="../../guides/">Guías</a>
+      <a href="../" aria-current="page">Temas</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Español</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/throughput-channel-capacity/" lang="en" hreflang="en"><span>English</span><small>Inglés</small></a><a class="language-option" role="menuitem" href="/zh/topics/throughput-channel-capacity/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chino simplificado</small></a><a class="language-option" role="menuitem" href="/es/topics/throughput-channel-capacity/" lang="es" hreflang="es" aria-current="page"><span>Español</span><small>Español</small></a><a class="language-option" role="menuitem" href="/id/topics/throughput-channel-capacity/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesio</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/throughput-channel-capacity/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugués de Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Migas de pan"><a href="../../">Inicio</a><span aria-hidden="true">›</span><a href="../">Temas</a><span aria-hidden="true">›</span><span aria-current="page">Caudal y capacidad de canal</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">CAUDAL</p>
+  <h1>Caudal y capacidad de canal</h1>
+  <p class="guide-lead">Una tasa de carga útil, una estimación TCP con pérdidas y una capacidad de canal responden tres preguntas distintas. Lea la tasa de línea codificada, el caudal de Mathis a partir del MSS, el RTT y la pérdida, y el límite de Shannon a partir del ancho de banda y la SNR. Ninguno es el retardo de la fibra.</p>
+  <div class="guide-meta"><span>Codificación</span><span>Mathis</span><span>Shannon</span></div>
+</section>
+<section class="topic-tools" aria-label="Herramientas relacionadas">
+  <div><span class="eyebrow">Herramienta relacionada</span><strong>Calculadora de sobrecarga de codificación Ethernet</strong><p>Amplía una tasa de carga útil con las relaciones publicadas 8b/10b, 64b/66b y de palabra RS-FEC.</p></div>
+  <a href="../../../tools/ethernet-line-coding-calculator/es/">Abrir herramienta →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="start">Empiece aquí</h2>
+  <p>Si ya conoce la tasa de carga útil y el código de línea, escríbalos en <a href="../../../tools/ethernet-line-coding-calculator/es/">Calculadora de sobrecarga de codificación Ethernet</a>. Use Mathis cuando tenga un MSS, un tiempo de ida y vuelta y una probabilidad de pérdida. Use Shannon cuando los datos sean un ancho de banda y una relación señal-ruido.</p>
+  <h2 id="checks">Qué hay que comprobar</h2>
+  <p><strong>Codificación de línea.</strong> <a href="../../../tools/ethernet-line-coding-calculator/es/">Calculadora de sobrecarga de codificación Ethernet</a> multiplica la tasa de carga útil por la expansión del código. En 64b/66b el factor es 66/64. Una carga útil de 10 Gbps pasa a una tasa de línea de 10,3125 Gbps, un 3,125 por ciento de sobrecarga. 8b/10b y las variantes con RS-FEC son otros códigos de la misma página.</p>
+  <p><strong>Mathis.</strong> <a href="../../../tools/tcp-mathis-throughput-estimator/es/">Estimador de caudal TCP de Mathis</a> estima el caudal como MSS × 8 / (RTT × √pérdida). Con MSS de 1460 bytes, RTT de 20 ms y pérdida de 0,01 por ciento, la estimación es 58,4 Mbps. La pérdida es una probabilidad. 0,01 por ciento es 0,0001, no 1 por ciento.</p>
+  <p><strong>Shannon.</strong> <a href="../../../tools/shannon-capacity-calculator/es/">Calculadora de capacidad AWGN de Shannon</a> usa C = B log2(1 + S/N). Un ancho de 20 MHz con SNR de 20 dB es una relación lineal de 100 y una capacidad de 133,16423 Mbps. Es el límite del ancho y la SNR que usted escribe. No es el caudal TCP.</p>
+  <h2 id="sequence">Orden de las comprobaciones</h2>
+  <ol>
+    <li>Escriba qué pregunta responde: la tasa en el hilo, una estimación TCP con pérdidas o un límite de canal.</li>
+    <li>Escriba la tasa de carga útil y el código. Lea la tasa de línea y la sobrecarga.</li>
+    <li>Escriba MSS, RTT y pérdida en las unidades que pide la página de Mathis. Lea la estimación.</li>
+    <li>Escriba el ancho de banda y la SNR. Lea la capacidad de Shannon en megabits por segundo.</li>
+    <li>Conserve los tres resultados por separado. El menor no se convierte solo en la tasa de diseño.</li>
+  </ol>
+  <h2 id="example">Ejemplo numérico</h2>
+  <p>64b/66b con una carga útil de 10 Gbps usa la expansión 66/64. La tasa de línea es 10,3125 Gbps y la sobrecarga es 3,125 por ciento.</p>
+  <p>Esa carga útil de 10 Gbps no es el resultado de Mathis. MSS de 1460 bytes, RTT de 20 ms y pérdida de 0,01 por ciento dan 58,4 Mbps. Un canal de 20 MHz a 20 dB da 133,16423 Mbps. Los tres números describen tres entradas distintas.</p>
+  <h2 id="tasks">Elija por tarea</h2>
+  <ul>
+    <li><strong>Tasa en el hilo.</strong> Use <a href="../../../tools/ethernet-line-coding-calculator/es/">Calculadora de sobrecarga de codificación Ethernet</a> cuando conoce la carga útil y necesita la tasa de línea codificada.</li>
+    <li><strong>Pérdida o ruido.</strong> Use <a href="../../../tools/tcp-mathis-throughput-estimator/es/">Estimador de caudal TCP de Mathis</a> para MSS, RTT y pérdida. Use <a href="../../../tools/shannon-capacity-calculator/es/">Calculadora de capacidad AWGN de Shannon</a> para ancho de banda y SNR. El retardo de serialización sigue en el tema de retardo.</li>
+  </ul>
+  <h2 id="calculators">Abra las calculadoras</h2>
+  <div class="guide-related-grid">
+    <a href="../../../tools/ethernet-line-coding-calculator/es/"><strong>Calculadora de sobrecarga de codificación Ethernet</strong><br>Amplía una tasa de carga útil con las relaciones publicadas 8b/10b, 64b/66b y de palabra RS-FEC.</a>
+    <a href="../../../tools/tcp-mathis-throughput-estimator/es/"><strong>Estimador de caudal TCP de Mathis</strong><br>Estima el techo TCP de Mathis y el producto ancho de banda-retardo a partir de MSS, RTT y probabilidad de pérdida.</a>
+    <a href="../../../tools/shannon-capacity-calculator/es/"><strong>Calculadora de capacidad AWGN de Shannon</strong><br>Calcula la cota de capacidad del canal AWGN C = B log2(1+S/N) a partir del ancho de banda y la SNR.</a>
+  </div>
+  <h2 id="sources">Fuentes</h2>
+  <p>Estos documentos definen las magnitudes. Abra el enlace y compárelo con los números que usted escribe.</p>
+  <ul>
+    <li><a href="https://standards.ieee.org/ieee/802.3/10422/">IEEE 802.3</a>. 64b/66b mete 64 bits de carga útil en un bloque de 66 bits. La calculadora aplica la razón del código que usted elige.</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc6349">RFC 6349</a>. El caudal TCP depende de más que la tasa de línea. La estimación de Mathis de este tema usa solo MSS, RTT y pérdida. No es un modelo TCP completo.</li>
+  </ul>
+  <h2 id="boundary">Límite</h2>
+  <p>El retardo de la fibra, el del cobre, el tiempo de serialización y la espera en cola están en <a href="../link-delay-latency/">retardo de enlace</a>. Una capacidad en megabits por segundo no sustituye esos microsegundos.</p>
+  <p>La sobresuscripción del switch, la tasa de las cámaras y la tasa de línea de una GPU tienen sus propios temas. Aquí no se dimensiona un uplink ni un número de NIC.</p>
+  <h2 id="faq">Preguntas</h2>
+  <details>
+    <summary>¿Una carga útil de 10 Gbps ya incluye la sobrecarga 64b/66b?</summary>
+    <p>No en la página de codificación. Usted escribe la tasa de carga útil. 64b/66b la multiplica por 66/64, así que 10 Gbps de carga útil son 10,3125 Gbps de tasa de línea y un 3,125 por ciento de sobrecarga.</p>
+  </details>
+  <details>
+    <summary>¿La capacidad de Shannon es el caudal TCP?</summary>
+    <p>No. Shannon usa el ancho de banda y la SNR que usted escribe. El caso de 20 MHz y 20 dB es 133,16423 Mbps. La estimación de Mathis usa MSS, RTT y pérdida. La misma página no mezcla esas entradas.</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="En esta página">
+  <strong>En esta página</strong>
+  <a href="#main">Resumen</a>
+  <a href="#start">Empiece aquí</a>
+  <a href="#checks">Qué hay que comprobar</a>
+  <a href="#sequence">Orden de las comprobaciones</a>
+  <a href="#example">Ejemplo numérico</a>
+  <a href="#tasks">Elija por tarea</a>
+  <a href="#calculators">Abra las calculadoras</a>
+  <a href="#sources">Fuentes</a>
+  <a href="#boundary">Límite</a>
+  <a href="#faq">Preguntas</a>
+</aside>
+</div>
+<section class="content-section"><h2>Páginas relacionadas</h2><ul>
+<li><a href="../link-delay-latency/"><strong>Retardo de enlace</strong></a> Propagación, serialización y espera en cola. Use ese tema cuando el resultado que necesita es un tiempo, no una tasa.</li>
+</ul></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Herramientas profesionales en línea para ingenieros de telecomunicaciones y redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegación del pie de página">
+      <a href="../../about/">Acerca de</a><a href="../../contact/">Contacto</a><a href="../../privacy/">Privacidad</a><a href="../../terms/">Términos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

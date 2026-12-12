@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../../data/locales.js?v=8eb836526bb9"></script>
+<script defer src="../../../data/locales.js?v=5baa06cab2dc"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -122,6 +122,7 @@
 <details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">Como o cálculo é feito</span></summary><div class="fb-fold-body"><p class="eq">Taxa &lt; (MSS × 8) / (RTT × √p). Bytes do BDP = taxa de bits do enlace × RTT / 8.</p><p>Mathis, Semke, Mahdavi e Ott descreveram a taxa macroscópica da prevenção de congestionamento TCP como cerca de um MSS por RTT vezes 1/√p, em que p é a probabilidade de perda. Esta página usa Taxa = (bytes do MSS × 8) / (segundos de RTT × √p) e a marca como teto. Um caso conferível é MSS de 1460 bytes, RTT de 40 ms e p = 0.0001: √p = 0.01 e a taxa é 29.2 Mbps. O BDP segue o produto atraso-banda do RFC 6349 depois que uma taxa de enlace é informada. ACK atrasado, cubic, pacing e limites da aplicação não entram na fórmula.</p></div></details>
 <div class="blk faq" id="faq"><h2>Perguntas</h2><h3>Uma perda menor sempre aumenta o resultado?</h3><p>Neste modelo, sim, porque o teto divide por √p.</p><h3>O BDP é obrigatório?</h3><p>Não. Deixe a taxa de enlace em branco e o BDP continua em branco.</p><h3>Por que uma perda de 1 por cento é informada como 0.01 na unidade de porcentagem?</h3><p>A unidade de porcentagem divide por 100 antes da raiz quadrada. A probabilidade 0.0001 é o mesmo que 0.01 por cento.</p><h3>Isto sozinho dimensiona um circuito WAN?</h3><p>Não. É um limite baseado em perda.</p></div>
 <section class="blk" id="references"><h2>Referências</h2><ul class="rel"><li><a href="https://dl.acm.org/doi/10.1145/263932.264023">Mathis et al., ACM CCR 1997</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6349">RFC 6349, estrutura para vazão TCP</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc879">RFC 879, tamanho máximo do segmento TCP</a></li></ul></section>
+<p class="hub-return">Parte do tópico de <a href="../../../pt-br/topics/throughput-channel-capacity/">Vazão e capacidade de canal</a>.</p>
 <!-- NEL_TOOL_GRAPH_START -->
 <section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="tcp-mathis-throughput-estimator" data-primary-workflow="loss-and-queue-models">
 <div class="section-heading"><div><p class="eyebrow">FLUXO DE TRABALHO</p><h2 id="nel-tool-graph-title">Continuar o fluxo de trabalho</h2></div></div>
