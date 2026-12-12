@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr" data-nel-locale="pt-BR" data-nel-route="topics/ip-subnet-planning/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planejamento de IP e sub-rede | NetEngineerLab</title>
+<meta name="description" content="Divida prefixos de LAN, capacidade de VLAN, sumários, IPv6 e NAT, e a MTU do caminho. Faixas de VPC e Kubernetes ficam separadas.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Planejamento de IP e sub-rede | NetEngineerLab">
+<meta property="og:description" content="Divida prefixos de LAN, capacidade de VLAN, sumários, IPv6 e NAT, e a MTU do caminho. Faixas de VPC e Kubernetes ficam separadas.">
+<meta property="og:url" content="https://netengineerlab.com/pt-br/topics/ip-subnet-planning/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
+<link rel="stylesheet" href="../../../assets/css/pilot-locale-toc.css?v=20261206toc">
+<meta name="twitter:title" content="Planejamento de IP e sub-rede | NetEngineerLab">
+<meta name="twitter:description" content="Divida prefixos de LAN, capacidade de VLAN, sumários, IPv6 e NAT, e a MTU do caminho. Faixas de VPC e Kubernetes ficam separadas.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Tópicos","item":"https://netengineerlab.com/pt-br/topics/"},{"@type":"ListItem","position":3,"name":"Planejamento de IP e sub-rede","item":"https://netengineerlab.com/pt-br/topics/ip-subnet-planning/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Planejamento de IP e sub-rede | NetEngineerLab","url":"https://netengineerlab.com/pt-br/topics/ip-subnet-planning/","description":"Divida prefixos de LAN, capacidade de VLAN, sumários, IPv6 e NAT, e a MTU do caminho. Faixas de VPC e Kubernetes ficam separadas.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="topics/ip-subnet-planning/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/pt-br/topics/ip-subnet-planning/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/ip-subnet-planning/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/ip-subnet-planning/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/ip-subnet-planning/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/ip-subnet-planning/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/ip-subnet-planning/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/ip-subnet-planning/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Este tópico planeja uma VPC ou um CIDR de pod do Kubernetes?","acceptedAnswer":{"@type":"Answer","text":"Não. Prefixos de VPC, conferências de sobreposição, CIDRs de pod e CIDRs de serviço ficam no tópico de endereços de nuvem e Kubernetes. Esta página é sub-rede de LAN, capacidade de VLAN, sumário, IPv6 e NAT, e MTU."}},{"@type":"Question","name":"Um número de VLAN produz uma ACL?","acceptedAnswer":{"@type":"Answer","text":"Não. Capacidade de endereços de VLAN e conferência de ACL são páginas separadas. A página de ACL confere uma configuração dos fornecedores que ela lista. Ela não deriva regras de um identificador de VLAN."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=7e306584ae07"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../">Início</a>
+      <a href="../../../tools/pt-br/">Ferramentas</a>
+      <a href="../../guides/">Guias</a>
+      <a href="../" aria-current="page">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/ip-subnet-planning/" lang="en" hreflang="en"><span>English</span><small>Inglês</small></a><a class="language-option" role="menuitem" href="/zh/topics/ip-subnet-planning/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinês simplificado</small></a><a class="language-option" role="menuitem" href="/es/topics/ip-subnet-planning/" lang="es" hreflang="es"><span>Español</span><small>Espanhol</small></a><a class="language-option" role="menuitem" href="/id/topics/ip-subnet-planning/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonésio</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/ip-subnet-planning/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Trilha de navegação"><a href="../../">Início</a><span aria-hidden="true">›</span><a href="../">Tópicos</a><span aria-hidden="true">›</span><span aria-current="page">Planejamento de IP e sub-rede</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">ENDERECAMENTO</p>
+  <h1>Planejamento de IP e sub-rede</h1>
+  <p class="guide-lead">Este tópico é o endereçamento geral de LAN: um prefixo IPv4, a capacidade de endereços de VLAN, um sumário de rotas, IPv6 e NAT, e a MTU de um encapsulamento. Prefixos de VPC, CIDRs de pod e CIDRs de serviço ficam no tópico de endereços de nuvem e Kubernetes.</p>
+  <div class="guide-meta"><span>Prefixo IPv4</span><span>VLAN</span><span>Sumário</span><span>IPv6</span><span>MTU</span></div>
+</section>
+<section class="topic-tools" aria-label="FERRAMENTA RELACIONADA">
+  <div><span class="eyebrow">FERRAMENTA RELACIONADA</span><strong>Calculadora de sub-rede IPv4</strong><p>Divida um prefixo IPv4 em rede, máscara, broadcast e hosts utilizáveis. A mesma página inclui uma visão de prefixo IPv6.</p></div>
+  <a href="../../../tools/subnet-calculator/pt-br/">Abrir ferramenta →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="checks">O que este tópico confere</h2>
+  <p>A calculadora de sub-rede divide um prefixo IPv4 em rede, máscara, broadcast e hosts utilizáveis. A mesma página tem uma visão de prefixo IPv6. O guia publicado percorre essa divisão ao lado da calculadora.</p>
+  <p>O planejador de VLAN separa quantas VLANs são necessárias, qual prefixo cabe e qual folga de crescimento resta. Uma ACL não decorre de um número de VLAN. As conferências de ACL ficam no tópico de mudança e ACL.</p>
+  <p>A calculadora de sumário dobra os prefixos que você lista e marca o espaço que um prefixo mais curto cobre e que você não listou. O planejador de IPv6 e NAT cobre prefixos, NAT44, blocos CGNAT determinísticos, NAT64 e DNS64. A calculadora de MTU lê o encapsulamento escolhido. A nota publicada é que uma carga Ethernet de 1500 bytes menos 8 bytes de PPPoE e PPP deixa 1492 bytes.</p>
+  <h2 id="sequence">Ordem das conferências</h2>
+  <ol>
+    <li>Escreva o limite de endereços: uma LAN, não uma VPC de nuvem e não um cluster Kubernetes.</li>
+    <li>Divida o prefixo na calculadora de sub-rede e compare com o guia.</li>
+    <li>Confira a quantidade de VLANs, os endereços utilizáveis e a folga no planejador de VLAN.</li>
+    <li>Sumarize os prefixos que serão anunciados e confira IPv6 ou NAT e a MTU do encapsulamento nas páginas deles.</li>
+  </ol>
+  <h2 id="example">Exemplo</h2>
+  <p>Informe 192.168.10.130 com comprimento de prefixo 24 na calculadora de sub-rede IPv4. A rede é 192.168.10.0/24, a máscara é 255.255.255.0, o broadcast é 192.168.10.255 e há 254 hosts utilizáveis. É uma divisão de prefixo. Não é uma VPC nem uma faixa de pods do Kubernetes.</p>
+  <h2 id="calculators">Abrir uma calculadora</h2>
+  <div class="guide-related-grid">
+    <a href="../../../tools/subnet-calculator/pt-br/"><strong>Calculadora de sub-rede IPv4</strong><br>Divida um prefixo IPv4 em rede, máscara, broadcast e hosts utilizáveis. A mesma página inclui uma visão de prefixo IPv6.</a>
+    <a href="../../../tools/vlan-ip-capacity-planner/pt-br/"><strong>Planejador de capacidade de VLAN e sub-rede IP</strong><br>Planeje quantas VLANs são necessárias, qual prefixo IPv4 cabe, quantos endereços continuam utilizáveis e qual folga de crescimento resta.</a>
+    <a href="../../../tools/ipv6-nat-planner/pt-br/"><strong>Calculadora de planejamento IPv6 e NAT</strong><br>Planeje prefixos IPv6, capacidade NAT44, blocos de porta CGNAT determinísticos, NAT64 e endereçamento DNS64.</a>
+    <a href="../../../tools/route-summarization-calculator/pt-br/"><strong>Calculadora de sumarização de rotas</strong><br>Dobre prefixos IPv4 ou IPv6 em menos sumários e marque o espaço que um prefixo mais curto cobre e que você não listou.</a>
+    <a href="../../../tools/mtu-calculator/pt-br/"><strong>Calculadora de MTU e MSS</strong><br>Leia a MTU do caminho e o MSS de TCP para PPPoE, VLAN, GRE, VXLAN, MPLS, IPsec e WireGuard conforme o encapsulamento escolhido.</a>
+    <a href="../../guides/subnet-calculator-guide/"><strong>Cálculo de sub-rede IPv4: CIDR e hosts</strong><br>Leia o guia de sub-rede publicado ao lado da calculadora. O guia percorre a mesma divisão de prefixo.</a>
+  </div>
+  <h2 id="boundary">Limite</h2>
+  <p>O fatiamento de prefixos de VPC, a sobreposição entre VPCs, os CIDRs de pod e os CIDRs de serviço ficam em <a href="../cloud-kubernetes-addressing/">planejamento de endereços de nuvem e Kubernetes</a>. Não junte esse tópico a este.</p>
+  <p>Conferir uma ACL IPv4 de Cisco IOS, Huawei VRP, H3C Comware, Juniper Junos ou Arista EOS fica em <a href="../network-change-validation/">mudança de rede e conferência de ACL</a>. Um número de VLAN não produz essas regras.</p>
+  <h2 id="faq">Perguntas frequentes</h2>
+  <details>
+    <summary>Este tópico planeja uma VPC ou um CIDR de pod do Kubernetes?</summary>
+    <p>Não. Prefixos de VPC, conferências de sobreposição, CIDRs de pod e CIDRs de serviço ficam no tópico de endereços de nuvem e Kubernetes. Esta página é sub-rede de LAN, capacidade de VLAN, sumário, IPv6 e NAT, e MTU.</p>
+  </details>
+  <details>
+    <summary>Um número de VLAN produz uma ACL?</summary>
+    <p>Não. Capacidade de endereços de VLAN e conferência de ACL são páginas separadas. A página de ACL confere uma configuração dos fornecedores que ela lista. Ela não deriva regras de um identificador de VLAN.</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="Conteúdo">
+  <strong>Conteúdo</strong>
+  <a href="#main">Visão geral</a>
+  <a href="#checks">O que este tópico confere</a>
+  <a href="#sequence">Ordem das conferências</a>
+  <a href="#example">Exemplo</a>
+  <a href="#calculators">Abrir uma calculadora</a>
+  <a href="#boundary">Limite</a>
+  <a href="#faq">Perguntas frequentes</a>
+</aside>
+</div>
+<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../cloud-kubernetes-addressing/"><strong>Planejamento de endereços na nuvem e no Kubernetes</strong></a></p></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../about/">Sobre</a><a href="../../contact/">Contato</a><a href="../../privacy/">Privacidade</a><a href="../../terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

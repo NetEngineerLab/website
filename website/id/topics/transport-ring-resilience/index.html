@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-nel-locale="id" data-nel-route="topics/transport-ring-resilience/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ketahanan ring transport | NetEngineerLab</title>
+<meta name="description" content="Modelkan trafik ring, satu tautan gagal, dan kapasitas yang tersisa setelah proteksi. Masukan ada di penganalisis.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Ketahanan ring transport | NetEngineerLab">
+<meta property="og:description" content="Modelkan trafik ring, satu tautan gagal, dan kapasitas yang tersisa setelah proteksi. Masukan ada di penganalisis.">
+<meta property="og:url" content="https://netengineerlab.com/id/topics/transport-ring-resilience/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
+<link rel="stylesheet" href="../../../assets/css/pilot-locale-toc.css?v=20261206toc">
+<meta name="twitter:title" content="Ketahanan ring transport | NetEngineerLab">
+<meta name="twitter:description" content="Modelkan trafik ring, satu tautan gagal, dan kapasitas yang tersisa setelah proteksi. Masukan ada di penganalisis.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Topik","item":"https://netengineerlab.com/id/topics/"},{"@type":"ListItem","position":3,"name":"Ketahanan ring transport","item":"https://netengineerlab.com/id/topics/transport-ring-resilience/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Ketahanan ring transport | NetEngineerLab","url":"https://netengineerlab.com/id/topics/transport-ring-resilience/","description":"Modelkan trafik ring, satu tautan gagal, dan kapasitas yang tersisa setelah proteksi. Masukan ada di penganalisis.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="topics/transport-ring-resilience/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/id/topics/transport-ring-resilience/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/transport-ring-resilience/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/transport-ring-resilience/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/transport-ring-resilience/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/transport-ring-resilience/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/transport-ring-resilience/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/transport-ring-resilience/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah kapasitas ring yang utuh membuktikan kasus terproteksi?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Penganalisis melaporkan kasus utuh dan gagal tautan N-1 secara terpisah. Baca hambatan setelah proteksi sebelum menerima peningkatan."}},{"@type":"Question","name":"Apakah topik ini mengukur port OLT?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Uplink ganda OLT, kanal transport, dan port MSE ada di topik kapasitas OLT dan akses."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=7e306584ae07"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../">Beranda</a>
+      <a href="../../../tools/id/">Alat</a>
+      <a href="../../guides/">Panduan</a>
+      <a href="../" aria-current="page">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/transport-ring-resilience/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/zh/topics/transport-ring-resilience/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/es/topics/transport-ring-resilience/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/id/topics/transport-ring-resilience/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/transport-ring-resilience/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Jejak navigasi"><a href="../../">Beranda</a><span aria-hidden="true">›</span><a href="../">Topik</a><span aria-hidden="true">›</span><span aria-current="page">Ketahanan ring transport</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">TRANSPORT</p>
+  <h1>Ketahanan ring transport</h1>
+  <p class="guide-lead">Topik ini adalah ring transmisi: trafik pada ring, satu tautan gagal, hambatan setelah proteksi, dan peningkatan kapasitas yang dibandingkan di halaman penganalisis. Topik ini tidak mengukur port OLT atau anggaran optik PON.</p>
+  <div class="guide-meta"><span>Trafik ring</span><span>Tautan N-1</span><span>Proteksi</span><span>Peningkatan</span></div>
+</section>
+<section class="topic-tools" aria-label="ALAT TERKAIT">
+  <div><span class="eyebrow">ALAT TERKAIT</span><strong>Analisis risiko proteksi dan optimasi ring transmisi</strong><p>Modelkan trafik ring, simulasikan gagal N-1 satu tautan, baca hambatan setelah proteksi, dan bandingkan peningkatan kapasitas di halaman itu.</p></div>
+  <a href="../../../tools/transmission-ring-optimization-risk-analyzer/id/">Buka alat →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="checks">Apa yang diperiksa topik ini</h2>
+  <p>Penganalisis ring memodelkan trafik ring dan menyimulasikan gagal N-1 satu tautan. Ia menunjukkan hambatan setelah proteksi, memberi skor pada kasus itu, dan membandingkan peningkatan kapasitas yang ditargetkan. Hasilnya tetap di halaman penganalisis.</p>
+  <p>Baca ring utuh dan kasus tautan gagal sebagai keluaran terpisah. Kapasitas sebelum gagal tidak dengan sendirinya menggambarkan ring setelah proteksi memindahkan trafik.</p>
+  <p>Uplink ganda OLT, kanal transport, dan port MSE adalah pemeriksaan lain. Semuanya ada di topik kapasitas OLT dan akses. Jangan memperlakukan skor ring sebagai rencana port OLT.</p>
+  <h2 id="sequence">Urutan pemeriksaan</h2>
+  <ol>
+    <li>Sebutkan ring dan tautan yang ada dalam model.</li>
+    <li>Isi trafik di halaman penganalisis dan baca kasus utuh.</li>
+    <li>Jalankan gagal tautan N-1 dan baca hambatan setelah proteksi.</li>
+    <li>Bandingkan peningkatan kapasitas yang ditawarkan halaman dengan hasil tautan gagal. Biarkan hitungan port OLT di topik akses.</li>
+  </ol>
+  <h2 id="calculators">Buka kalkulator</h2>
+  <div class="guide-related-grid">
+    <a href="../../../tools/transmission-ring-optimization-risk-analyzer/id/"><strong>Analisis risiko proteksi dan optimasi ring transmisi</strong><br>Modelkan trafik ring, simulasikan gagal N-1 satu tautan, baca hambatan setelah proteksi, dan bandingkan peningkatan kapasitas di halaman itu.</a>
+  </div>
+  <h2 id="boundary">Batas</h2>
+  <p>Uplink OLT dan port MSE ada di <a href="../olt-access-capacity/">kapasitas OLT dan akses</a>. Halaman ini tidak menggantikan pemeriksaan port, kanal, dan line card itu.</p>
+  <p>Halaman penganalisis menyimpan topologi dan masukan proteksi. Topik ini tidak membuat model ring kedua.</p>
+  <h2 id="faq">Pertanyaan yang sering diajukan</h2>
+  <details>
+    <summary>Apakah kapasitas ring yang utuh membuktikan kasus terproteksi?</summary>
+    <p>Tidak. Penganalisis melaporkan kasus utuh dan gagal tautan N-1 secara terpisah. Baca hambatan setelah proteksi sebelum menerima peningkatan.</p>
+  </details>
+  <details>
+    <summary>Apakah topik ini mengukur port OLT?</summary>
+    <p>Tidak. Uplink ganda OLT, kanal transport, dan port MSE ada di topik kapasitas OLT dan akses.</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="Isi topik">
+  <strong>Isi topik</strong>
+  <a href="#main">Ikhtisar</a>
+  <a href="#checks">Apa yang diperiksa topik ini</a>
+  <a href="#sequence">Urutan pemeriksaan</a>
+  <a href="#calculators">Buka kalkulator</a>
+  <a href="#boundary">Batas</a>
+  <a href="#faq">Pertanyaan yang sering diajukan</a>
+</aside>
+</div>
+<section class="content-section"><h2>Halaman terkait</h2><p><a href="../olt-access-capacity/"><strong>Kapasitas OLT dan akses</strong></a></p></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../about/">Tentang</a><a href="../../contact/">Kontak</a><a href="../../privacy/">Privasi</a><a href="../../terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr" data-nel-locale="zh" data-nel-route="topics/olt-access-capacity/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OLT 与接入容量规划专题 | NetEngineerLab</title>
+<meta name="description" content="规划 OLT 双上联、传输波道和 MSE 端口，并核对单侧故障。光功率预算留在 PON 专题。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="OLT 与接入容量规划专题 | NetEngineerLab">
+<meta property="og:description" content="规划 OLT 双上联、传输波道和 MSE 端口，并核对单侧故障。光功率预算留在 PON 专题。">
+<meta property="og:url" content="https://netengineerlab.com/zh/topics/olt-access-capacity/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
+<meta name="twitter:title" content="OLT 与接入容量规划专题 | NetEngineerLab">
+<meta name="twitter:description" content="规划 OLT 双上联、传输波道和 MSE 端口，并核对单侧故障。光功率预算留在 PON 专题。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"专题","item":"https://netengineerlab.com/zh/topics/"},{"@type":"ListItem","position":3,"name":"OLT 与接入容量","item":"https://netengineerlab.com/zh/topics/olt-access-capacity/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"OLT 与接入容量规划专题 | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/olt-access-capacity/","description":"规划 OLT 双上联、传输波道和 MSE 端口，并核对单侧故障。光功率预算留在 PON 专题。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="topics/olt-access-capacity/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/zh/topics/olt-access-capacity/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/olt-access-capacity/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/olt-access-capacity/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/olt-access-capacity/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/olt-access-capacity/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/olt-access-capacity/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/olt-access-capacity/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"OLT 端口数量能代替 PON 光预算吗？","acceptedAnswer":{"@type":"Answer","text":"不能。分光损耗、光纤衰减、ONU 接收光功率和 OTDR 事件留在 PON 与光链路专题。本页核对的是上联、传输和 MSE 容量。"}},{"@type":"Question","name":"正常态和故障态要分开看吗？","acceptedAnswer":{"@type":"Answer","text":"要。OLT 规划器按你配置的预留，检查存活侧能否带走全部 OLT 业务再加预留。正常态结果不能证明故障态。"}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=7e306584ae07"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../../guides/">工程指南</a>
+      <a href="../" aria-current="page">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/olt-access-capacity/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/topics/olt-access-capacity/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/es/topics/olt-access-capacity/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/id/topics/olt-access-capacity/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/olt-access-capacity/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">专题</a><span aria-hidden="true">›</span><span aria-current="page">OLT 与接入容量</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">接入容量</p>
+  <h1>OLT 与接入容量</h1>
+  <p class="guide-lead">本专题把 OLT 上联、传输波道和 MSE 端口放在一起规划，包括一条受保护侧失效的情况。分光损耗、光纤衰减和 ONU 接收光功率留在 PON 与光链路专题。</p>
+  <div class="guide-meta"><span>双上联</span><span>传输</span><span>MSE</span><span>单侧故障</span></div>
+</section>
+<section class="topic-tools" aria-label="相关工具">
+  <div><span class="eyebrow">相关工具</span><strong>OLT双上联容量、传输波道与MSE端口规划工具</strong><p>统计 OLT 双上联端口、传输波道、MSE 端口和线卡，再看该页的满载单侧故障核对和路径多样性说明。</p></div>
+  <a href="../../../tools/olt-dual-uplink-transport-mse-planner/zh/">打开工具 →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="checks">本专题核对什么</h2>
+  <p>OLT 规划器同时统计物理接入端口、传输波道容量和面向 MSE 的端口。只规划其中一层，另一层的瓶颈会被藏起来。这是该页的范围说明。</p>
+  <p>同一页按你配置的预留，把每一受保护侧做成：一侧失效后，存活侧仍能带走全部 OLT 业务再加上预留。正常态和故障态要分开读。</p>
+  <p>忙时预测规划器把一次实测利用率变成增长路径和扩容触发。数据中心容量专题也列出了它。在这里把它用于接入上联，光预算仍放在 PON 专题。</p>
+  <h2 id="sequence">核对顺序</h2>
+  <ol>
+    <li>写明这套规划里的 OLT、上联速率，以及归属本方案的传输和 MSE 资源。</li>
+    <li>在 OLT 规划器里填入两侧保护。读取端口、波道和 MSE 数量。</li>
+    <li>按你配置的预留读取单侧故障结果。不要只凭正常态批准方案。</li>
+    <li>如果有实测忙时，把它填进预测规划器，并把光损耗核对留在 PON 专题。</li>
+  </ol>
+  <h2 id="calculators">打开计算器</h2>
+  <div class="guide-related-grid">
+    <a href="../../../tools/olt-dual-uplink-transport-mse-planner/zh/"><strong>OLT双上联容量、传输波道与MSE端口规划工具</strong><br>统计 OLT 双上联端口、传输波道、MSE 端口和线卡，再看该页的满载单侧故障核对和路径多样性说明。</a>
+    <a href="../../../tools/network-capacity-forecast-planner/zh/"><strong>网络容量增长预测规划器｜忙时增长与扩容计算</strong><br>把一次实测忙时利用率变成增长预测和扩容触发。同一规划器也列在数据中心容量专题。</a>
+  </div>
+  <h2 id="boundary">边界</h2>
+  <p>光损耗在 <a href="../pon-optical/">PON 与光链路</a>：分光插损、光纤衰减、光功率预算、ONU 接收光功率和 OTDR 事件。本页不用端口数量代替这些预算。</p>
+  <p>数据中心链路上的忙时预测也列在 <a href="../data-center-capacity/">数据中心容量</a>。本页链接同一规划器，并不把那个专题挪走。</p>
+  <h2 id="faq">常见问题</h2>
+  <details>
+    <summary>OLT 端口数量能代替 PON 光预算吗？</summary>
+    <p>不能。分光损耗、光纤衰减、ONU 接收光功率和 OTDR 事件留在 PON 与光链路专题。本页核对的是上联、传输和 MSE 容量。</p>
+  </details>
+  <details>
+    <summary>正常态和故障态要分开看吗？</summary>
+    <p>要。OLT 规划器按你配置的预留，检查存活侧能否带走全部 OLT 业务再加预留。正常态结果不能证明故障态。</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="本页内容">
+  <strong>本页内容</strong>
+  <a href="#main">概览</a>
+  <a href="#checks">本专题核对什么</a>
+  <a href="#sequence">核对顺序</a>
+  <a href="#calculators">打开计算器</a>
+  <a href="#boundary">边界</a>
+  <a href="#faq">常见问题</a>
+</aside>
+</div>
+<section class="content-section"><h2>相关页面</h2><p><a href="../pon-optical/"><strong>PON光网络设计与故障诊断</strong></a> · <a href="../data-center-capacity/"><strong>数据中心整体容量规划</strong></a></p></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

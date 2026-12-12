@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-nel-locale="en" data-nel-route="topics/olt-access-capacity/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OLT and Access Capacity | NetEngineerLab</title>
+<meta name="description" content="Plan OLT dual uplinks, transport channels and MSE ports, including the single-side failure check. Optical loss stays on the PON topic.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="OLT and Access Capacity | NetEngineerLab">
+<meta property="og:description" content="Plan OLT dual uplinks, transport channels and MSE ports, including the single-side failure check. Optical loss stays on the PON topic.">
+<meta property="og:url" content="https://netengineerlab.com/topics/olt-access-capacity/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/guide.css?v=eed8da34c5f9">
+<meta name="twitter:title" content="OLT and Access Capacity | NetEngineerLab">
+<meta name="twitter:description" content="Plan OLT dual uplinks, transport channels and MSE ports, including the single-side failure check. Optical loss stays on the PON topic.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://netengineerlab.com/topics/"},{"@type":"ListItem","position":3,"name":"OLT and Access Capacity","item":"https://netengineerlab.com/topics/olt-access-capacity/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../assets/css/editorial-fresh.css?v=20261206-callout">
+<link rel="stylesheet" href="../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"OLT and Access Capacity | NetEngineerLab","url":"https://netengineerlab.com/topics/olt-access-capacity/","description":"Plan OLT dual uplinks, transport channels and MSE ports, including the single-side failure check. Optical loss stays on the PON topic.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="en">
+<meta name="nel-route" content="topics/olt-access-capacity/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/topics/olt-access-capacity/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/olt-access-capacity/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/olt-access-capacity/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/olt-access-capacity/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/olt-access-capacity/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/olt-access-capacity/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/olt-access-capacity/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does an OLT port count replace the PON optical budget?","acceptedAnswer":{"@type":"Answer","text":"No. Splitter loss, fiber attenuation, ONU receive power and OTDR events stay on the PON and optical topic. This page checks uplink, transport and MSE capacity."}},{"@type":"Question","name":"Should the normal state and the failed state be read separately?","acceptedAnswer":{"@type":"Answer","text":"Yes. The OLT planner sizes the surviving side for full OLT traffic plus the reserve you configure. A normal-state result does not prove the failed state."}}]}</script>
+<link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../data/locales.js?v=7e306584ae07"></script>
+<script defer src="../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Network Engineering Intelligence Platform</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../" aria-current="page">Topics</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">English</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/olt-access-capacity/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>English</small></a><a class="language-option" role="menuitem" href="/zh/topics/olt-access-capacity/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinese</small></a><a class="language-option" role="menuitem" href="/es/topics/olt-access-capacity/" lang="es" hreflang="es"><span>Español</span><small>Spanish</small></a><a class="language-option" role="menuitem" href="/id/topics/olt-access-capacity/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesian</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/olt-access-capacity/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Brazilian Portuguese</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">›</span><a href="../">Topics</a><span aria-hidden="true">›</span><span aria-current="page">OLT and Access Capacity</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">ACCESS CAPACITY</p>
+  <h1>OLT and Access Capacity</h1>
+  <p class="guide-lead">This topic sizes the OLT uplink, the transport channel and the MSE port together, including the case where one protected side fails. Splitter loss, fiber attenuation and ONU receive power stay on the PON and optical topic.</p>
+  <div class="guide-meta"><span>Dual uplink</span><span>Transport</span><span>MSE</span><span>Single-side failure</span></div>
+</section>
+<section class="topic-tools" aria-label="RELATED TOOL">
+  <div><span class="eyebrow">RELATED TOOL</span><strong>OLT Dual-Uplink Transport and MSE Planner</strong><p>Count OLT dual-uplink ports, transport channels, MSE ports and line cards, then read the full-load single-side failure check and the path-diversity note on that page.</p></div>
+  <a href="../../tools/olt-dual-uplink-transport-mse-planner/">Open tool →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="checks">What this topic checks</h2>
+  <p>The OLT planner counts physical access ports, transport-channel capacity and MSE-facing ports. Planning only one of those layers can hide a bottleneck in another layer. That sentence is the scope note on the planner page.</p>
+  <p>The same page sizes each protected side so that, after one side fails, the surviving side can carry the OLT traffic plus the reserve you configure. Read the normal state and the failed state separately.</p>
+  <p>The busy-hour forecast planner turns a measured utilization into a growth path and an expansion trigger. It is also listed from the data center capacity topic. Use it here for an access uplink, and keep the optical budget on the PON topic.</p>
+  <h2 id="sequence">Check order</h2>
+  <ol>
+    <li>Name the OLT, the uplink rate and the transport and MSE resources that belong to this plan.</li>
+    <li>Enter both protected sides in the OLT planner. Read the port, channel and MSE counts.</li>
+    <li>Read the single-side failure result with the reserve you configured. Do not approve the plan on the normal state alone.</li>
+    <li>If you have a measured busy hour, enter it in the forecast planner and keep the optical loss check on the PON topic.</li>
+  </ol>
+  <h2 id="calculators">Open a calculator</h2>
+  <div class="guide-related-grid">
+    <a href="../../tools/olt-dual-uplink-transport-mse-planner/"><strong>OLT Dual-Uplink Transport and MSE Planner</strong><br>Count OLT dual-uplink ports, transport channels, MSE ports and line cards, then read the full-load single-side failure check and the path-diversity note on that page.</a>
+    <a href="../../tools/network-capacity-forecast-planner/"><strong>Network Capacity Forecast: Busy-Hour Growth and Expansion</strong><br>Turn one measured busy-hour utilization into a growth forecast and an expansion trigger. The same planner is also listed on the data center capacity topic.</a>
+  </div>
+  <h2 id="boundary">Boundary</h2>
+  <p>Optical loss stays on <a href="../pon-optical/">PON and optical networks</a>: splitter insertion loss, fiber attenuation, optical power budget, ONU receive power and OTDR events. This page does not replace those budgets with a port count.</p>
+  <p>A generic busy-hour forecast for a data center link is also listed on <a href="../data-center-capacity/">data center capacity</a>. Linking the same planner here does not move that topic.</p>
+  <h2 id="faq">Frequently asked questions</h2>
+  <details>
+    <summary>Does an OLT port count replace the PON optical budget?</summary>
+    <p>No. Splitter loss, fiber attenuation, ONU receive power and OTDR events stay on the PON and optical topic. This page checks uplink, transport and MSE capacity.</p>
+  </details>
+  <details>
+    <summary>Should the normal state and the failed state be read separately?</summary>
+    <p>Yes. The OLT planner sizes the surviving side for full OLT traffic plus the reserve you configure. A normal-state result does not prove the failed state.</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="Topic contents">
+  <strong>Topic contents</strong>
+  <a href="#main">Overview</a>
+  <a href="#checks">What this topic checks</a>
+  <a href="#sequence">Check order</a>
+  <a href="#calculators">Open a calculator</a>
+  <a href="#boundary">Boundary</a>
+  <a href="#faq">Frequently asked questions</a>
+</aside>
+</div>
+<section class="content-section"><h2>Related pages</h2><p><a href="../pon-optical/"><strong>PON and Fiber Optic Network Planning</strong></a> · <a href="../data-center-capacity/"><strong>Data Center Capacity Planning</strong></a></p></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Professional online tools for telecom and network engineers.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Footer navigation">
+      <a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

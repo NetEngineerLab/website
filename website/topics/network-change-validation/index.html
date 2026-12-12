@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-nel-locale="en" data-nel-route="topics/network-change-validation/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Network Change and ACL Checks | NetEngineerLab</title>
+<meta name="description" content="Turn a pasted configuration into a minimal change, check an IPv4 ACL, and convert a DNS TTL into minutes.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Network Change and ACL Checks | NetEngineerLab">
+<meta property="og:description" content="Turn a pasted configuration into a minimal change, check an IPv4 ACL, and convert a DNS TTL into minutes.">
+<meta property="og:url" content="https://netengineerlab.com/topics/network-change-validation/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/guide.css?v=eed8da34c5f9">
+<meta name="twitter:title" content="Network Change and ACL Checks | NetEngineerLab">
+<meta name="twitter:description" content="Turn a pasted configuration into a minimal change, check an IPv4 ACL, and convert a DNS TTL into minutes.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://netengineerlab.com/topics/"},{"@type":"ListItem","position":3,"name":"Network Change and ACL Checks","item":"https://netengineerlab.com/topics/network-change-validation/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../assets/css/editorial-fresh.css?v=20261206-callout">
+<link rel="stylesheet" href="../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Network Change and ACL Checks | NetEngineerLab","url":"https://netengineerlab.com/topics/network-change-validation/","description":"Turn a pasted configuration into a minimal change, check an IPv4 ACL, and convert a DNS TTL into minutes.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="en">
+<meta name="nel-route" content="topics/network-change-validation/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/topics/network-change-validation/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/network-change-validation/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/network-change-validation/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/network-change-validation/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/network-change-validation/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/network-change-validation/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/network-change-validation/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the change planner rewrite every line of a pasted configuration?","acceptedAnswer":{"@type":"Answer","text":"No. The page manages the LAG and trunk VLAN scope it implements. Other lines stay unmanaged context and are not rewritten."}},{"@type":"Question","name":"Does a DNS TTL of 300 seconds flush every resolver in 5 minutes?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator states that 300 seconds is 5 minutes. The guide separates the authority TTL from resolver cache. The pages do not promise a worldwide flush."}}]}</script>
+<link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../data/locales.js?v=7e306584ae07"></script>
+<script defer src="../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Network Engineering Intelligence Platform</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../" aria-current="page">Topics</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">English</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/network-change-validation/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>English</small></a><a class="language-option" role="menuitem" href="/zh/topics/network-change-validation/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinese</small></a><a class="language-option" role="menuitem" href="/es/topics/network-change-validation/" lang="es" hreflang="es"><span>Español</span><small>Spanish</small></a><a class="language-option" role="menuitem" href="/id/topics/network-change-validation/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesian</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/network-change-validation/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Brazilian Portuguese</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">›</span><a href="../">Topics</a><span aria-hidden="true">›</span><span aria-current="page">Network Change and ACL Checks</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">CHANGE</p>
+  <h1>Network Change and ACL Checks</h1>
+  <p class="guide-lead">This topic groups three published pages: a minimal change from a pasted configuration, an IPv4 ACL check for five vendors, and a DNS TTL converted into minutes. A hazard score stays on the risk topic.</p>
+  <div class="guide-meta"><span>Minimal diff</span><span>ACL</span><span>Rollback</span><span>DNS TTL</span></div>
+</section>
+<section class="topic-tools" aria-label="RELATED TOOL">
+  <div><span class="eyebrow">RELATED TOOL</span><strong>Network Change Planner &amp; Network MOP Generator</strong><p>Paste a running configuration and the LAG and trunk VLAN intent. The page writes a minimal diff, a risk score, a MOP, rollback commands and a post-check for that scope.</p></div>
+  <a href="../../tools/network-change-planner-mop-generator/">Open tool →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="checks">What this topic checks</h2>
+  <p>The change planner takes a pasted running configuration and the LAG and trunk VLAN intent you enter. It writes a minimal diff, a risk score, a MOP, rollback commands and a post-check for that scope. The page says other configuration lines stay unmanaged context and are not rewritten.</p>
+  <p>The ACL page checks an IPv4 ACL for Cisco IOS, Huawei VRP, H3C Comware, Juniper Junos or Arista EOS. The check runs in the browser. It does not derive rules from a VLAN number. VLAN address capacity stays on the IP and subnet topic.</p>
+  <p>The DNS TTL calculator states that 300 seconds is 5 minutes, 3600 seconds is 1 hour and 86400 seconds is 24 hours. The published guide separates the authority record TTL from resolver cache. This topic does not promise a worldwide flush.</p>
+  <h2 id="sequence">Check order</h2>
+  <ol>
+    <li>Paste the running configuration and the LAG or trunk VLAN intent. Read the minimal diff and the rollback.</li>
+    <li>Check the IPv4 ACL on the ACL page for one of the five vendors. Do not treat a VLAN id as that ACL.</li>
+    <li>Convert the DNS TTL you will lower before the change. Read the guide before you treat the authority TTL as the cache lifetime.</li>
+    <li>Leave hazard scores, owners and review dates on the risk topic.</li>
+  </ol>
+  <h2 id="example">Worked example</h2>
+  <p>The DNS TTL calculator states that 300 seconds is 5 minutes, 3600 seconds is 1 hour and 86400 seconds is 24 hours. Use that conversion to place the change window. The guide explains why a resolver cache can outlive the authority record you just changed. The pages do not promise that every resolver drops the old answer at that minute.</p>
+  <h2 id="calculators">Open a calculator</h2>
+  <div class="guide-related-grid">
+    <a href="../../tools/network-change-planner-mop-generator/"><strong>Network Change Planner &amp; Network MOP Generator</strong><br>Paste a running configuration and the LAG and trunk VLAN intent. The page writes a minimal diff, a risk score, a MOP, rollback commands and a post-check for that scope.</a>
+    <a href="../../tools/acl-generator-validator/"><strong>Multi-Vendor ACL Generator &amp; Validator</strong><br>Check an IPv4 ACL for Cisco IOS, Huawei VRP, H3C Comware, Juniper Junos or Arista EOS. The check runs in the browser.</a>
+    <a href="../../tools/dns-ttl-propagation-calculator/"><strong>DNS TTL Calculator: Seconds to Minutes</strong><br>Convert a TTL in seconds. The page states that 300 seconds is 5 minutes, 3600 seconds is 1 hour and 86400 seconds is 24 hours.</a>
+    <a href="../../guides/dns-ttl-explained/"><strong>DNS TTL Explained: Seconds, Minutes, Hours and Real-World Examples</strong><br>Read the published DNS TTL guide for the difference between an authority record and a resolver cache.</a>
+  </div>
+  <h2 id="boundary">Boundary</h2>
+  <p>Hazard evidence, before and after scores, owners and review dates stay on <a href="../network-risk-remediation/">network risk and remediation</a>.</p>
+  <p>LAN prefix splits and VLAN address capacity stay on <a href="../ip-subnet-planning/">IP and subnet planning</a>. An ACL check does not replace that prefix split.</p>
+  <h2 id="faq">Frequently asked questions</h2>
+  <details>
+    <summary>Does the change planner rewrite every line of a pasted configuration?</summary>
+    <p>No. The page manages the LAG and trunk VLAN scope it implements. Other lines stay unmanaged context and are not rewritten.</p>
+  </details>
+  <details>
+    <summary>Does a DNS TTL of 300 seconds flush every resolver in 5 minutes?</summary>
+    <p>No. The calculator states that 300 seconds is 5 minutes. The guide separates the authority TTL from resolver cache. The pages do not promise a worldwide flush.</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="Topic contents">
+  <strong>Topic contents</strong>
+  <a href="#main">Overview</a>
+  <a href="#checks">What this topic checks</a>
+  <a href="#sequence">Check order</a>
+  <a href="#example">Worked example</a>
+  <a href="#calculators">Open a calculator</a>
+  <a href="#boundary">Boundary</a>
+  <a href="#faq">Frequently asked questions</a>
+</aside>
+</div>
+<section class="content-section"><h2>Related pages</h2><p><a href="../network-risk-remediation/"><strong>Network Risk and Remediation</strong></a> · <a href="../ip-subnet-planning/"><strong>IP and Subnet Planning</strong></a></p></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Professional online tools for telecom and network engineers.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Footer navigation">
+      <a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>
