@@ -75,7 +75,7 @@
 <section class="guide-hero">
   <p class="eyebrow">MUDANÇA</p>
   <h1>Mudança de rede e conferência de ACL</h1>
-  <p class="guide-lead">Este tópico reúne três páginas publicadas: uma mudança mínima a partir de uma configuração colada, uma conferência de ACL IPv4 para cinco fornecedores e um TTL de DNS convertido em minutos. Uma pontuação de perigo fica no tópico de risco.</p>
+  <p class="guide-lead">Transforme uma configuração em execução colada na menor mudança de VLAN de LAG ou de tronco, confira uma ACL IPv4 contra a sintaxe do fornecedor e converta um TTL de DNS de segundos em minutos. Uma pontuação de perigo é outro registro, com evidência e responsável.</p>
   <div class="guide-meta"><span>Diff mínimo</span><span>ACL</span><span>Reversão</span><span>TTL de DNS</span></div>
 </section>
 <section class="topic-tools" aria-label="FERRAMENTA RELACIONADA">
@@ -85,11 +85,11 @@
 <div class="guide-layout">
 <article class="guide-article">
   <h2 id="start">Comece aqui</h2>
-  <p>Comece por <a href="../../../tools/network-change-planner-mop-generator/pt-br/">Planejador de mudança de rede e gerador de MOP</a>. Cole a configuração em execução e a intenção de VLAN de LAG ou de tronco. Leia a diferença, a pontuação de risco, o método e o retorno. As linhas que você não nomeou continuam sem gestão.</p>
-  <h2 id="checks">O que este tópico confere</h2>
+  <p>Antes de alterar um switch, cole a configuração em execução e a VLAN de LAG ou de tronco que você pretende em <a href="../../../tools/network-change-planner-mop-generator/pt-br/">Planejador de mudança de rede e gerador de MOP</a>. Leia a diferença mínima, a pontuação de risco, os passos e o retorno. As linhas que você não nomeou ficam como estão. Confira uma ACL a partir da configuração do fornecedor, e passe um TTL de DNS de segundos para minutos antes de baixá-lo para a janela de mudança.</p>
+  <h2 id="checks">O que conferir</h2>
   <p>O planejador de mudança recebe uma configuração em execução colada e a intenção de LAG e VLAN de trunk que você informa. Ele escreve um diff mínimo, uma pontuação de risco, um MOP, comandos de reversão e uma conferência posterior desse escopo. A página diz que as outras linhas ficam como contexto não gerenciado e não são reescritas.</p>
   <p>A página de ACL confere uma ACL IPv4 de Cisco IOS, Huawei VRP, H3C Comware, Juniper Junos ou Arista EOS. A conferência roda no navegador. Ela não deriva regras de um número de VLAN. A capacidade de endereços de VLAN fica no tópico de IP e sub-rede.</p>
-  <p>A calculadora de TTL de DNS informa que 300 segundos são 5 minutos, 3600 segundos são 1 hora e 86400 segundos são 24 horas. O guia publicado separa o TTL do registro de autoridade do cache do resolver. Este tópico não promete uma limpeza mundial.</p>
+  <p>A calculadora de TTL de DNS informa que 300 segundos são 5 minutos, 3600 segundos são 1 hora e 86400 segundos são 24 horas. O guia de TTL de DNS separa o TTL do registro de autoridade do tempo em que um resolver pode guardar a resposta antiga. Alterar o registro de autoridade não faz cada resolver descartar a resposta antiga naquele mesmo minuto.</p>
   <h2 id="sequence">Ordem das conferências</h2>
   <ol>
     <li>Cole a configuração em execução e a intenção de LAG ou VLAN de trunk. Leia o diff mínimo e a reversão.</li>
@@ -98,8 +98,8 @@
     <li>Deixe pontuações de perigo, responsáveis e datas de revisão no tópico de risco.</li>
   </ol>
   <h2 id="example">Exemplo</h2>
-  <p>A calculadora de TTL de DNS informa que 300 segundos são 5 minutos, 3600 segundos são 1 hora e 86400 segundos são 24 horas. Use essa conversão para situar a janela de mudança. O guia explica por que o cache de um resolver pode durar mais do que o registro de autoridade que você acabou de alterar. As páginas não prometem que cada resolver descarte a resposta antiga nesse minuto.</p>
-  <h2 id="tasks">Rotas de tarefa</h2>
+  <p>A calculadora de TTL de DNS informa que 300 segundos são 5 minutos, 3600 segundos são 1 hora e 86400 segundos são 24 horas. Use essa conversão para situar a janela de mudança. O guia explica por que o cache de um resolver pode durar mais do que o registro de autoridade que você acabou de alterar. Nenhum cálculo promete que cada resolver descarte a resposta antiga nesse minuto.</p>
+  <h2 id="tasks">Escolha a conferência</h2>
   <ul>
     <li><strong>Conferir a mudança</strong> Cole a configuração em execução e a VLAN de LAG ou de tronco pretendida em <a href="../../../tools/network-change-planner-mop-generator/pt-br/">Planejador de mudança de rede e gerador de MOP</a>. Leia a diferença, a pontuação de risco, o método, o retorno e a conferência posterior. As linhas não nomeadas continuam sem gestão.</li>
     <li><strong>Conferir uma ACL ou um TTL à parte</strong> Use <a href="../../../tools/acl-generator-validator/pt-br/">Gerador e validador de ACL multivendor</a> para uma ACL colada. A conferência roda no navegador e um id de VLAN não produz uma ACL. Use a página de TTL de DNS se a pergunta for segundos: nessa página 300 segundos são 5 minutos, e ela não promete uma limpeza global.</li>
@@ -109,10 +109,10 @@
     <a href="../../../tools/network-change-planner-mop-generator/pt-br/"><strong>Planejador de mudança de rede e gerador de MOP</strong><br>Cole uma configuração em execução e a intenção de LAG e VLAN de trunk. A página escreve um diff mínimo, uma pontuação de risco, um MOP, comandos de reversão e uma conferência posterior desse escopo.</a>
     <a href="../../../tools/acl-generator-validator/pt-br/"><strong>Gerador e validador de ACL multivendor</strong><br>Confira uma ACL IPv4 de Cisco IOS, Huawei VRP, H3C Comware, Juniper Junos ou Arista EOS. A conferência roda no navegador.</a>
     <a href="../../../tools/dns-ttl-propagation-calculator/pt-br/"><strong>Calculadora de TTL DNS: segundos em minutos e horas</strong><br>Converta um TTL em segundos. A página informa que 300 segundos são 5 minutos, 3600 segundos são 1 hora e 86400 segundos são 24 horas.</a>
-    <a href="../../guides/dns-ttl-explained/"><strong>TTL de DNS explicado: segundos, minutos, horas e exemplos reais</strong><br>Leia o guia publicado de TTL de DNS sobre a diferença entre um registro de autoridade e o cache de um resolver.</a>
+    <a href="../../guides/dns-ttl-explained/"><strong>TTL de DNS explicado: segundos, minutos, horas e exemplos reais</strong><br>Leia por que um resolver pode guardar uma resposta antiga depois que você altera o registro de autoridade.</a>
   </div>
   <h2 id="sources">Fontes</h2>
-  <p>Estes são os documentos já registrados para este tópico. Cada link abre a página do editor.</p>
+  <p>Estas referências definem os termos do cálculo. Abra o documento e compare com os números que você informa.</p>
   <ul>
     <li><a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035</a>. RFC 1035. O guia de TTL de DNS já o usa: o TTL de um registro é um inteiro de 32 bits em segundos, não uma promessa de que todo resolver já esvaziou o cache.</li>
   </ul>
@@ -133,10 +133,10 @@
   <strong>Conteúdo</strong>
   <a href="#main">Visão geral</a>
   <a href="#start">Comece aqui</a>
-  <a href="#checks">O que este tópico confere</a>
+  <a href="#checks">O que conferir</a>
   <a href="#sequence">Ordem das conferências</a>
   <a href="#example">Exemplo</a>
-  <a href="#tasks">Rotas de tarefa</a>
+  <a href="#tasks">Escolha a conferência</a>
   <a href="#calculators">Abrir uma calculadora</a>
   <a href="#sources">Fontes</a>
   <a href="#boundary">Limite</a>

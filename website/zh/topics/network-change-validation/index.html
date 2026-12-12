@@ -74,7 +74,7 @@
 <section class="guide-hero">
   <p class="eyebrow">变更</p>
   <h1>网络变更与 ACL 验证</h1>
-  <p class="guide-lead">本专题把三页已经发布的工具放在一起：由粘贴配置得到的最小变更、五家厂商的 IPv4 ACL 核对，以及换成分钟的 DNS TTL。隐患分数留在隐患专题。</p>
+  <p class="guide-lead">把粘贴的运行配置收成最小的 LAG 或干道 VLAN 变更，按厂商语法核对 IPv4 ACL，并把 DNS TTL 从秒换成分钟。隐患分数是另一份带证据和负责人的记录。</p>
   <div class="guide-meta"><span>最小差异</span><span>ACL</span><span>回退</span><span>DNS TTL</span></div>
 </section>
 <section class="topic-tools" aria-label="相关工具">
@@ -84,17 +84,17 @@
 <div class="guide-layout">
 <article class="guide-article">
   <h2 id="start">从这里开始</h2>
-  <p>从 <a href="../../../tools/network-change-planner-mop-generator/zh/">网络变更规划与MOP生成器</a> 开始。粘贴运行配置和 LAG 或干道 VLAN 意图。读取差异、风险分、步骤和回退。你没有点名的行保持不管。</p>
-  <h2 id="checks">本专题核对什么</h2>
+  <p>改交换机之前，把运行配置和准备做的 LAG 或干道 VLAN 粘贴到 <a href="../../../tools/network-change-planner-mop-generator/zh/">网络变更规划与MOP生成器</a>。读出最小差异、风险分、步骤和回退。你没有点名的行保持原样。ACL 按厂商配置单独核对，变更窗口前把 DNS TTL 从秒换成分钟。</p>
+  <h2 id="checks">要核对什么</h2>
   <p>变更规划器读取粘贴的运行配置，以及你填入的 LAG 和 trunk VLAN 意图。它写出最小差异、风险分、MOP、回退命令和该范围的事后核对。该页说明其他配置行仍是未管理的上下文，不会被改写。</p>
-  <p>ACL 页面核对 Cisco IOS、华为 VRP、H3C Comware、Juniper Junos 或 Arista EOS 的 IPv4 ACL。核对在浏览器里完成。它不从 VLAN 编号推导规则。VLAN 地址容量留在 IP 与子网专题。</p>
-  <p>DNS TTL 计算器写明 300 秒是 5 分钟，3600 秒是 1 小时，86400 秒是 24 小时。已发布的指南把权威记录 TTL 和解析器缓存分开。本专题不承诺全球同时刷新。</p>
+  <p>ACL 页面核对 Cisco IOS、华为 VRP、H3C Comware、Juniper Junos 或 Arista EOS 的 IPv4 ACL。核对在浏览器里完成。它不从 VLAN 编号推导规则。VLAN 地址够不够，用子网和 VLAN 容量来算。</p>
+  <p>DNS TTL 计算器写明 300 秒是 5 分钟，3600 秒是 1 小时，86400 秒是 24 小时。DNS TTL 说明把权威记录上的 TTL 和解析器还可能保留旧答案的时间分开。改了权威记录，并不等于每台解析器都在同一分钟丢掉旧答案。</p>
   <h2 id="sequence">核对顺序</h2>
   <ol>
     <li>粘贴运行配置以及 LAG 或 trunk VLAN 意图。读取最小差异和回退。</li>
     <li>在 ACL 页面按五家厂商之一核对 IPv4 ACL。不要把 VLAN 编号当成那份 ACL。</li>
     <li>把变更前要降低的 DNS TTL 换算成分钟。先读指南，再决定是否把权威 TTL 当成缓存寿命。</li>
-    <li>隐患分数、负责人和复查日期留在隐患专题。</li>
+    <li>隐患分数、负责人和复查日期记在隐患记录里。</li>
   </ol>
   <h2 id="example">演算示例</h2>
   <p>DNS TTL 计算器写明 300 秒是 5 分钟，3600 秒是 1 小时，86400 秒是 24 小时。用这个换算安排变更窗口。指南说明解析器缓存为什么可能比你刚改过的权威记录活得更久。这些页面不承诺每台解析器都在那一分钟丢掉旧答案。</p>
@@ -108,10 +108,10 @@
     <a href="../../../tools/network-change-planner-mop-generator/zh/"><strong>网络变更规划与MOP生成器</strong><br>粘贴运行配置以及 LAG 和 trunk VLAN 意图。该页写出最小差异、风险分、MOP、回退命令和该范围的事后核对。</a>
     <a href="../../../tools/acl-generator-validator/zh/"><strong>多厂商 ACL 生成与验证工具</strong><br>核对 Cisco IOS、华为 VRP、H3C Comware、Juniper Junos 或 Arista EOS 的 IPv4 ACL。核对在浏览器里完成。</a>
     <a href="../../../tools/dns-ttl-propagation-calculator/zh/"><strong>DNS TTL计算器｜秒换成分钟、小时与缓存到期时间</strong><br>把以秒计的 TTL 换算出来。该页写明 300 秒是 5 分钟，3600 秒是 1 小时，86400 秒是 24 小时。</a>
-    <a href="../../guides/dns-ttl-explained/"><strong>DNS TTL说明：秒、分钟、小时与可复算示例</strong><br>阅读已发布的 DNS TTL 指南，区分权威记录和解析器缓存。</a>
+    <a href="../../guides/dns-ttl-explained/"><strong>DNS TTL说明：秒、分钟、小时与可复算示例</strong><br>看为什么改了权威记录之后，解析器仍可能保留旧答案。</a>
   </div>
   <h2 id="sources">依据</h2>
-  <p>这些是本专题已经登记的文档。每个链接打开发布方自己的页面。</p>
+  <p>下面的文件说明这些量怎么定义。打开链接，对照你填进计算器的数。</p>
   <ul>
     <li><a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035</a>. RFC 1035。DNS TTL 指南已经使用它：资源记录 TTL 是以秒计的 32 位整数，不是每台解析器都已刷新的承诺。</li>
   </ul>
@@ -132,7 +132,7 @@
   <strong>本页内容</strong>
   <a href="#main">概览</a>
   <a href="#start">从这里开始</a>
-  <a href="#checks">本专题核对什么</a>
+  <a href="#checks">要核对什么</a>
   <a href="#sequence">核对顺序</a>
   <a href="#example">演算示例</a>
   <a href="#tasks">按任务选择</a>

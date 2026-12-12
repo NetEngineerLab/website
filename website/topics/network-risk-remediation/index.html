@@ -37,7 +37,7 @@
 <link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/network-risk-remediation/">
 <link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/network-risk-remediation/">
 <link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/network-risk-remediation/">
-<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does a lower after score prove the path is more available?","acceptedAnswer":{"@type":"Answer","text":"No. The assessment page scores the item you entered. Series and parallel availability, and MTBF with MTTR, stay on the path availability calculator. The two results are not the same number."}},{"@type":"Question","name":"What closes an item on this page?","acceptedAnswer":{"@type":"Answer","text":"An owner, a review date and the before and after scores you enter on the assessment page. The page does not close an item because a calculator reported a high availability."}}]}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does a lower after score prove the path is more available?","acceptedAnswer":{"@type":"Answer","text":"No. The assessment page scores the item you entered. Path uptime comes from series, parallel, or MTBF and MTTR. The two results are not the same number."}},{"@type":"Question","name":"What closes an item on this page?","acceptedAnswer":{"@type":"Answer","text":"An owner, a review date and the before and after scores you enter on the assessment page. The page does not close an item because a calculator reported a high availability."}}]}</script>
 <link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
@@ -74,7 +74,7 @@
 <section class="guide-hero">
   <p class="eyebrow">RISK</p>
   <h1>Network Risk and Remediation</h1>
-  <p class="guide-lead">This topic is the hazard record: evidence in five groups, a score before the work and a score after, plus an owner and a review date. Series and parallel availability stay on the path availability topic. A change MOP stays on the change topic.</p>
+  <p class="guide-lead">Record the evidence, a score before the work, a score after the work, the owner and the review date. Series and parallel availability answer how long a path stays up. A change diff answers what the configuration will change.</p>
   <div class="guide-meta"><span>Evidence</span><span>Score</span><span>Owner</span><span>Review</span></div>
 </section>
 <section class="topic-tools" aria-label="RELATED TOOL">
@@ -84,8 +84,8 @@
 <div class="guide-layout">
 <article class="guide-article">
   <h2 id="start">Start here</h2>
-  <p>Start with <a href="../../tools/network-risk-hidden-hazard-assessment-generator/">Network Risk Assessment Tool</a>. Record the area, the evidence, a before score, an after score, an owner and a review date. That record is not a path availability.</p>
-  <h2 id="checks">What this topic checks</h2>
+  <p>To follow a hazard through to a fix, open <a href="../../tools/network-risk-hidden-hazard-assessment-generator/">Network Risk Assessment Tool</a> and record the area, the evidence, a score before the work, a score after the work, the owner and the review date. A changed after score means that item on this record changed. It does not tell you how long a path stays up.</p>
+  <h2 id="checks">What to check</h2>
   <p>The assessment page starts items from five presets: room temperature, humidity and leaks; distribution protection and grounding; ODF labels, bend radius and connector cleanliness; port alarms and unused ports; path diversity and monitoring closure. You can also add a custom item.</p>
   <p>Each item has a before score and an after score, an owner, a due date, a review date and a remediation status. Closing an item means those fields are filled on the page, not that a separate availability formula has been run.</p>
   <p>Path availability from independent blocks, or from MTBF and MTTR, is a different page. Do not paste a hazard score into that calculator and call it measured uptime.</p>
@@ -94,9 +94,9 @@
     <li>Name the site or the network boundary the record covers.</li>
     <li>Add the preset items that apply, or a custom item, and record the evidence in the title and status fields.</li>
     <li>Enter the before score and the after score. Assign an owner, a due date and a review date.</li>
-    <li>Leave series and parallel availability on the path availability topic, and leave the change diff on the change topic.</li>
+    <li>If you need series or parallel availability, use the path availability calculator. If you need the configuration diff, use the change planner.</li>
   </ol>
-  <h2 id="tasks">Task routes</h2>
+  <h2 id="tasks">Choose the check</h2>
   <ul>
     <li><strong>Record the hazard</strong> In <a href="../../tools/network-risk-hidden-hazard-assessment-generator/">Network Risk Assessment Tool</a>, keep the area, the evidence, the before score, the after score, the owner and the review date together. The presets cover environment, power, fiber, ports and resilience. They do not compute availability.</li>
     <li><strong>Hand off a different question</strong> Path availability and MTBF belong on the availability topic. A config diff and an ACL check belong on the change topic.</li>
@@ -106,9 +106,9 @@
     <a href="../../tools/network-risk-hidden-hazard-assessment-generator/"><strong>Network Risk Assessment Tool</strong><br>Record items in five preset groups: room environment, power protection, fiber, ports, and path diversity with monitoring. Score each item before and after, and assign an owner and a review date.</a>
   </div>
   <h2 id="sources">Sources</h2>
-  <p>These are the documents already registered for this topic. Each link opens the publisher's page.</p>
+  <p>These references define the terms in the calculation. Open the document and compare it with the numbers you enter.</p>
   <ul>
-    <li><a href="https://www.iso.org/standard/65694.html">ISO catalogue 65694</a>. ISO catalogue entry cited by this topic. This page does not copy a clause from it. The working numbers are the inputs you type into the calculator.</li>
+    <li><a href="https://www.iso.org/standard/65694.html">ISO catalogue 65694</a>. Catalogue entry for this subject. The kVA, the minutes and the scores you use are the numbers you type into the calculator.</li>
   </ul>
   <h2 id="boundary">Boundary</h2>
   <p>Independent series and parallel availability, and MTBF with MTTR, stay on <a href="../network-availability-reliability/">path availability and reliability</a>. A hazard score is not that arithmetic.</p>
@@ -116,7 +116,7 @@
   <h2 id="faq">Frequently asked questions</h2>
   <details>
     <summary>Does a lower after score prove the path is more available?</summary>
-    <p>No. The assessment page scores the item you entered. Series and parallel availability, and MTBF with MTTR, stay on the path availability calculator. The two results are not the same number.</p>
+    <p>No. The assessment page scores the item you entered. Path uptime comes from series, parallel, or MTBF and MTTR. The two results are not the same number.</p>
   </details>
   <details>
     <summary>What closes an item on this page?</summary>
@@ -127,9 +127,9 @@
   <strong>Topic contents</strong>
   <a href="#main">Overview</a>
   <a href="#start">Start here</a>
-  <a href="#checks">What this topic checks</a>
+  <a href="#checks">What to check</a>
   <a href="#sequence">Check order</a>
-  <a href="#tasks">Task routes</a>
+  <a href="#tasks">Choose the check</a>
   <a href="#calculators">Open a calculator</a>
   <a href="#sources">Sources</a>
   <a href="#boundary">Boundary</a>

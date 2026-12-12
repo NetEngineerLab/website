@@ -75,7 +75,7 @@
 <section class="guide-hero">
   <p class="eyebrow">PERUBAHAN</p>
   <h1>Perubahan jaringan dan pemeriksaan ACL</h1>
-  <p class="guide-lead">Topik ini mengumpulkan tiga halaman yang sudah terbit: perubahan minimal dari konfigurasi yang ditempel, pemeriksaan ACL IPv4 untuk lima vendor, dan TTL DNS yang diubah menjadi menit. Skor bahaya tetap di topik risiko.</p>
+  <p class="guide-lead">Ubah konfigurasi berjalan yang ditempel menjadi perubahan VLAN LAG atau trunk yang paling kecil, periksa ACL IPv4 terhadap sintaks vendor, dan ubah TTL DNS dari detik menjadi menit. Skor bahaya adalah catatan terpisah, dengan bukti dan pemilik.</p>
   <div class="guide-meta"><span>Selisih minimal</span><span>ACL</span><span>Rollback</span><span>TTL DNS</span></div>
 </section>
 <section class="topic-tools" aria-label="ALAT TERKAIT">
@@ -85,11 +85,11 @@
 <div class="guide-layout">
 <article class="guide-article">
   <h2 id="start">Mulai di sini</h2>
-  <p>Mulai dari <a href="../../../tools/network-change-planner-mop-generator/id/">Perencana perubahan jaringan dan pembuat MOP</a>. Tempel konfigurasi yang sedang berjalan dan maksud VLAN LAG atau trunk. Baca selisih, skor risiko, metode, dan rollback. Baris yang tidak Anda sebut tetap tidak dikelola.</p>
-  <h2 id="checks">Apa yang diperiksa topik ini</h2>
+  <p>Sebelum mengubah switch, tempel konfigurasi yang sedang berjalan dan VLAN LAG atau trunk yang Anda rencanakan ke <a href="../../../tools/network-change-planner-mop-generator/id/">Perencana perubahan jaringan dan pembuat MOP</a>. Baca selisih minimal, skor risiko, langkah, dan rollback. Baris yang tidak Anda sebut tetap seperti semula. Periksa ACL dari konfigurasi vendor, dan ubah TTL DNS dari detik menjadi menit sebelum Anda menurunkannya untuk jendela perubahan.</p>
+  <h2 id="checks">Yang perlu diperiksa</h2>
   <p>Perencana perubahan mengambil konfigurasi berjalan yang ditempel dan maksud LAG serta VLAN trunk yang Anda isi. Ia menulis selisih minimal, skor risiko, MOP, perintah rollback, dan pemeriksaan sesudah untuk cakupan itu. Halaman menyatakan baris konfigurasi lain tetap konteks yang tidak dikelola dan tidak ditulis ulang.</p>
   <p>Halaman ACL memeriksa ACL IPv4 untuk Cisco IOS, Huawei VRP, H3C Comware, Juniper Junos, atau Arista EOS. Pemeriksaan berjalan di peramban. Ia tidak menurunkan aturan dari nomor VLAN. Kapasitas alamat VLAN ada di topik IP dan subnet.</p>
-  <p>Kalkulator TTL DNS menyatakan 300 detik adalah 5 menit, 3600 detik adalah 1 jam, dan 86400 detik adalah 24 jam. Panduan yang sudah terbit memisahkan TTL catatan otoritatif dari cache resolver. Topik ini tidak menjanjikan pengosongan di seluruh dunia.</p>
+  <p>Kalkulator TTL DNS menyatakan 300 detik adalah 5 menit, 3600 detik adalah 1 jam, dan 86400 detik adalah 24 jam. Panduan TTL DNS memisahkan TTL pada catatan otoritatif dari waktu resolver masih dapat menyimpan jawaban lama. Mengubah catatan otoritatif tidak membuat setiap resolver membuang jawaban lama pada menit yang sama.</p>
   <h2 id="sequence">Urutan pemeriksaan</h2>
   <ol>
     <li>Tempel konfigurasi berjalan dan maksud LAG atau VLAN trunk. Baca selisih minimal dan rollback.</li>
@@ -99,7 +99,7 @@
   </ol>
   <h2 id="example">Contoh</h2>
   <p>Kalkulator TTL DNS menyatakan 300 detik adalah 5 menit, 3600 detik adalah 1 jam, dan 86400 detik adalah 24 jam. Pakai konversi itu untuk menempatkan jendela perubahan. Panduan menjelaskan mengapa cache resolver dapat hidup lebih lama daripada catatan otoritatif yang baru diubah. Halaman-halaman itu tidak menjanjikan setiap resolver membuang jawaban lama pada menit itu.</p>
-  <h2 id="tasks">Jalur tugas</h2>
+  <h2 id="tasks">Pilih pemeriksaan</h2>
   <ul>
     <li><strong>Memeriksa perubahan</strong> Tempel konfigurasi yang sedang berjalan dan VLAN LAG atau trunk yang dimaksud ke <a href="../../../tools/network-change-planner-mop-generator/id/">Perencana perubahan jaringan dan pembuat MOP</a>. Baca selisih, skor risiko, metode, rollback, dan pemeriksaan sesudahnya. Baris yang tidak disebut tetap tidak dikelola.</li>
     <li><strong>Memeriksa ACL atau TTL secara terpisah</strong> Pakai <a href="../../../tools/acl-generator-validator/id/">Pembuat dan pemeriksa ACL lintas pabrikan</a> untuk ACL yang ditempel. Pemeriksaan berjalan di peramban, dan ID VLAN tidak menghasilkan ACL. Pakai halaman TTL DNS jika pertanyaannya detik: di halaman itu 300 detik adalah 5 menit, dan tidak menjanjikan pengosongan global.</li>
@@ -109,10 +109,10 @@
     <a href="../../../tools/network-change-planner-mop-generator/id/"><strong>Perencana perubahan jaringan dan pembuat MOP</strong><br>Tempel konfigurasi berjalan serta maksud LAG dan VLAN trunk. Halaman menulis selisih minimal, skor risiko, MOP, perintah rollback, dan pemeriksaan sesudah untuk cakupan itu.</a>
     <a href="../../../tools/acl-generator-validator/id/"><strong>Pembuat dan pemeriksa ACL lintas pabrikan</strong><br>Periksa ACL IPv4 untuk Cisco IOS, Huawei VRP, H3C Comware, Juniper Junos, atau Arista EOS. Pemeriksaan berjalan di peramban.</a>
     <a href="../../../tools/dns-ttl-propagation-calculator/id/"><strong>Kalkulator TTL DNS: detik ke menit</strong><br>Ubah TTL dalam detik. Halaman menyatakan bahwa 300 detik adalah 5 menit, 3600 detik adalah 1 jam, dan 86400 detik adalah 24 jam.</a>
-    <a href="../../guides/dns-ttl-explained/"><strong>TTL DNS dijelaskan: detik, menit, jam, dan contoh nyata</strong><br>Baca panduan TTL DNS yang sudah terbit tentang beda catatan otoritatif dan cache resolver.</a>
+    <a href="../../guides/dns-ttl-explained/"><strong>TTL DNS dijelaskan: detik, menit, jam, dan contoh nyata</strong><br>Baca mengapa resolver masih dapat menyimpan jawaban lama setelah Anda mengubah catatan otoritatif.</a>
   </div>
   <h2 id="sources">Sumber</h2>
-  <p>Ini dokumen yang sudah terdaftar untuk topik ini. Setiap tautan membuka halaman penerbit.</p>
+  <p>Referensi ini menjelaskan istilah dalam perhitungan. Buka dokumennya dan bandingkan dengan angka yang Anda masukkan.</p>
   <ul>
     <li><a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035</a>. RFC 1035. Panduan TTL DNS sudah memakainya: TTL rekaman adalah bilangan 32 bit dalam detik, bukan janji bahwa setiap resolver sudah mengosongkan cache.</li>
   </ul>
@@ -133,10 +133,10 @@
   <strong>Isi topik</strong>
   <a href="#main">Ikhtisar</a>
   <a href="#start">Mulai di sini</a>
-  <a href="#checks">Apa yang diperiksa topik ini</a>
+  <a href="#checks">Yang perlu diperiksa</a>
   <a href="#sequence">Urutan pemeriksaan</a>
   <a href="#example">Contoh</a>
-  <a href="#tasks">Jalur tugas</a>
+  <a href="#tasks">Pilih pemeriksaan</a>
   <a href="#calculators">Buka kalkulator</a>
   <a href="#sources">Sumber</a>
   <a href="#boundary">Batas</a>

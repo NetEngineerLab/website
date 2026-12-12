@@ -37,7 +37,7 @@
 <link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/network-risk-remediation/">
 <link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/network-risk-remediation/">
 <link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/network-risk-remediation/">
-<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"整改后分数更低，是否说明路径更可用？","acceptedAnswer":{"@type":"Answer","text":"不能说明。评估页给你填入的条目打分。串联与并联可用度，以及 MTBF 与 MTTR，留在路径可用度计算器。两个结果不是同一个数。"}},{"@type":"Question","name":"这一页怎样才算关闭一条？","acceptedAnswer":{"@type":"Answer","text":"评估页上填写了负责人、复查日期，以及整改前后的分数。页面不会因为某个计算器报出很高的可用度就关闭条目。"}}]}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"整改后分数更低，是否说明路径更可用？","acceptedAnswer":{"@type":"Answer","text":"不能说明。评估记录只给这条隐患打分。路径能用多久，用串联、并联或 MTBF 与 MTTR 来算。两个结果不是同一个数。"}},{"@type":"Question","name":"这一页怎样才算关闭一条？","acceptedAnswer":{"@type":"Answer","text":"评估页上填写了负责人、复查日期，以及整改前后的分数。页面不会因为某个计算器报出很高的可用度就关闭条目。"}}]}</script>
 <link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
@@ -74,7 +74,7 @@
 <section class="guide-hero">
   <p class="eyebrow">隐患</p>
   <h1>网络隐患评估与整改</h1>
-  <p class="guide-lead">本专题是隐患记录：五个组里的证据、整改前分数和整改后分数，以及负责人和复查日期。串联与并联可用度留在路径可用度专题。变更 MOP 留在变更专题。</p>
+  <p class="guide-lead">记下证据、整改前分数、整改后分数、负责人和复查日期。串联和并联可用度回答路径能用多久。配置差异回答这次变更会改哪些行。</p>
   <div class="guide-meta"><span>证据</span><span>评分</span><span>负责人</span><span>复查</span></div>
 </section>
 <section class="topic-tools" aria-label="相关工具">
@@ -84,8 +84,8 @@
 <div class="guide-layout">
 <article class="guide-article">
   <h2 id="start">从这里开始</h2>
-  <p>从 <a href="../../../tools/network-risk-hidden-hazard-assessment-generator/zh/">网络风险与隐患评估报告生成器</a> 开始。记录区域、证据、整改前分数、整改后分数、负责人和复核日期。这份记录不是路径可用性。</p>
-  <h2 id="checks">本专题核对什么</h2>
+  <p>要把一条隐患跟到整改，打开 <a href="../../../tools/network-risk-hidden-hazard-assessment-generator/zh/">网络风险与隐患评估报告生成器</a>，记下区域、证据、整改前分数、整改后分数、负责人和复查日期。整改后分数变了，只说明这条记录上的这一项变了，并不能说明路径能用多久。</p>
+  <h2 id="checks">要核对什么</h2>
   <p>评估页用五个预设添加条目：机房温湿度与漏水；配电保护与接地；ODF 标签、弯曲半径和连接器清洁；端口告警与闲置端口；双路由和监控闭环。也可以自增一条。</p>
   <p>每条都有整改前分数和整改后分数、负责人、到期日、复查日期和整改状态。关闭一条，是这些字段在页面上填好了，不是另外跑过一套可用度公式。</p>
   <p>由独立单元，或由 MTBF 与 MTTR 得到的路径可用度，是另一页。不要把隐患分数贴进那个计算器，再把它称作实测可用时间。</p>
@@ -94,21 +94,21 @@
     <li>写明这份记录覆盖的站点或网络边界。</li>
     <li>加上适用的预设条目或自定义条目，把证据写进名称和状态。</li>
     <li>填写整改前分数和整改后分数。指定负责人、到期日和复查日期。</li>
-    <li>串联与并联可用度留在路径可用度专题，变更差异留在变更专题。</li>
+    <li>要算串联或并联可用度，用路径可用度计算器。要看改了哪些行，用变更规划。</li>
   </ol>
   <h2 id="tasks">按任务选择</h2>
   <ul>
     <li><strong>记录隐患</strong> 在 <a href="../../../tools/network-risk-hidden-hazard-assessment-generator/zh/">网络风险与隐患评估报告生成器</a> 里把区域、证据、整改前分数、整改后分数、负责人和复核日期放在一起。预设覆盖环境、电源、光纤、端口和韧性。它们不算可用性。</li>
-    <li><strong>换一个问题就换专题</strong> 路径可用性和 MTBF 属于可用性专题。配置差异和 ACL 核对属于变更专题。</li>
+    <li><strong>另一个问题</strong> 要算串联或并联可用度，或 MTBF 与 MTTR，用路径可用度计算器。要看配置差异或 ACL，用变更核对。</li>
   </ul>
   <h2 id="calculators">打开计算器</h2>
   <div class="guide-related-grid">
     <a href="../../../tools/network-risk-hidden-hazard-assessment-generator/zh/"><strong>网络风险与隐患评估报告生成器</strong><br>按五个预设组记录条目：机房环境、配电防护、光纤、端口，以及路径多样性与监控。每条在整改前后打分，并填写负责人和复查日期。</a>
   </div>
   <h2 id="sources">依据</h2>
-  <p>这些是本专题已经登记的文档。每个链接打开发布方自己的页面。</p>
+  <p>下面的文件说明这些量怎么定义。打开链接，对照你填进计算器的数。</p>
   <ul>
-    <li><a href="https://www.iso.org/standard/65694.html">ISO catalogue 65694</a>. 本专题登记引用的 ISO 目录条目。本页不抄录其中条款。正在使用的数字是你填进计算器的输入。</li>
+    <li><a href="https://www.iso.org/standard/65694.html">ISO catalogue 65694</a>. 这是该计算所涉主题的目录条目。你正在用的容量、分钟和分数，是填进计算器的输入。</li>
   </ul>
   <h2 id="boundary">边界</h2>
   <p>独立单元的串联与并联可用度，以及 MTBF 与 MTTR，在 <a href="../network-availability-reliability/">路径可用度与可靠性</a>。隐患分数不是那套运算。</p>
@@ -116,7 +116,7 @@
   <h2 id="faq">常见问题</h2>
   <details>
     <summary>整改后分数更低，是否说明路径更可用？</summary>
-    <p>不能说明。评估页给你填入的条目打分。串联与并联可用度，以及 MTBF 与 MTTR，留在路径可用度计算器。两个结果不是同一个数。</p>
+    <p>不能说明。评估记录只给这条隐患打分。路径能用多久，用串联、并联或 MTBF 与 MTTR 来算。两个结果不是同一个数。</p>
   </details>
   <details>
     <summary>这一页怎样才算关闭一条？</summary>
@@ -127,7 +127,7 @@
   <strong>本页内容</strong>
   <a href="#main">概览</a>
   <a href="#start">从这里开始</a>
-  <a href="#checks">本专题核对什么</a>
+  <a href="#checks">要核对什么</a>
   <a href="#sequence">核对顺序</a>
   <a href="#tasks">按任务选择</a>
   <a href="#calculators">打开计算器</a>

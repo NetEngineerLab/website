@@ -74,7 +74,7 @@
 <section class="guide-hero">
   <p class="eyebrow">CHANGE</p>
   <h1>Network Change and ACL Checks</h1>
-  <p class="guide-lead">This topic groups three published pages: a minimal change from a pasted configuration, an IPv4 ACL check for five vendors, and a DNS TTL converted into minutes. A hazard score stays on the risk topic.</p>
+  <p class="guide-lead">Turn a pasted running configuration into the smallest LAG or trunk VLAN change, check an IPv4 ACL against the vendor syntax, and convert a DNS TTL from seconds into minutes. A hazard score is a separate record of evidence and owners.</p>
   <div class="guide-meta"><span>Minimal diff</span><span>ACL</span><span>Rollback</span><span>DNS TTL</span></div>
 </section>
 <section class="topic-tools" aria-label="RELATED TOOL">
@@ -84,11 +84,11 @@
 <div class="guide-layout">
 <article class="guide-article">
   <h2 id="start">Start here</h2>
-  <p>Start with <a href="../../tools/network-change-planner-mop-generator/">Network Change Planner &amp; Network MOP Generator</a>. Paste the running configuration and the LAG or trunk VLAN intent. Read the diff, the risk score, the method and the rollback. Lines you did not name stay unmanaged.</p>
-  <h2 id="checks">What this topic checks</h2>
+  <p>Before you change a switch, paste the running configuration and the LAG or trunk VLAN you intend into <a href="../../tools/network-change-planner-mop-generator/">Network Change Planner &amp; Network MOP Generator</a>. Read the minimal diff, the risk score, the steps and the rollback. Lines you did not name stay as they are. Check an ACL from the vendor configuration, and turn a DNS TTL from seconds into minutes before you lower it for the change window.</p>
+  <h2 id="checks">What to check</h2>
   <p>The change planner takes a pasted running configuration and the LAG and trunk VLAN intent you enter. It writes a minimal diff, a risk score, a MOP, rollback commands and a post-check for that scope. The page says other configuration lines stay unmanaged context and are not rewritten.</p>
   <p>The ACL page checks an IPv4 ACL for Cisco IOS, Huawei VRP, H3C Comware, Juniper Junos or Arista EOS. The check runs in the browser. It does not derive rules from a VLAN number. VLAN address capacity stays on the IP and subnet topic.</p>
-  <p>The DNS TTL calculator states that 300 seconds is 5 minutes, 3600 seconds is 1 hour and 86400 seconds is 24 hours. The published guide separates the authority record TTL from resolver cache. This topic does not promise a worldwide flush.</p>
+  <p>The DNS TTL calculator states that 300 seconds is 5 minutes, 3600 seconds is 1 hour and 86400 seconds is 24 hours. The DNS TTL guide separates the TTL on the authority record from the time a resolver may keep the old answer. Changing the authority record does not make every resolver drop the old answer in that same minute.</p>
   <h2 id="sequence">Check order</h2>
   <ol>
     <li>Paste the running configuration and the LAG or trunk VLAN intent. Read the minimal diff and the rollback.</li>
@@ -98,7 +98,7 @@
   </ol>
   <h2 id="example">Worked example</h2>
   <p>The DNS TTL calculator states that 300 seconds is 5 minutes, 3600 seconds is 1 hour and 86400 seconds is 24 hours. Use that conversion to place the change window. The guide explains why a resolver cache can outlive the authority record you just changed. The pages do not promise that every resolver drops the old answer at that minute.</p>
-  <h2 id="tasks">Task routes</h2>
+  <h2 id="tasks">Choose the check</h2>
   <ul>
     <li><strong>Check the change</strong> Paste the running configuration and the intended LAG or trunk VLAN into <a href="../../tools/network-change-planner-mop-generator/">Network Change Planner &amp; Network MOP Generator</a>. Read the diff, risk score, method, rollback and post-check. Unnamed lines stay unmanaged.</li>
     <li><strong>Check an ACL or a TTL separately</strong> Use <a href="../../tools/acl-generator-validator/">Multi-Vendor ACL Generator &amp; Validator</a> for a pasted ACL. The check runs in the browser and a VLAN id does not produce an ACL. Use the DNS TTL page when the question is seconds: 300 seconds is 5 minutes on that page, and it does not promise a global flush.</li>
@@ -108,10 +108,10 @@
     <a href="../../tools/network-change-planner-mop-generator/"><strong>Network Change Planner &amp; Network MOP Generator</strong><br>Paste a running configuration and the LAG and trunk VLAN intent. The page writes a minimal diff, a risk score, a MOP, rollback commands and a post-check for that scope.</a>
     <a href="../../tools/acl-generator-validator/"><strong>Multi-Vendor ACL Generator &amp; Validator</strong><br>Check an IPv4 ACL for Cisco IOS, Huawei VRP, H3C Comware, Juniper Junos or Arista EOS. The check runs in the browser.</a>
     <a href="../../tools/dns-ttl-propagation-calculator/"><strong>DNS TTL Calculator: Seconds to Minutes</strong><br>Convert a TTL in seconds. The page states that 300 seconds is 5 minutes, 3600 seconds is 1 hour and 86400 seconds is 24 hours.</a>
-    <a href="../../guides/dns-ttl-explained/"><strong>DNS TTL Explained: Seconds, Minutes, Hours and Real-World Examples</strong><br>Read the published DNS TTL guide for the difference between an authority record and a resolver cache.</a>
+    <a href="../../guides/dns-ttl-explained/"><strong>DNS TTL Explained: Seconds, Minutes, Hours and Real-World Examples</strong><br>Read why a resolver can keep an old answer after you change the authority record.</a>
   </div>
   <h2 id="sources">Sources</h2>
-  <p>These are the documents already registered for this topic. Each link opens the publisher's page.</p>
+  <p>These references define the terms in the calculation. Open the document and compare it with the numbers you enter.</p>
   <ul>
     <li><a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035</a>. RFC 1035. The DNS TTL guide already uses it: a resource-record TTL is a 32-bit count of seconds, not a promise that every resolver has flushed.</li>
   </ul>
@@ -132,10 +132,10 @@
   <strong>Topic contents</strong>
   <a href="#main">Overview</a>
   <a href="#start">Start here</a>
-  <a href="#checks">What this topic checks</a>
+  <a href="#checks">What to check</a>
   <a href="#sequence">Check order</a>
   <a href="#example">Worked example</a>
-  <a href="#tasks">Task routes</a>
+  <a href="#tasks">Choose the check</a>
   <a href="#calculators">Open a calculator</a>
   <a href="#sources">Sources</a>
   <a href="#boundary">Boundary</a>
