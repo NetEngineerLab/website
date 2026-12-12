@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Planejamento de endereços na nuvem e no Kubernetes | NetEngineerLab</title>
-<meta name="description" content="Reúna as calculadoras já publicadas que fatiam um prefixo de VPC, verificam sobreposição de CIDR e dimensionam as faixas de pods e de Services do Kubernetes. Este tópico apenas as lista.">
+<title>Endereços VPC e Kubernetes | sobreposição, pods, Services | NetEngineerLab</title>
+<meta name="description" content="Fatie um prefixo de VPC, veja quais CIDRs se sobrepõem e dimensione as faixas de pods e de Services com os números que você informa.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NetEngineerLab">
-<meta property="og:title" content="Planejamento de endereços na nuvem e no Kubernetes | NetEngineerLab">
-<meta property="og:description" content="Reúna as calculadoras já publicadas que fatiam um prefixo de VPC, verificam sobreposição de CIDR e dimensionam as faixas de pods e de Services do Kubernetes. Este tópico apenas as lista.">
+<meta property="og:title" content="Endereços VPC e Kubernetes | sobreposição, pods, Services | NetEngineerLab">
+<meta property="og:description" content="Fatie um prefixo de VPC, veja quais CIDRs se sobrepõem e dimensione as faixas de pods e de Services com os números que você informa.">
 <meta property="og:url" content="https://netengineerlab.com/pt-br/topics/cloud-kubernetes-addressing/">
 <meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,15 +17,15 @@
 <link rel="stylesheet" href="../../../assets/css/site.css">
 <link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
 <link rel="stylesheet" href="../../../assets/css/pilot-locale-toc.css?v=20261206toc">
-<meta name="twitter:title" content="Planejamento de endereços na nuvem e no Kubernetes | NetEngineerLab">
-<meta name="twitter:description" content="Reúna as calculadoras já publicadas que fatiam um prefixo de VPC, verificam sobreposição de CIDR e dimensionam as faixas de pods e de Services do Kubernetes. Este tópico apenas as lista.">
+<meta name="twitter:title" content="Endereços VPC e Kubernetes | sobreposição, pods, Services | NetEngineerLab">
+<meta name="twitter:description" content="Fatie um prefixo de VPC, veja quais CIDRs se sobrepõem e dimensione as faixas de pods e de Services com os números que você informa.">
 <meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Tópicos","item":"https://netengineerlab.com/pt-br/topics/"},{"@type":"ListItem","position":3,"name":"Planejamento de endereços na nuvem e no Kubernetes","item":"https://netengineerlab.com/pt-br/topics/cloud-kubernetes-addressing/"}]}</script>
 <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
 <link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
 <link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
-<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Planejamento de endereços na nuvem e no Kubernetes | NetEngineerLab","url":"https://netengineerlab.com/pt-br/topics/cloud-kubernetes-addressing/","description":"Reúna as calculadoras já publicadas que fatiam um prefixo de VPC, verificam sobreposição de CIDR e dimensionam as faixas de pods e de Services do Kubernetes. Este tópico apenas as lista.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Endereços VPC e Kubernetes | sobreposição, pods, Services | NetEngineerLab","url":"https://netengineerlab.com/pt-br/topics/cloud-kubernetes-addressing/","description":"Fatie um prefixo de VPC, veja quais CIDRs se sobrepõem e dimensione as faixas de pods e de Services com os números que você informa.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
 <meta name="nel-locale" content="pt-BR">
 <meta name="nel-route" content="topics/cloud-kubernetes-addressing/">
@@ -37,7 +37,7 @@
 <link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/cloud-kubernetes-addressing/">
 <link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/cloud-kubernetes-addressing/">
 <link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/cloud-kubernetes-addressing/">
-<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Este tópico inclui um guia de projeto?","acceptedAnswer":{"@type":"Answer","text":"Não. Ele liga o planejador de CIDR de VPC, o verificador de conflito de CIDR entre VPCs, o planejador de CIDR de pods e o planejador de CIDR de serviço."}},{"@type":"Question","name":"Qual calculadora verifica se prefixos de VPC se sobrepõem?","acceptedAnswer":{"@type":"Answer","text":"O verificador de conflito de CIDR entre VPCs."}}]}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Por que uma necessidade de 112 pods é arredondada para 128?","acceptedAnswer":{"@type":"Answer","text":"Um bloco de nó derivado é a próxima potência de dois. 64 já é potência de dois, então fica 64 e o prefixo é /26. 112 não é, então o bloco é 128 e o prefixo é /25."}},{"@type":"Question","name":"A conferência de sobreposição resume rotas?","acceptedAnswer":{"@type":"Answer","text":"Não. O resumo procura um prefixo que cubra uma lista. Esta conferência só informa quais pares se sobrepõem, e cada par uma vez."}},{"@type":"Question","name":"Um prefixo Service IPv6 também perde dois endereços?","acceptedAnswer":{"@type":"Answer","text":"Não. O exemplo de subtrair 2 na página do Kubernetes Extend Service IP Ranges é IPv4. Esta página guarda cada endereço IPv6 do prefixo e não atribui um endereço kubernetes.default a ele."}}]}</script>
 <link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
@@ -74,50 +74,70 @@
 <section class="guide-hero">
   <p class="eyebrow">ENDEREÇOS</p>
   <h1>Planejamento de endereços na nuvem e no Kubernetes</h1>
-  <p class="guide-lead">Estas calculadoras fatiam o prefixo pai que você informa, verificam se os prefixos se sobrepõem e dimensionam uma faixa de pods e uma faixa de Services. Esta página as reúne e não acrescenta um guia de projeto separado.</p>
+  <p class="guide-lead">Corte blocos de VPC iguais, veja quais prefixos se sobrepõem e depois dimensione um bloco de nó e uma faixa de Service. Um corte do pai não é um CIDR de pods, e uma contagem de Services não é uma contagem de hosts da VPC.</p>
   <div class="guide-meta"><span>Prefixo de VPC</span><span>Sobreposição</span><span>CIDR de pods</span><span>CIDR de Service</span></div>
 </section>
 <section class="topic-tools" aria-label="Ferramentas relacionadas">
-  <div><span class="eyebrow">FERRAMENTA</span><strong>Planejador de CIDR de VPC</strong><p>Um prefixo pai é mascarado e depois fatiado em prefixos de VPC iguais. As sub-redes opcionais são fatias iguais do primeiro bloco de VPC.</p></div>
+  <div><span class="eyebrow">FERRAMENTA</span><strong>Planejador de CIDR de VPC</strong><p>O endereço pai é mascarado até o prefixo e depois cortado em blocos iguais e alinhados. A quantidade de filhos iguais é 2 elevado ao comprimento filho menos o comprimento pai.</p></div>
   <a href="../../../tools/vpc-cidr-planner/pt-br/">Abrir ferramenta →</a>
 </section>
 <div class="guide-layout">
 <article class="guide-article">
-  <h2 id="checks">Calculadoras neste tópico</h2>
-  <p>Cada linha é uma calculadora já publicada. As entradas e o resultado ficam na página dessa calculadora.</p>
-  <p><strong><a href="../../../tools/vpc-cidr-planner/pt-br/">Planejador de CIDR de VPC</a>.</strong> Um prefixo pai é mascarado e depois fatiado em prefixos de VPC iguais. As sub-redes opcionais são fatias iguais do primeiro bloco de VPC.</p>
-  <p><strong><a href="../../../tools/multi-vpc-cidr-conflict-checker/pt-br/">Verificador de conflito de CIDR entre VPCs</a>.</strong> Um prefixo por linha, com um nome se quiser. Dois prefixos entram em conflito quando as faixas mascaradas se sobrepõem.</p>
-  <p><strong><a href="../../../tools/kubernetes-pod-cidr-planner/pt-br/">Planejador de CIDR de pods do Kubernetes</a>.</strong> Os endereços necessários são os pods por nó mais a reserva que você informa. O prefixo do nó sai dessa contagem, a menos que você digite um comprimento.</p>
-  <p><strong><a href="../../../tools/kubernetes-service-cidr-planner/pt-br/">Planejador de CIDR de serviço do Kubernetes</a>.</strong> Os endereços IPv4 utilizáveis são o tamanho do prefixo menos 2. A faixa estática usa o deslocamento publicado, e o primeiro endereço utilizável fica reservado para o Service kubernetes enquanto a caixa permanece marcada.</p>
-  <h2 id="calculators">Abrir uma calculadora</h2>
+  <h2 id="checks">O que um plano de endereços confere junto</h2>
+  <p><strong>Blocos de VPC.</strong> Mascare o pai primeiro, então 10.1.2.3/8 fica 10.0.0.0/8. Os endereços de um prefixo são 2^(32 − comprimento). O máximo de filhos iguais é 2^(comprimento filho − comprimento pai). Os hosts utilizáveis dos comprimentos 0 a 30 subtraem 2. Um /31 tem 2 endereços utilizáveis, como o RFC 3021 descreve para enlaces ponto a ponto. Um /32 é o próprio endereço. As sub-redes opcionais aplicam a mesma regra de cortes iguais ao primeiro bloco de VPC. Esta regra de contagem não é uma reserva do console da nuvem.</p>
+  <p><strong>Sobreposição.</strong> Cada endereço é mascarado até o prefixo. A faixa vai desse endereço de rede até o último endereço, e as duas pontas contam. Dois prefixos entram em conflito quando o início de A não passa do fim de B e o início de B não passa do fim de A. A relação se chama igual, contém, dentro ou parcial. Cada par é informado uma vez, com a linha anterior primeiro. Uma linha que não é um prefixo IPv4 interrompe a conferência. Esta página não procura um prefixo que cubra a lista.</p>
+  <p><strong>Faixa de pods.</strong> Os endereços necessários são os pods por nó mais a reserva que você informa. A página não escolhe um valor de CNI para essa reserva. O bloco de nó derivado é a próxima potência de dois que alcance essa contagem. O comprimento do prefixo do nó é 32 menos o logaritmo de base 2 desse bloco. Se você informa um comprimento, esse comprimento é usado e o bloco ainda precisa caber a contagem. O endereço do cluster é mascarado primeiro. Cada pod é um endereço. Um prefixo de nó em branco não é uma máscara padrão do Kubernetes.</p>
+  <p><strong>Faixa de Service.</strong> Em IPv4, os endereços utilizáveis são 2^(32 − prefixo) − 2, a subtração da página do Kubernetes Extend Service IP Ranges. O deslocamento da faixa estática é min(max(16, cidrSize/16), 256), em que cidrSize é a potência de dois antes dessa subtração. Se a reserva continua ligada, o Service kubernetes usa o primeiro endereço depois do endereço de rede. Um prefixo IPv6 é contado como 2^(128 − prefixo), sem subtração e sem endereço kubernetes.default. CIDRs extras são comparados por sobreposição de faixas. Nada é enviado a um cluster.</p>
+  <h2 id="sequence">Em que ordem conferir</h2>
+  <ol>
+    <li>Mascare o pai e liste os blocos de VPC que você vai usar de fato, inclusive as sub-redes cortadas do primeiro bloco.</li>
+    <li>Coloque esses prefixos, mais as faixas de nó ou de pod que você informa, na conferência de sobreposição. Leia quais pares entram em conflito e de que modo.</li>
+    <li>Dimensione o bloco de nó com os pods por nó e a reserva que você informa. Se a quantidade de nós não cabe, leia quantos blocos existem.</li>
+    <li>Conte os endereços de Service com a regra de subtrair 2 e depois separe as faixas estática e dinâmica.</li>
+    <li>Mantenha os quatro resultados separados. A contagem de hosts utilizáveis de um prefixo de VPC não é a contagem dinâmica do Service.</li>
+  </ol>
+  <p>O plano serve quando os blocos cabem, os prefixos que você vai rotear não se sobrepõem e a faixa de Service ainda tem espaço depois da faixa estática.</p>
+  <h2 id="example">Exemplo resolvido: três /16, uma sobreposição e um bloco de nó /26</h2>
+  <p>Corte 10.0.0.0/8 em três /16 e veja que 10.1.0.0/16 contém 10.1.2.0/24. Sessenta e quatro pods continuam em /26; 112 endereços passam a /25. Mantenha esses resultados separados. Não são uma única conta de nuvem.</p>
+  <p>Exemplo de VPC: pai 10.0.0.0/8, comprimento de VPC 16, 3 VPCs, comprimento de sub-rede 24 e 4 sub-redes. Máximo de VPCs = 2^(16−8) = 256. Endereços por VPC = 65536. Os três primeiros blocos são 10.0.0.0/16, 10.1.0.0/16 e 10.2.0.0/16. Máximo de sub-redes /24 em um /16 = 256. Hosts utilizáveis em um /24 = 254. As quatro primeiras sub-redes vão de 10.0.0.0/24 a 10.0.3.0/24.</p>
+  <p>Exemplo de sobreposição: vpc-a 10.1.0.0/16, vpc-b 10.1.2.0/24 e vpc-c 10.2.0.0/16. O /16 vai de 10.1.0.0 a 10.1.255.255, então contém 10.1.2.0/24. 10.2.0.0/16 não se sobrepõe a nenhum dos dois. Um par é informado. Uma segunda linha escrita como 10.1.1.9/16 é mascarada para a mesma faixa de vpc-a e é um conflito igual.</p>
+  <p>Exemplo de pods: 10.244.0.0/16, 10 nós, 64 pods e reserva 0. Necessários = 64, que já é potência de dois, então o prefixo do nó é /26. Blocos que cabem = 2^(26−16) = 1024. Os dois primeiros blocos são 10.244.0.0/26 e 10.244.0.64/26. Com 110 pods e uma reserva de 2, necessários = 112 e o bloco passa a 128, prefixo /25.</p>
+  <p>Exemplo de Service: 10.96.0.0/28 tem 2^(32−28)−2 = 14 endereços utilizáveis. O exemplo citado do Kubernetes coloca o Service kubernetes em 10.96.0.1 e deixa outros 13 Services. Em 10.96.0.0/24 o tamanho da faixa é 254, o deslocamento é 16, a faixa estática vai de 10.96.0.1 a 10.96.0.16 e a contagem dinâmica é 238.</p>
+  <h2 id="calculators">Abra a calculadora de cada conferência</h2>
   <div class="guide-related-grid">
-    <a href="../../../tools/vpc-cidr-planner/pt-br/"><strong>Planejador de CIDR de VPC</strong><br>Um prefixo pai é mascarado e depois fatiado em prefixos de VPC iguais.</a>
-    <a href="../../../tools/multi-vpc-cidr-conflict-checker/pt-br/"><strong>Verificador de conflito de CIDR entre VPCs</strong><br>Um prefixo por linha, com um nome se quiser.</a>
-    <a href="../../../tools/kubernetes-pod-cidr-planner/pt-br/"><strong>Planejador de CIDR de pods do Kubernetes</strong><br>Os endereços necessários são os pods por nó mais a reserva que você informa.</a>
-    <a href="../../../tools/kubernetes-service-cidr-planner/pt-br/"><strong>Planejador de CIDR de serviço do Kubernetes</strong><br>Os endereços IPv4 utilizáveis são o tamanho do prefixo menos 2.</a>
+    <a href="../../../tools/vpc-cidr-planner/pt-br/"><strong>Planejador de CIDR de VPC</strong><br>Pai mascarado, prefixos filhos iguais e hosts utilizáveis pela regra de contagem indicada.</a>
+    <a href="../../../tools/multi-vpc-cidr-conflict-checker/pt-br/"><strong>Verificador de conflito de CIDR entre VPCs</strong><br>Um prefixo por linha. Um par entra em conflito quando as faixas mascaradas se sobrepõem.</a>
+    <a href="../../../tools/kubernetes-pod-cidr-planner/pt-br/"><strong>Planejador de CIDR de pods do Kubernetes</strong><br>Pods por nó mais a reserva que você informa, e depois o próximo bloco potência de dois.</a>
+    <a href="../../../tools/kubernetes-service-cidr-planner/pt-br/"><strong>Planejador de CIDR de serviço do Kubernetes</strong><br>Contagem IPv4 utilizável menos 2, a faixa estática e a reserva opcional do kubernetes.</a>
   </div>
-  <h2 id="boundary">Limite</h2>
-  <p>Esta página agrupa essas calculadoras. Não acrescenta um exemplo resolvido nem um guia de projeto separado. Unidades, entradas e o resultado ficam na página da calculadora.</p>
-  <h2 id="faq">Perguntas</h2>
+  <h2 id="boundary">Limite de engenharia</h2>
+  <p>Use esta página para triar a aritmética de endereços. Ela não atribui blocos num console de nuvem, não escolhe um padrão de CNI e não envia uma faixa a um cluster. A subtração de hosts utilizáveis é a regra de contagem indicada na calculadora. Você informa as faixas de nó e de pod que não devem se sobrepor à faixa de Service. O verificador de conflito não resume rotas. O planejador de pods não copia uma máscara de nó padrão do Kubernetes. O planejador de Service não atribui um endereço kubernetes.default em IPv6.</p>
+  <h2 id="faq">Perguntas frequentes</h2>
   <details>
-    <summary>Este tópico inclui um guia de projeto?</summary>
-    <p>Não. Ele liga o planejador de CIDR de VPC, o verificador de conflito de CIDR entre VPCs, o planejador de CIDR de pods e o planejador de CIDR de serviço.</p>
+    <summary>Por que uma necessidade de 112 pods é arredondada para 128?</summary>
+    <p>Um bloco de nó derivado é a próxima potência de dois. 64 já é potência de dois, então fica 64 e o prefixo é /26. 112 não é, então o bloco é 128 e o prefixo é /25.</p>
   </details>
   <details>
-    <summary>Qual calculadora verifica se prefixos de VPC se sobrepõem?</summary>
-    <p>O verificador de conflito de CIDR entre VPCs.</p>
+    <summary>A conferência de sobreposição resume rotas?</summary>
+    <p>Não. O resumo procura um prefixo que cubra uma lista. Esta conferência só informa quais pares se sobrepõem, e cada par uma vez.</p>
+  </details>
+  <details>
+    <summary>Um prefixo Service IPv6 também perde dois endereços?</summary>
+    <p>Não. O exemplo de subtrair 2 na página do Kubernetes Extend Service IP Ranges é IPv4. Esta página guarda cada endereço IPv6 do prefixo e não atribui um endereço kubernetes.default a ele.</p>
   </details>
 </article>
 <aside class="guide-toc" aria-label="Neste tópico">
   <strong>Neste tópico</strong>
   <a href="#main">Visão geral</a>
-  <a href="#checks">Calculadoras neste tópico</a>
-  <a href="#calculators">Abrir uma calculadora</a>
+  <a href="#checks">O que conferir</a>
+  <a href="#sequence">Ordem</a>
+  <a href="#example">Exemplo</a>
+  <a href="#calculators">Calculadoras</a>
   <a href="#boundary">Limite</a>
   <a href="#faq">Perguntas</a>
 </aside>
 </div>
-<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../../../tools/pt-br/"><strong>Diretório de ferramentas</strong></a> As mesmas calculadoras estão no diretório de ferramentas de rede.</p></section>
+<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../../../tools/subnet-calculator/pt-br/"><strong>Calculadora de sub-rede IPv4</strong></a> Depois de cortar um bloco, leia o endereço de rede, o endereço de broadcast e os hosts utilizáveis desse bloco.</p></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">
