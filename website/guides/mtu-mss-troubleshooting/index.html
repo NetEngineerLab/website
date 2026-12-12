@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>MTU and MSS Troubleshooting: VXLAN Overhead, Inner MTU and TCP MSS | NetEngineerLab</title><meta name="description" content="Example: an underlay MTU of 1500 and this calculator’s 50-byte IPv4 VXLAN model leave an effective inner MTU of 1450. A desired 1500 is 50 bytes over that ceiling. TCP MSS from the effective MTU is 1410."><link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/css/site.css"><link rel="stylesheet" href="../../assets/css/guide.css?v=eed8da34c5f9"><meta property="og:url" content="https://netengineerlab.com/guides/mtu-mss-troubleshooting/">
+<meta property="og:title" content="MTU and MSS Troubleshooting: VXLAN Overhead, Inner MTU and TCP MSS | NetEngineerLab">
+<meta property="og:description" content="Example: an underlay MTU of 1500 and this calculator’s 50-byte IPv4 VXLAN model leave an effective inner MTU of 1450. A desired 1500 is 50 bytes over that ceiling. TCP MSS from the effective MTU is 1410.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MTU and MSS Troubleshooting: VXLAN Overhead, Inner MTU and TCP MSS | NetEngineerLab">
+<meta name="twitter:description" content="Example: an underlay MTU of 1500 and this calculator’s 50-byte IPv4 VXLAN model leave an effective inner MTU of 1450. A desired 1500 is 50 bytes over that ceiling. TCP MSS from the effective MTU is 1410.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MTU and MSS Troubleshooting: VXLAN Overhead, Inner MTU and TCP MSS","name":"MTU and MSS Troubleshooting: VXLAN Overhead, Inner MTU and TCP MSS","description":"Example: an underlay MTU of 1500 and this calculator’s 50-byte IPv4 VXLAN model leave an effective inner MTU of 1450. A desired 1500 is 50 bytes over that ceiling. TCP MSS from the effective MTU is 1410.","url":"https://netengineerlab.com/guides/mtu-mss-troubleshooting/","inLanguage":"en","mainEntityOfPage":"https://netengineerlab.com/guides/mtu-mss-troubleshooting/","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"MTU and MSS Troubleshooting: VXLAN Overhead, Inner MTU and TCP MSS","item":"https://netengineerlab.com/guides/mtu-mss-troubleshooting/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"MTU and MSS Troubleshooting: VXLAN Overhead, Inner MTU and TCP MSS | NetEngineerLab","url":"https://netengineerlab.com/guides/mtu-mss-troubleshooting/","description":"Example: an underlay MTU of 1500 and this calculator’s 50-byte IPv4 VXLAN model leave an effective inner MTU of 1450. A desired 1500 is 50 bytes over that ceiling. TCP MSS from the effective MTU is 1410.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="en">
+<meta name="nel-route" content="guides/mtu-mss-troubleshooting/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/guides/mtu-mss-troubleshooting/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/mtu-mss-troubleshooting/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/mtu-mss-troubleshooting/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/mtu-mss-troubleshooting/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/mtu-mss-troubleshooting/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/mtu-mss-troubleshooting/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/mtu-mss-troubleshooting/">
+<link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../data/locales.js?v=2e0c1bb2ff73"></script>
+<script defer src="../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Network Engineering Intelligence Platform</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../" aria-current="page">Guides</a>
+      <a href="../../topics/">Topics</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">English</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/mtu-mss-troubleshooting/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>English</small></a><a class="language-option" role="menuitem" href="/zh/guides/mtu-mss-troubleshooting/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinese</small></a><a class="language-option" role="menuitem" href="/es/guides/mtu-mss-troubleshooting/" lang="es" hreflang="es"><span>Español</span><small>Spanish</small></a><a class="language-option" role="menuitem" href="/id/guides/mtu-mss-troubleshooting/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesian</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/mtu-mss-troubleshooting/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Brazilian Portuguese</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">›</span><a href="../">Guides</a><span aria-hidden="true">›</span><span aria-current="page">MTU and MSS Troubleshooting: VXLAN Overhead, Inner MTU and TCP MSS</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">WORKED EXAMPLE</p><h1>MTU and MSS Troubleshooting: VXLAN Overhead, Inner MTU and TCP MSS</h1><p class="guide-lead">Example only, not a field acceptance. An underlay MTU of 1500 and this calculator’s 50-byte IPv4 VXLAN model leave an effective inner MTU of 1450. A desired 1500 is 50 bytes over that ceiling. TCP MSS from the effective MTU is 1410.</p><div class="guide-meta"><span>50 bytes</span><span>MTU 1450</span><span>MSS 1410</span><span>Example</span></div></section><div class="guide-tool-link"><strong>Related calculator</strong><p>This calculator has no URL preset that fills every input in this example. Type the values below and compare the result.</p><a href="../../tools/mtu-calculator/">Open the calculator →</a></div><div class="guide-layout"><article class="guide-article"><p>This example subtracts one encapsulation row from an underlay MTU and reads the TCP MSS from what remains. It does not capture a packet.</p><h2>What to enter</h2><ul><li>Underlay MTU 1500. One layer: the library row Outer IPv4 + UDP + VXLAN + inner Ethernet, 50 bytes, count 1. Inner IP version IPv4. Extra IP bytes 0. TCP options 0. Outer VLAN tags 0. Path count 1.</li><li>Run it twice. First set the desired inner MTU to 1500. Then set it to 1450.</li></ul><h2>Worked example</h2><ol><li>Effective inner MTU = 1500 − 50 = 1450.</li><li>Desired 1500: the gap is 1500 − 1450 = 50 bytes. Status failed. The acceptance flag is BLOCK. TCP MSS is taken from the effective MTU: 1450 − 20 − 20 = 1410. A 1500-byte wish would advertise 1460. That 1460 is not the MSS this path can carry.</li><li>The don’t-fragment ICMP payload printed for this stack is 1450 − 20 − 8 = 1422. The calculator shows ping -f -l 1422 DESTINATION and ping -M do -s 1422 DESTINATION. The required wire frame for the 1500-byte wish is 1568, which is above 1518, so the frame-limit warning is also set.</li><li>Desired 1450: the fragmentation gap is 0 and the MSS stays 1410. Headroom is 0. That is under this calculator’s 40-byte headroom line, and only one path was entered, so the status is warning. The acceptance flag is REVIEW, not a clean pass.</li></ol><h2>How to read the result</h2><p>The 50 bytes are the library row for that VXLAN stack. The row cites <a href="https://www.rfc-editor.org/rfc/rfc7348">RFC 7348</a> as the format reference. The byte count is editable. It is not a packet capture and not a vendor maximum.</p><p>Configure MSS from the effective inner MTU, 1410. Do not subtract the 50 bytes a second time. A missing ICMP reply does not by itself prove a smaller path MTU, because ICMP can be filtered. This example entered one path, and the calculator flags that single path.</p><h2>What to check next</h2><ul><li>Type both desired values in the <a href="../../tools/mtu-calculator/">MTU and MSS calculator</a> and compare BLOCK at 1500 with REVIEW at 1450.</li><li>Run the printed don’t-fragment ping on the live path, then repeat it on the failover path if one exists. A filtered ICMP message is a reason to use another test, not a measured MTU.</li></ul><h2>Boundary</h2><p>No outer VLAN was entered. Adding a tag would subtract another 4 bytes per tag and change 1450. The 50-byte row is an assumption you can edit; do not treat it as a field measurement.</p><p><a href="../../topics/ip-subnet-planning/">IP and Subnet Planning</a></p></article><aside class="guide-toc guide-related-side" aria-label="Related articles"><strong>Related articles</strong><ul><li><a href="../../topics/ip-subnet-planning/">IP and Subnet Planning</a></li></ul></aside></div></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Professional online tools for telecom and network engineers.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Footer navigation">
+      <a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>

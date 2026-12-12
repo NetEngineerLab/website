@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-database-memory-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-72b1f45631a8-8339d7580283";
+"use strict";const CACHE = "nel-database-memory-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3ddd64149d7a-87a278737b81";
 const CORE = [
   "./",
   "./index.html",
@@ -20,7 +20,7 @@ const CORE = [
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
-  "../../data/locales.js?v=5baa06cab2dc",
+  "../../data/locales.js?v=2e0c1bb2ff73",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",

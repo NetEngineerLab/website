@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>VLAN地址容量与隔离：VLAN数量、利用率与地址余量 | NetEngineerLab</title><meta name="description" content="示例：80个用户、每人再加1个地址、16个基础设施地址、增长25%，需要220个地址。三个/25的VLAN显示66.1%并通过。再增加40%增长后到87.4%，结果是警告。这不是ACL。"><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9"><meta property="og:url" content="https://netengineerlab.com/zh/guides/vlan-ip-segmentation/">
+<meta property="og:title" content="VLAN地址容量与隔离：VLAN数量、利用率与地址余量 | NetEngineerLab">
+<meta property="og:description" content="示例：80个用户、每人再加1个地址、16个基础设施地址、增长25%，需要220个地址。三个/25的VLAN显示66.1%并通过。再增加40%增长后到87.4%，结果是警告。这不是ACL。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VLAN地址容量与隔离：VLAN数量、利用率与地址余量 | NetEngineerLab">
+<meta name="twitter:description" content="示例：80个用户、每人再加1个地址、16个基础设施地址、增长25%，需要220个地址。三个/25的VLAN显示66.1%并通过。再增加40%增长后到87.4%，结果是警告。这不是ACL。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"VLAN地址容量与隔离：VLAN数量、利用率与地址余量","name":"VLAN地址容量与隔离：VLAN数量、利用率与地址余量","description":"示例：80个用户、每人再加1个地址、16个基础设施地址、增长25%，需要220个地址。三个/25的VLAN显示66.1%并通过。再增加40%增长后到87.4%，结果是警告。这不是ACL。","url":"https://netengineerlab.com/zh/guides/vlan-ip-segmentation/","inLanguage":"zh-CN","mainEntityOfPage":"https://netengineerlab.com/zh/guides/vlan-ip-segmentation/","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"VLAN地址容量与隔离：VLAN数量、利用率与地址余量","item":"https://netengineerlab.com/zh/guides/vlan-ip-segmentation/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"VLAN地址容量与隔离：VLAN数量、利用率与地址余量 | NetEngineerLab","url":"https://netengineerlab.com/zh/guides/vlan-ip-segmentation/","description":"示例：80个用户、每人再加1个地址、16个基础设施地址、增长25%，需要220个地址。三个/25的VLAN显示66.1%并通过。再增加40%增长后到87.4%，结果是警告。这不是ACL。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="guides/vlan-ip-segmentation/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/zh/guides/vlan-ip-segmentation/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/vlan-ip-segmentation/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/vlan-ip-segmentation/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/vlan-ip-segmentation/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/vlan-ip-segmentation/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/vlan-ip-segmentation/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/vlan-ip-segmentation/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=2e0c1bb2ff73"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../" aria-current="page">工程指南</a>
+      <a href="../../topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/vlan-ip-segmentation/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/guides/vlan-ip-segmentation/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/es/guides/vlan-ip-segmentation/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/id/guides/vlan-ip-segmentation/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/vlan-ip-segmentation/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">指南</a><span aria-hidden="true">›</span><span aria-current="page">VLAN地址容量与隔离：VLAN数量、利用率与地址余量</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">工程示例</p><h1>VLAN地址容量与隔离：VLAN数量、利用率与地址余量</h1><p class="guide-lead">这是工程示例，不是现场验收。80个用户、每人再加1个地址、16个基础设施地址、增长25%，需要220个地址。三个/25的VLAN显示66.1%并通过。再增加40%增长后到87.4%，结果是警告。这不是ACL。</p><div class="guide-meta"><span>220个地址</span><span>66.1%</span><span>87.4%</span><span>示例</span></div></section><div class="guide-tool-link"><strong>配套计算器</strong><p>计算器没有可覆盖本例全部输入的网址预设。按下列数值手工输入后再对照结果。</p><a href="../../../tools/vlan-ip-capacity-planner/zh/">打开计算器 →</a></div><div class="guide-layout"><article class="guide-article"><p>这个示例计算VLAN数量和可用地址。它不分配那三个子网，也不允许或拒绝流量。</p><h2>要输入什么</h2><ul><li>用户80。每用户额外地址1。基础设施地址16。增长25%。每个VLAN最大主机100。起始VLAN编号30。</li><li>预留比例10%。网关再扣留0%。DHCP预留2。故障域1。VRF数量1。后续增长40%。基数标签10.30.0.0/16。</li></ul><h2>可复算示例</h2><ol><li>规划主机 = ceil((80 × (1 + 1) + 16) × 1.25) = ceil(220) = 220。VLAN数量 = ceil(220 / 100) = 3。</li><li>前缀成为/25。去掉网络地址和广播地址后，/25有126个主机地址。每个VLAN可用 = floor(126 × (1 − 0.10 − 0)) − 2 = 111。这里的2是你输入的DHCP预留。网关再扣留是0。</li><li>总可用 = 111 × 3 = 333。余量 = 333 − 220 = 113。利用率 = 66.1%。状态通过，因为66.1落在本计算器80%线上或以下。VLAN编号是30–32。</li><li>后续增长是在已用的25%上再加40个百分点：ceil(176 × 1.65) = 291台主机。利用率 = 291 / 333 = 87.4%。状态警告，因为87.4高于80%且不高于90%。VLAN数量仍是3。</li></ol><h2>怎么读结果</h2><p>“10.30.0.0 VLAN-30 /25”这种标签不是三个已经分配的子网。这个规划器不会切出10.30.0.0/25和后面的地址块。真实前缀要到子网计算器里拆。</p><p>容量通过不会生成ACL。VLAN 30不表示允许，也不表示拒绝。访问矩阵要自己写，再把那段文字放进ACL生成器核对。80%和90%是本计算器的状态线。</p><h2>接下来核对什么</h2><ul><li>把同一组输入填进<a href="../../../tools/vlan-ip-capacity-planner/zh/">VLAN与IP容量规划器</a>，对照66.1%和87.4%。</li><li>在<a href="../../../tools/subnet-calculator/zh/">子网计算器</a>里拆一个真实的/25。步骤见<a href="../subnet-calculator-guide/">如何计算 IPv4 子网：CIDR、主机数与可用地址范围</a>。</li><li>把你写好的允许和拒绝行放进<a href="../../../tools/acl-generator-validator/zh/">ACL生成器</a>。不要指望它从VLAN 30推出这些行。</li></ul><h2>边界</h2><p>用户数、额外地址、10%预留和2个DHCP地址都是本例输入，不是对现网子网的普查。</p><p><a href="../../topics/ip-subnet-planning/">IP 与子网规划</a></p></article><aside class="guide-toc guide-related-side" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="../subnet-calculator-guide/">如何计算 IPv4 子网：CIDR、主机数与可用地址范围</a></li><li><a href="../../topics/ip-subnet-planning/">IP 与子网规划</a></li></ul></aside></div></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>

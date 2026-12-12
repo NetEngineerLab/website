@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>OLT上联扩容：传输波道、故障利用率与MSE端口 | NetEngineerLab</title><meta name="description" content="示例：4台OLT、输入的忙时6 Gbps，每侧需要4条10G波道，故障态利用率72%。改成9 Gbps后，同一项校核每侧需要6条10G波道。MSE端口仍是每侧1个。"><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9"><meta property="og:url" content="https://netengineerlab.com/zh/guides/access-uplink-growth/">
+<meta property="og:title" content="OLT上联扩容：传输波道、故障利用率与MSE端口 | NetEngineerLab">
+<meta property="og:description" content="示例：4台OLT、输入的忙时6 Gbps，每侧需要4条10G波道，故障态利用率72%。改成9 Gbps后，同一项校核每侧需要6条10G波道。MSE端口仍是每侧1个。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OLT上联扩容：传输波道、故障利用率与MSE端口 | NetEngineerLab">
+<meta name="twitter:description" content="示例：4台OLT、输入的忙时6 Gbps，每侧需要4条10G波道，故障态利用率72%。改成9 Gbps后，同一项校核每侧需要6条10G波道。MSE端口仍是每侧1个。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"OLT上联扩容：传输波道、故障利用率与MSE端口","name":"OLT上联扩容：传输波道、故障利用率与MSE端口","description":"示例：4台OLT、输入的忙时6 Gbps，每侧需要4条10G波道，故障态利用率72%。改成9 Gbps后，同一项校核每侧需要6条10G波道。MSE端口仍是每侧1个。","url":"https://netengineerlab.com/zh/guides/access-uplink-growth/","inLanguage":"zh-CN","mainEntityOfPage":"https://netengineerlab.com/zh/guides/access-uplink-growth/","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"OLT上联扩容：传输波道、故障利用率与MSE端口","item":"https://netengineerlab.com/zh/guides/access-uplink-growth/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"OLT上联扩容：传输波道、故障利用率与MSE端口 | NetEngineerLab","url":"https://netengineerlab.com/zh/guides/access-uplink-growth/","description":"示例：4台OLT、输入的忙时6 Gbps，每侧需要4条10G波道，故障态利用率72%。改成9 Gbps后，同一项校核每侧需要6条10G波道。MSE端口仍是每侧1个。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="guides/access-uplink-growth/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/zh/guides/access-uplink-growth/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/access-uplink-growth/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/access-uplink-growth/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/access-uplink-growth/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/access-uplink-growth/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/access-uplink-growth/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/access-uplink-growth/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=2e0c1bb2ff73"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../" aria-current="page">工程指南</a>
+      <a href="../../topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/access-uplink-growth/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/guides/access-uplink-growth/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/es/guides/access-uplink-growth/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/id/guides/access-uplink-growth/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/access-uplink-growth/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">指南</a><span aria-hidden="true">›</span><span aria-current="page">OLT上联扩容：传输波道、故障利用率与MSE端口</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">工程示例</p><h1>OLT上联扩容：传输波道、故障利用率与MSE端口</h1><p class="guide-lead">这是工程示例，不是现场验收。4台OLT、输入的忙时6 Gbps，每侧需要4条10G波道，故障态利用率72%。改成9 Gbps后，同一项校核每侧需要6条10G波道。MSE端口仍是每侧1个。</p><div class="guide-meta"><span>6 Gbps</span><span>4×10G</span><span>9 Gbps</span><span>示例</span></div></section><div class="guide-tool-link"><strong>配套计算器</strong><p>计算器没有可覆盖本例全部输入的网址预设。按下列数值手工输入后再对照结果。</p><a href="../../../tools/olt-dual-uplink-transport-mse-planner/zh/">打开计算器 →</a></div><div class="guide-layout"><article class="guide-article"><p>这个示例分别数双上联在正常态和单侧故障态需要的传输波道和MSE端口。6 Gbps是输入的忙时值，不是用户线路速率相加。</p><h2>要输入什么</h2><ul><li>OLT数量4。每台OLT流量6 Gbps。上联速率10 Gbps。模式为负荷分担。波道速率10 Gbps。波道利用率上限80%。MSE端口速率100 Gbps。MSE利用率上限80%。预留20%。每板端口8。MSE数量2。</li><li>本例勾选物理分离、不同环和不同系统。然后只把每台OLT的流量从6 Gbps改成9 Gbps。</li></ul><h2>可复算示例</h2><ol><li>6 Gbps时：总量 = 4 × 6 = 24 Gbps。故障设计流量 = 24 × 1.20 = 28.8 Gbps。页面显示28.8。负荷分担下的正常侧 = 24 / 2 = 12 Gbps。有效波道 = 10 × 0.80 = 8 Gbps。</li><li>正常侧波道 = ceil(12 / 8) = 2。故障设计每侧所需波道 = ceil(28.8 / 8) = 4。配置波道 = 4 × 2 = 8。故障利用率 = 28.8 / (4 × 10) = 72%，低于80%上限，波道校核通过。</li><li>每侧MSE端口 = ceil(28.8 / 80) = 1。两台MSE共2个端口、1块板。故障态MSE利用率显示28.8%。该项通过。OLT余量 = 0：波道数是按这4台OLT配出来的，没有多留一台OLT。</li><li>9 Gbps时：总量 = 36 Gbps。故障设计流量显示43.2 Gbps。每侧波道 = ceil(43.2 / 8) = 6，从4增加到6。故障利用率 = 43.2 / (6 × 10) = 72%，所以按新数量的波道校核仍然通过。每侧MSE端口仍是1。传输波道数先于MSE端口数变化。</li></ol><h2>怎么读结果</h2><p>72%是规划器刚数出来的那些波道在故障态的利用率。它不是现网环上的测量。</p><p>分离结果通过，只是因为三个框都被勾选。波道算术不检查光缆、环路或系统是不是分开的。取消勾选后，波道数不变，分离结果会变。</p><p>不要用用户线路速率相加来替换6 Gbps或9 Gbps。如果你只有字节数和时间窗，先在带宽计算器里换成Gbps，再填到这里。光预算不是这个端口数。</p><h2>接下来核对什么</h2><ul><li>在<a href="../../../tools/olt-dual-uplink-transport-mse-planner/zh/">OLT双上联、传输与MSE规划器</a>里先填6再填9，对照每侧4条波道和6条波道。</li><li>如果忙时值来自字节数和时间窗，先用<a href="../../../tools/bandwidth-calculator/zh/">带宽计算器</a>换算。传输时间的步骤见<a href="../bandwidth-transfer-time-guide/">如何计算文件传输时间与下载时间</a>。</li><li>分光损耗和ONU收光留在PON专题。波道数量通过，不表示光已经到达。</li></ul><h2>边界</h2><p>6 Gbps、9 Gbps、80%上限、20%预留和三个已勾选的框都是本例输入，不是现网环上的抓包。波道校核通过不是光预算通过。</p><p><a href="../../topics/olt-access-capacity/">OLT 与接入容量</a></p></article><aside class="guide-toc guide-related-side" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="../bandwidth-transfer-time-guide/">如何计算文件传输时间与下载时间</a></li><li><a href="../../topics/olt-access-capacity/">OLT 与接入容量</a></li></ul></aside></div></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>
