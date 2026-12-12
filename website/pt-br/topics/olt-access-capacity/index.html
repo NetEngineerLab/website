@@ -87,9 +87,9 @@
   <h2 id="start">Comece aqui</h2>
   <p>Para dimensionar o uplink de uma OLT, informe as portas da OLT, os canais de transporte e as portas MSE em <a href="../../../tools/olt-dual-uplink-transport-mse-planner/pt-br/">Planejador de uplink duplo da OLT, canal de transporte e porta MSE</a>. Leia em separado o estado normal e a falha de um lado em carga plena. Quando um lado falha, o lado que resta tem de levar todo o tráfego da OLT mais a reserva que você informou. A perda do divisor, a da fibra e a potência recebida da ONU são uma conferência de nível óptico, não uma contagem de portas.</p>
   <h2 id="checks">O que conferir</h2>
-  <p>O planejador de OLT conta portas físicas de acesso, capacidade do canal de transporte e portas voltadas ao MSE. Planejar só uma camada pode esconder um gargalo em outra. Essa é a nota de escopo da página.</p>
-  <p>A mesma página dimensiona cada lado protegido para que, depois que um lado falha, o lado restante carregue o tráfego da OLT mais a reserva que você configura. Leia o estado normal e o estado de falha separados.</p>
-  <p>O planejador de hora ocupada transforma uma utilização medida em um caminho de crescimento e um gatilho de expansão. Ele também está no tópico de capacidade do data center. Use-o aqui para um uplink de acesso e deixe o orçamento óptico no tópico de PON.</p>
+  <p>O planejador de OLT conta portas físicas de acesso, capacidade do canal de transporte e portas voltadas ao MSE. Planejar só uma camada pode esconder um gargalo em outra.</p>
+  <p>Depois que um lado falha, o lado restante tem de levar o tráfego da OLT mais a reserva que você configura. Leia o estado normal e o estado de falha separados.</p>
+  <p>O planejador de hora ocupada transforma uma utilização medida em um caminho de crescimento e um gatilho de expansão. Informe uma utilização medida na hora ocupada e leia o caminho de crescimento e o gatilho de expansão. A perda do divisor, a da fibra e a potência da ONU se calculam como nível óptico.</p>
   <h2 id="sequence">Ordem das conferências</h2>
   <ol>
     <li>Nomeie a OLT, a taxa de uplink e os recursos de transporte e MSE deste plano.</li>
@@ -105,7 +105,7 @@
   <h2 id="calculators">Abrir uma calculadora</h2>
   <div class="guide-related-grid">
     <a href="../../../tools/olt-dual-uplink-transport-mse-planner/pt-br/"><strong>Planejador de uplink duplo da OLT, canal de transporte e porta MSE</strong><br>Conte portas de uplink duplo da OLT, canais de transporte, portas MSE e placas, e leia a conferência de falha de um lado em carga plena.</a>
-    <a href="../../../tools/network-capacity-forecast-planner/pt-br/"><strong>Previsão de capacidade da rede: crescimento na hora ocupada e expansão</strong><br>Transforme uma utilização medida na hora ocupada em previsão de crescimento e gatilho de expansão. O mesmo planejador também está no tópico de capacidade do data center.</a>
+    <a href="../../../tools/network-capacity-forecast-planner/pt-br/"><strong>Previsão de capacidade da rede: crescimento na hora ocupada e expansão</strong><br>Transforme uma utilização medida na hora ocupada em previsão de crescimento e gatilho de expansão.</a>
   </div>
   <h2 id="sources">Fontes</h2>
   <p>Estas referências definem os termos do cálculo. Abra o documento e compare com os números que você informa.</p>
@@ -113,8 +113,8 @@
     <li><a href="https://www.itu.int/rec/T-REC-G.984.1">ITU-T G.984.1</a>. ITU-T G.984.1, descreve o sistema de acesso GPON. Abra quando precisar dos termos desse sistema. A perda óptica e a potência recebida saem do cálculo de nível de luz.</li>
   </ul>
   <h2 id="boundary">Limite</h2>
-  <p>A perda óptica fica em <a href="../pon-optical/">PON e redes ópticas</a>: perda de inserção do divisor, atenuação da fibra, orçamento óptico, potência de recepção da ONU e eventos de OTDR. Esta página não substitui esses orçamentos por uma contagem de portas.</p>
-  <p>Uma previsão genérica de hora ocupada para um enlace de data center também está em <a href="../data-center-capacity/">capacidade do data center</a>. A mesma previsão também serve para um enlace de data center.</p>
+  <p>A perda óptica fica em <a href="../pon-optical/">PON e redes ópticas</a>: perda de inserção do divisor, atenuação da fibra, orçamento óptico, potência de recepção da ONU e eventos de OTDR. Uma contagem de portas não substitui esses orçamentos de luz.</p>
+  <p>A mesma previsão de hora ocupada também serve para um enlace de data center: informe a utilização medida e leia o gatilho de expansão.</p>
   <h2 id="faq">Perguntas frequentes</h2>
   <details>
     <summary>Uma contagem de portas da OLT substitui o orçamento óptico de PON?</summary>
@@ -139,8 +139,8 @@
 </aside>
 </div>
 <section class="content-section"><h2>Páginas relacionadas</h2><ul>
-<li><a href="../pon-optical/"><strong>Projeto e diagnóstico de rede óptica PON</strong></a> Perda do splitter, da fibra e potência recebida da ONU. Esta página de OLT não recalcula esse orçamento.</li>
-<li><a href="../data-center-capacity/"><strong>Planejamento de Capacidade de Data Center</strong></a> Espaço de rack e o primeiro gargalo entre energia e refrigeração. O guia de minutos de UPS já volta para lá.</li>
+<li><a href="../pon-optical/"><strong>Projeto e diagnóstico de rede óptica PON</strong></a> Perda do splitter, da fibra e potência recebida da ONU. Use esse orçamento quando a pergunta for se a luz chega à ONU.</li>
+<li><a href="../data-center-capacity/"><strong>Planejamento de Capacidade de Data Center</strong></a> Espaço de rack, e qual acaba primeiro entre energia e refrigeração.</li>
 </ul></section>
 </main>
 <!-- NEL_FOOTER_START -->

@@ -86,9 +86,9 @@
   <h2 id="start">Start here</h2>
   <p>To estimate how long a path stays up, enter each independent block in <a href="../../tools/path-availability-calculator/">Path Availability Calculator</a>. Series availability is the product of the blocks. Parallel availability is 1 minus the product of the unavailabilities. If you have MTBF and MTTR, use the same time unit: availability is MTBF / (MTBF + MTTR).</p>
   <h2 id="checks">What to check</h2>
-  <p>The calculator states the arithmetic on its page. Series availability is the product of the block availabilities. Parallel availability is one minus the product of the unavailabilities. MTBF and MTTR in the same time unit give availability equal to MTBF divided by MTBF plus MTTR. Expected down minutes in 365 days are one minus availability, times 525600.</p>
-  <p>The same page says two paths at 0.999 in parallel give 1 minus 0.001 times 0.001, which is 0.999999, and that this figure is the arithmetic of two 0.999 blocks, not a measured SLA. The blocks are independent in this model. A shared failure is outside it.</p>
-  <p>The hazard page records evidence, a before score, an after score, an owner and a review date. That record is not this product of availabilities. Do not publish a hazard score as if the calculator had measured it.</p>
+  <p>Series availability is the product of the block availabilities. Parallel availability is one minus the product of the unavailabilities. MTBF and MTTR in the same time unit give availability equal to MTBF divided by MTBF plus MTTR. Expected down minutes in 365 days are one minus availability, times 525600.</p>
+  <p>Two paths at 0.999 in parallel give 1 minus 0.001 times 0.001, which is 0.999999, and that this figure is the arithmetic of two 0.999 blocks, not a measured SLA. The blocks are independent in this model. A shared failure is outside it.</p>
+  <p>The hazard page records evidence, a before score, an after score, an owner and a review date. That record is not this product of availabilities. The score you write on that record is not a measured availability.</p>
   <h2 id="sequence">Check order</h2>
   <ol>
     <li>Name the blocks and whether you are combining availabilities or entering MTBF and MTTR.</li>
@@ -110,7 +110,7 @@
   <h2 id="sources">Sources</h2>
   <p>These references define the terms in the calculation. Open the document and compare it with the numbers you enter.</p>
   <ul>
-    <li><a href="https://www.itl.nist.gov/div898/handbook/apr/apr.htm">NIST/SEMATECH e-Handbook</a>. NIST engineering statistics handbook, the independence reference already linked from the path availability calculator.</li>
+    <li><a href="https://www.itl.nist.gov/div898/handbook/apr/apr.htm">NIST/SEMATECH e-Handbook</a>. The NIST engineering statistics handbook is the reference for treating blocks as independent. Use the series product only when a failure in one block does not force the others. A shared failure sits outside this model.</li>
     <li><a href="https://www.electropedia.org/iev/iev.nsf/display?openform&amp;ievref=192-01-23">IEC Electropedia 192-01-23</a>. IEC Electropedia 192-01-23 names the availability term. The ratio to use is the calculator's: MTBF / (MTBF + MTTR).</li>
   </ul>
   <h2 id="boundary">Boundary</h2>

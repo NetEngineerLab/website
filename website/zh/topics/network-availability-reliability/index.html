@@ -37,7 +37,7 @@
 <link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/network-availability-reliability/">
 <link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/network-availability-reliability/">
 <link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/network-availability-reliability/">
-<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"0.999999 是实测服务水平吗？","acceptedAnswer":{"@type":"Answer","text":"不是。计算器页面写明两条 0.999 的路径并联得到 0.999999，并且这是这两个单元的运算，不是实测服务水平。"}},{"@type":"Question","name":"这个可用度能代替隐患记录吗？","acceptedAnswer":{"@type":"Answer","text":"不能。隐患记录记下的是证据、整改前后分数、负责人和复查日期。这里把相互独立的可用度合在一起，或换算 MTBF 与 MTTR。"}}]}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"0.999999 是实测服务水平吗？","acceptedAnswer":{"@type":"Answer","text":"不是。两条 0.999 的路径并联得到 0.999999。这是这两个单元的运算，不是实测服务水平。"}},{"@type":"Question","name":"这个可用度能代替隐患记录吗？","acceptedAnswer":{"@type":"Answer","text":"不能。隐患记录记下的是证据、整改前后分数、负责人和复查日期。这里把相互独立的可用度合在一起，或换算 MTBF 与 MTTR。"}}]}</script>
 <link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
@@ -86,8 +86,8 @@
   <h2 id="start">从这里开始</h2>
   <p>要估算一条路径能用多久，在 <a href="../../../tools/path-availability-calculator/zh/">端到端路径可用度计算器</a> 里填入每个相互独立的单元。串联可用度是各单元的乘积。并联可用度是 1 减去各不可用度的乘积。如果用 MTBF 和 MTTR，两者用同一个时间单位，可用度等于 MTBF / (MTBF + MTTR)。</p>
   <h2 id="checks">要核对什么</h2>
-  <p>计算器在自己的页面写出运算。串联可用度是各单元可用度的乘积。并联可用度是 1 减去各不可用度的乘积。同一时间单位的 MTBF 与 MTTR 给出的可用度等于 MTBF 除以 MTBF 与 MTTR 之和。365 天的预期中断分钟是 1 减可用度，再乘 525600。</p>
-  <p>同一页写明：两条 0.999 的路径并联得到 1 减 0.001 乘 0.001，即 0.999999，并且这个数是两个 0.999 单元的运算，不是实测服务水平。本模型里的单元相互独立。共同故障在模型之外。</p>
+  <p>串联可用度是各单元可用度的乘积。并联可用度是 1 减去各不可用度的乘积。同一时间单位的 MTBF 与 MTTR 给出的可用度等于 MTBF 除以 MTBF 与 MTTR 之和。365 天的预期中断分钟是 1 减可用度，再乘 525600。</p>
+  <p>两条 0.999 的路径并联是 1 减 0.001 乘 0.001，即 0.999999。这个数是这两个单元的运算，不是实测服务水平。本模型里的单元相互独立。共同故障在模型之外。</p>
   <p>隐患页面记录证据、整改前分数、整改后分数、负责人和复查日期。那份记录不是可用度的乘积。不要把隐患分数写成计算器测出来的结果。</p>
   <h2 id="sequence">核对顺序</h2>
   <ol>
@@ -97,7 +97,7 @@
     <li>如果填写 MTBF 与 MTTR，两者用同一个时间单位。负责人和复查日期记在隐患记录里。</li>
   </ol>
   <h2 id="example">演算示例</h2>
-  <p>两个相互独立、可用度均为 0.999 的单元串联相乘得 0.998001。同样两个单元并联是 1 - 0.001 x 0.001 = 0.999999。365 天的预期中断分钟是 (1 - A) x 525600，所以 0.999 对应 525.6 分钟。计算器页面写明 0.999999 是两个 0.999 单元的运算，不是实测服务水平。</p>
+  <p>两个相互独立、可用度均为 0.999 的单元串联相乘得 0.998001。同样两个单元并联是 1 - 0.001 x 0.001 = 0.999999。365 天的预期中断分钟是 (1 - A) x 525600，所以 0.999 对应 525.6 分钟。0.999999 是这两个 0.999 单元的运算，不是实测服务水平。</p>
   <h2 id="tasks">按任务选择</h2>
   <ul>
     <li><strong>组合相互独立的单元</strong> 在 <a href="../../../tools/path-availability-calculator/zh/">端到端路径可用度计算器</a> 中，串联可用性是各单元可用性的乘积。并联可用性是 1 减去各不可用度的乘积。这个模型里的单元相互独立。</li>
@@ -110,7 +110,7 @@
   <h2 id="sources">依据</h2>
   <p>下面的文件说明这些量怎么定义。打开链接，对照你填进计算器的数。</p>
   <ul>
-    <li><a href="https://www.itl.nist.gov/div898/handbook/apr/apr.htm">NIST/SEMATECH e-Handbook</a>. NIST 工程统计手册，路径可用性计算器已经链接的独立性参考。</li>
+    <li><a href="https://www.itl.nist.gov/div898/handbook/apr/apr.htm">NIST/SEMATECH e-Handbook</a>. NIST 工程统计手册说明：只有这些单元相互独立时，串联可用度才是它们的乘积。同时打到每一个单元的共同故障不在这个模型里。</li>
     <li><a href="https://www.electropedia.org/iev/iev.nsf/display?openform&amp;ievref=192-01-23">IEC Electropedia 192-01-23</a>. IEC Electropedia 192-01-23 是可用性术语。要用的比值是计算器里的 MTBF / (MTBF + MTTR)。</li>
   </ul>
   <h2 id="boundary">边界</h2>
@@ -119,7 +119,7 @@
   <h2 id="faq">常见问题</h2>
   <details>
     <summary>0.999999 是实测服务水平吗？</summary>
-    <p>不是。计算器页面写明两条 0.999 的路径并联得到 0.999999，并且这是这两个单元的运算，不是实测服务水平。</p>
+    <p>不是。两条 0.999 的路径并联得到 0.999999。这是这两个单元的运算，不是实测服务水平。</p>
   </details>
   <details>
     <summary>这个可用度能代替隐患记录吗？</summary>

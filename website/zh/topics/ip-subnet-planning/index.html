@@ -78,7 +78,7 @@
   <div class="guide-meta"><span>IPv4 前缀</span><span>VLAN</span><span>汇总</span><span>IPv6</span><span>MTU</span></div>
 </section>
 <section class="topic-tools" aria-label="相关工具">
-  <div><span class="eyebrow">相关工具</span><strong>IPv4子网计算器｜CIDR、VLSM、掩码与可用主机</strong><p>把一个 IPv4 前缀拆成网络、掩码、广播和可用主机。同一页还有 IPv6 前缀视图。</p></div>
+  <div><span class="eyebrow">相关工具</span><strong>IPv4子网计算器｜CIDR、VLSM、掩码与可用主机</strong><p>把一个 IPv4 前缀拆成网络、掩码、广播和可用主机。IPv6 前缀也按同样方式拆成网络和可用地址。</p></div>
   <a href="../../../tools/subnet-calculator/zh/">打开工具 →</a>
 </section>
 <div class="guide-layout">
@@ -86,7 +86,7 @@
   <h2 id="start">从这里开始</h2>
   <p>要给一台主机或一段局域网分地址时，先在 <a href="../../../tools/subnet-calculator/zh/">IPv4子网计算器｜CIDR、VLSM、掩码与可用主机</a> 里填入地址和前缀长度。读出网络地址、掩码、广播地址和可用主机数，再用这个结果安排 VLAN 容量、要通告的汇总、IPv6 或 NAT，以及封装后的 MTU。VPC、Pod 和 Service CIDR 是另一类地址，用云与 Kubernetes 地址规划里的计算器。</p>
   <h2 id="checks">要核对什么</h2>
-  <p>子网计算器把一个 IPv4 前缀拆成网络、掩码、广播和可用主机数。同一页有 IPv6 前缀视图。子网指南走同一种拆分：网络、掩码、广播和可用主机。</p>
+  <p>子网计算器把一个 IPv4 前缀拆成网络、掩码、广播和可用主机数。IPv6 前缀也按同样方式拆成网络和可用地址。子网指南走同一种拆分：网络、掩码、广播和可用主机。</p>
   <p>VLAN 规划器把需要多少 VLAN、哪段前缀合适、增长余量还剩多少分开。ACL 不能由 VLAN 编号推出来。ACL 按厂商配置在变更核对里看，编号本身不会变成规则。</p>
   <p>汇总计算器把你列出的前缀收短，并标出更短前缀覆盖了、但你没有列出的地址。IPv6 与 NAT 规划器覆盖前缀、NAT44、确定性 CGNAT 端口块、NAT64 和 DNS64。MTU 计算器读取你选择的封装。按该页给出的 PPPoE 例子，1500 字节以太网载荷减去 8 字节 PPPoE 和 PPP，得到 1492 字节。</p>
   <h2 id="sequence">核对顺序</h2>
@@ -105,7 +105,7 @@
   </ul>
   <h2 id="calculators">打开计算器</h2>
   <div class="guide-related-grid">
-    <a href="../../../tools/subnet-calculator/zh/"><strong>IPv4子网计算器｜CIDR、VLSM、掩码与可用主机</strong><br>把一个 IPv4 前缀拆成网络、掩码、广播和可用主机。同一页还有 IPv6 前缀视图。</a>
+    <a href="../../../tools/subnet-calculator/zh/"><strong>IPv4子网计算器｜CIDR、VLSM、掩码与可用主机</strong><br>把一个 IPv4 前缀拆成网络、掩码、广播和可用主机。IPv6 前缀也按同样方式拆成网络和可用地址。</a>
     <a href="../../../tools/vlan-ip-capacity-planner/zh/"><strong>VLAN与IP子网容量规划器</strong><br>规划需要多少 VLAN、哪段 IPv4 前缀合适、还剩多少可用地址，以及增长余量。</a>
     <a href="../../../tools/ipv6-nat-planner/zh/"><strong>IPv6与NAT规划计算器｜NetEngineerLab</strong><br>规划 IPv6 前缀、NAT44 容量、确定性 CGNAT 端口块、NAT64 和 DNS64 地址。</a>
     <a href="../../../tools/route-summarization-calculator/zh/"><strong>路由汇总计算器</strong><br>把 IPv4 或 IPv6 前缀收成更少的汇总，并标出更短前缀覆盖了、但你没有列出的地址空间。</a>
@@ -115,8 +115,8 @@
   <h2 id="sources">依据</h2>
   <p>下面的文件说明这些量怎么定义。打开链接，对照你填进计算器的数。</p>
   <ul>
-    <li><a href="https://www.rfc-editor.org/rfc/rfc4632">RFC 4632</a>. RFC 4632，无类别域间路由。子网计算器已经用它作为前缀划分的参考。</li>
-    <li><a href="https://www.rfc-editor.org/rfc/rfc4291">RFC 4291</a>. RFC 4291，IPv6 地址架构。子网计算器已经引用它。它不是 VPC 或 Pod CIDR 规则。</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4632">RFC 4632</a>. RFC 4632 说明无类别域间路由。按你填入的前缀长度读取网络、掩码和可用主机，不要按旧的 A、B、C 类边界来切。</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4291">RFC 4291</a>. RFC 4291 说明 IPv6 地址如何按前缀长度划分。它不规定 VPC 或 Pod CIDR 该怎么切。</li>
   </ul>
   <h2 id="boundary">边界</h2>
   <p>VPC 前缀切分、VPC 之间的重叠、Kubernetes Pod CIDR 和 Service CIDR 在 <a href="../cloud-kubernetes-addressing/">云与 Kubernetes 地址规划</a>。要切这些地址或检查网段重叠时，用那边的计算器。</p>

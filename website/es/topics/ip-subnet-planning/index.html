@@ -78,7 +78,7 @@
   <div class="guide-meta"><span>Prefijo IPv4</span><span>VLAN</span><span>Resumen</span><span>IPv6</span><span>MTU</span></div>
 </section>
 <section class="topic-tools" aria-label="HERRAMIENTA RELACIONADA">
-  <div><span class="eyebrow">HERRAMIENTA RELACIONADA</span><strong>Calculadora de subred IPv4</strong><p>Divida un prefijo IPv4 en red, máscara, difusión y hosts utilizables. La misma página incluye una vista de prefijo IPv6.</p></div>
+  <div><span class="eyebrow">HERRAMIENTA RELACIONADA</span><strong>Calculadora de subred IPv4</strong><p>Divida un prefijo IPv4 en red, máscara, difusión y hosts utilizables. Un prefijo IPv6 se divide del mismo modo.</p></div>
   <a href="../../../tools/subnet-calculator/es/">Abrir herramienta →</a>
 </section>
 <div class="guide-layout">
@@ -86,7 +86,7 @@
   <h2 id="start">Empiece aquí</h2>
   <p>Cuando necesite una dirección para un host o una LAN, escriba la dirección y la longitud de prefijo en <a href="../../../tools/subnet-calculator/es/">Calculadora de subred IPv4</a>. Lea la red, la máscara, la difusión y los hosts utilizables. Use esa división para dimensionar VLAN, resumir los prefijos que va a anunciar y comprobar IPv6, NAT o la MTU después de la encapsulación. Una VPC, un CIDR de pod o un CIDR de servicio es otro plan de direcciones: use las calculadoras de nube y Kubernetes para esos rangos.</p>
   <h2 id="checks">Qué comprobar</h2>
-  <p>La calculadora de subred divide un prefijo IPv4 en red, máscara, difusión y hosts utilizables. La misma página tiene una vista de prefijo IPv6. La guía de subred recorre la misma división: red, máscara, difusión y hosts utilizables.</p>
+  <p>La calculadora de subred divide un prefijo IPv4 en red, máscara, difusión y hosts utilizables. Un prefijo IPv6 se divide del mismo modo. La guía de subred recorre la misma división: red, máscara, difusión y hosts utilizables.</p>
   <p>El planificador VLAN separa cuántas VLAN hacen falta, qué prefijo cabe y qué margen de crecimiento queda. Una ACL no se deduce de un número de VLAN. Las comprobaciones de ACL están en el tema de cambios y ACL.</p>
   <p>La calculadora de resumen pliega los prefijos que usted lista y marca el espacio que cubre un prefijo más corto y que no listó. El planificador IPv6 y NAT cubre prefijos, NAT44, bloques CGNAT deterministas, NAT64 y DNS64. La calculadora de MTU lee la encapsulación elegida. En el caso PPPoE que muestra, una carga Ethernet de 1500 bytes menos 8 bytes de PPPoE y PPP deja 1492 bytes.</p>
   <h2 id="sequence">Orden de comprobación</h2>
@@ -105,7 +105,7 @@
   </ul>
   <h2 id="calculators">Abrir una calculadora</h2>
   <div class="guide-related-grid">
-    <a href="../../../tools/subnet-calculator/es/"><strong>Calculadora de subred IPv4</strong><br>Divida un prefijo IPv4 en red, máscara, difusión y hosts utilizables. La misma página incluye una vista de prefijo IPv6.</a>
+    <a href="../../../tools/subnet-calculator/es/"><strong>Calculadora de subred IPv4</strong><br>Divida un prefijo IPv4 en red, máscara, difusión y hosts utilizables. Un prefijo IPv6 se divide del mismo modo.</a>
     <a href="../../../tools/vlan-ip-capacity-planner/es/"><strong>Planificador de capacidad VLAN y subredes IP</strong><br>Planifique cuántas VLAN hacen falta, qué prefijo IPv4 cabe, cuántas direcciones quedan utilizables y qué margen de crecimiento queda.</a>
     <a href="../../../tools/ipv6-nat-planner/es/"><strong>Calculadora de planificación IPv6 y NAT</strong><br>Planifique prefijos IPv6, capacidad NAT44, bloques de puertos CGNAT deterministas, NAT64 y direccionamiento DNS64.</a>
     <a href="../../../tools/route-summarization-calculator/es/"><strong>Agregación de prefijos IPv4 e IPv6</strong><br>Doble prefijos IPv4 o IPv6 en menos resúmenes y marque el espacio que cubre un prefijo más corto y que usted no listó.</a>
@@ -115,8 +115,8 @@
   <h2 id="sources">Fuentes</h2>
   <p>Estas referencias definen los términos del cálculo. Abra el documento y compárelo con los números que usted escribe.</p>
   <ul>
-    <li><a href="https://www.rfc-editor.org/rfc/rfc4632">RFC 4632</a>. RFC 4632, enrutamiento entre dominios sin clases. La calculadora de subredes ya lo cita para el tamaño del prefijo.</li>
-    <li><a href="https://www.rfc-editor.org/rfc/rfc4291">RFC 4291</a>. RFC 4291, la arquitectura de direcciones IPv6. La calculadora de subredes ya lo cita. No es una regla de CIDR de VPC o de pod.</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4632">RFC 4632</a>. RFC 4632 define el enrutamiento entre dominios sin clases. Lea la red, la máscara y los hosts utilizables a partir de la longitud de prefijo que usted escribe, no de un límite de clase antiguo.</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4291">RFC 4291</a>. RFC 4291 define cómo se divide una dirección IPv6 por la longitud de prefijo. No fija un CIDR de VPC ni de pod.</li>
   </ul>
   <h2 id="boundary">Límite</h2>
   <p>El corte de prefijos VPC, el solapamiento entre VPC, los CIDR de pod y los CIDR de servicio están en <a href="../cloud-kubernetes-addressing/">planificación de direcciones de nube y Kubernetes</a>. No fusione ese tema con este.</p>

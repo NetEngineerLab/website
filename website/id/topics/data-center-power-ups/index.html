@@ -87,7 +87,7 @@
   <h2 id="start">Mulai di sini</h2>
   <p>Untuk menentukan kapasitas UPS AC, masukkan beban kritis dalam kW dan faktor daya di <a href="../../../tools/ups-capacity-battery-runtime-calculator/id/">Kapasitas UPS dan waktu cadangan baterai</a>. Baca kVA yang diperlukan, apakah modul yang tersisa masih menanggung beban setelah satu modul keluar, dan menit baterai. Lalu masukkan waktu ketahanan, start generator, dan transfer ATS di <a href="../../../tools/generator-ups-transfer-ride-through-planner/id/">Perencana pengalihan dan ketahanan generator serta UPS</a>, dan periksa apakah transfer selesai di dalam waktu yang Anda masukkan.</p>
   <h2 id="checks">Yang perlu diperiksa</h2>
-  <p>Kalkulator UPS membaca beban kritis dalam kW dan faktor daya yang Anda isi. kVA modul, jumlah redundansi, dan menit baterai dihitung dari tegangan, ampere-jam, serta faktor efisiensi, penuaan, dan suhu di halaman itu.</p>
+  <p>Kalkulator UPS membaca beban kritis dalam kW dan faktor daya yang Anda isi. kVA modul, jumlah redundansi, dan menit baterai dihitung dari tegangan, ampere-jam, serta faktor efisiensi, penuaan, dan suhu yang Anda masukkan.</p>
   <p>Perencana transfer menaruh gagal utilitas, ketahanan UPS, start dan ulang generator, serta transfer ATS pada satu linimasa. Transfer yang lebih lama dari ketahanan yang Anda isi tidak lolos pemeriksaan itu.</p>
   <p>Angka untuk 30 kW pada faktor daya 0.9 ada di <a href="../../guides/ups-battery-minutes-versus-n-plus-one/">menit UPS dibandingkan N+1</a>. Buka dan bandingkan dengan beban serta masukan baterai Anda.</p>
   <h2 id="sequence">Urutan pemeriksaan</h2>
@@ -101,7 +101,7 @@
   <p>Ambil 30 kW pada faktor daya 0.9. kVA beban adalah 30 / 0.9 = 33.33 kVA. Dua modul 20 kVA menutup beban normal dan gagal setelah satu modul keluar. Dengan masukan baterai pada contoh itu, waktu cadangan 21.25 menit, di atas target 15 menit. Ini hasil UPS AC, bukan waktu cadangan penyearah −48 V.</p>
   <h2 id="tasks">Pilih pemeriksaan</h2>
   <ul>
-    <li><strong>Menentukan kapasitas UPS</strong> Isi kW, faktor daya, kVA modul, dan redundansi di <a href="../../../tools/ups-capacity-battery-runtime-calculator/id/">Kapasitas UPS dan waktu cadangan baterai</a>. Baca kVA yang diperlukan dan apakah satu modul masih menanggung beban. Menit baterai adalah hasil terpisah di halaman itu.</li>
+    <li><strong>Menentukan kapasitas UPS</strong> Isi kW, faktor daya, kVA modul, dan redundansi di <a href="../../../tools/ups-capacity-battery-runtime-calculator/id/">Kapasitas UPS dan waktu cadangan baterai</a>. Baca kVA yang diperlukan dan apakah satu modul masih menanggung beban. Menit baterai adalah hasil terpisah.</li>
     <li><strong>Memeriksa transfer</strong> Di <a href="../../../tools/generator-ups-transfer-ride-through-planner/id/">Perencana pengalihan dan ketahanan generator serta UPS</a>, letakkan gagal utilitas, ketahanan UPS, start generator, dan transfer ATS pada satu linimasa. Transfer harus selesai di dalam ketahanan yang Anda isi.</li>
     <li><strong>Plant DC</strong> Penyearah, baterai −48 V, bahan bakar generator, dan surya situs diperiksa sebagai plant DC. Jangan menutup kekurangan DC dengan hasil UPS AC ini.</li>
   </ul>
@@ -113,7 +113,7 @@
   <h2 id="sources">Sumber</h2>
   <p>Referensi ini menjelaskan istilah dalam perhitungan. Buka dokumennya dan bandingkan dengan angka yang Anda masukkan.</p>
   <ul>
-    <li><a href="https://www.iso.org/standard/65694.html">ISO catalogue 65694</a>. Entri katalog untuk pokok perhitungan ini. kVA, menit, dan skor yang Anda pakai adalah angka yang Anda ketik di kalkulator.</li>
+    <li><a href="https://www.iso.org/standard/65694.html">ISO catalogue 65694</a>. Tentukan kVA modul dan menit baterai dari beban, faktor daya, dan angka baterai yang Anda masukkan. Buka halaman katalog ISO 65694 saat Anda membutuhkan nama standar untuk pekerjaan daya itu.</li>
   </ul>
   <h2 id="boundary">Batas</h2>
   <p>Daya DC telekomunikasi ada di <a href="../telecom-power-energy/">daya dan energi telekomunikasi</a>: penyearah, otonomi baterai -48 V, bahan bakar generator, dan surya situs. Jangan memakai halaman UPS ini untuk menutup kekurangan plant itu.</p>
@@ -144,7 +144,7 @@
 </div>
 <section class="content-section"><h2>Halaman terkait</h2><ul>
 <li><a href="../telecom-power-energy/"><strong>Daya dan energi telekomunikasi</strong></a> Penyearah DC, baterai −48 V, bahan bakar generator, dan surya situs. Bukan plant UPS AC ini.</li>
-<li><a href="../data-center-capacity/"><strong>Perencanaan Kapasitas Pusat Data</strong></a> Ruang rak dan leher botol pertama antara daya dan pendinginan. Panduan menit UPS sudah kembali ke sana.</li>
+<li><a href="../data-center-capacity/"><strong>Perencanaan Kapasitas Pusat Data</strong></a> Ruang rak, dan mana yang lebih dulu habis antara daya dan pendinginan.</li>
 <li><a href="../data-center-cooling-capacity/"><strong>Hub Beban Pendinginan Pusat Data dan Kapasitas Pendinginan Presisi</strong></a> Beban pendinginan sensibel, ton, dan N+1. PUE di topik itu bukan hasil keandalan UPS.</li>
 </ul></section>
 </main>

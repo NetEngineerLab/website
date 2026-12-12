@@ -37,7 +37,7 @@
 <link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/network-availability-reliability/">
 <link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/network-availability-reliability/">
 <link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/network-availability-reliability/">
-<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿0.999999 es un nivel de servicio medido?","acceptedAnswer":{"@type":"Answer","text":"No. La página de la calculadora indica que dos trayectos a 0.999 en paralelo dan 0.999999, y que eso es la aritmética de esos dos bloques, no un nivel de servicio medido."}},{"@type":"Question","name":"¿Esta disponibilidad sustituye el registro de peligros?","acceptedAnswer":{"@type":"Answer","text":"No. La página de peligros registra evidencia, puntuaciones anterior y posterior, un responsable y una fecha de revisión. Aquí se combinan disponibilidades independientes o se convierten MTBF y MTTR."}}]}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿0.999999 es un nivel de servicio medido?","acceptedAnswer":{"@type":"Answer","text":"No. Dos trayectos a 0.999 en paralelo dan 0.999999. Esa cifra es la aritmética de esos dos bloques, no un nivel de servicio medido."}},{"@type":"Question","name":"¿Esta disponibilidad sustituye el registro de peligros?","acceptedAnswer":{"@type":"Answer","text":"No. La página de peligros registra evidencia, puntuaciones anterior y posterior, un responsable y una fecha de revisión. Aquí se combinan disponibilidades independientes o se convierten MTBF y MTTR."}}]}</script>
 <link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
@@ -86,8 +86,8 @@
   <h2 id="start">Empiece aquí</h2>
   <p>Para estimar cuánto tiempo permanece en servicio un trayecto, escriba cada bloque independiente en <a href="../../../tools/path-availability-calculator/es/">Calculadora de disponibilidad de trayecto</a>. En serie, la disponibilidad es el producto de los bloques. En paralelo, es 1 menos el producto de las indisponibilidades. Si tiene MTBF y MTTR, use la misma unidad de tiempo: la disponibilidad es MTBF / (MTBF + MTTR).</p>
   <h2 id="checks">Qué comprobar</h2>
-  <p>La calculadora escribe la aritmética en su página. La disponibilidad en serie es el producto de las disponibilidades de los bloques. La disponibilidad en paralelo es uno menos el producto de las indisponibilidades. MTBF y MTTR en la misma unidad de tiempo dan una disponibilidad igual a MTBF dividido por MTBF más MTTR. Los minutos de caída esperados en 365 días son uno menos la disponibilidad, por 525600.</p>
-  <p>La misma página dice que dos trayectos a 0.999 en paralelo dan 1 menos 0.001 por 0.001, que es 0.999999, y que esa cifra es la aritmética de dos bloques de 0.999, no un nivel de servicio medido. Los bloques son independientes en este modelo. Un fallo compartido queda fuera.</p>
+  <p>La disponibilidad en serie es el producto de las disponibilidades de los bloques. La disponibilidad en paralelo es uno menos el producto de las indisponibilidades. MTBF y MTTR en la misma unidad de tiempo dan una disponibilidad igual a MTBF dividido por MTBF más MTTR. Los minutos de caída esperados en 365 días son uno menos la disponibilidad, por 525600.</p>
+  <p>Dos trayectos a 0.999 en paralelo dan 1 menos 0.001 por 0.001, que es 0.999999, y que esa cifra es la aritmética de dos bloques de 0.999, no un nivel de servicio medido. Los bloques son independientes en este modelo. Un fallo compartido queda fuera.</p>
   <p>La página de peligros registra evidencia, una puntuación anterior, una posterior, un responsable y una fecha de revisión. Ese registro no es este producto de disponibilidades. Una puntuación de peligro es el número que usted anotó en el registro. La calculadora no la midió.</p>
   <h2 id="sequence">Orden de comprobación</h2>
   <ol>
@@ -97,7 +97,7 @@
     <li>Si introduce MTBF y MTTR, use una sola unidad de tiempo. Deje responsables y fechas de revisión en el tema de riesgo.</li>
   </ol>
   <h2 id="example">Ejemplo</h2>
-  <p>Dos bloques independientes a 0.999 en serie se multiplican y dan 0.998001. Los mismos dos bloques en paralelo son 1 - 0.001 x 0.001 = 0.999999. Los minutos de caída esperados en 365 días son (1 - A) x 525600, así que 0.999 son 525.6 minutos. La página de la calculadora indica que 0.999999 es la aritmética de dos bloques de 0.999, no un nivel de servicio medido.</p>
+  <p>Dos bloques independientes a 0.999 en serie se multiplican y dan 0.998001. Los mismos dos bloques en paralelo son 1 - 0.001 x 0.001 = 0.999999. Los minutos de caída esperados en 365 días son (1 - A) x 525600, así que 0.999 son 525.6 minutos. 0.999999 es la aritmética de dos bloques de 0.999, no un nivel de servicio medido.</p>
   <h2 id="tasks">Elija la comprobación</h2>
   <ul>
     <li><strong>Combinar bloques independientes</strong> En <a href="../../../tools/path-availability-calculator/es/">Calculadora de disponibilidad de trayecto</a>, la disponibilidad en serie es el producto de las disponibilidades. La disponibilidad en paralelo es uno menos el producto de las indisponibilidades. Los bloques son independientes en este modelo.</li>
@@ -110,7 +110,7 @@
   <h2 id="sources">Fuentes</h2>
   <p>Estas referencias definen los términos del cálculo. Abra el documento y compárelo con los números que usted escribe.</p>
   <ul>
-    <li><a href="https://www.itl.nist.gov/div898/handbook/apr/apr.htm">NIST/SEMATECH e-Handbook</a>. Manual de estadística de ingeniería del NIST, la referencia de independencia que la calculadora de disponibilidad ya enlaza.</li>
+    <li><a href="https://www.itl.nist.gov/div898/handbook/apr/apr.htm">NIST/SEMATECH e-Handbook</a>. El manual de estadística de ingeniería del NIST es la referencia para tratar los bloques como independientes. Use el producto en serie solo cuando un fallo en un bloque no arrastra a los demás. Un fallo común queda fuera de este modelo.</li>
     <li><a href="https://www.electropedia.org/iev/iev.nsf/display?openform&amp;ievref=192-01-23">IEC Electropedia 192-01-23</a>. IEC Electropedia 192-01-23 es el término de disponibilidad. La razón que hay que usar es la de la calculadora: MTBF / (MTBF + MTTR).</li>
   </ul>
   <h2 id="boundary">Límite</h2>
@@ -119,7 +119,7 @@
   <h2 id="faq">Preguntas frecuentes</h2>
   <details>
     <summary>¿0.999999 es un nivel de servicio medido?</summary>
-    <p>No. La página de la calculadora indica que dos trayectos a 0.999 en paralelo dan 0.999999, y que eso es la aritmética de esos dos bloques, no un nivel de servicio medido.</p>
+    <p>No. Dos trayectos a 0.999 en paralelo dan 0.999999. Esa cifra es la aritmética de esos dos bloques, no un nivel de servicio medido.</p>
   </details>
   <details>
     <summary>¿Esta disponibilidad sustituye el registro de peligros?</summary>

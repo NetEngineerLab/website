@@ -78,7 +78,7 @@
   <div class="guide-meta"><span>IPv4 prefix</span><span>VLAN</span><span>Summary</span><span>IPv6</span><span>MTU</span></div>
 </section>
 <section class="topic-tools" aria-label="RELATED TOOL">
-  <div><span class="eyebrow">RELATED TOOL</span><strong>IPv4 Subnet Calculator</strong><p>Split an IPv4 prefix into network, mask, broadcast and usable hosts. The same page includes an IPv6 prefix view.</p></div>
+  <div><span class="eyebrow">RELATED TOOL</span><strong>IPv4 Subnet Calculator</strong><p>Split an IPv4 prefix into network, mask, broadcast and usable hosts. An IPv6 prefix splits the same way.</p></div>
   <a href="../../tools/subnet-calculator/">Open tool →</a>
 </section>
 <div class="guide-layout">
@@ -86,7 +86,7 @@
   <h2 id="start">Start here</h2>
   <p>When you need an address for a host or a LAN, enter the address and prefix length in <a href="../../tools/subnet-calculator/">IPv4 Subnet Calculator</a>. Read the network, the mask, the broadcast and the usable host count. Use that split to size VLANs, summarize the prefixes you will advertise, and check IPv6, NAT or the MTU after encapsulation. A VPC, a pod CIDR or a service CIDR is a different address plan, so use the cloud and Kubernetes calculators for those ranges.</p>
   <h2 id="checks">What to check</h2>
-  <p>The subnet calculator splits one IPv4 prefix into the network, the mask, the broadcast and the usable host count. The same page has an IPv6 prefix view. The subnet guide walks the same split: network, mask, broadcast and usable hosts.</p>
+  <p>The subnet calculator splits one IPv4 prefix into the network, the mask, the broadcast and the usable host count. An IPv6 prefix splits the same way. The subnet guide walks the same split: network, mask, broadcast and usable hosts.</p>
   <p>The VLAN planner separates how many VLANs you need from which prefix fits and how much growth headroom remains. An ACL does not follow from a VLAN number. Check the ACL from the vendor configuration. A VLAN number does not become a rule.</p>
   <p>The summary calculator folds the prefixes you list and flags address space that a shorter prefix covers but that you did not list. The IPv6 and NAT planner covers prefixes, NAT44, deterministic CGNAT port blocks, NAT64 and DNS64. The MTU calculator reads the encapsulation you select. For the PPPoE case it shows, a 1500-byte Ethernet payload minus 8 bytes of PPPoE and PPP leaves 1492 bytes.</p>
   <h2 id="sequence">Check order</h2>
@@ -105,7 +105,7 @@
   </ul>
   <h2 id="calculators">Open a calculator</h2>
   <div class="guide-related-grid">
-    <a href="../../tools/subnet-calculator/"><strong>IPv4 Subnet Calculator</strong><br>Split an IPv4 prefix into network, mask, broadcast and usable hosts. The same page includes an IPv6 prefix view.</a>
+    <a href="../../tools/subnet-calculator/"><strong>IPv4 Subnet Calculator</strong><br>Split an IPv4 prefix into network, mask, broadcast and usable hosts. An IPv6 prefix splits the same way.</a>
     <a href="../../tools/vlan-ip-capacity-planner/"><strong>VLAN &amp; IP Capacity Calculator and Planner</strong><br>Plan how many VLANs you need, which IPv4 prefix fits, how many addresses stay usable and how much growth headroom remains.</a>
     <a href="../../tools/ipv6-nat-planner/"><strong>IPv6 &amp; NAT Planning Calculator</strong><br>Plan IPv6 prefixes, NAT44 capacity, deterministic CGNAT port blocks, NAT64 and DNS64 addressing.</a>
     <a href="../../tools/route-summarization-calculator/"><strong>Route Summarization Calculator</strong><br>Fold IPv4 or IPv6 prefixes into fewer summaries and flag space a shorter prefix covers that you did not list.</a>
@@ -115,8 +115,8 @@
   <h2 id="sources">Sources</h2>
   <p>These references define the terms in the calculation. Open the document and compare it with the numbers you enter.</p>
   <ul>
-    <li><a href="https://www.rfc-editor.org/rfc/rfc4632">RFC 4632</a>. RFC 4632, classless inter-domain routing. The subnet calculator already cites it for prefix sizing.</li>
-    <li><a href="https://www.rfc-editor.org/rfc/rfc4291">RFC 4291</a>. RFC 4291, the IPv6 addressing architecture. The subnet calculator already cites it. It is not a VPC or pod CIDR rule.</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4632">RFC 4632</a>. RFC 4632 defines classless inter-domain routing. Read the network, mask and usable hosts from the prefix length you enter, not from an old classful boundary.</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4291">RFC 4291</a>. RFC 4291 defines how an IPv6 address is split by prefix length. It does not set a VPC or pod CIDR.</li>
   </ul>
   <h2 id="boundary">Boundary</h2>
   <p>VPC prefix slicing, overlap between VPC prefixes, Kubernetes pod CIDRs and service CIDRs stay on <a href="../cloud-kubernetes-addressing/">cloud and Kubernetes address planning</a>. When you are slicing a VPC or checking whether two ranges overlap, use the calculators on cloud and Kubernetes address planning.</p>
