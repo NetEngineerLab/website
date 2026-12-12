@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
 <link rel="stylesheet" href="../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"OLT and Access Capacity | NetEngineerLab","url":"https://netengineerlab.com/topics/olt-access-capacity/","description":"Plan OLT dual uplinks, transport channels and MSE ports, including the single-side failure check. Optical loss stays on the PON topic.","inLanguage":"en","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/olt-dual-uplink-transport-mse-planner/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/network-capacity-forecast-planner/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/pon-optical/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/data-center-capacity/"}]}</script>
 <link rel="stylesheet" href="../../assets/css/topic-hub.css?v=5a0cf14d3558">
 <script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"OLT and Access Capacity | NetEngineerLab","url":"https://netengineerlab.com/topics/olt-access-capacity/","description":"Plan OLT dual uplinks, transport channels and MSE ports, including the single-side failure check. Optical loss stays on the PON topic.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
@@ -82,6 +83,8 @@
 </section>
 <div class="guide-layout">
 <article class="guide-article">
+  <h2 id="start">Start here</h2>
+  <p>Start with <a href="../../tools/olt-dual-uplink-transport-mse-planner/">OLT Dual-Uplink Transport and MSE Planner</a>. It is the published check for OLT ports, transport channels and MSE ports, including a full-load single-side failure. Optical loss is not this check.</p>
   <h2 id="checks">What this topic checks</h2>
   <p>The OLT planner counts physical access ports, transport-channel capacity and MSE-facing ports. Planning only one of those layers can hide a bottleneck in another layer. That sentence is the scope note on the planner page.</p>
   <p>The same page sizes each protected side so that, after one side fails, the surviving side can carry the OLT traffic plus the reserve you configure. Read the normal state and the failed state separately.</p>
@@ -93,11 +96,21 @@
     <li>Read the single-side failure result with the reserve you configured. Do not approve the plan on the normal state alone.</li>
     <li>If you have a measured busy hour, enter it in the forecast planner and keep the optical loss check on the PON topic.</li>
   </ol>
+  <h2 id="tasks">Task routes</h2>
+  <ul>
+    <li><strong>Size ports and uplinks</strong> Enter OLT ports, transport channels and MSE ports in <a href="../../tools/olt-dual-uplink-transport-mse-planner/">OLT Dual-Uplink Transport and MSE Planner</a>. Read the full-load single-side failure on that page.</li>
+    <li><strong>Keep the optical budget separate</strong> Splitter loss, fiber loss and ONU receive power stay on the PON topic. This planner does not replace that budget.</li>
+  </ul>
   <h2 id="calculators">Open a calculator</h2>
   <div class="guide-related-grid">
     <a href="../../tools/olt-dual-uplink-transport-mse-planner/"><strong>OLT Dual-Uplink Transport and MSE Planner</strong><br>Count OLT dual-uplink ports, transport channels, MSE ports and line cards, then read the full-load single-side failure check and the path-diversity note on that page.</a>
     <a href="../../tools/network-capacity-forecast-planner/"><strong>Network Capacity Forecast: Busy-Hour Growth and Expansion</strong><br>Turn one measured busy-hour utilization into a growth forecast and an expansion trigger. The same planner is also listed on the data center capacity topic.</a>
   </div>
+  <h2 id="sources">Sources</h2>
+  <p>These are the documents already registered for this topic. Each link opens the publisher's page.</p>
+  <ul>
+    <li><a href="https://www.itu.int/rec/T-REC-G.984.1">ITU-T G.984.1</a>. ITU-T G.984.1, the access recommendation cited for this OLT topic. Optical loss and receive power stay on the PON topic.</li>
+  </ul>
   <h2 id="boundary">Boundary</h2>
   <p>Optical loss stays on <a href="../pon-optical/">PON and optical networks</a>: splitter insertion loss, fiber attenuation, optical power budget, ONU receive power and OTDR events. This page does not replace those budgets with a port count.</p>
   <p>A generic busy-hour forecast for a data center link is also listed on <a href="../data-center-capacity/">data center capacity</a>. Linking the same planner here does not move that topic.</p>
@@ -114,14 +127,20 @@
 <aside class="guide-toc" aria-label="Topic contents">
   <strong>Topic contents</strong>
   <a href="#main">Overview</a>
+  <a href="#start">Start here</a>
   <a href="#checks">What this topic checks</a>
   <a href="#sequence">Check order</a>
+  <a href="#tasks">Task routes</a>
   <a href="#calculators">Open a calculator</a>
+  <a href="#sources">Sources</a>
   <a href="#boundary">Boundary</a>
   <a href="#faq">Frequently asked questions</a>
 </aside>
 </div>
-<section class="content-section"><h2>Related pages</h2><p><a href="../pon-optical/"><strong>PON and Fiber Optic Network Planning</strong></a> · <a href="../data-center-capacity/"><strong>Data Center Capacity Planning</strong></a></p></section>
+<section class="content-section"><h2>Related pages</h2><ul>
+<li><a href="../pon-optical/"><strong>PON and Fiber Optic Network Planning</strong></a> Splitter loss, fiber loss and ONU receive power. This OLT page does not recalculate that budget.</li>
+<li><a href="../data-center-capacity/"><strong>Data Center Capacity Planning</strong></a> Rack space and the first bottleneck across power and cooling. The UPS minutes guide already returns there.</li>
+</ul></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

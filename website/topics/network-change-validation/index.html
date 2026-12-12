@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
 <link rel="stylesheet" href="../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Network Change and ACL Checks | NetEngineerLab","url":"https://netengineerlab.com/topics/network-change-validation/","description":"Turn a pasted configuration into a minimal change, check an IPv4 ACL, and convert a DNS TTL into minutes.","inLanguage":"en","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/network-change-planner-mop-generator/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/acl-generator-validator/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/dns-ttl-propagation-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/guides/dns-ttl-explained/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/network-risk-remediation/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/ip-subnet-planning/"}]}</script>
 <link rel="stylesheet" href="../../assets/css/topic-hub.css?v=5a0cf14d3558">
 <script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Network Change and ACL Checks | NetEngineerLab","url":"https://netengineerlab.com/topics/network-change-validation/","description":"Turn a pasted configuration into a minimal change, check an IPv4 ACL, and convert a DNS TTL into minutes.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
@@ -82,6 +83,8 @@
 </section>
 <div class="guide-layout">
 <article class="guide-article">
+  <h2 id="start">Start here</h2>
+  <p>Start with <a href="../../tools/network-change-planner-mop-generator/">Network Change Planner &amp; Network MOP Generator</a>. Paste the running configuration and the LAG or trunk VLAN intent. Read the diff, the risk score, the method and the rollback. Lines you did not name stay unmanaged.</p>
   <h2 id="checks">What this topic checks</h2>
   <p>The change planner takes a pasted running configuration and the LAG and trunk VLAN intent you enter. It writes a minimal diff, a risk score, a MOP, rollback commands and a post-check for that scope. The page says other configuration lines stay unmanaged context and are not rewritten.</p>
   <p>The ACL page checks an IPv4 ACL for Cisco IOS, Huawei VRP, H3C Comware, Juniper Junos or Arista EOS. The check runs in the browser. It does not derive rules from a VLAN number. VLAN address capacity stays on the IP and subnet topic.</p>
@@ -95,6 +98,11 @@
   </ol>
   <h2 id="example">Worked example</h2>
   <p>The DNS TTL calculator states that 300 seconds is 5 minutes, 3600 seconds is 1 hour and 86400 seconds is 24 hours. Use that conversion to place the change window. The guide explains why a resolver cache can outlive the authority record you just changed. The pages do not promise that every resolver drops the old answer at that minute.</p>
+  <h2 id="tasks">Task routes</h2>
+  <ul>
+    <li><strong>Check the change</strong> Paste the running configuration and the intended LAG or trunk VLAN into <a href="../../tools/network-change-planner-mop-generator/">Network Change Planner &amp; Network MOP Generator</a>. Read the diff, risk score, method, rollback and post-check. Unnamed lines stay unmanaged.</li>
+    <li><strong>Check an ACL or a TTL separately</strong> Use <a href="../../tools/acl-generator-validator/">Multi-Vendor ACL Generator &amp; Validator</a> for a pasted ACL. The check runs in the browser and a VLAN id does not produce an ACL. Use the DNS TTL page when the question is seconds: 300 seconds is 5 minutes on that page, and it does not promise a global flush.</li>
+  </ul>
   <h2 id="calculators">Open a calculator</h2>
   <div class="guide-related-grid">
     <a href="../../tools/network-change-planner-mop-generator/"><strong>Network Change Planner &amp; Network MOP Generator</strong><br>Paste a running configuration and the LAG and trunk VLAN intent. The page writes a minimal diff, a risk score, a MOP, rollback commands and a post-check for that scope.</a>
@@ -102,6 +110,11 @@
     <a href="../../tools/dns-ttl-propagation-calculator/"><strong>DNS TTL Calculator: Seconds to Minutes</strong><br>Convert a TTL in seconds. The page states that 300 seconds is 5 minutes, 3600 seconds is 1 hour and 86400 seconds is 24 hours.</a>
     <a href="../../guides/dns-ttl-explained/"><strong>DNS TTL Explained: Seconds, Minutes, Hours and Real-World Examples</strong><br>Read the published DNS TTL guide for the difference between an authority record and a resolver cache.</a>
   </div>
+  <h2 id="sources">Sources</h2>
+  <p>These are the documents already registered for this topic. Each link opens the publisher's page.</p>
+  <ul>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035</a>. RFC 1035. The DNS TTL guide already uses it: a resource-record TTL is a 32-bit count of seconds, not a promise that every resolver has flushed.</li>
+  </ul>
   <h2 id="boundary">Boundary</h2>
   <p>Hazard evidence, before and after scores, owners and review dates stay on <a href="../network-risk-remediation/">network risk and remediation</a>.</p>
   <p>LAN prefix splits and VLAN address capacity stay on <a href="../ip-subnet-planning/">IP and subnet planning</a>. An ACL check does not replace that prefix split.</p>
@@ -118,15 +131,21 @@
 <aside class="guide-toc" aria-label="Topic contents">
   <strong>Topic contents</strong>
   <a href="#main">Overview</a>
+  <a href="#start">Start here</a>
   <a href="#checks">What this topic checks</a>
   <a href="#sequence">Check order</a>
   <a href="#example">Worked example</a>
+  <a href="#tasks">Task routes</a>
   <a href="#calculators">Open a calculator</a>
+  <a href="#sources">Sources</a>
   <a href="#boundary">Boundary</a>
   <a href="#faq">Frequently asked questions</a>
 </aside>
 </div>
-<section class="content-section"><h2>Related pages</h2><p><a href="../network-risk-remediation/"><strong>Network Risk and Remediation</strong></a> · <a href="../ip-subnet-planning/"><strong>IP and Subnet Planning</strong></a></p></section>
+<section class="content-section"><h2>Related pages</h2><ul>
+<li><a href="../network-risk-remediation/"><strong>Network Risk and Remediation</strong></a> Hazard evidence, before and after scores, owner and review date. Not a path availability.</li>
+<li><a href="../ip-subnet-planning/"><strong>IP and Subnet Planning</strong></a> Prefix, VLAN capacity, summary, IPv6 and MTU. A VLAN id here does not create an ACL.</li>
+</ul></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

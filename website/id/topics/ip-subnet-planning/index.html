@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
 <link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Perencanaan IP dan subnet | NetEngineerLab","url":"https://netengineerlab.com/id/topics/ip-subnet-planning/","description":"Bagi prefiks LAN, kapasitas VLAN, ringkasan rute, IPv6 dan NAT, serta MTU jalur. Rentang VPC dan Kubernetes tetap terpisah.","inLanguage":"id","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/subnet-calculator/id/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/vlan-ip-capacity-planner/id/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/ipv6-nat-planner/id/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/route-summarization-calculator/id/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/mtu-calculator/id/"},{"@type":"WebPage","url":"https://netengineerlab.com/id/guides/subnet-calculator-guide/"},{"@type":"WebPage","url":"https://netengineerlab.com/id/topics/cloud-kubernetes-addressing/"},{"@type":"WebPage","url":"https://netengineerlab.com/id/topics/network-change-validation/"}]}</script>
 <link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
 <script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Perencanaan IP dan subnet | NetEngineerLab","url":"https://netengineerlab.com/id/topics/ip-subnet-planning/","description":"Bagi prefiks LAN, kapasitas VLAN, ringkasan rute, IPv6 dan NAT, serta MTU jalur. Rentang VPC dan Kubernetes tetap terpisah.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
@@ -83,6 +84,8 @@
 </section>
 <div class="guide-layout">
 <article class="guide-article">
+  <h2 id="start">Mulai di sini</h2>
+  <p>Mulai dari <a href="../../../tools/subnet-calculator/id/">Kalkulator subnet IPv4</a>. Ia memecah prefiks IPv4 yang Anda ketik menjadi jaringan, mask, broadcast, dan host terpakai. Jumlah VLAN, ringkasan, IPv6, dan MTU adalah pemeriksaan berikutnya. CIDR VPC, pod, dan service bukan titik mulai ini.</p>
   <h2 id="checks">Apa yang diperiksa topik ini</h2>
   <p>Kalkulator subnet memisahkan satu prefiks IPv4 menjadi jaringan, mask, broadcast, dan jumlah host yang dapat dipakai. Halaman yang sama memuat tampilan prefiks IPv6. Panduan subnet yang sudah terbit menelusuri pemisahan itu di samping kalkulator.</p>
   <p>Perencana VLAN memisahkan berapa VLAN yang dibutuhkan, prefiks mana yang muat, dan sisa ruang pertumbuhan. ACL tidak mengikuti nomor VLAN. Pemeriksaan ACL ada di topik perubahan dan ACL.</p>
@@ -96,6 +99,11 @@
   </ol>
   <h2 id="example">Contoh</h2>
   <p>Masukkan 192.168.10.130 dengan panjang prefiks 24 di kalkulator subnet IPv4. Jaringannya 192.168.10.0/24, mask-nya 255.255.255.0, broadcast-nya 192.168.10.255, dan host yang dapat dipakai berjumlah 254. Itu satu pemisahan prefiks. Itu bukan VPC dan bukan rentang pod Kubernetes.</p>
+  <h2 id="tasks">Jalur tugas</h2>
+  <ul>
+    <li><strong>Memecah prefiks</strong> Ketik prefiks IPv4 di <a href="../../../tools/subnet-calculator/id/">Kalkulator subnet IPv4</a>. Baca jaringan, mask, broadcast, dan host terpakai. Halaman VLAN, ringkasan, IPv6, dan MTU pada hub ini adalah pemeriksaan terpisah.</li>
+    <li><strong>Memisahkan pengalamatan awan</strong> Prefiks VPC, CIDR pod, dan CIDR service tetap di topik awan dan Kubernetes. ID VLAN pada perencana perubahan tidak membuat ACL.</li>
+  </ul>
   <h2 id="calculators">Buka kalkulator</h2>
   <div class="guide-related-grid">
     <a href="../../../tools/subnet-calculator/id/"><strong>Kalkulator subnet IPv4</strong><br>Pisahkan prefiks IPv4 menjadi jaringan, mask, broadcast, dan host yang dapat dipakai. Halaman yang sama memuat tampilan prefiks IPv6.</a>
@@ -105,6 +113,12 @@
     <a href="../../../tools/mtu-calculator/id/"><strong>Kalkulator MTU dan MSS</strong><br>Baca MTU jalur dan MSS TCP untuk PPPoE, VLAN, GRE, VXLAN, MPLS, IPsec, dan WireGuard sesuai enkapsulasi yang Anda pilih.</a>
     <a href="../../guides/subnet-calculator-guide/"><strong>Perhitungan subnet IPv4: CIDR dan host</strong><br>Baca panduan subnet yang sudah terbit di samping kalkulator. Panduan itu menelusuri pemisahan prefiks yang sama.</a>
   </div>
+  <h2 id="sources">Sumber</h2>
+  <p>Ini dokumen yang sudah terdaftar untuk topik ini. Setiap tautan membuka halaman penerbit.</p>
+  <ul>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4632">RFC 4632</a>. RFC 4632, perutean antardomain tanpa kelas. Kalkulator subnet sudah mengutipnya untuk ukuran prefiks.</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4291">RFC 4291</a>. RFC 4291, arsitektur pengalamatan IPv6. Kalkulator subnet sudah mengutipnya. Ini bukan aturan CIDR VPC atau pod.</li>
+  </ul>
   <h2 id="boundary">Batas</h2>
   <p>Pemotongan prefiks VPC, tumpang tindih antar-VPC, CIDR pod, dan CIDR layanan ada di <a href="../cloud-kubernetes-addressing/">perencanaan alamat cloud dan Kubernetes</a>. Jangan menggabungkan topik itu ke halaman ini.</p>
   <p>Pemeriksaan ACL IPv4 untuk Cisco IOS, Huawei VRP, H3C Comware, Juniper Junos, atau Arista EOS ada di <a href="../network-change-validation/">perubahan jaringan dan pemeriksaan ACL</a>. Nomor VLAN tidak menghasilkan aturan itu.</p>
@@ -121,15 +135,20 @@
 <aside class="guide-toc" aria-label="Isi topik">
   <strong>Isi topik</strong>
   <a href="#main">Ikhtisar</a>
+  <a href="#start">Mulai di sini</a>
   <a href="#checks">Apa yang diperiksa topik ini</a>
   <a href="#sequence">Urutan pemeriksaan</a>
   <a href="#example">Contoh</a>
+  <a href="#tasks">Jalur tugas</a>
   <a href="#calculators">Buka kalkulator</a>
+  <a href="#sources">Sumber</a>
   <a href="#boundary">Batas</a>
   <a href="#faq">Pertanyaan yang sering diajukan</a>
 </aside>
 </div>
-<section class="content-section"><h2>Halaman terkait</h2><p><a href="../cloud-kubernetes-addressing/"><strong>Perencanaan alamat cloud dan Kubernetes</strong></a></p></section>
+<section class="content-section"><h2>Halaman terkait</h2><ul>
+<li><a href="../cloud-kubernetes-addressing/"><strong>Perencanaan alamat cloud dan Kubernetes</strong></a> Prefiks VPC, CIDR pod, dan CIDR service. Halaman ini tidak mengulang perencana itu.</li>
+</ul></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

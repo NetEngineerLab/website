@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
 <link rel="stylesheet" href="../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Data Center Power and UPS | NetEngineerLab","url":"https://netengineerlab.com/topics/data-center-power-ups/","description":"Size AC UPS modules, battery minutes and generator transfer time. The -48 V telecom plant stays on its own topic.","inLanguage":"en","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/ups-capacity-battery-runtime-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/generator-ups-transfer-ride-through-planner/"},{"@type":"WebPage","url":"https://netengineerlab.com/guides/ups-battery-minutes-versus-n-plus-one/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/telecom-power-energy/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/data-center-capacity/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/data-center-cooling-capacity/"}]}</script>
 <link rel="stylesheet" href="../../assets/css/topic-hub.css?v=5a0cf14d3558">
 <script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Data Center Power and UPS | NetEngineerLab","url":"https://netengineerlab.com/topics/data-center-power-ups/","description":"Size AC UPS modules, battery minutes and generator transfer time. The -48 V telecom plant stays on its own topic.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
@@ -82,6 +83,8 @@
 </section>
 <div class="guide-layout">
 <article class="guide-article">
+  <h2 id="start">Start here</h2>
+  <p>Start with <a href="../../tools/ups-capacity-battery-runtime-calculator/">UPS Capacity and Battery Runtime Calculator</a>. It is the published check for module kVA, whether one module can still carry the load, and battery minutes. Open <a href="../../tools/generator-ups-transfer-ride-through-planner/">Generator + UPS Transfer &amp; Ride-Through Planner</a> only after those three results exist.</p>
   <h2 id="checks">What this topic checks</h2>
   <p>The UPS calculator reads the critical load in kW and the load power factor you type. It sizes module kVA, the redundancy count, and battery minutes from the voltage, ampere-hours, efficiency, aging and temperature factors on that page.</p>
   <p>The generator transfer planner puts utility failure, UPS ride-through, generator start and retry, and ATS transfer on one timeline. A transfer longer than the ride-through you entered does not pass that check.</p>
@@ -95,11 +98,22 @@
   </ol>
   <h2 id="example">Worked example</h2>
   <p>The published 30 kW guide uses power factor 0.9, so load kVA is 30 / 0.9 = 33.33 kVA. Two 20 kVA modules cover the normal state and fail the one-module check in that guide. The same guide reports 21.25 battery minutes for its battery inputs, above a 15 minute target. Those figures stay on the capacity topic. They are not a -48 V rectifier result.</p>
+  <h2 id="tasks">Task routes</h2>
+  <ul>
+    <li><strong>Size the UPS</strong> Enter kW, power factor, module kVA and redundancy in <a href="../../tools/ups-capacity-battery-runtime-calculator/">UPS Capacity and Battery Runtime Calculator</a>. Read required kVA and whether one module still carries the load. Battery minutes are a separate result on that page.</li>
+    <li><strong>Check the transfer</strong> On <a href="../../tools/generator-ups-transfer-ride-through-planner/">Generator + UPS Transfer &amp; Ride-Through Planner</a>, place utility failure, UPS ride-through, generator start and ATS transfer on one timeline. The transfer must finish inside the ride-through you entered.</li>
+    <li><strong>Leave the DC plant alone</strong> Rectifiers, −48 V batteries, generator fuel and site solar stay on the telecom power topic. Do not close a DC shortfall with this AC UPS result.</li>
+  </ul>
   <h2 id="calculators">Open a calculator</h2>
   <div class="guide-related-grid">
     <a href="../../tools/ups-capacity-battery-runtime-calculator/"><strong>UPS Capacity and Battery Runtime Calculator</strong><br>Enter critical load in kW, load power factor, module kVA, redundancy and the battery factors. The page reports required kVA, module count, one-module survival and battery minutes.</a>
     <a href="../../tools/generator-ups-transfer-ride-through-planner/"><strong>Generator + UPS Transfer &amp; Ride-Through Planner</strong><br>Place utility failure, UPS ride-through, generator start and retry, and ATS transfer on one timeline.</a>
   </div>
+  <h2 id="sources">Sources</h2>
+  <p>These are the documents already registered for this topic. Each link opens the publisher's page.</p>
+  <ul>
+    <li><a href="https://www.iso.org/standard/65694.html">ISO catalogue 65694</a>. ISO catalogue entry cited by this topic. This page does not copy a clause from it. The working numbers are the inputs you type into the calculator.</li>
+  </ul>
   <h2 id="boundary">Boundary</h2>
   <p>Telecom DC power stays on <a href="../telecom-power-energy/">telecom power and energy</a>: rectifiers, -48 V battery autonomy, generator fuel and site solar. Do not use this UPS page to close a shortfall on that plant.</p>
   <p>Rack space and the first bottleneck across power and cooling stay on <a href="../data-center-capacity/">data center capacity</a>. Cooling tons and PUE stay on <a href="../data-center-cooling-capacity/">cooling capacity</a>. This page does not treat PUE as a reliability result.</p>
@@ -116,15 +130,22 @@
 <aside class="guide-toc" aria-label="Topic contents">
   <strong>Topic contents</strong>
   <a href="#main">Overview</a>
+  <a href="#start">Start here</a>
   <a href="#checks">What this topic checks</a>
   <a href="#sequence">Check order</a>
   <a href="#example">Worked example</a>
+  <a href="#tasks">Task routes</a>
   <a href="#calculators">Open a calculator</a>
+  <a href="#sources">Sources</a>
   <a href="#boundary">Boundary</a>
   <a href="#faq">Frequently asked questions</a>
 </aside>
 </div>
-<section class="content-section"><h2>Related pages</h2><p><a href="../telecom-power-energy/"><strong>Telecom Power &amp; Energy</strong></a> · <a href="../data-center-capacity/"><strong>Data Center Capacity Planning</strong></a> · <a href="../data-center-cooling-capacity/"><strong>Data Center Cooling Load &amp; Precision Cooling Capacity Hub</strong></a></p></section>
+<section class="content-section"><h2>Related pages</h2><ul>
+<li><a href="../telecom-power-energy/"><strong>Telecom Power &amp; Energy</strong></a> DC rectifiers, −48 V batteries, generator fuel and site solar. Not this AC UPS plant.</li>
+<li><a href="../data-center-capacity/"><strong>Data Center Capacity Planning</strong></a> Rack space and the first bottleneck across power and cooling. The UPS minutes guide already returns there.</li>
+<li><a href="../data-center-cooling-capacity/"><strong>Data Center Cooling Load &amp; Precision Cooling Capacity Hub</strong></a> Sensible cooling load, tons and N+1. PUE on that topic is not a UPS reliability result.</li>
+</ul></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

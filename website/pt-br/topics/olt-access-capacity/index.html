@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
 <link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Capacidade de OLT e acesso | NetEngineerLab","url":"https://netengineerlab.com/pt-br/topics/olt-access-capacity/","description":"Planeje uplinks duplos da OLT, canais de transporte e portas MSE, incluindo a falha de um lado. A perda óptica fica no tópico de PON.","inLanguage":"pt-BR","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/olt-dual-uplink-transport-mse-planner/pt-br/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/network-capacity-forecast-planner/pt-br/"},{"@type":"WebPage","url":"https://netengineerlab.com/pt-br/topics/pon-optical/"},{"@type":"WebPage","url":"https://netengineerlab.com/pt-br/topics/data-center-capacity/"}]}</script>
 <link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
 <script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Capacidade de OLT e acesso | NetEngineerLab","url":"https://netengineerlab.com/pt-br/topics/olt-access-capacity/","description":"Planeje uplinks duplos da OLT, canais de transporte e portas MSE, incluindo a falha de um lado. A perda óptica fica no tópico de PON.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
@@ -83,6 +84,8 @@
 </section>
 <div class="guide-layout">
 <article class="guide-article">
+  <h2 id="start">Comece aqui</h2>
+  <p>Comece por <a href="../../../tools/olt-dual-uplink-transport-mse-planner/pt-br/">Planejador de uplink duplo da OLT, canal de transporte e porta MSE</a>. Ele confere portas de OLT, canais de transporte e portas MSE, inclusive a falha de um lado em carga plena. A perda óptica não é esta conferência.</p>
   <h2 id="checks">O que este tópico confere</h2>
   <p>O planejador de OLT conta portas físicas de acesso, capacidade do canal de transporte e portas voltadas ao MSE. Planejar só uma camada pode esconder um gargalo em outra. Essa é a nota de escopo da página.</p>
   <p>A mesma página dimensiona cada lado protegido para que, depois que um lado falha, o lado restante carregue o tráfego da OLT mais a reserva que você configura. Leia o estado normal e o estado de falha separados.</p>
@@ -94,11 +97,21 @@
     <li>Leia a falha de um lado com a reserva configurada. Não aprove o plano só pelo estado normal.</li>
     <li>Se houver uma hora ocupada medida, informe-a no planejador de previsão e deixe a perda óptica no tópico de PON.</li>
   </ol>
+  <h2 id="tasks">Rotas de tarefa</h2>
+  <ul>
+    <li><strong>Dimensionar portas e uplinks</strong> Informe portas de OLT, canais de transporte e portas MSE em <a href="../../../tools/olt-dual-uplink-transport-mse-planner/pt-br/">Planejador de uplink duplo da OLT, canal de transporte e porta MSE</a>. Leia a falha de um lado em carga plena nessa página.</li>
+    <li><strong>Separar o orçamento óptico</strong> A perda do splitter, a da fibra e a potência recebida da ONU continuam no tópico PON. Este planejador não substitui esse orçamento.</li>
+  </ul>
   <h2 id="calculators">Abrir uma calculadora</h2>
   <div class="guide-related-grid">
     <a href="../../../tools/olt-dual-uplink-transport-mse-planner/pt-br/"><strong>Planejador de uplink duplo da OLT, canal de transporte e porta MSE</strong><br>Conte portas de uplink duplo da OLT, canais de transporte, portas MSE e placas, e leia a conferência de falha de um lado em carga plena.</a>
     <a href="../../../tools/network-capacity-forecast-planner/pt-br/"><strong>Previsão de capacidade da rede: crescimento na hora ocupada e expansão</strong><br>Transforme uma utilização medida na hora ocupada em previsão de crescimento e gatilho de expansão. O mesmo planejador também está no tópico de capacidade do data center.</a>
   </div>
+  <h2 id="sources">Fontes</h2>
+  <p>Estes são os documentos já registrados para este tópico. Cada link abre a página do editor.</p>
+  <ul>
+    <li><a href="https://www.itu.int/rec/T-REC-G.984.1">ITU-T G.984.1</a>. ITU-T G.984.1, a recomendação de acesso citada para este tópico de OLT. A perda óptica e a potência recebida continuam no tópico PON.</li>
+  </ul>
   <h2 id="boundary">Limite</h2>
   <p>A perda óptica fica em <a href="../pon-optical/">PON e redes ópticas</a>: perda de inserção do divisor, atenuação da fibra, orçamento óptico, potência de recepção da ONU e eventos de OTDR. Esta página não substitui esses orçamentos por uma contagem de portas.</p>
   <p>Uma previsão genérica de hora ocupada para um enlace de data center também está em <a href="../data-center-capacity/">capacidade do data center</a>. Ligar o mesmo planejador aqui não move esse tópico.</p>
@@ -115,14 +128,20 @@
 <aside class="guide-toc" aria-label="Conteúdo">
   <strong>Conteúdo</strong>
   <a href="#main">Visão geral</a>
+  <a href="#start">Comece aqui</a>
   <a href="#checks">O que este tópico confere</a>
   <a href="#sequence">Ordem das conferências</a>
+  <a href="#tasks">Rotas de tarefa</a>
   <a href="#calculators">Abrir uma calculadora</a>
+  <a href="#sources">Fontes</a>
   <a href="#boundary">Limite</a>
   <a href="#faq">Perguntas frequentes</a>
 </aside>
 </div>
-<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../pon-optical/"><strong>Projeto e diagnóstico de rede óptica PON</strong></a> · <a href="../data-center-capacity/"><strong>Planejamento de Capacidade de Data Center</strong></a></p></section>
+<section class="content-section"><h2>Páginas relacionadas</h2><ul>
+<li><a href="../pon-optical/"><strong>Projeto e diagnóstico de rede óptica PON</strong></a> Perda do splitter, da fibra e potência recebida da ONU. Esta página de OLT não recalcula esse orçamento.</li>
+<li><a href="../data-center-capacity/"><strong>Planejamento de Capacidade de Data Center</strong></a> Espaço de rack e o primeiro gargalo entre energia e refrigeração. O guia de minutos de UPS já volta para lá.</li>
+</ul></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

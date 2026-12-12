@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
 <link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Alimentación del centro de datos y UPS | NetEngineerLab","url":"https://netengineerlab.com/es/topics/data-center-power-ups/","description":"Dimensione módulos UPS de CA, minutos de batería y el tiempo de transferencia del generador. La planta de -48 V sigue en su propio tema.","inLanguage":"es","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/ups-capacity-battery-runtime-calculator/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/generator-ups-transfer-ride-through-planner/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/es/guides/ups-battery-minutes-versus-n-plus-one/"},{"@type":"WebPage","url":"https://netengineerlab.com/es/topics/telecom-power-energy/"},{"@type":"WebPage","url":"https://netengineerlab.com/es/topics/data-center-capacity/"},{"@type":"WebPage","url":"https://netengineerlab.com/es/topics/data-center-cooling-capacity/"}]}</script>
 <link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
 <script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Alimentación del centro de datos y UPS | NetEngineerLab","url":"https://netengineerlab.com/es/topics/data-center-power-ups/","description":"Dimensione módulos UPS de CA, minutos de batería y el tiempo de transferencia del generador. La planta de -48 V sigue en su propio tema.","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
@@ -82,6 +83,8 @@
 </section>
 <div class="guide-layout">
 <article class="guide-article">
+  <h2 id="start">Empiece aquí</h2>
+  <p>Empiece por <a href="../../../tools/ups-capacity-battery-runtime-calculator/es/">Capacidad UPS y autonomía de batería</a>. Comprueba los kVA del módulo, si un módulo aún lleva la carga y los minutos de batería. Abra <a href="../../../tools/generator-ups-transfer-ride-through-planner/es/">Transferencia generador y UPS</a> solo cuando existan esos tres resultados.</p>
   <h2 id="checks">Qué comprueba este tema</h2>
   <p>La calculadora UPS lee la carga crítica en kW y el factor de potencia. Calcula los kVA del módulo, la redundancia y los minutos de batería con la tensión, los amperios-hora y los factores de esa página.</p>
   <p>El planificador de transferencia pone el fallo de red, la autonomía del UPS, el arranque del generador y la transferencia ATS en una sola línea de tiempo. Una transferencia más larga que la autonomía introducida no supera esa comprobación.</p>
@@ -95,11 +98,22 @@
   </ol>
   <h2 id="example">Ejemplo</h2>
   <p>La guía publicada de 30 kW usa factor de potencia 0.9, así que los kVA de carga son 30 / 0.9 = 33.33 kVA. Dos módulos de 20 kVA cubren el estado normal y fallan la comprobación de un módulo en esa guía. La misma guía informa 21.25 minutos de batería, por encima de un objetivo de 15 minutos. Esas cifras siguen en el tema de capacidad. No son un resultado de rectificador de -48 V.</p>
+  <h2 id="tasks">Rutas de tarea</h2>
+  <ul>
+    <li><strong>Dimensionar el UPS</strong> Escriba kW, factor de potencia, kVA del módulo y redundancia en <a href="../../../tools/ups-capacity-battery-runtime-calculator/es/">Capacidad UPS y autonomía de batería</a>. Lea los kVA necesarios y si un módulo aún lleva la carga. Los minutos de batería son otro resultado de esa página.</li>
+    <li><strong>Comprobar la transferencia</strong> En <a href="../../../tools/generator-ups-transfer-ride-through-planner/es/">Transferencia generador y UPS</a>, ponga el fallo de red, la autonomía del UPS, el arranque del generador y la transferencia ATS en una sola línea de tiempo. La transferencia debe terminar dentro de la autonomía que usted escribió.</li>
+    <li><strong>Dejar la planta de CC aparte</strong> Rectificadores, baterías de −48 V, combustible y solar del sitio siguen en el tema de energía de telecomunicaciones. No cierre un déficit de CC con este resultado de UPS de CA.</li>
+  </ul>
   <h2 id="calculators">Abrir una calculadora</h2>
   <div class="guide-related-grid">
     <a href="../../../tools/ups-capacity-battery-runtime-calculator/es/"><strong>Capacidad UPS y autonomía de batería</strong><br>Introduzca la carga crítica en kW, el factor de potencia, los kVA del módulo, la redundancia y los factores de batería. La página muestra los kVA, los módulos, la supervivencia de un módulo y los minutos.</a>
     <a href="../../../tools/generator-ups-transfer-ride-through-planner/es/"><strong>Transferencia generador y UPS</strong><br>Coloque el fallo de red, la autonomía del UPS, el arranque del generador y la transferencia ATS en una sola línea de tiempo.</a>
   </div>
+  <h2 id="sources">Fuentes</h2>
+  <p>Estos son los documentos ya registrados para este tema. Cada enlace abre la página del editor.</p>
+  <ul>
+    <li><a href="https://www.iso.org/standard/65694.html">ISO catalogue 65694</a>. Entrada del catálogo ISO citada por este tema. Esta página no copia una cláusula. Los números de trabajo son los datos que usted escribe en la calculadora.</li>
+  </ul>
   <h2 id="boundary">Límite</h2>
   <p>La alimentación de continua de telecomunicaciones está en <a href="../telecom-power-energy/">energía de telecomunicaciones</a>: rectificadores, autonomía de -48 V, combustible y solar del sitio. No use esta página de UPS para cerrar un déficit de esa planta.</p>
   <p>El espacio de rack y el primer cuello de botella entre potencia y refrigeración están en <a href="../data-center-capacity/">capacidad del centro de datos</a>. Las toneladas de frío y el PUE están en <a href="../data-center-cooling-capacity/">capacidad de refrigeración</a>. Esta página no trata el PUE como un resultado de fiabilidad.</p>
@@ -116,15 +130,22 @@
 <aside class="guide-toc" aria-label="Contenido">
   <strong>Contenido</strong>
   <a href="#main">Resumen</a>
+  <a href="#start">Empiece aquí</a>
   <a href="#checks">Qué comprueba este tema</a>
   <a href="#sequence">Orden de comprobación</a>
   <a href="#example">Ejemplo</a>
+  <a href="#tasks">Rutas de tarea</a>
   <a href="#calculators">Abrir una calculadora</a>
+  <a href="#sources">Fuentes</a>
   <a href="#boundary">Límite</a>
   <a href="#faq">Preguntas frecuentes</a>
 </aside>
 </div>
-<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../telecom-power-energy/"><strong>Alimentación y energía</strong></a> · <a href="../data-center-capacity/"><strong>Capacidad del centro de datos</strong></a> · <a href="../data-center-cooling-capacity/"><strong>Carga de refrigeración y capacidad de climatización de precisión del centro de datos</strong></a></p></section>
+<section class="content-section"><h2>Páginas relacionadas</h2><ul>
+<li><a href="../telecom-power-energy/"><strong>Alimentación y energía</strong></a> Rectificadores de CC, baterías de −48 V, combustible y solar del sitio. No es esta planta de UPS de CA.</li>
+<li><a href="../data-center-capacity/"><strong>Capacidad del centro de datos</strong></a> Espacio de rack y el primer cuello de botella entre energía y refrigeración. La guía de minutos de UPS ya vuelve allí.</li>
+<li><a href="../data-center-cooling-capacity/"><strong>Carga de refrigeración y capacidad de climatización de precisión del centro de datos</strong></a> Carga sensible, toneladas y N+1. El PUE de ese tema no es un resultado de fiabilidad del UPS.</li>
+</ul></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

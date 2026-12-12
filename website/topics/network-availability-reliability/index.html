@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
 <link rel="stylesheet" href="../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Path Availability and Reliability | NetEngineerLab","url":"https://netengineerlab.com/topics/network-availability-reliability/","description":"Combine independent series or parallel availabilities, or convert MTBF and MTTR into downtime. This is not a hazard report.","inLanguage":"en","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/path-availability-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/network-risk-remediation/"}]}</script>
 <link rel="stylesheet" href="../../assets/css/topic-hub.css?v=5a0cf14d3558">
 <script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Path Availability and Reliability | NetEngineerLab","url":"https://netengineerlab.com/topics/network-availability-reliability/","description":"Combine independent series or parallel availabilities, or convert MTBF and MTTR into downtime. This is not a hazard report.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
@@ -82,6 +83,8 @@
 </section>
 <div class="guide-layout">
 <article class="guide-article">
+  <h2 id="start">Start here</h2>
+  <p>Start with <a href="../../tools/path-availability-calculator/">Path Availability Calculator</a>. Combine independent blocks in series or in parallel, or convert MTBF and MTTR that share one time unit. A hazard score with an owner is the other topic.</p>
   <h2 id="checks">What this topic checks</h2>
   <p>The calculator states the arithmetic on its page. Series availability is the product of the block availabilities. Parallel availability is one minus the product of the unavailabilities. MTBF and MTTR in the same time unit give availability equal to MTBF divided by MTBF plus MTTR. Expected down minutes in 365 days are one minus availability, times 525600.</p>
   <p>The same page says two paths at 0.999 in parallel give 1 minus 0.001 times 0.001, which is 0.999999, and that this figure is the arithmetic of two 0.999 blocks, not a measured SLA. The blocks are independent in this model. A shared failure is outside it.</p>
@@ -95,10 +98,21 @@
   </ol>
   <h2 id="example">Worked example</h2>
   <p>Two independent blocks at 0.999 in series multiply to 0.998001. The same two blocks in parallel are 1 - 0.001 x 0.001 = 0.999999. Expected down minutes in 365 days are (1 - A) x 525600, so 0.999 is 525.6 minutes. The calculator page states that 0.999999 is the arithmetic of two 0.999 blocks, not a measured service level.</p>
+  <h2 id="tasks">Task routes</h2>
+  <ul>
+    <li><strong>Combine independent blocks</strong> In <a href="../../tools/path-availability-calculator/">Path Availability Calculator</a>, series availability is the product of the block availabilities. Parallel availability is one minus the product of the unavailabilities. The blocks are independent in this model.</li>
+    <li><strong>Convert MTBF and MTTR</strong> Use one time unit. Availability is MTBF divided by MTBF plus MTTR. Expected down minutes in 365 days are one minus availability, times 525600. A hazard score is not this result.</li>
+  </ul>
   <h2 id="calculators">Open a calculator</h2>
   <div class="guide-related-grid">
     <a href="../../tools/path-availability-calculator/"><strong>Path Availability Calculator</strong><br>Combine independent series or parallel availabilities, or convert MTBF and MTTR in the same time unit into availability and expected down minutes in 365 days.</a>
   </div>
+  <h2 id="sources">Sources</h2>
+  <p>These are the documents already registered for this topic. Each link opens the publisher's page.</p>
+  <ul>
+    <li><a href="https://www.itl.nist.gov/div898/handbook/apr/apr.htm">NIST/SEMATECH e-Handbook</a>. NIST engineering statistics handbook, the independence reference already linked from the path availability calculator.</li>
+    <li><a href="https://www.electropedia.org/iev/iev.nsf/display?openform&amp;ievref=192-01-23">IEC Electropedia 192-01-23</a>. IEC Electropedia 192-01-23, the availability term cited in this topic's register. The page uses the calculator's ratio of MTBF to MTBF plus MTTR. It does not add a second formula.</li>
+  </ul>
   <h2 id="boundary">Boundary</h2>
   <p>Hazard evidence, scores, owners and review dates stay on <a href="../network-risk-remediation/">network risk and remediation</a>. This page does not score a room, a fiber tray or an unused port.</p>
   <p>The model on the calculator assumes independent blocks. It does not add a database of field failures, and this topic does not invent one.</p>
@@ -115,15 +129,20 @@
 <aside class="guide-toc" aria-label="Topic contents">
   <strong>Topic contents</strong>
   <a href="#main">Overview</a>
+  <a href="#start">Start here</a>
   <a href="#checks">What this topic checks</a>
   <a href="#sequence">Check order</a>
   <a href="#example">Worked example</a>
+  <a href="#tasks">Task routes</a>
   <a href="#calculators">Open a calculator</a>
+  <a href="#sources">Sources</a>
   <a href="#boundary">Boundary</a>
   <a href="#faq">Frequently asked questions</a>
 </aside>
 </div>
-<section class="content-section"><h2>Related pages</h2><p><a href="../network-risk-remediation/"><strong>Network Risk and Remediation</strong></a></p></section>
+<section class="content-section"><h2>Related pages</h2><ul>
+<li><a href="../network-risk-remediation/"><strong>Network Risk and Remediation</strong></a> Hazard evidence, before and after scores, owner and review date. Not a path availability.</li>
+</ul></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

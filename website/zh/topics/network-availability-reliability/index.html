@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
 <link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"路径可用度与可靠性专题 | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/network-availability-reliability/","description":"把相互独立的串联或并联可用度合在一起，或把 MTBF 与 MTTR 换成中断时间。这不是隐患报告。","inLanguage":"zh-CN","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/path-availability-calculator/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/zh/topics/network-risk-remediation/"}]}</script>
 <link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
 <script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"路径可用度与可靠性专题 | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/network-availability-reliability/","description":"把相互独立的串联或并联可用度合在一起，或把 MTBF 与 MTTR 换成中断时间。这不是隐患报告。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
@@ -82,6 +83,8 @@
 </section>
 <div class="guide-layout">
 <article class="guide-article">
+  <h2 id="start">从这里开始</h2>
+  <p>从 <a href="../../../tools/path-availability-calculator/zh/">端到端路径可用度计算器</a> 开始。把相互独立的单元按串联或并联组合，或换算同一时间单位下的 MTBF 和 MTTR。带负责人的隐患分数是另一个专题。</p>
   <h2 id="checks">本专题核对什么</h2>
   <p>计算器在自己的页面写出运算。串联可用度是各单元可用度的乘积。并联可用度是 1 减去各不可用度的乘积。同一时间单位的 MTBF 与 MTTR 给出的可用度等于 MTBF 除以 MTBF 与 MTTR 之和。365 天的预期中断分钟是 1 减可用度，再乘 525600。</p>
   <p>同一页写明：两条 0.999 的路径并联得到 1 减 0.001 乘 0.001，即 0.999999，并且这个数是两个 0.999 单元的运算，不是实测服务水平。本模型里的单元相互独立。共同故障在模型之外。</p>
@@ -95,10 +98,21 @@
   </ol>
   <h2 id="example">演算示例</h2>
   <p>两个相互独立、可用度均为 0.999 的单元串联相乘得 0.998001。同样两个单元并联是 1 - 0.001 x 0.001 = 0.999999。365 天的预期中断分钟是 (1 - A) x 525600，所以 0.999 对应 525.6 分钟。计算器页面写明 0.999999 是两个 0.999 单元的运算，不是实测服务水平。</p>
+  <h2 id="tasks">按任务选择</h2>
+  <ul>
+    <li><strong>组合相互独立的单元</strong> 在 <a href="../../../tools/path-availability-calculator/zh/">端到端路径可用度计算器</a> 中，串联可用性是各单元可用性的乘积。并联可用性是 1 减去各不可用度的乘积。这个模型里的单元相互独立。</li>
+    <li><strong>换算 MTBF 和 MTTR</strong> 使用同一个时间单位。可用性等于 MTBF 除以 MTBF 与 MTTR 之和。365 天的预期中断分钟是 (1 − 可用性) × 525600。隐患分数不是这个结果。</li>
+  </ul>
   <h2 id="calculators">打开计算器</h2>
   <div class="guide-related-grid">
     <a href="../../../tools/path-availability-calculator/zh/"><strong>端到端路径可用度计算器</strong><br>把相互独立的串联或并联可用度合在一起，或把同一时间单位的 MTBF 与 MTTR 换成可用度和 365 天的预期中断分钟。</a>
   </div>
+  <h2 id="sources">依据</h2>
+  <p>这些是本专题已经登记的文档。每个链接打开发布方自己的页面。</p>
+  <ul>
+    <li><a href="https://www.itl.nist.gov/div898/handbook/apr/apr.htm">NIST/SEMATECH e-Handbook</a>. NIST 工程统计手册，路径可用性计算器已经链接的独立性参考。</li>
+    <li><a href="https://www.electropedia.org/iev/iev.nsf/display?openform&amp;ievref=192-01-23">IEC Electropedia 192-01-23</a>. IEC Electropedia 192-01-23，本专题登记引用的可用性术语。本页使用计算器写明的 MTBF / (MTBF + MTTR)。不再另造公式。</li>
+  </ul>
   <h2 id="boundary">边界</h2>
   <p>隐患证据、分数、负责人和复查日期在 <a href="../network-risk-remediation/">网络隐患评估与整改</a>。本页不给机房、光纤槽或闲置端口打分。</p>
   <p>计算器上的模型假设单元相互独立。它不附带现场故障数据库，本专题也不另造一份。</p>
@@ -115,15 +129,20 @@
 <aside class="guide-toc" aria-label="本页内容">
   <strong>本页内容</strong>
   <a href="#main">概览</a>
+  <a href="#start">从这里开始</a>
   <a href="#checks">本专题核对什么</a>
   <a href="#sequence">核对顺序</a>
   <a href="#example">演算示例</a>
+  <a href="#tasks">按任务选择</a>
   <a href="#calculators">打开计算器</a>
+  <a href="#sources">依据</a>
   <a href="#boundary">边界</a>
   <a href="#faq">常见问题</a>
 </aside>
 </div>
-<section class="content-section"><h2>相关页面</h2><p><a href="../network-risk-remediation/"><strong>网络隐患评估与整改</strong></a></p></section>
+<section class="content-section"><h2>相关页面</h2><ul>
+<li><a href="../network-risk-remediation/"><strong>网络隐患评估与整改</strong></a> 隐患证据、整改前后分数、负责人和复核日期。不是路径可用性。</li>
+</ul></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

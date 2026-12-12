@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
 <link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"网络变更与 ACL 验证专题 | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/network-change-validation/","description":"把粘贴的配置收成最小变更，核对 IPv4 ACL，并把 DNS TTL 换成分钟。","inLanguage":"zh-CN","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/network-change-planner-mop-generator/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/acl-generator-validator/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/dns-ttl-propagation-calculator/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/zh/guides/dns-ttl-explained/"},{"@type":"WebPage","url":"https://netengineerlab.com/zh/topics/network-risk-remediation/"},{"@type":"WebPage","url":"https://netengineerlab.com/zh/topics/ip-subnet-planning/"}]}</script>
 <link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
 <script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"网络变更与 ACL 验证专题 | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/network-change-validation/","description":"把粘贴的配置收成最小变更，核对 IPv4 ACL，并把 DNS TTL 换成分钟。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
@@ -82,6 +83,8 @@
 </section>
 <div class="guide-layout">
 <article class="guide-article">
+  <h2 id="start">从这里开始</h2>
+  <p>从 <a href="../../../tools/network-change-planner-mop-generator/zh/">网络变更规划与MOP生成器</a> 开始。粘贴运行配置和 LAG 或干道 VLAN 意图。读取差异、风险分、步骤和回退。你没有点名的行保持不管。</p>
   <h2 id="checks">本专题核对什么</h2>
   <p>变更规划器读取粘贴的运行配置，以及你填入的 LAG 和 trunk VLAN 意图。它写出最小差异、风险分、MOP、回退命令和该范围的事后核对。该页说明其他配置行仍是未管理的上下文，不会被改写。</p>
   <p>ACL 页面核对 Cisco IOS、华为 VRP、H3C Comware、Juniper Junos 或 Arista EOS 的 IPv4 ACL。核对在浏览器里完成。它不从 VLAN 编号推导规则。VLAN 地址容量留在 IP 与子网专题。</p>
@@ -95,6 +98,11 @@
   </ol>
   <h2 id="example">演算示例</h2>
   <p>DNS TTL 计算器写明 300 秒是 5 分钟，3600 秒是 1 小时，86400 秒是 24 小时。用这个换算安排变更窗口。指南说明解析器缓存为什么可能比你刚改过的权威记录活得更久。这些页面不承诺每台解析器都在那一分钟丢掉旧答案。</p>
+  <h2 id="tasks">按任务选择</h2>
+  <ul>
+    <li><strong>核对变更</strong> 把运行配置和拟定的 LAG 或干道 VLAN 粘贴到 <a href="../../../tools/network-change-planner-mop-generator/zh/">网络变更规划与MOP生成器</a>。读取差异、风险分、步骤、回退和事后检查。没有点名的行保持不管。</li>
+    <li><strong>ACL 和 TTL 分开核对</strong> 粘贴的 ACL 用 <a href="../../../tools/acl-generator-validator/zh/">多厂商 ACL 生成与验证工具</a>。核对在浏览器里完成，VLAN 编号不会生成 ACL。问题是秒数时用 DNS TTL 页：该页上 300 秒是 5 分钟，并且不承诺全网刷新。</li>
+  </ul>
   <h2 id="calculators">打开计算器</h2>
   <div class="guide-related-grid">
     <a href="../../../tools/network-change-planner-mop-generator/zh/"><strong>网络变更规划与MOP生成器</strong><br>粘贴运行配置以及 LAG 和 trunk VLAN 意图。该页写出最小差异、风险分、MOP、回退命令和该范围的事后核对。</a>
@@ -102,6 +110,11 @@
     <a href="../../../tools/dns-ttl-propagation-calculator/zh/"><strong>DNS TTL计算器｜秒换成分钟、小时与缓存到期时间</strong><br>把以秒计的 TTL 换算出来。该页写明 300 秒是 5 分钟，3600 秒是 1 小时，86400 秒是 24 小时。</a>
     <a href="../../guides/dns-ttl-explained/"><strong>DNS TTL说明：秒、分钟、小时与可复算示例</strong><br>阅读已发布的 DNS TTL 指南，区分权威记录和解析器缓存。</a>
   </div>
+  <h2 id="sources">依据</h2>
+  <p>这些是本专题已经登记的文档。每个链接打开发布方自己的页面。</p>
+  <ul>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035</a>. RFC 1035。DNS TTL 指南已经使用它：资源记录 TTL 是以秒计的 32 位整数，不是每台解析器都已刷新的承诺。</li>
+  </ul>
   <h2 id="boundary">边界</h2>
   <p>隐患证据、整改前后分数、负责人和复查日期在 <a href="../network-risk-remediation/">网络隐患评估与整改</a>。</p>
   <p>局域网前缀拆分和 VLAN 地址容量在 <a href="../ip-subnet-planning/">IP 与子网规划</a>。ACL 核对不能代替那次前缀拆分。</p>
@@ -118,15 +131,21 @@
 <aside class="guide-toc" aria-label="本页内容">
   <strong>本页内容</strong>
   <a href="#main">概览</a>
+  <a href="#start">从这里开始</a>
   <a href="#checks">本专题核对什么</a>
   <a href="#sequence">核对顺序</a>
   <a href="#example">演算示例</a>
+  <a href="#tasks">按任务选择</a>
   <a href="#calculators">打开计算器</a>
+  <a href="#sources">依据</a>
   <a href="#boundary">边界</a>
   <a href="#faq">常见问题</a>
 </aside>
 </div>
-<section class="content-section"><h2>相关页面</h2><p><a href="../network-risk-remediation/"><strong>网络隐患评估与整改</strong></a> · <a href="../ip-subnet-planning/"><strong>IP 与子网规划</strong></a></p></section>
+<section class="content-section"><h2>相关页面</h2><ul>
+<li><a href="../network-risk-remediation/"><strong>网络隐患评估与整改</strong></a> 隐患证据、整改前后分数、负责人和复核日期。不是路径可用性。</li>
+<li><a href="../ip-subnet-planning/"><strong>IP 与子网规划</strong></a> 前缀、VLAN 容量、汇总、IPv6 和 MTU。这里的 VLAN 编号不会生成 ACL。</li>
+</ul></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

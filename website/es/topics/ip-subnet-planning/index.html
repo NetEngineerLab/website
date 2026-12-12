@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
 <link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Planificación de IP y subredes | NetEngineerLab","url":"https://netengineerlab.com/es/topics/ip-subnet-planning/","description":"Divida prefijos LAN, capacidad VLAN, resúmenes, IPv6 y NAT, y la MTU del camino. Los rangos de VPC y Kubernetes quedan aparte.","inLanguage":"es","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/subnet-calculator/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/vlan-ip-capacity-planner/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/ipv6-nat-planner/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/route-summarization-calculator/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/mtu-calculator/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/es/guides/subnet-calculator-guide/"},{"@type":"WebPage","url":"https://netengineerlab.com/es/topics/cloud-kubernetes-addressing/"},{"@type":"WebPage","url":"https://netengineerlab.com/es/topics/network-change-validation/"}]}</script>
 <link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
 <script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Planificación de IP y subredes | NetEngineerLab","url":"https://netengineerlab.com/es/topics/ip-subnet-planning/","description":"Divida prefijos LAN, capacidad VLAN, resúmenes, IPv6 y NAT, y la MTU del camino. Los rangos de VPC y Kubernetes quedan aparte.","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
@@ -82,6 +83,8 @@
 </section>
 <div class="guide-layout">
 <article class="guide-article">
+  <h2 id="start">Empiece aquí</h2>
+  <p>Empiece por <a href="../../../tools/subnet-calculator/es/">Calculadora de subred IPv4</a>. Divide el prefijo IPv4 que usted escribe en red, máscara, difusión y hosts utilizables. El recuento de VLAN, el resumen, IPv6 y la MTU son las comprobaciones posteriores. Los CIDR de VPC, pod y servicio no son este inicio.</p>
   <h2 id="checks">Qué comprueba este tema</h2>
   <p>La calculadora de subred divide un prefijo IPv4 en red, máscara, difusión y hosts utilizables. La misma página tiene una vista de prefijo IPv6. La guía publicada recorre esa división junto a la calculadora.</p>
   <p>El planificador VLAN separa cuántas VLAN hacen falta, qué prefijo cabe y qué margen de crecimiento queda. Una ACL no se deduce de un número de VLAN. Las comprobaciones de ACL están en el tema de cambios y ACL.</p>
@@ -95,6 +98,11 @@
   </ol>
   <h2 id="example">Ejemplo</h2>
   <p>Introduzca 192.168.10.130 con longitud de prefijo 24 en la calculadora de subred IPv4. La red es 192.168.10.0/24, la máscara es 255.255.255.0, la difusión es 192.168.10.255 y hay 254 hosts utilizables. Es una división de prefijo. No es una VPC ni un rango de pods de Kubernetes.</p>
+  <h2 id="tasks">Rutas de tarea</h2>
+  <ul>
+    <li><strong>Dividir un prefijo</strong> Escriba el prefijo IPv4 en <a href="../../../tools/subnet-calculator/es/">Calculadora de subred IPv4</a>. Lea red, máscara, difusión y hosts utilizables. Las páginas de VLAN, resumen, IPv6 y MTU de este tema son comprobaciones aparte.</li>
+    <li><strong>Separar el direccionamiento de nube</strong> Los prefijos de VPC, los CIDR de pod y los de servicio siguen en el tema de nube y Kubernetes. Un id de VLAN en el planificador de cambios no crea una ACL.</li>
+  </ul>
   <h2 id="calculators">Abrir una calculadora</h2>
   <div class="guide-related-grid">
     <a href="../../../tools/subnet-calculator/es/"><strong>Calculadora de subred IPv4</strong><br>Divida un prefijo IPv4 en red, máscara, difusión y hosts utilizables. La misma página incluye una vista de prefijo IPv6.</a>
@@ -104,6 +112,12 @@
     <a href="../../../tools/mtu-calculator/es/"><strong>Calculadora de MTU y MSS</strong><br>Lea la MTU de ruta y el MSS de TCP para PPPoE, VLAN, GRE, VXLAN, MPLS, IPsec y WireGuard según la encapsulación que elija.</a>
     <a href="../../guides/subnet-calculator-guide/"><strong>Cálculo de subred IPv4: CIDR y hosts</strong><br>Lea la guía de subred publicada junto a la calculadora. La guía recorre la misma división de prefijo.</a>
   </div>
+  <h2 id="sources">Fuentes</h2>
+  <p>Estos son los documentos ya registrados para este tema. Cada enlace abre la página del editor.</p>
+  <ul>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4632">RFC 4632</a>. RFC 4632, enrutamiento entre dominios sin clases. La calculadora de subredes ya lo cita para el tamaño del prefijo.</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4291">RFC 4291</a>. RFC 4291, la arquitectura de direcciones IPv6. La calculadora de subredes ya lo cita. No es una regla de CIDR de VPC o de pod.</li>
+  </ul>
   <h2 id="boundary">Límite</h2>
   <p>El corte de prefijos VPC, el solapamiento entre VPC, los CIDR de pod y los CIDR de servicio están en <a href="../cloud-kubernetes-addressing/">planificación de direcciones de nube y Kubernetes</a>. No fusione ese tema con este.</p>
   <p>Comprobar una ACL IPv4 de Cisco IOS, Huawei VRP, H3C Comware, Juniper Junos o Arista EOS está en <a href="../network-change-validation/">cambios de red y comprobación de ACL</a>. Un número de VLAN no produce esas reglas.</p>
@@ -120,15 +134,20 @@
 <aside class="guide-toc" aria-label="Contenido">
   <strong>Contenido</strong>
   <a href="#main">Resumen</a>
+  <a href="#start">Empiece aquí</a>
   <a href="#checks">Qué comprueba este tema</a>
   <a href="#sequence">Orden de comprobación</a>
   <a href="#example">Ejemplo</a>
+  <a href="#tasks">Rutas de tarea</a>
   <a href="#calculators">Abrir una calculadora</a>
+  <a href="#sources">Fuentes</a>
   <a href="#boundary">Límite</a>
   <a href="#faq">Preguntas frecuentes</a>
 </aside>
 </div>
-<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../cloud-kubernetes-addressing/"><strong>Planificación de direcciones en la nube y Kubernetes</strong></a></p></section>
+<section class="content-section"><h2>Páginas relacionadas</h2><ul>
+<li><a href="../cloud-kubernetes-addressing/"><strong>Planificación de direcciones en la nube y Kubernetes</strong></a> Prefijos de VPC, CIDR de pod y de servicio. Esta página no repite esos planificadores.</li>
+</ul></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

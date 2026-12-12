@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
 <link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"OLT 与接入容量规划专题 | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/olt-access-capacity/","description":"规划 OLT 双上联、传输波道和 MSE 端口，并核对单侧故障。光功率预算留在 PON 专题。","inLanguage":"zh-CN","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/olt-dual-uplink-transport-mse-planner/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/network-capacity-forecast-planner/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/zh/topics/pon-optical/"},{"@type":"WebPage","url":"https://netengineerlab.com/zh/topics/data-center-capacity/"}]}</script>
 <link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
 <script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"OLT 与接入容量规划专题 | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/olt-access-capacity/","description":"规划 OLT 双上联、传输波道和 MSE 端口，并核对单侧故障。光功率预算留在 PON 专题。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
@@ -82,6 +83,8 @@
 </section>
 <div class="guide-layout">
 <article class="guide-article">
+  <h2 id="start">从这里开始</h2>
+  <p>从 <a href="../../../tools/olt-dual-uplink-transport-mse-planner/zh/">OLT双上联容量、传输波道与MSE端口规划工具</a> 开始。它核对 OLT 端口、传输通道和 MSE 端口，包括满载单侧故障。光损耗不在这项核对里。</p>
   <h2 id="checks">本专题核对什么</h2>
   <p>OLT 规划器同时统计物理接入端口、传输波道容量和面向 MSE 的端口。只规划其中一层，另一层的瓶颈会被藏起来。这是该页的范围说明。</p>
   <p>同一页按你配置的预留，把每一受保护侧做成：一侧失效后，存活侧仍能带走全部 OLT 业务再加上预留。正常态和故障态要分开读。</p>
@@ -93,11 +96,21 @@
     <li>按你配置的预留读取单侧故障结果。不要只凭正常态批准方案。</li>
     <li>如果有实测忙时，把它填进预测规划器，并把光损耗核对留在 PON 专题。</li>
   </ol>
+  <h2 id="tasks">按任务选择</h2>
+  <ul>
+    <li><strong>确定端口和上联</strong> 在 <a href="../../../tools/olt-dual-uplink-transport-mse-planner/zh/">OLT双上联容量、传输波道与MSE端口规划工具</a> 填写 OLT 端口、传输通道和 MSE 端口。读取该页的满载单侧故障结果。</li>
+    <li><strong>光预算分开</strong> 分光损耗、光纤损耗和 ONU 收光留在 PON 专题。这个规划器不代替那份预算。</li>
+  </ul>
   <h2 id="calculators">打开计算器</h2>
   <div class="guide-related-grid">
     <a href="../../../tools/olt-dual-uplink-transport-mse-planner/zh/"><strong>OLT双上联容量、传输波道与MSE端口规划工具</strong><br>统计 OLT 双上联端口、传输波道、MSE 端口和线卡，再看该页的满载单侧故障核对和路径多样性说明。</a>
     <a href="../../../tools/network-capacity-forecast-planner/zh/"><strong>网络容量增长预测规划器｜忙时增长与扩容计算</strong><br>把一次实测忙时利用率变成增长预测和扩容触发。同一规划器也列在数据中心容量专题。</a>
   </div>
+  <h2 id="sources">依据</h2>
+  <p>这些是本专题已经登记的文档。每个链接打开发布方自己的页面。</p>
+  <ul>
+    <li><a href="https://www.itu.int/rec/T-REC-G.984.1">ITU-T G.984.1</a>. ITU-T G.984.1，本 OLT 专题登记引用的接入建议。光损耗和收光仍在 PON 专题。</li>
+  </ul>
   <h2 id="boundary">边界</h2>
   <p>光损耗在 <a href="../pon-optical/">PON 与光链路</a>：分光插损、光纤衰减、光功率预算、ONU 接收光功率和 OTDR 事件。本页不用端口数量代替这些预算。</p>
   <p>数据中心链路上的忙时预测也列在 <a href="../data-center-capacity/">数据中心容量</a>。本页链接同一规划器，并不把那个专题挪走。</p>
@@ -114,14 +127,20 @@
 <aside class="guide-toc" aria-label="本页内容">
   <strong>本页内容</strong>
   <a href="#main">概览</a>
+  <a href="#start">从这里开始</a>
   <a href="#checks">本专题核对什么</a>
   <a href="#sequence">核对顺序</a>
+  <a href="#tasks">按任务选择</a>
   <a href="#calculators">打开计算器</a>
+  <a href="#sources">依据</a>
   <a href="#boundary">边界</a>
   <a href="#faq">常见问题</a>
 </aside>
 </div>
-<section class="content-section"><h2>相关页面</h2><p><a href="../pon-optical/"><strong>PON光网络设计与故障诊断</strong></a> · <a href="../data-center-capacity/"><strong>数据中心整体容量规划</strong></a></p></section>
+<section class="content-section"><h2>相关页面</h2><ul>
+<li><a href="../pon-optical/"><strong>PON光网络设计与故障诊断</strong></a> 分光损耗、光纤损耗和 ONU 收光。本 OLT 页不重算那份预算。</li>
+<li><a href="../data-center-capacity/"><strong>数据中心整体容量规划</strong></a> 机柜空间，以及电力和制冷里先出现的瓶颈。UPS 分钟指南已经返回那里。</li>
+</ul></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

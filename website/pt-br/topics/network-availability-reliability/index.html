@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
 <link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Disponibilidade e confiabilidade do caminho | NetEngineerLab","url":"https://netengineerlab.com/pt-br/topics/network-availability-reliability/","description":"Combine disponibilidades independentes em série ou em paralelo, ou converta MTBF e MTTR em tempo de queda. Isto não é um relatório de perigo.","inLanguage":"pt-BR","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/path-availability-calculator/pt-br/"},{"@type":"WebPage","url":"https://netengineerlab.com/pt-br/topics/network-risk-remediation/"}]}</script>
 <link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
 <script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Disponibilidade e confiabilidade do caminho | NetEngineerLab","url":"https://netengineerlab.com/pt-br/topics/network-availability-reliability/","description":"Combine disponibilidades independentes em série ou em paralelo, ou converta MTBF e MTTR em tempo de queda. Isto não é um relatório de perigo.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
@@ -83,6 +84,8 @@
 </section>
 <div class="guide-layout">
 <article class="guide-article">
+  <h2 id="start">Comece aqui</h2>
+  <p>Comece por <a href="../../../tools/path-availability-calculator/pt-br/">Calculadora de disponibilidade de caminho</a>. Combine blocos independentes em série ou em paralelo, ou converta MTBF e MTTR que compartilham uma unidade de tempo. Uma pontuação de perigo com responsável é o outro tópico.</p>
   <h2 id="checks">O que este tópico confere</h2>
   <p>A calculadora escreve a conta na própria página. A disponibilidade em série é o produto das disponibilidades dos blocos. A disponibilidade em paralelo é um menos o produto das indisponibilidades. MTBF e MTTR na mesma unidade de tempo dão disponibilidade igual a MTBF dividido por MTBF mais MTTR. Os minutos de queda esperados em 365 dias são um menos a disponibilidade, vezes 525600.</p>
   <p>A mesma página diz que dois caminhos a 0.999 em paralelo dão 1 menos 0.001 vezes 0.001, que é 0.999999, e que esse número é a conta de dois blocos de 0.999, não um nível de serviço medido. Os blocos são independentes neste modelo. Uma falha compartilhada fica fora dele.</p>
@@ -96,10 +99,21 @@
   </ol>
   <h2 id="example">Exemplo</h2>
   <p>Dois blocos independentes a 0.999 em série se multiplicam e dão 0.998001. Os mesmos dois blocos em paralelo são 1 - 0.001 x 0.001 = 0.999999. Os minutos de queda esperados em 365 dias são (1 - A) x 525600, então 0.999 são 525.6 minutos. A página da calculadora informa que 0.999999 é a conta de dois blocos de 0.999, não um nível de serviço medido.</p>
+  <h2 id="tasks">Rotas de tarefa</h2>
+  <ul>
+    <li><strong>Combinar blocos independentes</strong> Em <a href="../../../tools/path-availability-calculator/pt-br/">Calculadora de disponibilidade de caminho</a>, a disponibilidade em série é o produto das disponibilidades. A disponibilidade em paralelo é um menos o produto das indisponibilidades. Os blocos são independentes neste modelo.</li>
+    <li><strong>Converter MTBF e MTTR</strong> Use uma única unidade de tempo. A disponibilidade é MTBF dividido por MTBF mais MTTR. Os minutos de indisponibilidade esperados em 365 dias são um menos a disponibilidade, vezes 525600. Uma pontuação de perigo não é este resultado.</li>
+  </ul>
   <h2 id="calculators">Abrir uma calculadora</h2>
   <div class="guide-related-grid">
     <a href="../../../tools/path-availability-calculator/pt-br/"><strong>Calculadora de disponibilidade de caminho</strong><br>Combine disponibilidades independentes em série ou em paralelo, ou converta MTBF e MTTR na mesma unidade de tempo em disponibilidade e minutos de queda esperados em 365 dias.</a>
   </div>
+  <h2 id="sources">Fontes</h2>
+  <p>Estes são os documentos já registrados para este tópico. Cada link abre a página do editor.</p>
+  <ul>
+    <li><a href="https://www.itl.nist.gov/div898/handbook/apr/apr.htm">NIST/SEMATECH e-Handbook</a>. Manual de estatística de engenharia do NIST, a referência de independência que a calculadora de disponibilidade já liga.</li>
+    <li><a href="https://www.electropedia.org/iev/iev.nsf/display?openform&amp;ievref=192-01-23">IEC Electropedia 192-01-23</a>. IEC Electropedia 192-01-23, o termo de disponibilidade citado no registro deste tópico. A página usa a razão da calculadora, MTBF / (MTBF + MTTR). Não acrescenta outra fórmula.</li>
+  </ul>
   <h2 id="boundary">Limite</h2>
   <p>A evidência do perigo, as pontuações, os responsáveis e as datas de revisão ficam em <a href="../network-risk-remediation/">risco de rede e correção</a>. Esta página não pontua uma sala, uma bandeja de fibra nem uma porta sem uso.</p>
   <p>O modelo da calculadora supõe blocos independentes. Ele não acrescenta uma base de falhas de campo, e este tópico também não inventa uma.</p>
@@ -116,15 +130,20 @@
 <aside class="guide-toc" aria-label="Conteúdo">
   <strong>Conteúdo</strong>
   <a href="#main">Visão geral</a>
+  <a href="#start">Comece aqui</a>
   <a href="#checks">O que este tópico confere</a>
   <a href="#sequence">Ordem das conferências</a>
   <a href="#example">Exemplo</a>
+  <a href="#tasks">Rotas de tarefa</a>
   <a href="#calculators">Abrir uma calculadora</a>
+  <a href="#sources">Fontes</a>
   <a href="#boundary">Limite</a>
   <a href="#faq">Perguntas frequentes</a>
 </aside>
 </div>
-<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../network-risk-remediation/"><strong>Risco de rede e correção</strong></a></p></section>
+<section class="content-section"><h2>Páginas relacionadas</h2><ul>
+<li><a href="../network-risk-remediation/"><strong>Risco de rede e correção</strong></a> Evidência de perigo, pontuações anterior e posterior, responsável e data de revisão. Não é uma disponibilidade de caminho.</li>
+</ul></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

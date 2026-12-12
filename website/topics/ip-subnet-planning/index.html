@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
 <link rel="stylesheet" href="../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"IP and Subnet Planning | NetEngineerLab","url":"https://netengineerlab.com/topics/ip-subnet-planning/","description":"Divide LAN prefixes, VLAN capacity, route summaries, IPv6 and NAT, and path MTU. VPC and Kubernetes ranges stay separate.","inLanguage":"en","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/subnet-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/vlan-ip-capacity-planner/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/ipv6-nat-planner/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/route-summarization-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/mtu-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/guides/subnet-calculator-guide/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/cloud-kubernetes-addressing/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/network-change-validation/"}]}</script>
 <link rel="stylesheet" href="../../assets/css/topic-hub.css?v=5a0cf14d3558">
 <script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"IP and Subnet Planning | NetEngineerLab","url":"https://netengineerlab.com/topics/ip-subnet-planning/","description":"Divide LAN prefixes, VLAN capacity, route summaries, IPv6 and NAT, and path MTU. VPC and Kubernetes ranges stay separate.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
@@ -82,6 +83,8 @@
 </section>
 <div class="guide-layout">
 <article class="guide-article">
+  <h2 id="start">Start here</h2>
+  <p>Start with <a href="../../tools/subnet-calculator/">IPv4 Subnet Calculator</a>. It splits the IPv4 prefix you type into network, mask, broadcast and usable hosts. VLAN count, summary, IPv6 and MTU are the later checks on this page. VPC, pod and service CIDRs are not this start.</p>
   <h2 id="checks">What this topic checks</h2>
   <p>The subnet calculator splits one IPv4 prefix into the network, the mask, the broadcast and the usable host count. The same page has an IPv6 prefix view. The published subnet guide walks that split beside the calculator.</p>
   <p>The VLAN planner separates how many VLANs you need from which prefix fits and how much growth headroom remains. An ACL does not follow from a VLAN number. ACL checks stay on the change and ACL topic.</p>
@@ -95,6 +98,11 @@
   </ol>
   <h2 id="example">Worked example</h2>
   <p>Enter 192.168.10.130 with prefix length 24 in the IPv4 subnet calculator. The network is 192.168.10.0/24, the mask is 255.255.255.0, the broadcast is 192.168.10.255 and the usable host count is 254. That is one prefix split. It is not a VPC and it is not a Kubernetes pod range.</p>
+  <h2 id="tasks">Task routes</h2>
+  <ul>
+    <li><strong>Split a prefix</strong> Type the IPv4 prefix in <a href="../../tools/subnet-calculator/">IPv4 Subnet Calculator</a>. Read network, mask, broadcast and usable hosts. The VLAN, summary, IPv6 and MTU pages on this hub are separate checks.</li>
+    <li><strong>Keep cloud addressing separate</strong> VPC prefixes, pod CIDRs and service CIDRs stay on the cloud and Kubernetes topic. A VLAN id on the change planner does not create an ACL.</li>
+  </ul>
   <h2 id="calculators">Open a calculator</h2>
   <div class="guide-related-grid">
     <a href="../../tools/subnet-calculator/"><strong>IPv4 Subnet Calculator</strong><br>Split an IPv4 prefix into network, mask, broadcast and usable hosts. The same page includes an IPv6 prefix view.</a>
@@ -104,6 +112,12 @@
     <a href="../../tools/mtu-calculator/"><strong>MTU &amp; MSS Calculator</strong><br>Read path MTU and TCP MSS for PPPoE, VLAN, GRE, VXLAN, MPLS, IPsec and WireGuard from the encapsulation you select.</a>
     <a href="../../guides/subnet-calculator-guide/"><strong>IPv4 Subnet Calculation: CIDR and Hosts</strong><br>Read the published subnet guide next to the calculator. The guide walks the same prefix split.</a>
   </div>
+  <h2 id="sources">Sources</h2>
+  <p>These are the documents already registered for this topic. Each link opens the publisher's page.</p>
+  <ul>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4632">RFC 4632</a>. RFC 4632, classless inter-domain routing. The subnet calculator already cites it for prefix sizing.</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4291">RFC 4291</a>. RFC 4291, the IPv6 addressing architecture. The subnet calculator already cites it. It is not a VPC or pod CIDR rule.</li>
+  </ul>
   <h2 id="boundary">Boundary</h2>
   <p>VPC prefix slicing, overlap between VPC prefixes, Kubernetes pod CIDRs and service CIDRs stay on <a href="../cloud-kubernetes-addressing/">cloud and Kubernetes address planning</a>. Do not merge that topic into this one.</p>
   <p>Checking an IPv4 ACL for Cisco IOS, Huawei VRP, H3C Comware, Juniper Junos or Arista EOS stays on <a href="../network-change-validation/">network change and ACL checks</a>. A VLAN number does not produce those rules.</p>
@@ -120,15 +134,20 @@
 <aside class="guide-toc" aria-label="Topic contents">
   <strong>Topic contents</strong>
   <a href="#main">Overview</a>
+  <a href="#start">Start here</a>
   <a href="#checks">What this topic checks</a>
   <a href="#sequence">Check order</a>
   <a href="#example">Worked example</a>
+  <a href="#tasks">Task routes</a>
   <a href="#calculators">Open a calculator</a>
+  <a href="#sources">Sources</a>
   <a href="#boundary">Boundary</a>
   <a href="#faq">Frequently asked questions</a>
 </aside>
 </div>
-<section class="content-section"><h2>Related pages</h2><p><a href="../cloud-kubernetes-addressing/"><strong>Cloud and Kubernetes Address Planning</strong></a></p></section>
+<section class="content-section"><h2>Related pages</h2><ul>
+<li><a href="../cloud-kubernetes-addressing/"><strong>Cloud and Kubernetes Address Planning</strong></a> VPC prefixes, pod CIDRs and service CIDRs. This page does not repeat those planners.</li>
+</ul></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

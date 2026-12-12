@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
 <link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Ketersediaan dan keandalan jalur | NetEngineerLab","url":"https://netengineerlab.com/id/topics/network-availability-reliability/","description":"Gabungkan ketersediaan independen secara seri atau paralel, atau ubah MTBF dan MTTR menjadi waktu gagal. Ini bukan laporan bahaya.","inLanguage":"id","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/path-availability-calculator/id/"},{"@type":"WebPage","url":"https://netengineerlab.com/id/topics/network-risk-remediation/"}]}</script>
 <link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
 <script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Ketersediaan dan keandalan jalur | NetEngineerLab","url":"https://netengineerlab.com/id/topics/network-availability-reliability/","description":"Gabungkan ketersediaan independen secara seri atau paralel, atau ubah MTBF dan MTTR menjadi waktu gagal. Ini bukan laporan bahaya.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
@@ -83,6 +84,8 @@
 </section>
 <div class="guide-layout">
 <article class="guide-article">
+  <h2 id="start">Mulai di sini</h2>
+  <p>Mulai dari <a href="../../../tools/path-availability-calculator/id/">Kalkulator ketersediaan jalur</a>. Gabungkan blok yang independen secara seri atau paralel, atau ubah MTBF dan MTTR yang memakai satuan waktu yang sama. Skor bahaya dengan pemilik adalah topik yang lain.</p>
   <h2 id="checks">Apa yang diperiksa topik ini</h2>
   <p>Kalkulator menuliskan hitungannya di halamannya. Ketersediaan seri adalah hasil kali ketersediaan blok. Ketersediaan paralel adalah satu dikurangi hasil kali ketaktersediaan. MTBF dan MTTR dalam satuan waktu yang sama memberi ketersediaan sama dengan MTBF dibagi MTBF ditambah MTTR. Menit gagal yang diharapkan dalam 365 hari adalah satu dikurangi ketersediaan, kali 525600.</p>
   <p>Halaman yang sama menyatakan dua jalur 0.999 secara paralel memberi 1 dikurangi 0.001 kali 0.001, yaitu 0.999999, dan angka itu adalah hitungan dua blok 0.999, bukan tingkat layanan terukur. Blok-blok itu independen dalam model ini. Kegagalan bersama berada di luar model.</p>
@@ -96,10 +99,21 @@
   </ol>
   <h2 id="example">Contoh</h2>
   <p>Dua blok independen pada 0.999 secara seri dikalikan menjadi 0.998001. Dua blok yang sama secara paralel adalah 1 - 0.001 x 0.001 = 0.999999. Menit gagal yang diharapkan dalam 365 hari adalah (1 - A) x 525600, jadi 0.999 sama dengan 525.6 menit. Halaman kalkulator menyatakan 0.999999 adalah hitungan dua blok 0.999, bukan tingkat layanan terukur.</p>
+  <h2 id="tasks">Jalur tugas</h2>
+  <ul>
+    <li><strong>Menggabungkan blok independen</strong> Di <a href="../../../tools/path-availability-calculator/id/">Kalkulator ketersediaan jalur</a>, ketersediaan seri adalah hasil kali ketersediaan blok. Ketersediaan paralel adalah satu dikurangi hasil kali ketidaktersediaan. Blok-blok itu independen dalam model ini.</li>
+    <li><strong>Mengubah MTBF dan MTTR</strong> Pakai satu satuan waktu. Ketersediaan adalah MTBF dibagi MTBF tambah MTTR. Menit mati yang diharapkan dalam 365 hari adalah satu dikurangi ketersediaan, kali 525600. Skor bahaya bukan hasil ini.</li>
+  </ul>
   <h2 id="calculators">Buka kalkulator</h2>
   <div class="guide-related-grid">
     <a href="../../../tools/path-availability-calculator/id/"><strong>Kalkulator ketersediaan jalur</strong><br>Gabungkan ketersediaan seri atau paralel yang independen, atau ubah MTBF dan MTTR dalam satuan waktu yang sama menjadi ketersediaan dan menit gagal yang diharapkan dalam 365 hari.</a>
   </div>
+  <h2 id="sources">Sumber</h2>
+  <p>Ini dokumen yang sudah terdaftar untuk topik ini. Setiap tautan membuka halaman penerbit.</p>
+  <ul>
+    <li><a href="https://www.itl.nist.gov/div898/handbook/apr/apr.htm">NIST/SEMATECH e-Handbook</a>. Buku statistik rekayasa NIST, rujukan independensi yang sudah ditautkan dari kalkulator ketersediaan jalur.</li>
+    <li><a href="https://www.electropedia.org/iev/iev.nsf/display?openform&amp;ievref=192-01-23">IEC Electropedia 192-01-23</a>. IEC Electropedia 192-01-23, istilah ketersediaan yang dikutip di register topik ini. Halaman memakai rasio kalkulator, MTBF / (MTBF + MTTR). Tidak menambah rumus kedua.</li>
+  </ul>
   <h2 id="boundary">Batas</h2>
   <p>Bukti bahaya, skor, pemilik, dan tanggal tinjauan ada di <a href="../network-risk-remediation/">risiko jaringan dan perbaikan</a>. Halaman ini tidak menilai ruang, tray serat, atau port yang tidak terpakai.</p>
   <p>Model pada kalkulator menganggap blok independen. Ia tidak menyertakan basis data gagal lapangan, dan topik ini juga tidak membuatnya.</p>
@@ -116,15 +130,20 @@
 <aside class="guide-toc" aria-label="Isi topik">
   <strong>Isi topik</strong>
   <a href="#main">Ikhtisar</a>
+  <a href="#start">Mulai di sini</a>
   <a href="#checks">Apa yang diperiksa topik ini</a>
   <a href="#sequence">Urutan pemeriksaan</a>
   <a href="#example">Contoh</a>
+  <a href="#tasks">Jalur tugas</a>
   <a href="#calculators">Buka kalkulator</a>
+  <a href="#sources">Sumber</a>
   <a href="#boundary">Batas</a>
   <a href="#faq">Pertanyaan yang sering diajukan</a>
 </aside>
 </div>
-<section class="content-section"><h2>Halaman terkait</h2><p><a href="../network-risk-remediation/"><strong>Risiko jaringan dan perbaikan</strong></a></p></section>
+<section class="content-section"><h2>Halaman terkait</h2><ul>
+<li><a href="../network-risk-remediation/"><strong>Risiko jaringan dan perbaikan</strong></a> Bukti bahaya, skor sebelum dan sesudah, pemilik, dan tanggal tinjauan. Bukan ketersediaan jalur.</li>
+</ul></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">
