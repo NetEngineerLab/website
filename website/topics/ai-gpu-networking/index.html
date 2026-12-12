@@ -95,8 +95,8 @@
     <li>Keep the tightest of those results. A larger NIC total does not by itself shorten the all-reduce step.</li>
   </ol>
   <p>The plan limit is the tightest of these checks, not the largest line rate in the example.</p>
-  <h2 id="example">Worked checks from the published examples</h2>
-  <p>These are the examples already printed on the calculators. They are separate checks, not one cluster design and not a purchase order.</p>
+  <h2 id="example">Worked example: 3200 Gbps, 4:1 oversubscription, and 24.5 GB per GPU</h2>
+  <p>Read the line rate, the leaf-spine ratio and the ring step as three separate checks. Together they are not one cluster design and not a purchase order.</p>
   <p>NIC example: 64 GPUs, 8 GPUs per server, 1 NIC per server, 400 Gbps, 1 rail and 100 percent efficiency. Servers = 8. NICs = 8. Aggregate = 3200 Gbps = 400 decimal GB/s. Per GPU = 50 Gbps. With 8 NICs per server and 8 rails, the NIC count is 64 and the aggregate is 25600 Gbps. Each rail is 8 × 400 = 3200 Gbps.</p>
   <p>Leaf-spine example: 32 hosts, 8 NICs, 400 Gbps, 8 leaves, 32 downlinks, 8 uplinks at 400 Gbps and 8 spines. Demand = 32 × 8 × 400 = 102400 Gbps. Downlink ports = 256, so 32 hosts fit exactly. Uplink capacity = 8 × 8 × 400 = 25600 Gbps. Oversubscription = 102400 / 25600 = 4. N-1 capacity = 8 × 7 × 400 = 22400 Gbps, and 102400 / 22400 = 32/7. Spine-facing ports = 64, so each spine has 8.</p>
   <p>All-reduce example: 8 GPUs and 7 billion FP16 gradients. The buffer is 7 × 10^9 × 2 bytes = 14 GB. The ring factor 2 × 7 / 8 = 1.75, so each GPU sends 24.5 GB and the fabric carries 196 GB. At 400 Gbps (50 GB/s) and 100 percent efficiency the bandwidth term is 490 ms. At 80 percent it is 612.5 ms, plus 14 × 5 µs = 70 µs of latency. Bus bandwidth then stays just under the effective link rate of 40 GB/s.</p>
@@ -133,7 +133,7 @@
   <a href="#faq">FAQ</a>
 </aside>
 </div>
-<section class="content-section"><h2>Related pages</h2><p><a href="../../tools/"><strong>Tool directory</strong></a> The NIC, leaf-spine and all-reduce calculators are also listed with the other network tools.</p></section>
+<section class="content-section"><h2>Related pages</h2><p><a href="../../tools/data-center-network-convergence-fabric-capacity-planner/"><strong>Data Center Fabric Capacity and Convergence Planner</strong></a> If the fabric is edge, middle and upper rather than two-level leaf-spine, check convergence and spine N-1 there.</p></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

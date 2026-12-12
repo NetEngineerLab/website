@@ -95,8 +95,8 @@
     <li>Quédese con el resultado más ajustado. Un total de NIC mayor no acorta por sí solo el paso de all-reduce.</li>
   </ol>
   <p>El límite del plan es la comprobación más ajustada, no la tasa de línea más alta del ejemplo.</p>
-  <h2 id="example">Ejemplo resuelto con los casos ya publicados</h2>
-  <p>Estos son los ejemplos que ya están impresos en las calculadoras. Son comprobaciones separadas, no un diseño de un solo clúster ni una orden de compra.</p>
+  <h2 id="example">Ejemplo resuelto: 3200 Gbps, sobresuscripción 4 y 24,5 GB por GPU</h2>
+  <p>Lea la tasa de línea, la relación leaf-spine y el paso del anillo como tres comprobaciones distintas. Juntas no son un diseño de un solo clúster ni una orden de compra.</p>
   <p>Ejemplo de NIC: 64 GPU, 8 GPU por servidor, 1 NIC por servidor, 400 Gbps, 1 riel y 100 por ciento de eficiencia. Servidores = 8. NIC = 8. Agregado = 3200 Gbps = 400 GB/s decimales. Por GPU = 50 Gbps. Con 8 NIC por servidor y 8 rieles, hay 64 NIC y el agregado es 25600 Gbps. Cada riel es 8 × 400 = 3200 Gbps.</p>
   <p>Ejemplo leaf-spine: 32 hosts, 8 NIC, 400 Gbps, 8 leaves, 32 downlinks, 8 uplinks a 400 Gbps y 8 spines. Demanda = 32 × 8 × 400 = 102400 Gbps. Puertos de downlink = 256, así que caben exactamente 32 hosts. Capacidad de uplink = 8 × 8 × 400 = 25600 Gbps. Sobresuscripción = 102400 / 25600 = 4. Capacidad N-1 = 8 × 7 × 400 = 22400 Gbps, y 102400 / 22400 = 32/7. Puertos hacia el spine = 64, así que cada spine tiene 8.</p>
   <p>Ejemplo de all-reduce: 8 GPU y 7 mil millones de gradientes FP16. El búfer es 7 × 10^9 × 2 bytes = 14 GB. El factor de anillo 2 × 7 / 8 = 1,75, así que cada GPU envía 24,5 GB y el fabric lleva 196 GB. A 400 Gbps (50 GB/s) y 100 por ciento de eficiencia, el término de ancho de banda es 490 ms. Al 80 por ciento es 612,5 ms, más 14 × 5 µs = 70 µs de latencia. El ancho de bus queda justo por debajo de la tasa efectiva de 40 GB/s.</p>
@@ -133,7 +133,7 @@
   <a href="#faq">Preguntas</a>
 </aside>
 </div>
-<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../../../tools/es/"><strong>Directorio de herramientas</strong></a> Las calculadoras de NIC, leaf-spine y all-reduce también están en el directorio, junto con las demás herramientas de red.</p></section>
+<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../../../tools/data-center-network-convergence-fabric-capacity-planner/es/"><strong>Convergencia y capacidad de fabric del centro de datos</strong></a> Si el fabric es de borde, medio y superior, y no leaf-spine de dos niveles, compruebe allí la convergencia y el N-1 del spine.</p></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

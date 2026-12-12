@@ -96,8 +96,8 @@
     <li>Mantenga los cuatro resultados separados. El recuento de hosts utilizables de un prefijo VPC no es el recuento dinámico del Service.</li>
   </ol>
   <p>El plan sirve cuando los bloques caben, los prefijos que va a enrutar no se solapan y al rango de Service todavía le queda sitio después de la banda estática.</p>
-  <h2 id="example">Ejemplo resuelto con los casos ya publicados</h2>
-  <p>Estos son los ejemplos que ya están impresos en las calculadoras. Son comprobaciones separadas, no una sola cuenta de nube.</p>
+  <h2 id="example">Ejemplo resuelto: tres /16, un solape y un bloque de nodo /26</h2>
+  <p>Corte 10.0.0.0/8 en tres /16 y compruebe que 10.1.0.0/16 contiene 10.1.2.0/24. Sesenta y cuatro pods siguen en /26; 112 direcciones pasan a /25. Mantenga esos resultados separados. No son una sola cuenta de nube.</p>
   <p>Ejemplo de VPC: padre 10.0.0.0/8, longitud VPC 16, 3 VPC, longitud de subred 24 y 4 subredes. Máximo de VPC = 2^(16−8) = 256. Direcciones por VPC = 65536. Los tres primeros bloques son 10.0.0.0/16, 10.1.0.0/16 y 10.2.0.0/16. Máximo de subredes /24 en un /16 = 256. Hosts utilizables en un /24 = 254. Las cuatro primeras subredes van de 10.0.0.0/24 a 10.0.3.0/24.</p>
   <p>Ejemplo de solape: vpc-a 10.1.0.0/16, vpc-b 10.1.2.0/24 y vpc-c 10.2.0.0/16. El /16 va de 10.1.0.0 a 10.1.255.255, así que contiene 10.1.2.0/24. 10.2.0.0/16 no se solapa con ninguno. Se informa un par. Una segunda línea escrita como 10.1.1.9/16 se enmascara al mismo rango que vpc-a y es un conflicto igual.</p>
   <p>Ejemplo de pods: 10.244.0.0/16, 10 nodos, 64 pods y reserva 0. Necesarias = 64, que ya es potencia de dos, así que el prefijo de nodo es /26. Bloques que caben = 2^(26−16) = 1024. Los dos primeros bloques son 10.244.0.0/26 y 10.244.0.64/26. Con 110 pods y una reserva de 2, necesarias = 112 y el bloque pasa a 128, prefijo /25.</p>
@@ -136,7 +136,7 @@
   <a href="#faq">Preguntas</a>
 </aside>
 </div>
-<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../../../tools/es/"><strong>Directorio de herramientas</strong></a> Las calculadoras de VPC, solape, pods y Service también están en el directorio, junto con las demás herramientas de red.</p></section>
+<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../../../tools/subnet-calculator/es/"><strong>Calculadora de subred IPv4</strong></a> Después de cortar un bloque, lea su dirección de red, su dirección de difusión y sus hosts utilizables.</p></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

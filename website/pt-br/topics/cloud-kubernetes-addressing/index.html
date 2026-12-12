@@ -97,8 +97,8 @@
     <li>Mantenha os quatro resultados separados. A contagem de hosts utilizáveis de um prefixo de VPC não é a contagem dinâmica do Service.</li>
   </ol>
   <p>O plano serve quando os blocos cabem, os prefixos que você vai rotear não se sobrepõem e a faixa de Service ainda tem espaço depois da faixa estática.</p>
-  <h2 id="example">Exemplo resolvido com os casos já publicados</h2>
-  <p>Estes são os exemplos já impressos nas calculadoras. São conferências separadas, não uma única conta de nuvem.</p>
+  <h2 id="example">Exemplo resolvido: três /16, uma sobreposição e um bloco de nó /26</h2>
+  <p>Corte 10.0.0.0/8 em três /16 e veja que 10.1.0.0/16 contém 10.1.2.0/24. Sessenta e quatro pods continuam em /26; 112 endereços passam a /25. Mantenha esses resultados separados. Não são uma única conta de nuvem.</p>
   <p>Exemplo de VPC: pai 10.0.0.0/8, comprimento de VPC 16, 3 VPCs, comprimento de sub-rede 24 e 4 sub-redes. Máximo de VPCs = 2^(16−8) = 256. Endereços por VPC = 65536. Os três primeiros blocos são 10.0.0.0/16, 10.1.0.0/16 e 10.2.0.0/16. Máximo de sub-redes /24 em um /16 = 256. Hosts utilizáveis em um /24 = 254. As quatro primeiras sub-redes vão de 10.0.0.0/24 a 10.0.3.0/24.</p>
   <p>Exemplo de sobreposição: vpc-a 10.1.0.0/16, vpc-b 10.1.2.0/24 e vpc-c 10.2.0.0/16. O /16 vai de 10.1.0.0 a 10.1.255.255, então contém 10.1.2.0/24. 10.2.0.0/16 não se sobrepõe a nenhum dos dois. Um par é informado. Uma segunda linha escrita como 10.1.1.9/16 é mascarada para a mesma faixa de vpc-a e é um conflito igual.</p>
   <p>Exemplo de pods: 10.244.0.0/16, 10 nós, 64 pods e reserva 0. Necessários = 64, que já é potência de dois, então o prefixo do nó é /26. Blocos que cabem = 2^(26−16) = 1024. Os dois primeiros blocos são 10.244.0.0/26 e 10.244.0.64/26. Com 110 pods e uma reserva de 2, necessários = 112 e o bloco passa a 128, prefixo /25.</p>
@@ -137,7 +137,7 @@
   <a href="#faq">Perguntas</a>
 </aside>
 </div>
-<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../../../tools/pt-br/"><strong>Diretório de ferramentas</strong></a> As calculadoras de VPC, sobreposição, pods e Service também estão listadas com as outras ferramentas de rede.</p></section>
+<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../../../tools/subnet-calculator/pt-br/"><strong>Calculadora de sub-rede IPv4</strong></a> Depois de cortar um bloco, leia o endereço de rede, o endereço de broadcast e os hosts utilizáveis desse bloco.</p></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

@@ -96,8 +96,8 @@
     <li>Keep the four results separate. A usable-host count on a VPC prefix is not the Service dynamic count.</li>
   </ol>
   <p>The plan is usable only when the blocks fit, the pairs you will route do not overlap, and the Service range still has room after the static band.</p>
-  <h2 id="example">Worked checks from the published examples</h2>
-  <p>These are the examples already printed on the calculators. They are separate checks, not one cloud account.</p>
+  <h2 id="example">Worked example: three /16s, one overlap, and a /26 node block</h2>
+  <p>Cut 10.0.0.0/8 into three /16s, then see that 10.1.0.0/16 contains 10.1.2.0/24. Sixty-four pods stay a /26; 112 addresses become a /25. Keep those results apart. They are not one cloud account.</p>
   <p>VPC example: parent 10.0.0.0/8, VPC length 16, 3 VPCs, subnet length 24 and 4 subnets. Maximum VPCs = 2^(16−8) = 256. Addresses per VPC = 65536. The first three blocks are 10.0.0.0/16, 10.1.0.0/16 and 10.2.0.0/16. Maximum /24 subnets in one /16 = 256. Usable hosts in a /24 = 254. The first four subnets are 10.0.0.0/24 through 10.0.3.0/24.</p>
   <p>Overlap example: vpc-a 10.1.0.0/16, vpc-b 10.1.2.0/24 and vpc-c 10.2.0.0/16. The /16 runs from 10.1.0.0 through 10.1.255.255, so it contains 10.1.2.0/24. 10.2.0.0/16 overlaps neither. One overlapping pair is reported. A second line written as 10.1.1.9/16 masks to the same range as vpc-a and is an equal conflict.</p>
   <p>Pod example: 10.244.0.0/16, 10 nodes, 64 pods and reserve 0. Needed = 64, which is already a power of two, so the node prefix is /26. Blocks that fit = 2^(26−16) = 1024. The first two blocks are 10.244.0.0/26 and 10.244.0.64/26. With 110 pods and a reserve of 2, needed = 112 and the block becomes 128, prefix /25.</p>
@@ -136,7 +136,7 @@
   <a href="#faq">FAQ</a>
 </aside>
 </div>
-<section class="content-section"><h2>Related pages</h2><p><a href="../../tools/"><strong>Tool directory</strong></a> The VPC, overlap, pod and Service calculators are also listed with the other network tools.</p></section>
+<section class="content-section"><h2>Related pages</h2><p><a href="../../tools/subnet-calculator/"><strong>IPv4 Subnet Calculator</strong></a> After you cut one block, read its network address, broadcast address and usable hosts.</p></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

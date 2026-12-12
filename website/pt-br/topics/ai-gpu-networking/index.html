@@ -96,8 +96,8 @@
     <li>Fique com o resultado mais apertado. Um total maior de NIC não encurta por si só o passo de all-reduce.</li>
   </ol>
   <p>O limite do plano é a conferência mais apertada, não a maior taxa de linha do exemplo.</p>
-  <h2 id="example">Exemplo resolvido com os casos já publicados</h2>
-  <p>Estes são os exemplos já impressos nas calculadoras. São conferências separadas, não um projeto de um único cluster e não um pedido de compra.</p>
+  <h2 id="example">Exemplo resolvido: 3200 Gbps, sobressubscrição 4 e 24,5 GB por GPU</h2>
+  <p>Leia a taxa de linha, a relação leaf-spine e o passo do anel como três conferências separadas. Juntas, não são um projeto de um único cluster nem um pedido de compra.</p>
   <p>Exemplo de NIC: 64 GPUs, 8 GPUs por servidor, 1 NIC por servidor, 400 Gbps, 1 trilho e 100 por cento de eficiência. Servidores = 8. NICs = 8. Agregado = 3200 Gbps = 400 GB/s decimais. Por GPU = 50 Gbps. Com 8 NICs por servidor e 8 trilhos, há 64 NICs e o agregado é 25600 Gbps. Cada trilho é 8 × 400 = 3200 Gbps.</p>
   <p>Exemplo leaf-spine: 32 hosts, 8 NICs, 400 Gbps, 8 leaves, 32 downlinks, 8 uplinks a 400 Gbps e 8 spines. Demanda = 32 × 8 × 400 = 102400 Gbps. Portas de downlink = 256, então 32 hosts cabem exatamente. Capacidade de uplink = 8 × 8 × 400 = 25600 Gbps. Sobressubscrição = 102400 / 25600 = 4. Capacidade N-1 = 8 × 7 × 400 = 22400 Gbps, e 102400 / 22400 = 32/7. Portas voltadas ao spine = 64, então cada spine tem 8.</p>
   <p>Exemplo de all-reduce: 8 GPUs e 7 bilhões de gradientes FP16. O buffer é 7 × 10^9 × 2 bytes = 14 GB. O fator de anel 2 × 7 / 8 = 1,75, então cada GPU envia 24,5 GB e o fabric carrega 196 GB. A 400 Gbps (50 GB/s) e 100 por cento de eficiência, o termo de largura de banda é 490 ms. A 80 por cento é 612,5 ms, mais 14 × 5 µs = 70 µs de latência. A largura de barramento fica logo abaixo da taxa efetiva de 40 GB/s.</p>
@@ -134,7 +134,7 @@
   <a href="#faq">Perguntas</a>
 </aside>
 </div>
-<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../../../tools/pt-br/"><strong>Diretório de ferramentas</strong></a> As calculadoras de NIC, leaf-spine e all-reduce também estão listadas com as outras ferramentas de rede.</p></section>
+<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../../../tools/data-center-network-convergence-fabric-capacity-planner/pt-br/"><strong>Planejador de convergência e capacidade da fabric do data center</strong></a> Se a fabric for de borda, intermediária e superior, e não leaf-spine de dois níveis, confira ali a convergência e o N-1 do spine.</p></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

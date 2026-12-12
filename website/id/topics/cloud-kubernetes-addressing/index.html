@@ -97,8 +97,8 @@
     <li>Pisahkan keempat hasil. Jumlah host yang dapat dipakai pada prefiks VPC bukan jumlah dinamis Service.</li>
   </ol>
   <p>Rencana dapat dipakai bila bloknya muat, prefiks yang akan dirutekan tidak tumpang tindih, dan rentang Service masih bersisa setelah pita statis.</p>
-  <h2 id="example">Contoh hitung dari contoh yang sudah terbit</h2>
-  <p>Ini contoh yang sudah tercetak di kalkulator. Pemeriksaannya terpisah, bukan satu akun cloud.</p>
+  <h2 id="example">Contoh hitung: tiga /16, satu tumpang tindih, dan blok node /26</h2>
+  <p>Potong 10.0.0.0/8 menjadi tiga /16, lalu lihat bahwa 10.1.0.0/16 memuat 10.1.2.0/24. Enam puluh empat pod tetap /26; 112 alamat menjadi /25. Pisahkan hasil itu. Ini bukan satu akun cloud.</p>
   <p>Contoh VPC: induk 10.0.0.0/8, panjang VPC 16, 3 VPC, panjang subnet 24, dan 4 subnet. VPC maksimum = 2^(16−8) = 256. Alamat per VPC = 65536. Tiga blok pertama adalah 10.0.0.0/16, 10.1.0.0/16, dan 10.2.0.0/16. Subnet /24 maksimum dalam satu /16 = 256. Host yang dapat dipakai dalam /24 = 254. Empat subnet pertama adalah 10.0.0.0/24 sampai 10.0.3.0/24.</p>
   <p>Contoh tumpang tindih: vpc-a 10.1.0.0/16, vpc-b 10.1.2.0/24, dan vpc-c 10.2.0.0/16. /16 itu berjalan dari 10.1.0.0 sampai 10.1.255.255, jadi memuat 10.1.2.0/24. 10.2.0.0/16 tidak tumpang tindih dengan keduanya. Satu pasangan dilaporkan. Baris kedua yang ditulis 10.1.1.9/16 tertutup ke rentang yang sama dengan vpc-a dan merupakan bentrok yang sama.</p>
   <p>Contoh pod: 10.244.0.0/16, 10 node, 64 pod, dan cadangan 0. Kebutuhan = 64, yang sudah pangkat dua, jadi prefiks node adalah /26. Blok yang muat = 2^(26−16) = 1024. Dua blok pertama adalah 10.244.0.0/26 dan 10.244.0.64/26. Dengan 110 pod dan cadangan 2, kebutuhan = 112 dan blok menjadi 128, prefiks /25.</p>
@@ -137,7 +137,7 @@
   <a href="#faq">Tanya jawab</a>
 </aside>
 </div>
-<section class="content-section"><h2>Halaman terkait</h2><p><a href="../../../tools/id/"><strong>Direktori alat</strong></a> Kalkulator VPC, tumpang tindih, pod, dan Service juga tercantum bersama alat jaringan yang lain.</p></section>
+<section class="content-section"><h2>Halaman terkait</h2><p><a href="../../../tools/subnet-calculator/id/"><strong>Kalkulator subnet IPv4</strong></a> Setelah satu blok terpotong, baca alamat jaringan, alamat broadcast, dan host yang dapat dipakai pada blok itu.</p></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">

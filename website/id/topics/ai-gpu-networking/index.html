@@ -96,8 +96,8 @@
     <li>Pakai hasil yang paling ketat. Total NIC yang lebih besar tidak dengan sendirinya mempersingkat langkah all-reduce.</li>
   </ol>
   <p>Batas rencana adalah pemeriksaan yang paling ketat, bukan laju garis terbesar pada contoh.</p>
-  <h2 id="example">Contoh hitung dari contoh yang sudah terbit</h2>
-  <p>Ini contoh yang sudah tercetak di kalkulator. Pemeriksaannya terpisah, bukan satu desain klaster dan bukan pesanan pembelian.</p>
+  <h2 id="example">Contoh hitung: 3200 Gbps, oversubscription 4, dan 24,5 GB per GPU</h2>
+  <p>Baca laju garis, rasio leaf-spine, dan langkah ring sebagai tiga pemeriksaan terpisah. Ketiganya bukan satu desain klaster dan bukan pesanan pembelian.</p>
   <p>Contoh NIC: 64 GPU, 8 GPU per server, 1 NIC per server, 400 Gbps, 1 rail, dan efisiensi 100 persen. Server = 8. NIC = 8. Agregat = 3200 Gbps = 400 GB/s desimal. Per GPU = 50 Gbps. Dengan 8 NIC per server dan 8 rail, jumlah NIC 64 dan agregat 25600 Gbps. Tiap rail adalah 8 × 400 = 3200 Gbps.</p>
   <p>Contoh leaf-spine: 32 host, 8 NIC, 400 Gbps, 8 leaf, 32 downlink, 8 uplink 400 Gbps, dan 8 spine. Kebutuhan = 32 × 8 × 400 = 102400 Gbps. Port downlink = 256, jadi 32 host muat tepat. Kapasitas uplink = 8 × 8 × 400 = 25600 Gbps. Oversubscription = 102400 / 25600 = 4. Kapasitas N-1 = 8 × 7 × 400 = 22400 Gbps, dan 102400 / 22400 = 32/7. Port menghadap spine = 64, jadi tiap spine punya 8.</p>
   <p>Contoh all-reduce: 8 GPU dan 7 miliar gradien FP16. Buffernya 7 × 10^9 × 2 byte = 14 GB. Faktor ring 2 × 7 / 8 = 1,75, jadi tiap GPU mengirim 24,5 GB dan fabric membawa 196 GB. Pada 400 Gbps (50 GB/s) dan efisiensi 100 persen, suku bandwidth adalah 490 ms. Pada 80 persen menjadi 612,5 ms, ditambah 14 × 5 µs = 70 µs latensi. Bandwidth bus lalu berada tepat di bawah laju efektif 40 GB/s.</p>
@@ -134,7 +134,7 @@
   <a href="#faq">Tanya jawab</a>
 </aside>
 </div>
-<section class="content-section"><h2>Halaman terkait</h2><p><a href="../../../tools/id/"><strong>Direktori alat</strong></a> Kalkulator NIC, leaf-spine, dan all-reduce juga tercantum bersama alat jaringan yang lain.</p></section>
+<section class="content-section"><h2>Halaman terkait</h2><p><a href="../../../tools/data-center-network-convergence-fabric-capacity-planner/id/"><strong>Perencana konvergensi dan kapasitas fabric pusat data</strong></a> Jika fabric memakai lapisan tepi, tengah, dan atas, bukan leaf-spine dua tingkat, periksa konvergensi dan N-1 spine di sana.</p></section>
 </main>
 <!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">
