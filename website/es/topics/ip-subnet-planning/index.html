@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-nel-locale="es" data-nel-route="topics/ip-subnet-planning/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planificación de IP y subredes | VLAN, resumen de rutas | NetEngineerLab</title>
+<meta name="description" content="Divida un prefijo de LAN en red, máscara, difusión y hosts utilizables, y compruebe la capacidad VLAN, el resumen, IPv6 o NAT, y la MTU tras la encapsulación.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Planificación de IP y subredes | VLAN, resumen de rutas | NetEngineerLab">
+<meta property="og:description" content="Divida un prefijo de LAN en red, máscara, difusión y hosts utilizables, y compruebe la capacidad VLAN, el resumen, IPv6 o NAT, y la MTU tras la encapsulación.">
+<meta property="og:url" content="https://netengineerlab.com/es/topics/ip-subnet-planning/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
+<meta name="twitter:title" content="Planificación de IP y subredes | VLAN, resumen de rutas | NetEngineerLab">
+<meta name="twitter:description" content="Divida un prefijo de LAN en red, máscara, difusión y hosts utilizables, y compruebe la capacidad VLAN, el resumen, IPv6 o NAT, y la MTU tras la encapsulación.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://netengineerlab.com/es/"},{"@type":"ListItem","position":2,"name":"Temas","item":"https://netengineerlab.com/es/topics/"},{"@type":"ListItem","position":3,"name":"Planificación de IP y subredes","item":"https://netengineerlab.com/es/topics/ip-subnet-planning/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Planificación de IP y subredes | VLAN, resumen de rutas | NetEngineerLab","url":"https://netengineerlab.com/es/topics/ip-subnet-planning/","description":"Divida un prefijo de LAN en red, máscara, difusión y hosts utilizables, y compruebe la capacidad VLAN, el resumen, IPv6 o NAT, y la MTU tras la encapsulación.","inLanguage":"es","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/subnet-calculator/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/vlan-ip-capacity-planner/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/ipv6-nat-planner/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/route-summarization-calculator/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/mtu-calculator/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/es/guides/subnet-calculator-guide/"},{"@type":"WebPage","url":"https://netengineerlab.com/es/topics/cloud-kubernetes-addressing/"},{"@type":"WebPage","url":"https://netengineerlab.com/es/topics/network-change-validation/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Planificación de IP y subredes | VLAN, resumen de rutas | NetEngineerLab","url":"https://netengineerlab.com/es/topics/ip-subnet-planning/","description":"Divida un prefijo de LAN en red, máscara, difusión y hosts utilizables, y compruebe la capacidad VLAN, el resumen, IPv6 o NAT, y la MTU tras la encapsulación.","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="es">
+<meta name="nel-route" content="topics/ip-subnet-planning/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/es/topics/ip-subnet-planning/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/ip-subnet-planning/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/ip-subnet-planning/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/ip-subnet-planning/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/ip-subnet-planning/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/ip-subnet-planning/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/ip-subnet-planning/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Aquí se puede planificar una VPC o un CIDR de pod de Kubernetes?","acceptedAnswer":{"@type":"Answer","text":"No. Use las calculadoras de nube y Kubernetes para un prefijo VPC, un solapamiento, un CIDR de pod o un CIDR de servicio. Aquí se divide un prefijo de LAN y se comprueban la capacidad VLAN, el resumen, IPv6, NAT y la MTU."}},{"@type":"Question","name":"¿Un número de VLAN produce una ACL?","acceptedAnswer":{"@type":"Answer","text":"No. La capacidad de direcciones VLAN y las comprobaciones de ACL son páginas distintas. La página de ACL comprueba una configuración de los fabricantes que lista. No deduce reglas de un identificador de VLAN."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=8eb836526bb9"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligencia para ingeniería de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegación"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegación principal">
+      <a href="../../">Inicio</a>
+      <a href="../../../tools/es/">Herramientas</a>
+      <a href="../../guides/">Guías</a>
+      <a href="../" aria-current="page">Temas</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Español</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/ip-subnet-planning/" lang="en" hreflang="en"><span>English</span><small>Inglés</small></a><a class="language-option" role="menuitem" href="/zh/topics/ip-subnet-planning/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chino simplificado</small></a><a class="language-option" role="menuitem" href="/es/topics/ip-subnet-planning/" lang="es" hreflang="es" aria-current="page"><span>Español</span><small>Español</small></a><a class="language-option" role="menuitem" href="/id/topics/ip-subnet-planning/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesio</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/ip-subnet-planning/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugués de Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Migas de pan"><a href="../../">Inicio</a><span aria-hidden="true">›</span><a href="../">Temas</a><span aria-hidden="true">›</span><span aria-current="page">Planificación de IP y subredes</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">DIRECCIONAMIENTO</p>
+  <h1>Planificación de IP y subredes</h1>
+  <p class="guide-lead">Divida un prefijo de LAN en red, máscara, difusión y hosts utilizables, y después compruebe la capacidad VLAN, el resumen de rutas, IPv6 o NAT, y la MTU tras la encapsulación. Los prefijos de VPC, los CIDR de pod y los CIDR de servicio son direcciones de nube y Kubernetes.</p>
+  <div class="guide-meta"><span>Prefijo IPv4</span><span>VLAN</span><span>Resumen</span><span>IPv6</span><span>MTU</span></div>
+</section>
+<section class="topic-tools" aria-label="HERRAMIENTA RELACIONADA">
+  <div><span class="eyebrow">HERRAMIENTA RELACIONADA</span><strong>Calculadora de subred IPv4</strong><p>Divida un prefijo IPv4 en red, máscara, difusión y hosts utilizables. Un prefijo IPv6 se divide del mismo modo.</p></div>
+  <a href="../../../tools/subnet-calculator/es/">Abrir herramienta →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="start">Empiece aquí</h2>
+  <p>Cuando necesite una dirección para un host o una LAN, escriba la dirección y la longitud de prefijo en <a href="../../../tools/subnet-calculator/es/">Calculadora de subred IPv4</a>. Lea la red, la máscara, la difusión y los hosts utilizables. Use esa división para dimensionar VLAN, resumir los prefijos que va a anunciar y comprobar IPv6, NAT o la MTU después de la encapsulación. Una VPC, un CIDR de pod o un CIDR de servicio es otro plan de direcciones: use las calculadoras de nube y Kubernetes para esos rangos.</p>
+  <h2 id="checks">Qué comprobar</h2>
+  <p>La calculadora de subred divide un prefijo IPv4 en red, máscara, difusión y hosts utilizables. Un prefijo IPv6 se divide del mismo modo. La guía de subred recorre la misma división: red, máscara, difusión y hosts utilizables.</p>
+  <p>El planificador VLAN separa cuántas VLAN hacen falta, qué prefijo cabe y qué margen de crecimiento queda. Una ACL no se deduce de un número de VLAN. Las comprobaciones de ACL están en el tema de cambios y ACL.</p>
+  <p>La calculadora de resumen pliega los prefijos que usted lista y marca el espacio que cubre un prefijo más corto y que no listó. El planificador IPv6 y NAT cubre prefijos, NAT44, bloques CGNAT deterministas, NAT64 y DNS64. La calculadora de MTU lee la encapsulación elegida. En el caso PPPoE que muestra, una carga Ethernet de 1500 bytes menos 8 bytes de PPPoE y PPP deja 1492 bytes.</p>
+  <h2 id="sequence">Orden de comprobación</h2>
+  <ol>
+    <li>Escriba el límite de direcciones: una LAN, no una VPC de nube y no un clúster de Kubernetes.</li>
+    <li>Divida el prefijo en la calculadora de subred y compárelo con la guía.</li>
+    <li>Compruebe el número de VLAN, las direcciones utilizables y el margen en el planificador VLAN.</li>
+    <li>Resuma los prefijos que anunciará y compruebe IPv6 o NAT y la MTU de encapsulación en sus páginas.</li>
+  </ol>
+  <h2 id="example">Ejemplo</h2>
+  <p>Introduzca 192.168.10.130 con longitud de prefijo 24 en la calculadora de subred IPv4. La red es 192.168.10.0/24, la máscara es 255.255.255.0, la difusión es 192.168.10.255 y hay 254 hosts utilizables. Es una división de prefijo. No es una VPC ni un rango de pods de Kubernetes.</p>
+  <h2 id="tasks">Elija la comprobación</h2>
+  <ul>
+    <li><strong>Dividir un prefijo</strong> Escriba el prefijo IPv4 en <a href="../../../tools/subnet-calculator/es/">Calculadora de subred IPv4</a>. Lea red, máscara, difusión y hosts utilizables. Después dimensione las VLAN, resuma los prefijos que va a anunciar y compruebe IPv6, NAT o la MTU tras la encapsulación.</li>
+    <li><strong>Direcciones de nube</strong> Un prefijo de VPC, un CIDR de pod o uno de servicio se calcula con las herramientas de nube y Kubernetes. Un id de VLAN no crea una ACL.</li>
+  </ul>
+  <h2 id="calculators">Abrir una calculadora</h2>
+  <div class="guide-related-grid">
+    <a href="../../../tools/subnet-calculator/es/"><strong>Calculadora de subred IPv4</strong><br>Divida un prefijo IPv4 en red, máscara, difusión y hosts utilizables. Un prefijo IPv6 se divide del mismo modo.</a>
+    <a href="../../../tools/vlan-ip-capacity-planner/es/"><strong>Planificador de capacidad VLAN y subredes IP</strong><br>Planifique cuántas VLAN hacen falta, qué prefijo IPv4 cabe, cuántas direcciones quedan utilizables y qué margen de crecimiento queda.</a>
+    <a href="../../../tools/ipv6-nat-planner/es/"><strong>Calculadora de planificación IPv6 y NAT</strong><br>Planifique prefijos IPv6, capacidad NAT44, bloques de puertos CGNAT deterministas, NAT64 y direccionamiento DNS64.</a>
+    <a href="../../../tools/route-summarization-calculator/es/"><strong>Agregación de prefijos IPv4 e IPv6</strong><br>Doble prefijos IPv4 o IPv6 en menos resúmenes y marque el espacio que cubre un prefijo más corto y que usted no listó.</a>
+    <a href="../../../tools/mtu-calculator/es/"><strong>Calculadora de MTU y MSS</strong><br>Lea la MTU de ruta y el MSS de TCP para PPPoE, VLAN, GRE, VXLAN, MPLS, IPsec y WireGuard según la encapsulación que elija.</a>
+    <a href="../../guides/subnet-calculator-guide/"><strong>Cálculo de subred IPv4: CIDR y hosts</strong><br>Recorra la misma división de prefijo: red, máscara, difusión y hosts utilizables.</a>
+  </div>
+  <h2 id="sources">Fuentes</h2>
+  <p>Estas referencias definen los términos del cálculo. Abra el documento y compárelo con los números que usted escribe.</p>
+  <ul>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4632">RFC 4632</a>. RFC 4632 define el enrutamiento entre dominios sin clases. Lea la red, la máscara y los hosts utilizables a partir de la longitud de prefijo que usted escribe, no de un límite de clase antiguo.</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4291">RFC 4291</a>. RFC 4291 define cómo se divide una dirección IPv6 por la longitud de prefijo. No fija un CIDR de VPC ni de pod.</li>
+  </ul>
+  <h2 id="boundary">Límite</h2>
+  <p>El corte de prefijos VPC, el solapamiento entre VPC, los CIDR de pod y los CIDR de servicio están en <a href="../cloud-kubernetes-addressing/">planificación de direcciones de nube y Kubernetes</a>. No fusione ese tema con este.</p>
+  <p>Comprobar una ACL IPv4 de Cisco IOS, Huawei VRP, H3C Comware, Juniper Junos o Arista EOS está en <a href="../network-change-validation/">cambios de red y comprobación de ACL</a>. Un número de VLAN no produce esas reglas.</p>
+  <h2 id="faq">Preguntas frecuentes</h2>
+  <details>
+    <summary>¿Aquí se puede planificar una VPC o un CIDR de pod de Kubernetes?</summary>
+    <p>No. Use las calculadoras de nube y Kubernetes para un prefijo VPC, un solapamiento, un CIDR de pod o un CIDR de servicio. Aquí se divide un prefijo de LAN y se comprueban la capacidad VLAN, el resumen, IPv6, NAT y la MTU.</p>
+  </details>
+  <details>
+    <summary>¿Un número de VLAN produce una ACL?</summary>
+    <p>No. La capacidad de direcciones VLAN y las comprobaciones de ACL son páginas distintas. La página de ACL comprueba una configuración de los fabricantes que lista. No deduce reglas de un identificador de VLAN.</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="Contenido">
+  <strong>Contenido</strong>
+  <a href="#main">Resumen</a>
+  <a href="#start">Empiece aquí</a>
+  <a href="#checks">Qué comprobar</a>
+  <a href="#sequence">Orden de comprobación</a>
+  <a href="#example">Ejemplo</a>
+  <a href="#tasks">Elija la comprobación</a>
+  <a href="#calculators">Abrir una calculadora</a>
+  <a href="#sources">Fuentes</a>
+  <a href="#boundary">Límite</a>
+  <a href="#faq">Preguntas frecuentes</a>
+</aside>
+</div>
+<section class="content-section"><h2>Páginas relacionadas</h2><ul>
+<li><a href="../cloud-kubernetes-addressing/"><strong>Planificación de direcciones en la nube y Kubernetes</strong></a> Prefijos de VPC, CIDR de pod y de servicio. Úselos cuando el rango sea una VPC, un CIDR de pod o un CIDR de servicio.</li>
+</ul></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Herramientas profesionales en línea para ingenieros de telecomunicaciones y redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegación del pie de página">
+      <a href="../../about/">Acerca de</a><a href="../../contact/">Contacto</a><a href="../../privacy/">Privacidad</a><a href="../../terms/">Términos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-nel-locale="en" data-nel-route="topics/ip-subnet-planning/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IP and Subnet Planning | VLAN, route summary, MTU | NetEngineerLab</title>
+<meta name="description" content="Split a LAN prefix into network, mask, broadcast and usable hosts, then check VLAN capacity, route summary, IPv6 or NAT, and the MTU after encapsulation.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="IP and Subnet Planning | VLAN, route summary, MTU | NetEngineerLab">
+<meta property="og:description" content="Split a LAN prefix into network, mask, broadcast and usable hosts, then check VLAN capacity, route summary, IPv6 or NAT, and the MTU after encapsulation.">
+<meta property="og:url" content="https://netengineerlab.com/topics/ip-subnet-planning/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/guide.css?v=eed8da34c5f9">
+<meta name="twitter:title" content="IP and Subnet Planning | VLAN, route summary, MTU | NetEngineerLab">
+<meta name="twitter:description" content="Split a LAN prefix into network, mask, broadcast and usable hosts, then check VLAN capacity, route summary, IPv6 or NAT, and the MTU after encapsulation.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://netengineerlab.com/topics/"},{"@type":"ListItem","position":3,"name":"IP and Subnet Planning","item":"https://netengineerlab.com/topics/ip-subnet-planning/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"IP and Subnet Planning | VLAN, route summary, MTU | NetEngineerLab","url":"https://netengineerlab.com/topics/ip-subnet-planning/","description":"Split a LAN prefix into network, mask, broadcast and usable hosts, then check VLAN capacity, route summary, IPv6 or NAT, and the MTU after encapsulation.","inLanguage":"en","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/subnet-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/vlan-ip-capacity-planner/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/ipv6-nat-planner/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/route-summarization-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/mtu-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/guides/subnet-calculator-guide/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/cloud-kubernetes-addressing/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/network-change-validation/"}]}</script>
+<link rel="stylesheet" href="../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"IP and Subnet Planning | VLAN, route summary, MTU | NetEngineerLab","url":"https://netengineerlab.com/topics/ip-subnet-planning/","description":"Split a LAN prefix into network, mask, broadcast and usable hosts, then check VLAN capacity, route summary, IPv6 or NAT, and the MTU after encapsulation.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="en">
+<meta name="nel-route" content="topics/ip-subnet-planning/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/topics/ip-subnet-planning/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/ip-subnet-planning/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/ip-subnet-planning/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/ip-subnet-planning/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/ip-subnet-planning/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/ip-subnet-planning/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/ip-subnet-planning/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this topic plan a VPC or a Kubernetes pod CIDR?","acceptedAnswer":{"@type":"Answer","text":"No. Use the cloud and Kubernetes calculators for a VPC prefix, an overlap check, a pod CIDR or a service CIDR. Here you split a LAN prefix and check VLAN capacity, summary, IPv6, NAT and MTU."}},{"@type":"Question","name":"Does a VLAN number produce an ACL?","acceptedAnswer":{"@type":"Answer","text":"No. VLAN address capacity and ACL checks are separate pages. The ACL page checks a configuration for the vendors it lists. It does not derive rules from a VLAN id."}}]}</script>
+<link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../data/locales.js?v=8eb836526bb9"></script>
+<script defer src="../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Network Engineering Intelligence Platform</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../" aria-current="page">Topics</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">English</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/ip-subnet-planning/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>English</small></a><a class="language-option" role="menuitem" href="/zh/topics/ip-subnet-planning/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinese</small></a><a class="language-option" role="menuitem" href="/es/topics/ip-subnet-planning/" lang="es" hreflang="es"><span>Español</span><small>Spanish</small></a><a class="language-option" role="menuitem" href="/id/topics/ip-subnet-planning/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesian</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/ip-subnet-planning/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Brazilian Portuguese</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">›</span><a href="../">Topics</a><span aria-hidden="true">›</span><span aria-current="page">IP and Subnet Planning</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">ADDRESSING</p>
+  <h1>IP and Subnet Planning</h1>
+  <p class="guide-lead">Split a LAN prefix into the network, the mask, the broadcast and the usable hosts, then check VLAN capacity, the route summary, IPv6 or NAT, and the MTU after encapsulation. VPC prefixes, pod CIDRs and service CIDRs are cloud and Kubernetes ranges.</p>
+  <div class="guide-meta"><span>IPv4 prefix</span><span>VLAN</span><span>Summary</span><span>IPv6</span><span>MTU</span></div>
+</section>
+<section class="topic-tools" aria-label="RELATED TOOL">
+  <div><span class="eyebrow">RELATED TOOL</span><strong>IPv4 Subnet Calculator</strong><p>Split an IPv4 prefix into network, mask, broadcast and usable hosts. An IPv6 prefix splits the same way.</p></div>
+  <a href="../../tools/subnet-calculator/">Open tool →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="start">Start here</h2>
+  <p>When you need an address for a host or a LAN, enter the address and prefix length in <a href="../../tools/subnet-calculator/">IPv4 Subnet Calculator</a>. Read the network, the mask, the broadcast and the usable host count. Use that split to size VLANs, summarize the prefixes you will advertise, and check IPv6, NAT or the MTU after encapsulation. A VPC, a pod CIDR or a service CIDR is a different address plan, so use the cloud and Kubernetes calculators for those ranges.</p>
+  <h2 id="checks">What to check</h2>
+  <p>The subnet calculator splits one IPv4 prefix into the network, the mask, the broadcast and the usable host count. An IPv6 prefix splits the same way. The subnet guide walks the same split: network, mask, broadcast and usable hosts.</p>
+  <p>The VLAN planner separates how many VLANs you need from which prefix fits and how much growth headroom remains. An ACL does not follow from a VLAN number. Check the ACL from the vendor configuration. A VLAN number does not become a rule.</p>
+  <p>The summary calculator folds the prefixes you list and flags address space that a shorter prefix covers but that you did not list. The IPv6 and NAT planner covers prefixes, NAT44, deterministic CGNAT port blocks, NAT64 and DNS64. The MTU calculator reads the encapsulation you select. For the PPPoE case it shows, a 1500-byte Ethernet payload minus 8 bytes of PPPoE and PPP leaves 1492 bytes.</p>
+  <h2 id="sequence">Check order</h2>
+  <ol>
+    <li>Write the address boundary: one LAN, not a cloud VPC and not a Kubernetes cluster.</li>
+    <li>Split the prefix in the subnet calculator and compare it with the subnet guide.</li>
+    <li>Check VLAN count, usable addresses and growth headroom in the VLAN planner.</li>
+    <li>Summarize the prefixes you will advertise, then check IPv6 or NAT and the encapsulation MTU on their own pages.</li>
+  </ol>
+  <h2 id="example">Worked example</h2>
+  <p>Enter 192.168.10.130 with prefix length 24 in the IPv4 subnet calculator. The network is 192.168.10.0/24, the mask is 255.255.255.0, the broadcast is 192.168.10.255 and the usable host count is 254. That is one prefix split. It is not a VPC and it is not a Kubernetes pod range.</p>
+  <h2 id="tasks">Choose the check</h2>
+  <ul>
+    <li><strong>Split a prefix</strong> Type the IPv4 prefix in <a href="../../tools/subnet-calculator/">IPv4 Subnet Calculator</a>. Read network, mask, broadcast and usable hosts. Then size the VLANs, summarize the prefixes you will advertise, and check IPv6, NAT or the MTU after encapsulation.</li>
+    <li><strong>Cloud ranges</strong> For a VPC prefix, a pod CIDR or a service CIDR, use the cloud and Kubernetes calculators. A VLAN id does not create an ACL.</li>
+  </ul>
+  <h2 id="calculators">Open a calculator</h2>
+  <div class="guide-related-grid">
+    <a href="../../tools/subnet-calculator/"><strong>IPv4 Subnet Calculator</strong><br>Split an IPv4 prefix into network, mask, broadcast and usable hosts. An IPv6 prefix splits the same way.</a>
+    <a href="../../tools/vlan-ip-capacity-planner/"><strong>VLAN &amp; IP Capacity Calculator and Planner</strong><br>Plan how many VLANs you need, which IPv4 prefix fits, how many addresses stay usable and how much growth headroom remains.</a>
+    <a href="../../tools/ipv6-nat-planner/"><strong>IPv6 &amp; NAT Planning Calculator</strong><br>Plan IPv6 prefixes, NAT44 capacity, deterministic CGNAT port blocks, NAT64 and DNS64 addressing.</a>
+    <a href="../../tools/route-summarization-calculator/"><strong>Route Summarization Calculator</strong><br>Fold IPv4 or IPv6 prefixes into fewer summaries and flag space a shorter prefix covers that you did not list.</a>
+    <a href="../../tools/mtu-calculator/"><strong>MTU &amp; MSS Calculator</strong><br>Read path MTU and TCP MSS for PPPoE, VLAN, GRE, VXLAN, MPLS, IPsec and WireGuard from the encapsulation you select.</a>
+    <a href="../../guides/subnet-calculator-guide/"><strong>IPv4 Subnet Calculation: CIDR and Hosts</strong><br>Walk the same prefix split: network, mask, broadcast and usable hosts.</a>
+  </div>
+  <h2 id="sources">Sources</h2>
+  <p>These references define the terms in the calculation. Open the document and compare it with the numbers you enter.</p>
+  <ul>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4632">RFC 4632</a>. RFC 4632 defines classless inter-domain routing. Read the network, mask and usable hosts from the prefix length you enter, not from an old classful boundary.</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4291">RFC 4291</a>. RFC 4291 defines how an IPv6 address is split by prefix length. It does not set a VPC or pod CIDR.</li>
+  </ul>
+  <h2 id="boundary">Boundary</h2>
+  <p>VPC prefix slicing, overlap between VPC prefixes, Kubernetes pod CIDRs and service CIDRs stay on <a href="../cloud-kubernetes-addressing/">cloud and Kubernetes address planning</a>. When you are slicing a VPC or checking whether two ranges overlap, use the calculators on cloud and Kubernetes address planning.</p>
+  <p>Checking an IPv4 ACL for Cisco IOS, Huawei VRP, H3C Comware, Juniper Junos or Arista EOS stays on <a href="../network-change-validation/">network change and ACL checks</a>. A VLAN number does not produce those rules.</p>
+  <h2 id="faq">Frequently asked questions</h2>
+  <details>
+    <summary>Does this topic plan a VPC or a Kubernetes pod CIDR?</summary>
+    <p>No. Use the cloud and Kubernetes calculators for a VPC prefix, an overlap check, a pod CIDR or a service CIDR. Here you split a LAN prefix and check VLAN capacity, summary, IPv6, NAT and MTU.</p>
+  </details>
+  <details>
+    <summary>Does a VLAN number produce an ACL?</summary>
+    <p>No. VLAN address capacity and ACL checks are separate pages. The ACL page checks a configuration for the vendors it lists. It does not derive rules from a VLAN id.</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="Topic contents">
+  <strong>Topic contents</strong>
+  <a href="#main">Overview</a>
+  <a href="#start">Start here</a>
+  <a href="#checks">What to check</a>
+  <a href="#sequence">Check order</a>
+  <a href="#example">Worked example</a>
+  <a href="#tasks">Choose the check</a>
+  <a href="#calculators">Open a calculator</a>
+  <a href="#sources">Sources</a>
+  <a href="#boundary">Boundary</a>
+  <a href="#faq">Frequently asked questions</a>
+</aside>
+</div>
+<section class="content-section"><h2>Related pages</h2><ul>
+<li><a href="../cloud-kubernetes-addressing/"><strong>Cloud and Kubernetes Address Planning</strong></a> VPC prefixes, pod CIDRs and service CIDRs. Use these calculators when the range is a VPC, a pod CIDR or a service CIDR.</li>
+</ul></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Professional online tools for telecom and network engineers.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Footer navigation">
+      <a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

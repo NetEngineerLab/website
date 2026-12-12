@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-nel-locale="es" data-nel-route="topics/transport-ring-resilience/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resiliencia del anillo de transporte | N-1 y ampliación | NetEngineerLab</title>
+<meta name="description" content="Escriba el tráfico del anillo, lea el cuello de botella cuando cae un enlace y compare ese resultado con la ampliación de capacidad.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Resiliencia del anillo de transporte | N-1 y ampliación | NetEngineerLab">
+<meta property="og:description" content="Escriba el tráfico del anillo, lea el cuello de botella cuando cae un enlace y compare ese resultado con la ampliación de capacidad.">
+<meta property="og:url" content="https://netengineerlab.com/es/topics/transport-ring-resilience/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
+<meta name="twitter:title" content="Resiliencia del anillo de transporte | N-1 y ampliación | NetEngineerLab">
+<meta name="twitter:description" content="Escriba el tráfico del anillo, lea el cuello de botella cuando cae un enlace y compare ese resultado con la ampliación de capacidad.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://netengineerlab.com/es/"},{"@type":"ListItem","position":2,"name":"Temas","item":"https://netengineerlab.com/es/topics/"},{"@type":"ListItem","position":3,"name":"Resiliencia del anillo de transporte","item":"https://netengineerlab.com/es/topics/transport-ring-resilience/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Resiliencia del anillo de transporte | N-1 y ampliación | NetEngineerLab","url":"https://netengineerlab.com/es/topics/transport-ring-resilience/","description":"Escriba el tráfico del anillo, lea el cuello de botella cuando cae un enlace y compare ese resultado con la ampliación de capacidad.","inLanguage":"es","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/transmission-ring-optimization-risk-analyzer/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/es/topics/olt-access-capacity/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Resiliencia del anillo de transporte | N-1 y ampliación | NetEngineerLab","url":"https://netengineerlab.com/es/topics/transport-ring-resilience/","description":"Escriba el tráfico del anillo, lea el cuello de botella cuando cae un enlace y compare ese resultado con la ampliación de capacidad.","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="es">
+<meta name="nel-route" content="topics/transport-ring-resilience/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/es/topics/transport-ring-resilience/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/transport-ring-resilience/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/transport-ring-resilience/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/transport-ring-resilience/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/transport-ring-resilience/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/transport-ring-resilience/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/transport-ring-resilience/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿La capacidad del anillo intacto demuestra el caso protegido?","acceptedAnswer":{"@type":"Answer","text":"No. El analizador informa el caso intacto y el fallo N-1 por separado. Lea el cuello de botella tras la protección antes de aceptar una ampliación."}},{"@type":"Question","name":"¿Esto me da el número de puertos de OLT?","acceptedAnswer":{"@type":"Answer","text":"No. Cuente los dobles uplinks de OLT, los canales de transporte y los puertos MSE con el planificador de uplink de OLT."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=8eb836526bb9"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligencia para ingeniería de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegación"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegación principal">
+      <a href="../../">Inicio</a>
+      <a href="../../../tools/es/">Herramientas</a>
+      <a href="../../guides/">Guías</a>
+      <a href="../" aria-current="page">Temas</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Español</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/transport-ring-resilience/" lang="en" hreflang="en"><span>English</span><small>Inglés</small></a><a class="language-option" role="menuitem" href="/zh/topics/transport-ring-resilience/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chino simplificado</small></a><a class="language-option" role="menuitem" href="/es/topics/transport-ring-resilience/" lang="es" hreflang="es" aria-current="page"><span>Español</span><small>Español</small></a><a class="language-option" role="menuitem" href="/id/topics/transport-ring-resilience/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesio</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/transport-ring-resilience/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugués de Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Migas de pan"><a href="../../">Inicio</a><span aria-hidden="true">›</span><a href="../">Temas</a><span aria-hidden="true">›</span><span aria-current="page">Resiliencia del anillo de transporte</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">TRANSPORTE</p>
+  <h1>Resiliencia del anillo de transporte</h1>
+  <p class="guide-lead">Escriba el tráfico del anillo, lea el cuello de botella cuando cae un enlace y compare ese resultado con una ampliación de capacidad. Un recuento de puertos de OLT y un presupuesto óptico PON no dicen si el anillo sigue llevando el tráfico.</p>
+  <div class="guide-meta"><span>Tráfico del anillo</span><span>Enlace N-1</span><span>Protección</span><span>Ampliación</span></div>
+</section>
+<section class="topic-tools" aria-label="HERRAMIENTA RELACIONADA">
+  <div><span class="eyebrow">HERRAMIENTA RELACIONADA</span><strong>Riesgo de anillo de transmisión</strong><p>Modele el tráfico del anillo, simule el fallo N-1 de un enlace, lea el cuello de botella tras la protección y compare una ampliación en esa página.</p></div>
+  <a href="../../../tools/transmission-ring-optimization-risk-analyzer/es/">Abrir herramienta →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="start">Empiece aquí</h2>
+  <p>Para ver si un anillo sigue llevando el tráfico cuando cae un enlace, escriba el anillo y los servicios en <a href="../../../tools/transmission-ring-optimization-risk-analyzer/es/">Riesgo de anillo de transmisión</a>. Lea el anillo intacto y el fallo de un enlace como dos resultados, y compare el cuello de botella tras la protección con la ampliación de capacidad de esa calculadora. La capacidad anterior al fallo no dice el resultado después de la protección.</p>
+  <h2 id="checks">Qué comprobar</h2>
+  <p>El analizador modela el tráfico del anillo y simula el fallo N-1 de un enlace. Identifica el cuello de botella tras la protección, puntúa ese caso y compara una ampliación concreta. Esos resultados quedan en la página del analizador.</p>
+  <p>Lea el anillo intacto y el caso de enlace caído como salidas separadas. La capacidad anterior al fallo no describe, por sí sola, el anillo después de que la protección ha movido el tráfico.</p>
+  <p>Los dobles uplinks de OLT, los canales de transporte y los puertos MSE son otra comprobación. Están en el tema de capacidad de OLT y acceso. No trate una puntuación de anillo como un plan de puertos de OLT.</p>
+  <h2 id="sequence">Orden de comprobación</h2>
+  <ol>
+    <li>Nombre el anillo y los enlaces del modelo.</li>
+    <li>Introduzca el tráfico en el analizador y lea el caso intacto.</li>
+    <li>Ejecute el fallo N-1 y lea el cuello de botella tras la protección.</li>
+    <li>Compare la ampliación que ofrece la página con el resultado del enlace caído. Deje el recuento de puertos de OLT en el tema de acceso.</li>
+  </ol>
+  <h2 id="tasks">Elija la comprobación</h2>
+  <ul>
+    <li><strong>Comprobar un enlace caído</strong> Escriba el anillo en <a href="../../../tools/transmission-ring-optimization-risk-analyzer/es/">Riesgo de anillo de transmisión</a>. Lea el cuello de botella tras caer un enlace. La página declara su propio modelo de protección. No es un temporizador del fabricante.</li>
+    <li><strong>Comparar una ampliación</strong> Juzgue la ampliación por el cuello de botella tras el fallo y por la comparación que muestra el analizador.</li>
+  </ul>
+  <h2 id="calculators">Abrir una calculadora</h2>
+  <div class="guide-related-grid">
+    <a href="../../../tools/transmission-ring-optimization-risk-analyzer/es/"><strong>Riesgo de anillo de transmisión</strong><br>Modele el tráfico del anillo, simule el fallo N-1 de un enlace, lea el cuello de botella tras la protección y compare una ampliación en esa página.</a>
+  </div>
+  <h2 id="sources">Fuentes</h2>
+  <p>Estas referencias definen los términos del cálculo. Abra el documento y compárelo con los números que usted escribe.</p>
+  <ul>
+    <li><a href="https://www.itu.int/rec/T-REC-G.808.1">ITU-T G.808.1</a>. UIT-T G.808.1, describe la arquitectura de conmutación de protección. Los temporizadores del fabricante se comprueban en la documentación del equipo. La calculadora devuelve el cuello de botella tras el fallo.</li>
+  </ul>
+  <h2 id="boundary">Límite</h2>
+  <p>Los uplinks de OLT y los puertos MSE están en <a href="../olt-access-capacity/">capacidad de OLT y acceso</a>. Para fijar la cantidad de esos puertos, canales y tarjetas, use la comprobación de uplink de OLT.</p>
+  <p>Escriba el anillo, los servicios y el caso de protección en el analizador. El cuello de botella que use es el que devuelve esa calculadora.</p>
+  <h2 id="faq">Preguntas frecuentes</h2>
+  <details>
+    <summary>¿La capacidad del anillo intacto demuestra el caso protegido?</summary>
+    <p>No. El analizador informa el caso intacto y el fallo N-1 por separado. Lea el cuello de botella tras la protección antes de aceptar una ampliación.</p>
+  </details>
+  <details>
+    <summary>¿Esto me da el número de puertos de OLT?</summary>
+    <p>No. Cuente los dobles uplinks de OLT, los canales de transporte y los puertos MSE con el planificador de uplink de OLT.</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="Contenido">
+  <strong>Contenido</strong>
+  <a href="#main">Resumen</a>
+  <a href="#start">Empiece aquí</a>
+  <a href="#checks">Qué comprobar</a>
+  <a href="#sequence">Orden de comprobación</a>
+  <a href="#tasks">Elija la comprobación</a>
+  <a href="#calculators">Abrir una calculadora</a>
+  <a href="#sources">Fuentes</a>
+  <a href="#boundary">Límite</a>
+  <a href="#faq">Preguntas frecuentes</a>
+</aside>
+</div>
+<section class="content-section"><h2>Páginas relacionadas</h2><ul>
+<li><a href="../olt-access-capacity/"><strong>Capacidad de OLT y acceso</strong></a> Puertos de OLT, canales de transporte y puertos MSE. La página del anillo no dimensiona esos puertos.</li>
+</ul></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Herramientas profesionales en línea para ingenieros de telecomunicaciones y redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegación del pie de página">
+      <a href="../../about/">Acerca de</a><a href="../../contact/">Contacto</a><a href="../../privacy/">Privacidad</a><a href="../../terms/">Términos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>
