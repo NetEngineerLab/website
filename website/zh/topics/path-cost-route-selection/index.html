@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr" data-nel-locale="zh" data-nel-route="topics/path-cost-route-selection/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>路径开销与选路｜OSPF Cost、STP 路径开销 | NetEngineerLab</title>
+<meta name="description" content="用你填入的参考带宽比较 OSPF 接口 Cost，并用长模式或短模式比较 STP 路径开销。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="路径开销与选路｜OSPF Cost、STP 路径开销 | NetEngineerLab">
+<meta property="og:description" content="用你填入的参考带宽比较 OSPF 接口 Cost，并用长模式或短模式比较 STP 路径开销。">
+<meta property="og:url" content="https://netengineerlab.com/zh/topics/path-cost-route-selection/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
+<meta name="twitter:title" content="路径开销与选路｜OSPF Cost、STP 路径开销 | NetEngineerLab">
+<meta name="twitter:description" content="用你填入的参考带宽比较 OSPF 接口 Cost，并用长模式或短模式比较 STP 路径开销。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"专题","item":"https://netengineerlab.com/zh/topics/"},{"@type":"ListItem","position":3,"name":"路径开销与选路","item":"https://netengineerlab.com/zh/topics/path-cost-route-selection/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"路径开销与选路｜OSPF Cost、STP 路径开销 | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/path-cost-route-selection/","description":"用你填入的参考带宽比较 OSPF 接口 Cost，并用长模式或短模式比较 STP 路径开销。","inLanguage":"zh-CN","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/ospf-cost-calculator/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/stp-path-cost-calculator/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/zh/guides/stp-path-cost-explained/"},{"@type":"WebPage","url":"https://netengineerlab.com/zh/topics/ip-subnet-planning/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"路径开销与选路｜OSPF Cost、STP 路径开销 | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/path-cost-route-selection/","description":"用你填入的参考带宽比较 OSPF 接口 Cost，并用长模式或短模式比较 STP 路径开销。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="topics/path-cost-route-selection/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/zh/topics/path-cost-route-selection/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/path-cost-route-selection/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/path-cost-route-selection/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/path-cost-route-selection/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/path-cost-route-selection/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/path-cost-route-selection/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/path-cost-route-selection/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"OSPF Cost 为 10，是否等于 STP 开销为 10？","acceptedAnswer":{"@type":"Answer","text":"不等于。参考带宽 100000 Mbps 时，OSPF Cost 10 对应 10 Gbps 接口。同一条 10 Gbps，STP 长模式的开销是 2,000，短模式是 2。用和协议一致的那个计算器。"}},{"@type":"Question","name":"开销打成平局，就能选出根端口吗？","acceptedAnswer":{"@type":"Answer","text":"不能。两条 STP 路径总和相同时，计算器只报告平局。桥 ID 和端口 ID 要在交换机上读。这一页不会编出那个裁决。"}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=5baa06cab2dc"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../../guides/">工程指南</a>
+      <a href="../" aria-current="page">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/path-cost-route-selection/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/topics/path-cost-route-selection/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/es/topics/path-cost-route-selection/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/id/topics/path-cost-route-selection/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/path-cost-route-selection/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">专题</a><span aria-hidden="true">›</span><span aria-current="page">路径开销与选路</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">路径开销</p>
+  <h1>路径开销与选路</h1>
+  <p class="guide-lead">OSPF Cost 和 STP 路径开销都偏向更小的总和，但它们不是同一个数。OSPF 用参考带宽和接口速率来读。STP 先选定长模式或短模式，再沿路径相加。开销打成平局时，还不比较桥 ID 或端口 ID。</p>
+  <div class="guide-meta"><span>OSPF</span><span>STP</span><span>ECMP</span></div>
+</section>
+<section class="topic-tools" aria-label="相关工具">
+  <div><span class="eyebrow">相关工具</span><strong>OSPF Cost计算器</strong><p>根据参考带宽计算OSPF接口Cost，比较路径总成本并识别ECMP候选。</p></div>
+  <a href="../../../tools/ospf-cost-calculator/zh/">打开工具 →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="start">从这里开始</h2>
+  <p>在 <a href="../../../tools/ospf-cost-calculator/zh/">OSPF Cost计算器</a> 里填写参考带宽和每个接口的速率。该页默认参考带宽是 100000 Mbps。生成树则在 <a href="../../../tools/stp-path-cost-calculator/zh/">STP 路径开销计算器</a> 里列出每条路径的链路速率，相加之前先选定长模式或短模式。</p>
+  <h2 id="checks">要核对什么</h2>
+  <p><strong>OSPF。</strong> <a href="../../../tools/ospf-cost-calculator/zh/">OSPF Cost计算器</a> 用参考带宽除以接口带宽。参考带宽 100000 Mbps 时，10 Gbps 接口的 Cost 是 10，1 Gbps 接口的 Cost 是 100。结果限制在 1 到 65535。总和相等的路径是 ECMP 候选。这一页不检查邻接是否已经建立。</p>
+  <p><strong>STP。</strong> <a href="../../../tools/stp-path-cost-calculator/zh/">STP 路径开销计算器</a> 对你列出的每个速率加一次开销。长模式是 20000000000 / 以 kb/s 表示的速率，并限制在 1 到 200000000。一条 10 Gbps 的开销是 2,000。两条 1 Gbps 是 20,000 + 20,000。总和更小的路径胜出。短模式用固定表：10 Gbps 是 2，1 Gbps 是 4。不在这张表里的速率，例如 25 Gbps，给不出短模式结果。</p>
+  <p><strong>同一个词，两套开销。</strong> OSPF 的 10 和 STP 长模式的 2,000 不能互换。一个来自参考带宽，一个来自你选择的生成树算法模式。<a href="../../guides/stp-path-cost-explained/">STP 路径开销说明</a> 走一遍长表、短表，以及到根桥的路径开销怎么相加。</p>
+  <h2 id="sequence">核对顺序</h2>
+  <ol>
+    <li>先决定算的是 OSPF 还是生成树。不要把一个结果贴进另一个计算器。</li>
+    <li>OSPF：写下以 Mbps 表示的参考带宽和每个接口速率。读出接口 Cost，再比较路径总和。</li>
+    <li>STP：先选长模式或短模式，再列出每条路径上每一跳的速率。</li>
+    <li>读总和更小的那条。如果总和相同，计算器报告平局，不比较桥 ID 或端口 ID。</li>
+    <li>改度量之前，先在交换机上确认邻接或根端口。</li>
+  </ol>
+  <h2 id="example">演算示例</h2>
+  <p>OSPF，参考带宽 100000 Mbps：10 Gbps 接口的 Cost 是 10，1 Gbps 接口的 Cost 是 100。两条同样的 10 Gbps 路径可以成为 ECMP 候选。计算器不能证明两个邻居都已经建立邻接。</p>
+  <p>STP 长模式：一条 10 Gbps 的总和是 2,000。两条 1 Gbps 的总和是 40,000。10 Gbps 这一跳的路径开销更小。短模式里 10 Gbps 是 2、1 Gbps 是 4，那是另一张表。</p>
+  <h2 id="tasks">按任务选择</h2>
+  <ul>
+    <li><strong>三层度量。</strong> 能填入的是参考带宽和接口速率时，用 <a href="../../../tools/ospf-cost-calculator/zh/">OSPF Cost计算器</a>。把两条路径称作 ECMP 之前，先比较总和。</li>
+    <li><strong>生成树。</strong> 用 <a href="../../../tools/stp-path-cost-calculator/zh/">STP 路径开销计算器</a> 和 <a href="../../guides/stp-path-cost-explained/">STP 路径开销说明</a>。先选定长模式或短模式。25 Gbps 有长模式开销，短模式表里没有这一档。</li>
+  </ul>
+  <h2 id="calculators">打开计算器</h2>
+  <div class="guide-related-grid">
+    <a href="../../../tools/ospf-cost-calculator/zh/"><strong>OSPF Cost计算器</strong><br>根据参考带宽计算OSPF接口Cost，比较路径总成本并识别ECMP候选。</a>
+    <a href="../../../tools/stp-path-cost-calculator/zh/"><strong>STP 路径开销计算器</strong><br>计算两条候选路径的 802.1D/802.1Q 端口开销与根路径开销，判断生成树优选路径。</a>
+    <a href="../../guides/stp-path-cost-explained/"><strong>STP 路径开销说明：参考表、根路径开销与计算</strong><br>分别列出 STP 长开销与短开销参考表、根路径开销累加、可复算拓扑，以及根端口选错时的核对步骤。</a>
+  </div>
+  <h2 id="sources">依据</h2>
+  <p>下面的文件说明这些量怎么定义。打开链接，对照你填进计算器的数。</p>
+  <ul>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc2328">RFC 2328</a>。OSPF 接口 Cost 可以用参考带宽除以接口带宽得到。计算器使用你填入的参考带宽和速率。</li>
+    <li><a href="https://standards.ieee.org/ieee/802.1Q/10323/">IEEE 802.1Q</a>。长模式路径开销是 20000000000 除以以 kb/s 表示的速率。短模式保留更早的固定表。RSTP 是协议，不是长模式表的另一个名字。</li>
+  </ul>
+  <h2 id="boundary">边界</h2>
+  <p>局域网前缀、VLAN 容量、路由汇总、IPv6 和路径 MTU 在 <a href="../ip-subnet-planning/">IP 与子网规划</a>。一条汇总前缀不是 OSPF Cost。</p>
+  <p>隐患分数更低并不是路径开销更低。由 MTBF 和 MTTR 得到的可用度在 <a href="../network-availability-reliability/">路径可用度与可靠性</a>。</p>
+  <h2 id="faq">常见问题</h2>
+  <details>
+    <summary>OSPF Cost 为 10，是否等于 STP 开销为 10？</summary>
+    <p>不等于。参考带宽 100000 Mbps 时，OSPF Cost 10 对应 10 Gbps 接口。同一条 10 Gbps，STP 长模式的开销是 2,000，短模式是 2。用和协议一致的那个计算器。</p>
+  </details>
+  <details>
+    <summary>开销打成平局，就能选出根端口吗？</summary>
+    <p>不能。两条 STP 路径总和相同时，计算器只报告平局。桥 ID 和端口 ID 要在交换机上读。这一页不会编出那个裁决。</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="本页内容">
+  <strong>本页内容</strong>
+  <a href="#main">概览</a>
+  <a href="#start">从这里开始</a>
+  <a href="#checks">要核对什么</a>
+  <a href="#sequence">核对顺序</a>
+  <a href="#example">演算示例</a>
+  <a href="#tasks">按任务选择</a>
+  <a href="#calculators">打开计算器</a>
+  <a href="#sources">依据</a>
+  <a href="#boundary">边界</a>
+  <a href="#faq">常见问题</a>
+</aside>
+</div>
+<section class="content-section"><h2>相关页面</h2><ul>
+<li><a href="../../guides/stp-path-cost-explained/"><strong>STP 路径开销说明</strong></a> 长模式和短模式的表，以及到根桥的路径开销如何把每一跳加起来。</li>
+<li><a href="../ip-subnet-planning/"><strong>IP 与子网规划</strong></a> 前缀、VLAN 容量、路由汇总和 MTU。汇总不会给出 OSPF Cost。</li>
+</ul></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

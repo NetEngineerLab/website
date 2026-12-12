@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-nel-locale="en" data-nel-route="topics/path-cost-route-selection/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Path Cost and Route Selection | OSPF cost, STP path cost | NetEngineerLab</title>
+<meta name="description" content="Compare OSPF interface cost from the reference bandwidth you enter and STP path cost with the long or short method.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Path Cost and Route Selection | OSPF cost, STP path cost | NetEngineerLab">
+<meta property="og:description" content="Compare OSPF interface cost from the reference bandwidth you enter and STP path cost with the long or short method.">
+<meta property="og:url" content="https://netengineerlab.com/topics/path-cost-route-selection/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/guide.css?v=eed8da34c5f9">
+<meta name="twitter:title" content="Path Cost and Route Selection | OSPF cost, STP path cost | NetEngineerLab">
+<meta name="twitter:description" content="Compare OSPF interface cost from the reference bandwidth you enter and STP path cost with the long or short method.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://netengineerlab.com/topics/"},{"@type":"ListItem","position":3,"name":"Path Cost and Route Selection","item":"https://netengineerlab.com/topics/path-cost-route-selection/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Path Cost and Route Selection | OSPF cost, STP path cost | NetEngineerLab","url":"https://netengineerlab.com/topics/path-cost-route-selection/","description":"Compare OSPF interface cost from the reference bandwidth you enter and STP path cost with the long or short method.","inLanguage":"en","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/ospf-cost-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/stp-path-cost-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/guides/stp-path-cost-explained/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/ip-subnet-planning/"}]}</script>
+<link rel="stylesheet" href="../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Path Cost and Route Selection | OSPF cost, STP path cost | NetEngineerLab","url":"https://netengineerlab.com/topics/path-cost-route-selection/","description":"Compare OSPF interface cost from the reference bandwidth you enter and STP path cost with the long or short method.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="en">
+<meta name="nel-route" content="topics/path-cost-route-selection/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/topics/path-cost-route-selection/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/path-cost-route-selection/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/path-cost-route-selection/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/path-cost-route-selection/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/path-cost-route-selection/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/path-cost-route-selection/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/path-cost-route-selection/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is an OSPF cost of 10 the same as an STP cost of 10?","acceptedAnswer":{"@type":"Answer","text":"No. With a 100000 Mbps reference, OSPF cost 10 is a 10 Gbps interface. The STP long method gives that same 10 Gbps hop a cost of 2,000. The short method gives it 2. Use the calculator that matches the protocol."}},{"@type":"Question","name":"Does a cost tie choose the root port?","acceptedAnswer":{"@type":"Answer","text":"No. When the two STP totals match, the calculator reports a tie. Bridge ID and port ID are read on the switch. The page does not invent that tie-break."}}]}</script>
+<link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../data/locales.js?v=5baa06cab2dc"></script>
+<script defer src="../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Network Engineering Intelligence Platform</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../" aria-current="page">Topics</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">English</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/path-cost-route-selection/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>English</small></a><a class="language-option" role="menuitem" href="/zh/topics/path-cost-route-selection/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinese</small></a><a class="language-option" role="menuitem" href="/es/topics/path-cost-route-selection/" lang="es" hreflang="es"><span>Español</span><small>Spanish</small></a><a class="language-option" role="menuitem" href="/id/topics/path-cost-route-selection/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesian</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/path-cost-route-selection/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Brazilian Portuguese</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">›</span><a href="../">Topics</a><span aria-hidden="true">›</span><span aria-current="page">Path Cost and Route Selection</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">PATH COST</p>
+  <h1>Path Cost and Route Selection</h1>
+  <p class="guide-lead">OSPF cost and STP path cost both prefer a lower total, and they are not the same number. Read the OSPF cost from the reference bandwidth and the interface rate. Read the STP cost from the long or short method and add it along the path. A tie on cost does not pick a root port by bridge ID or port ID.</p>
+  <div class="guide-meta"><span>OSPF</span><span>STP</span><span>ECMP</span></div>
+</section>
+<section class="topic-tools" aria-label="Related tools">
+  <div><span class="eyebrow">Related tools</span><strong>OSPF Cost Calculator</strong><p>Calculate OSPF interface costs from reference bandwidth, compare path costs and identify ECMP candidates.</p></div>
+  <a href="../../tools/ospf-cost-calculator/">Open tool →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="start">Start here</h2>
+  <p>Enter the reference bandwidth and each interface rate in <a href="../../tools/ospf-cost-calculator/">OSPF Cost Calculator</a>. The default reference on that page is 100000 Mbps. For spanning tree, list the link speeds of each path in <a href="../../tools/stp-path-cost-calculator/">STP Path Cost Calculator</a> and choose the long or the short method before you add.</p>
+  <h2 id="checks">What to check</h2>
+  <p><strong>OSPF.</strong> <a href="../../tools/ospf-cost-calculator/">OSPF Cost Calculator</a> divides the reference bandwidth by the interface bandwidth. With a 100000 Mbps reference, a 10 Gbps interface costs 10 and a 1 Gbps interface costs 100. The result is limited to the range 1 through 65535. Equal totals are ECMP candidates. The page does not check whether the adjacencies are up.</p>
+  <p><strong>STP.</strong> <a href="../../tools/stp-path-cost-calculator/">STP Path Cost Calculator</a> adds one cost per speed you list. The long method is 20000000000 / speed in kb/s, limited to 1 through 200000000. One 10 Gbps hop costs 2,000. Two 1 Gbps hops cost 20,000 + 20,000. The lower total wins. The short method uses the fixed table: 10 Gbps is 2 and 1 Gbps is 4. A speed that is not in that table, such as 25 Gbps, is not a short-method result.</p>
+  <p><strong>The same word, two costs.</strong> An OSPF cost of 10 and an STP long cost of 2,000 are not interchangeable. One comes from a reference bandwidth. The other comes from the spanning-tree method you select. The <a href="../../guides/stp-path-cost-explained/">STP path cost guide</a> walks the long and short tables and the root path cost sum.</p>
+  <h2 id="sequence">Check order</h2>
+  <ol>
+    <li>Decide which control plane you are costing: OSPF or spanning tree. Do not paste one result into the other.</li>
+    <li>For OSPF, write the reference bandwidth in megabits per second and each interface rate. Read the interface cost and compare path totals.</li>
+    <li>For STP, choose long or short, then list every hop speed on each path.</li>
+    <li>Read the lower total. If the totals match, the calculator reports a tie and does not compare bridge ID or port ID.</li>
+    <li>Check the live adjacency or the root port on the switch before you change a metric.</li>
+  </ol>
+  <h2 id="example">Worked example</h2>
+  <p>OSPF, reference bandwidth 100000 Mbps: a 10 Gbps interface costs 10 and a 1 Gbps interface costs 100. Two equal 10 Gbps paths are candidates for ECMP. The calculator does not prove that both neighbors are adjacent.</p>
+  <p>STP long method: one 10 Gbps hop totals 2,000. Two 1 Gbps hops total 40,000. The 10 Gbps hop is the lower path cost. Short method would use 2 for 10 Gbps and 4 for 1 Gbps, which is a different table.</p>
+  <h2 id="tasks">Choose by task</h2>
+  <ul>
+    <li><strong>Layer 3 metric.</strong> Use <a href="../../tools/ospf-cost-calculator/">OSPF Cost Calculator</a> when the reference bandwidth and the interface rates are what you can type. Compare totals before you call two paths ECMP.</li>
+    <li><strong>Spanning tree.</strong> Use <a href="../../tools/stp-path-cost-calculator/">STP Path Cost Calculator</a> and the <a href="../../guides/stp-path-cost-explained/">STP path cost guide</a>. Pick long or short first. A 25 Gbps hop has a long-method cost and no short-method table entry.</li>
+  </ul>
+  <h2 id="calculators">Open the calculators</h2>
+  <div class="guide-related-grid">
+    <a href="../../tools/ospf-cost-calculator/"><strong>OSPF Cost Calculator</strong><br>Calculate OSPF interface costs from reference bandwidth, compare path costs and identify ECMP candidates.</a>
+    <a href="../../tools/stp-path-cost-calculator/"><strong>STP Path Cost Calculator</strong><br>Calculate 802.1D/802.1Q port costs and root path cost for two candidate paths and see which one Spanning Tree prefers.</a>
+    <a href="../../guides/stp-path-cost-explained/"><strong>STP Path Cost Explained: Reference Table, Root Path Cost and Calculation</strong><br>STP path cost reference tables for the long and short calculation modes, root path cost addition, a topology you can recalculate, and the checks when the root port is wrong.</a>
+  </div>
+  <h2 id="sources">Sources</h2>
+  <p>These documents define the quantities. Open the link and compare it with the numbers you type.</p>
+  <ul>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc2328">RFC 2328</a>. OSPF interface cost is a metric you can derive from a reference bandwidth divided by the interface bandwidth. The calculator uses the reference and the rates you enter.</li>
+    <li><a href="https://standards.ieee.org/ieee/802.1Q/10323/">IEEE 802.1Q</a>. The long path cost is 20000000000 divided by the speed in kb/s. The short method keeps the older fixed table. RSTP is a protocol, not another name for the long table.</li>
+  </ul>
+  <h2 id="boundary">Boundary</h2>
+  <p>LAN prefixes, VLAN capacity, route summarization, IPv6 and path MTU stay on <a href="../ip-subnet-planning/">IP and subnet planning</a>. A summary prefix is not an OSPF cost.</p>
+  <p>A lower hazard score is not a lower path cost. Availability from MTBF and MTTR stays on <a href="../network-availability-reliability/">path availability and reliability</a>.</p>
+  <h2 id="faq">FAQ</h2>
+  <details>
+    <summary>Is an OSPF cost of 10 the same as an STP cost of 10?</summary>
+    <p>No. With a 100000 Mbps reference, OSPF cost 10 is a 10 Gbps interface. The STP long method gives that same 10 Gbps hop a cost of 2,000. The short method gives it 2. Use the calculator that matches the protocol.</p>
+  </details>
+  <details>
+    <summary>Does a cost tie choose the root port?</summary>
+    <p>No. When the two STP totals match, the calculator reports a tie. Bridge ID and port ID are read on the switch. The page does not invent that tie-break.</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="On this page">
+  <strong>On this page</strong>
+  <a href="#main">Overview</a>
+  <a href="#start">Start here</a>
+  <a href="#checks">What to check</a>
+  <a href="#sequence">Check order</a>
+  <a href="#example">Worked example</a>
+  <a href="#tasks">Choose by task</a>
+  <a href="#calculators">Open the calculators</a>
+  <a href="#sources">Sources</a>
+  <a href="#boundary">Boundary</a>
+  <a href="#faq">FAQ</a>
+</aside>
+</div>
+<section class="content-section"><h2>Related pages</h2><ul>
+<li><a href="../../guides/stp-path-cost-explained/"><strong>STP path cost explained</strong></a> Long and short tables, and how root path cost adds the hop costs toward the root bridge.</li>
+<li><a href="../ip-subnet-planning/"><strong>IP and subnet planning</strong></a> Prefixes, VLAN capacity, route summarization and MTU. Summarization does not assign an OSPF cost.</li>
+</ul></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Professional online tools for telecom and network engineers.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Footer navigation">
+      <a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

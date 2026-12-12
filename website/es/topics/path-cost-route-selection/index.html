@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-nel-locale="es" data-nel-route="topics/path-cost-route-selection/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coste de ruta y selección | coste OSPF, coste STP | NetEngineerLab</title>
+<meta name="description" content="Compare el coste de interfaz OSPF a partir del ancho de banda de referencia que usted escribe y el coste de camino STP con el método largo o el corto.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Coste de ruta y selección | coste OSPF, coste STP | NetEngineerLab">
+<meta property="og:description" content="Compare el coste de interfaz OSPF a partir del ancho de banda de referencia que usted escribe y el coste de camino STP con el método largo o el corto.">
+<meta property="og:url" content="https://netengineerlab.com/es/topics/path-cost-route-selection/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
+<meta name="twitter:title" content="Coste de ruta y selección | coste OSPF, coste STP | NetEngineerLab">
+<meta name="twitter:description" content="Compare el coste de interfaz OSPF a partir del ancho de banda de referencia que usted escribe y el coste de camino STP con el método largo o el corto.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://netengineerlab.com/es/"},{"@type":"ListItem","position":2,"name":"Temas","item":"https://netengineerlab.com/es/topics/"},{"@type":"ListItem","position":3,"name":"Coste de ruta y selección","item":"https://netengineerlab.com/es/topics/path-cost-route-selection/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Coste de ruta y selección | coste OSPF, coste STP | NetEngineerLab","url":"https://netengineerlab.com/es/topics/path-cost-route-selection/","description":"Compare el coste de interfaz OSPF a partir del ancho de banda de referencia que usted escribe y el coste de camino STP con el método largo o el corto.","inLanguage":"es","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/ospf-cost-calculator/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/stp-path-cost-calculator/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/es/guides/stp-path-cost-explained/"},{"@type":"WebPage","url":"https://netengineerlab.com/es/topics/ip-subnet-planning/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Coste de ruta y selección | coste OSPF, coste STP | NetEngineerLab","url":"https://netengineerlab.com/es/topics/path-cost-route-selection/","description":"Compare el coste de interfaz OSPF a partir del ancho de banda de referencia que usted escribe y el coste de camino STP con el método largo o el corto.","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="es">
+<meta name="nel-route" content="topics/path-cost-route-selection/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/es/topics/path-cost-route-selection/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/path-cost-route-selection/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/path-cost-route-selection/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/path-cost-route-selection/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/path-cost-route-selection/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/path-cost-route-selection/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/path-cost-route-selection/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Un coste OSPF de 10 es el mismo que un coste STP de 10?","acceptedAnswer":{"@type":"Answer","text":"No. Con una referencia de 100000 Mbps, el coste OSPF 10 es una interfaz de 10 Gbps. El método largo de STP da a ese mismo salto un coste de 2.000. El método corto le da 2. Use la calculadora del protocolo que corresponde."}},{"@type":"Question","name":"¿Un empate de coste elige el puerto raíz?","acceptedAnswer":{"@type":"Answer","text":"No. Cuando los dos totales STP coinciden, la calculadora informa un empate. El ID de puente y el ID de puerto se leen en el switch. La página no inventa ese desempate."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=5baa06cab2dc"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligencia para ingeniería de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegación"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegación principal">
+      <a href="../../">Inicio</a>
+      <a href="../../../tools/es/">Herramientas</a>
+      <a href="../../guides/">Guías</a>
+      <a href="../" aria-current="page">Temas</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Español</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/path-cost-route-selection/" lang="en" hreflang="en"><span>English</span><small>Inglés</small></a><a class="language-option" role="menuitem" href="/zh/topics/path-cost-route-selection/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chino simplificado</small></a><a class="language-option" role="menuitem" href="/es/topics/path-cost-route-selection/" lang="es" hreflang="es" aria-current="page"><span>Español</span><small>Español</small></a><a class="language-option" role="menuitem" href="/id/topics/path-cost-route-selection/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesio</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/path-cost-route-selection/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugués de Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Migas de pan"><a href="../../">Inicio</a><span aria-hidden="true">›</span><a href="../">Temas</a><span aria-hidden="true">›</span><span aria-current="page">Coste de ruta y selección</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">COSTE DE RUTA</p>
+  <h1>Coste de ruta y selección</h1>
+  <p class="guide-lead">El coste OSPF y el coste de camino STP prefieren un total menor, y no son el mismo número. Lea el coste OSPF a partir del ancho de referencia y de la tasa de la interfaz. Lea el coste STP del método largo o del corto y súmelo a lo largo del camino. Un empate de coste no elige el puerto raíz por ID de puente ni de puerto.</p>
+  <div class="guide-meta"><span>OSPF</span><span>STP</span><span>ECMP</span></div>
+</section>
+<section class="topic-tools" aria-label="Herramientas relacionadas">
+  <div><span class="eyebrow">Herramienta relacionada</span><strong>Calculadora de coste OSPF</strong><p>Calcula el coste OSPF de la interfaz a partir del ancho de banda de referencia y la velocidad del enlace.</p></div>
+  <a href="../../../tools/ospf-cost-calculator/es/">Abrir herramienta →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="start">Empiece aquí</h2>
+  <p>Escriba el ancho de referencia y la tasa de cada interfaz en <a href="../../../tools/ospf-cost-calculator/es/">Calculadora de coste OSPF</a>. La referencia predeterminada de esa página es 100000 Mbps. Para el árbol de expansión, liste las velocidades de cada camino en <a href="../../../tools/stp-path-cost-calculator/es/">Calculadora de coste de ruta STP</a> y elija el método largo o el corto antes de sumar.</p>
+  <h2 id="checks">Qué hay que comprobar</h2>
+  <p><strong>OSPF.</strong> <a href="../../../tools/ospf-cost-calculator/es/">Calculadora de coste OSPF</a> divide el ancho de referencia entre el ancho de la interfaz. Con una referencia de 100000 Mbps, una interfaz de 10 Gbps cuesta 10 y una de 1 Gbps cuesta 100. El resultado queda entre 1 y 65535. Los totales iguales son candidatos a ECMP. La página no comprueba si las adyacencias están levantadas.</p>
+  <p><strong>STP.</strong> <a href="../../../tools/stp-path-cost-calculator/es/">Calculadora de coste de ruta STP</a> suma un coste por cada velocidad que usted lista. El método largo es 20000000000 / velocidad en kb/s, limitado de 1 a 200000000. Un salto de 10 Gbps cuesta 2.000. Dos saltos de 1 Gbps cuestan 20.000 + 20.000. Gana el total menor. El método corto usa la tabla fija: 10 Gbps es 2 y 1 Gbps es 4. Una velocidad que no está en esa tabla, como 25 Gbps, no tiene resultado en el método corto.</p>
+  <p><strong>La misma palabra, dos costes.</strong> Un coste OSPF de 10 y un coste STP largo de 2.000 no se intercambian. Uno sale de un ancho de referencia. El otro sale del método de árbol que usted elige. La <a href="../../guides/stp-path-cost-explained/">guía de coste de camino STP</a> recorre las tablas larga y corta y la suma hacia el puente raíz.</p>
+  <h2 id="sequence">Orden de las comprobaciones</h2>
+  <ol>
+    <li>Decida qué plano de control está costeando: OSPF o el árbol de expansión. No pegue un resultado en el otro.</li>
+    <li>En OSPF, escriba el ancho de referencia en megabits por segundo y la tasa de cada interfaz. Lea el coste y compare los totales.</li>
+    <li>En STP, elija largo o corto y liste la velocidad de cada salto en cada camino.</li>
+    <li>Lea el total menor. Si los totales coinciden, la calculadora informa un empate y no compara el ID de puente ni el ID de puerto.</li>
+    <li>Compruebe la adyacencia o el puerto raíz en el switch antes de cambiar una métrica.</li>
+  </ol>
+  <h2 id="example">Ejemplo numérico</h2>
+  <p>OSPF, ancho de referencia 100000 Mbps: una interfaz de 10 Gbps cuesta 10 y una de 1 Gbps cuesta 100. Dos caminos iguales de 10 Gbps son candidatos a ECMP. La calculadora no demuestra que ambos vecinos estén adyacentes.</p>
+  <p>Método largo de STP: un salto de 10 Gbps suma 2.000. Dos saltos de 1 Gbps suman 40.000. El salto de 10 Gbps tiene el menor coste de camino. El método corto usaría 2 para 10 Gbps y 4 para 1 Gbps, que es otra tabla.</p>
+  <h2 id="tasks">Elija por tarea</h2>
+  <ul>
+    <li><strong>Métrica de capa 3.</strong> Use <a href="../../../tools/ospf-cost-calculator/es/">Calculadora de coste OSPF</a> cuando pueda escribir el ancho de referencia y las tasas. Compare los totales antes de llamar ECMP a dos caminos.</li>
+    <li><strong>Árbol de expansión.</strong> Use <a href="../../../tools/stp-path-cost-calculator/es/">Calculadora de coste de ruta STP</a> y la <a href="../../guides/stp-path-cost-explained/">guía de coste de camino STP</a>. Elija primero largo o corto. Un salto de 25 Gbps tiene coste en el método largo y no tiene fila en la tabla corta.</li>
+  </ul>
+  <h2 id="calculators">Abra las calculadoras</h2>
+  <div class="guide-related-grid">
+    <a href="../../../tools/ospf-cost-calculator/es/"><strong>Calculadora de coste OSPF</strong><br>Calcula el coste OSPF de la interfaz a partir del ancho de banda de referencia y la velocidad del enlace.</a>
+    <a href="../../../tools/stp-path-cost-calculator/es/"><strong>Calculadora de coste de ruta STP</strong><br>Calcula costes de puerto 802.1D/802.1Q y el coste de ruta raíz de dos rutas y muestra cuál prefiere Spanning Tree.</a>
+    <a href="../../guides/stp-path-cost-explained/"><strong>Coste de ruta STP: tabla de referencia, coste a la raíz y cálculo</strong><br>Tablas de coste de ruta STP en modo largo y corto, suma del coste a la raíz, una topología que se puede recalcular y las comprobaciones si el puerto raíz no coincide.</a>
+  </div>
+  <h2 id="sources">Fuentes</h2>
+  <p>Estos documentos definen las magnitudes. Abra el enlace y compárelo con los números que usted escribe.</p>
+  <ul>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc2328">RFC 2328</a>. El coste de interfaz OSPF puede obtenerse dividiendo un ancho de referencia entre el ancho de la interfaz. La calculadora usa la referencia y las tasas que usted escribe.</li>
+    <li><a href="https://standards.ieee.org/ieee/802.1Q/10323/">IEEE 802.1Q</a>. El coste largo es 20000000000 dividido entre la velocidad en kb/s. El método corto conserva la tabla fija anterior. RSTP es un protocolo, no otro nombre de la tabla larga.</li>
+  </ul>
+  <h2 id="boundary">Límite</h2>
+  <p>Los prefijos LAN, la capacidad VLAN, el resumen de rutas, IPv6 y la MTU del camino están en <a href="../ip-subnet-planning/">planificación de IP y subredes</a>. Un prefijo resumido no es un coste OSPF.</p>
+  <p>Una puntuación de riesgo más baja no es un coste de camino más bajo. La disponibilidad a partir de MTBF y MTTR está en <a href="../network-availability-reliability/">disponibilidad y fiabilidad del trayecto</a>.</p>
+  <h2 id="faq">Preguntas</h2>
+  <details>
+    <summary>¿Un coste OSPF de 10 es el mismo que un coste STP de 10?</summary>
+    <p>No. Con una referencia de 100000 Mbps, el coste OSPF 10 es una interfaz de 10 Gbps. El método largo de STP da a ese mismo salto un coste de 2.000. El método corto le da 2. Use la calculadora del protocolo que corresponde.</p>
+  </details>
+  <details>
+    <summary>¿Un empate de coste elige el puerto raíz?</summary>
+    <p>No. Cuando los dos totales STP coinciden, la calculadora informa un empate. El ID de puente y el ID de puerto se leen en el switch. La página no inventa ese desempate.</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="En esta página">
+  <strong>En esta página</strong>
+  <a href="#main">Resumen</a>
+  <a href="#start">Empiece aquí</a>
+  <a href="#checks">Qué hay que comprobar</a>
+  <a href="#sequence">Orden de las comprobaciones</a>
+  <a href="#example">Ejemplo numérico</a>
+  <a href="#tasks">Elija por tarea</a>
+  <a href="#calculators">Abra las calculadoras</a>
+  <a href="#sources">Fuentes</a>
+  <a href="#boundary">Límite</a>
+  <a href="#faq">Preguntas</a>
+</aside>
+</div>
+<section class="content-section"><h2>Páginas relacionadas</h2><ul>
+<li><a href="../../guides/stp-path-cost-explained/"><strong>Coste de camino STP</strong></a> Tablas larga y corta, y cómo el coste de camino a la raíz suma los saltos hacia el puente raíz.</li>
+<li><a href="../ip-subnet-planning/"><strong>Planificación de IP y subredes</strong></a> Prefijos, capacidad VLAN, resumen de rutas y MTU. El resumen no asigna un coste OSPF.</li>
+</ul></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Herramientas profesionales en línea para ingenieros de telecomunicaciones y redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegación del pie de página">
+      <a href="../../about/">Acerca de</a><a href="../../contact/">Contacto</a><a href="../../privacy/">Privacidad</a><a href="../../terms/">Términos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

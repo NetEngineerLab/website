@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../../data/locales.js?v=8eb836526bb9"></script>
+<script defer src="../../../data/locales.js?v=5baa06cab2dc"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -122,6 +122,7 @@
 <details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">Cara perhitungan</span></summary><div class="fb-fold-body"><p class="eq">Laju &lt; (MSS × 8) / (RTT × √p). Byte BDP = laju bit tautan × RTT / 8.</p><p>Mathis, Semke, Mahdavi, dan Ott menggambarkan laju makroskopik penghindaran kongesti TCP sebagai kira-kira satu MSS per RTT kali 1/√p, dengan p sebagai probabilitas kehilangan. Halaman ini memakai Laju = (byte MSS × 8) / (detik RTT × √p) dan menandainya sebagai batas. Contoh yang bisa dicek: MSS 1460 byte, RTT 40 ms, dan p = 0.0001. √p = 0.01 dan lajunya 29.2 Mbps. BDP mengikuti produk tunda-lebar-pita RFC 6349 setelah laju tautan diisi. ACK tertunda, cubic, pacing, dan batas aplikasi tidak ada dalam rumus.</p></div></details>
 <div class="blk faq" id="faq"><h2>Pertanyaan</h2><h3>Apakah kehilangan yang lebih rendah selalu menaikkan hasil?</h3><p>Dalam model ini, ya, karena batasnya membagi dengan √p.</p><h3>Apakah BDP wajib?</h3><p>Tidak. Biarkan laju tautan kosong dan BDP tetap kosong.</p><h3>Mengapa kehilangan 1 persen dimasukkan sebagai 0.01 pada satuan persen?</h3><p>Satuan persen membagi 100 sebelum akar kuadrat. Probabilitas 0.0001 sama dengan 0.01 persen.</p><h3>Bisakah ini sendiri menentukan ukuran sirkuit WAN?</h3><p>Tidak. Ini satu batas yang berbasis kehilangan.</p></div>
 <section class="blk" id="references"><h2>Referensi</h2><ul class="rel"><li><a href="https://dl.acm.org/doi/10.1145/263932.264023">Mathis et al., ACM CCR 1997</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6349">RFC 6349, kerangka uji throughput TCP</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc879">RFC 879, ukuran segmen maksimum TCP</a></li></ul></section>
+<p class="hub-return">Bagian dari topik <a href="../../../id/topics/throughput-channel-capacity/">Throughput dan kapasitas kanal</a>.</p>
 <!-- NEL_TOOL_GRAPH_START -->
 <section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="tcp-mathis-throughput-estimator" data-primary-workflow="loss-and-queue-models">
 <div class="section-heading"><div><p class="eyebrow">ALUR KERJA</p><h2 id="nel-tool-graph-title">Lanjutkan alur kerja</h2></div></div>

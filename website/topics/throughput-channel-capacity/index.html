@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-nel-locale="en" data-nel-route="topics/throughput-channel-capacity/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Throughput and Channel Capacity | line code, Mathis, Shannon | NetEngineerLab</title>
+<meta name="description" content="Turn a payload rate into a coded line rate, estimate TCP throughput with the Mathis model, and read the Shannon capacity of the bandwidth and SNR you enter.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Throughput and Channel Capacity | line code, Mathis, Shannon | NetEngineerLab">
+<meta property="og:description" content="Turn a payload rate into a coded line rate, estimate TCP throughput with the Mathis model, and read the Shannon capacity of the bandwidth and SNR you enter.">
+<meta property="og:url" content="https://netengineerlab.com/topics/throughput-channel-capacity/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/guide.css?v=eed8da34c5f9">
+<meta name="twitter:title" content="Throughput and Channel Capacity | line code, Mathis, Shannon | NetEngineerLab">
+<meta name="twitter:description" content="Turn a payload rate into a coded line rate, estimate TCP throughput with the Mathis model, and read the Shannon capacity of the bandwidth and SNR you enter.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://netengineerlab.com/topics/"},{"@type":"ListItem","position":3,"name":"Throughput and Channel Capacity","item":"https://netengineerlab.com/topics/throughput-channel-capacity/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Throughput and Channel Capacity | line code, Mathis, Shannon | NetEngineerLab","url":"https://netengineerlab.com/topics/throughput-channel-capacity/","description":"Turn a payload rate into a coded line rate, estimate TCP throughput with the Mathis model, and read the Shannon capacity of the bandwidth and SNR you enter.","inLanguage":"en","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/ethernet-line-coding-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/tcp-mathis-throughput-estimator/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/shannon-capacity-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/link-delay-latency/"}]}</script>
+<link rel="stylesheet" href="../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Throughput and Channel Capacity | line code, Mathis, Shannon | NetEngineerLab","url":"https://netengineerlab.com/topics/throughput-channel-capacity/","description":"Turn a payload rate into a coded line rate, estimate TCP throughput with the Mathis model, and read the Shannon capacity of the bandwidth and SNR you enter.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="en">
+<meta name="nel-route" content="topics/throughput-channel-capacity/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/topics/throughput-channel-capacity/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/throughput-channel-capacity/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/throughput-channel-capacity/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/throughput-channel-capacity/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/throughput-channel-capacity/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/throughput-channel-capacity/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/throughput-channel-capacity/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does a 10 Gbps payload already include 64b/66b overhead?","acceptedAnswer":{"@type":"Answer","text":"Not on the line-coding page. You enter the payload rate. 64b/66b multiplies it by 66/64, so 10 Gbps of payload is a 10.3125 Gbps line rate and 3.125 percent overhead."}},{"@type":"Question","name":"Is the Shannon capacity the TCP throughput?","acceptedAnswer":{"@type":"Answer","text":"No. Shannon uses the bandwidth and the SNR you enter. The 20 MHz, 20 dB case is 133.16423 Mbps. The Mathis estimate uses MSS, RTT and loss. The same page does not mix those inputs."}}]}</script>
+<link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../data/locales.js?v=5baa06cab2dc"></script>
+<script defer src="../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Network Engineering Intelligence Platform</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../" aria-current="page">Topics</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">English</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/throughput-channel-capacity/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>English</small></a><a class="language-option" role="menuitem" href="/zh/topics/throughput-channel-capacity/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinese</small></a><a class="language-option" role="menuitem" href="/es/topics/throughput-channel-capacity/" lang="es" hreflang="es"><span>Español</span><small>Spanish</small></a><a class="language-option" role="menuitem" href="/id/topics/throughput-channel-capacity/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesian</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/throughput-channel-capacity/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Brazilian Portuguese</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">›</span><a href="../">Topics</a><span aria-hidden="true">›</span><span aria-current="page">Throughput and Channel Capacity</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">THROUGHPUT</p>
+  <h1>Throughput and Channel Capacity</h1>
+  <p class="guide-lead">A payload rate, a lossy TCP estimate and a channel capacity answer three different questions. Read the coded line rate, the Mathis throughput from MSS, RTT and loss, and the Shannon limit from bandwidth and SNR. None of them is the fiber delay.</p>
+  <div class="guide-meta"><span>Line coding</span><span>Mathis</span><span>Shannon</span></div>
+</section>
+<section class="topic-tools" aria-label="Related tools">
+  <div><span class="eyebrow">Related tools</span><strong>Ethernet Line-Coding Overhead Calculator</strong><p>Expand a payload bit rate by the published 8b/10b, 64b/66b and RS-FEC codeword ratios.</p></div>
+  <a href="../../tools/ethernet-line-coding-calculator/">Open tool →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="start">Start here</h2>
+  <p>When you already know the payload rate and the line code, enter both in <a href="../../tools/ethernet-line-coding-calculator/">Ethernet Line-Coding Overhead Calculator</a>. Use the Mathis page when you have an MSS, a round-trip time and a loss probability. Use Shannon when the inputs you have are a bandwidth and a signal-to-noise ratio.</p>
+  <h2 id="checks">What to check</h2>
+  <p><strong>Line coding.</strong> <a href="../../tools/ethernet-line-coding-calculator/">Ethernet Line-Coding Overhead Calculator</a> multiplies the payload rate by the code expansion. For 64b/66b that factor is 66/64. A 10 Gbps payload becomes a 10.3125 Gbps line rate, which is 3.125 percent overhead. 8b/10b and the RS-FEC variants are separate codes on the same page.</p>
+  <p><strong>Mathis.</strong> <a href="../../tools/tcp-mathis-throughput-estimator/">TCP Mathis Throughput Estimator</a> estimates throughput as MSS × 8 / (RTT × √loss). With MSS 1460 bytes, RTT 20 ms and loss 0.01 percent, the estimate is 58.4 Mbps. The loss input is a probability. 0.01 percent is 0.0001, not 1 percent.</p>
+  <p><strong>Shannon.</strong> <a href="../../tools/shannon-capacity-calculator/">Shannon AWGN Capacity Calculator</a> uses C = B log2(1 + S/N). A 20 MHz bandwidth at 20 dB SNR is a linear ratio of 100 and a capacity of 133.16423 Mbps. That is a limit for the bandwidth and the SNR you enter. It is not the TCP throughput.</p>
+  <h2 id="sequence">Check order</h2>
+  <ol>
+    <li>Write which question you are answering: the rate on the wire, a TCP estimate under loss, or a channel limit.</li>
+    <li>Enter the payload rate and the line code. Read the line rate and the overhead.</li>
+    <li>Enter MSS, RTT and loss in the same units the Mathis page asks for. Read the estimate.</li>
+    <li>Enter bandwidth and SNR. Read the Shannon capacity in megabits per second.</li>
+    <li>Keep the three results apart. The smallest one does not automatically become the design rate.</li>
+  </ol>
+  <h2 id="example">Worked example</h2>
+  <p>64b/66b at a 10 Gbps payload uses the expansion 66/64. The line rate is 10.3125 Gbps and the overhead is 3.125 percent.</p>
+  <p>The same 10 Gbps payload is not the Mathis result. MSS 1460 bytes, RTT 20 ms and loss 0.01 percent give 58.4 Mbps. A 20 MHz channel at 20 dB gives 133.16423 Mbps. Those three numbers describe three different inputs.</p>
+  <h2 id="tasks">Choose by task</h2>
+  <ul>
+    <li><strong>Rate on the wire.</strong> Use <a href="../../tools/ethernet-line-coding-calculator/">Ethernet Line-Coding Overhead Calculator</a> when the payload rate is known and you need the coded line rate.</li>
+    <li><strong>Loss or noise.</strong> Use <a href="../../tools/tcp-mathis-throughput-estimator/">TCP Mathis Throughput Estimator</a> for MSS, RTT and loss. Use <a href="../../tools/shannon-capacity-calculator/">Shannon AWGN Capacity Calculator</a> for bandwidth and SNR. Serialization delay stays on the delay topic.</li>
+  </ul>
+  <h2 id="calculators">Open the calculators</h2>
+  <div class="guide-related-grid">
+    <a href="../../tools/ethernet-line-coding-calculator/"><strong>Ethernet Line-Coding Overhead Calculator</strong><br>Expand a payload bit rate by the published 8b/10b, 64b/66b and RS-FEC codeword ratios.</a>
+    <a href="../../tools/tcp-mathis-throughput-estimator/"><strong>TCP Mathis Throughput Estimator</strong><br>Estimate the Mathis loss-based TCP ceiling and the bandwidth-delay product from MSS, RTT and loss probability.</a>
+    <a href="../../tools/shannon-capacity-calculator/"><strong>Shannon AWGN Capacity Calculator</strong><br>Calculate the AWGN channel capacity bound C = B log2(1+S/N) from bandwidth and SNR.</a>
+  </div>
+  <h2 id="sources">Sources</h2>
+  <p>These documents define the quantities. Open the link and compare it with the numbers you type.</p>
+  <ul>
+    <li><a href="https://standards.ieee.org/ieee/802.3/10422/">IEEE 802.3</a>. 64b/66b expands 64 payload bits into a 66-bit block. The calculator applies the ratio of the code you select.</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc6349">RFC 6349</a>. TCP throughput depends on more than the line rate. The Mathis estimate on this topic uses MSS, RTT and loss only. It is not a full TCP model.</li>
+  </ul>
+  <h2 id="boundary">Boundary</h2>
+  <p>Fiber delay, copper delay, serialization time and queue wait stay on <a href="../link-delay-latency/">link delay and latency</a>. A capacity in megabits per second does not replace those microseconds.</p>
+  <p>Switch oversubscription, camera bitrate and GPU line rate stay on their own topics. This topic does not size an uplink or a NIC count.</p>
+  <h2 id="faq">FAQ</h2>
+  <details>
+    <summary>Does a 10 Gbps payload already include 64b/66b overhead?</summary>
+    <p>Not on the line-coding page. You enter the payload rate. 64b/66b multiplies it by 66/64, so 10 Gbps of payload is a 10.3125 Gbps line rate and 3.125 percent overhead.</p>
+  </details>
+  <details>
+    <summary>Is the Shannon capacity the TCP throughput?</summary>
+    <p>No. Shannon uses the bandwidth and the SNR you enter. The 20 MHz, 20 dB case is 133.16423 Mbps. The Mathis estimate uses MSS, RTT and loss. The same page does not mix those inputs.</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="On this page">
+  <strong>On this page</strong>
+  <a href="#main">Overview</a>
+  <a href="#start">Start here</a>
+  <a href="#checks">What to check</a>
+  <a href="#sequence">Check order</a>
+  <a href="#example">Worked example</a>
+  <a href="#tasks">Choose by task</a>
+  <a href="#calculators">Open the calculators</a>
+  <a href="#sources">Sources</a>
+  <a href="#boundary">Boundary</a>
+  <a href="#faq">FAQ</a>
+</aside>
+</div>
+<section class="content-section"><h2>Related pages</h2><ul>
+<li><a href="../link-delay-latency/"><strong>Link delay and latency</strong></a> Propagation, serialization and queue wait. Use that topic when the result you need is a time, not a rate.</li>
+</ul></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Professional online tools for telecom and network engineers.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Footer navigation">
+      <a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>
