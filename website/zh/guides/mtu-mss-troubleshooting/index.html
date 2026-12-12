@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>这组VXLAN开销下，1500字节的内层包会短50字节吗？ | NetEngineerLab</title><meta name="description" content="示例：下层MTU 1500，加上本计算器50字节的IPv4 VXLAN模型，有效内层MTU是1450。期望内层1500比这个上限多50字节。按有效MTU算出的TCP MSS是1410。"><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9"><meta property="og:url" content="https://netengineerlab.com/zh/guides/mtu-mss-troubleshooting/">
+<meta property="og:title" content="这组VXLAN开销下，1500字节的内层包会短50字节吗？ | NetEngineerLab">
+<meta property="og:description" content="示例：下层MTU 1500，加上本计算器50字节的IPv4 VXLAN模型，有效内层MTU是1450。期望内层1500比这个上限多50字节。按有效MTU算出的TCP MSS是1410。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="这组VXLAN开销下，1500字节的内层包会短50字节吗？ | NetEngineerLab">
+<meta name="twitter:description" content="示例：下层MTU 1500，加上本计算器50字节的IPv4 VXLAN模型，有效内层MTU是1450。期望内层1500比这个上限多50字节。按有效MTU算出的TCP MSS是1410。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"这组VXLAN开销下，1500字节的内层包会短50字节吗？","name":"这组VXLAN开销下，1500字节的内层包会短50字节吗？","description":"示例：下层MTU 1500，加上本计算器50字节的IPv4 VXLAN模型，有效内层MTU是1450。期望内层1500比这个上限多50字节。按有效MTU算出的TCP MSS是1410。","url":"https://netengineerlab.com/zh/guides/mtu-mss-troubleshooting/","inLanguage":"zh-CN","mainEntityOfPage":"https://netengineerlab.com/zh/guides/mtu-mss-troubleshooting/","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"这组VXLAN开销下，1500字节的内层包会短50字节吗？","item":"https://netengineerlab.com/zh/guides/mtu-mss-troubleshooting/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"这组VXLAN开销下，1500字节的内层包会短50字节吗？ | NetEngineerLab","url":"https://netengineerlab.com/zh/guides/mtu-mss-troubleshooting/","description":"示例：下层MTU 1500，加上本计算器50字节的IPv4 VXLAN模型，有效内层MTU是1450。期望内层1500比这个上限多50字节。按有效MTU算出的TCP MSS是1410。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="guides/mtu-mss-troubleshooting/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/zh/guides/mtu-mss-troubleshooting/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/mtu-mss-troubleshooting/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/mtu-mss-troubleshooting/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/mtu-mss-troubleshooting/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/mtu-mss-troubleshooting/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/mtu-mss-troubleshooting/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/mtu-mss-troubleshooting/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=2e0c1bb2ff73"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../" aria-current="page">工程指南</a>
+      <a href="../../topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/mtu-mss-troubleshooting/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/guides/mtu-mss-troubleshooting/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/es/guides/mtu-mss-troubleshooting/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/id/guides/mtu-mss-troubleshooting/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/mtu-mss-troubleshooting/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">指南</a><span aria-hidden="true">›</span><span aria-current="page">这组VXLAN开销下，1500字节的内层包会短50字节吗？</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">工程示例</p><h1>这组VXLAN开销下，1500字节的内层包会短50字节吗？</h1><p class="guide-lead">这是工程示例，不是现场验收。下层MTU 1500，加上本计算器50字节的IPv4 VXLAN模型，有效内层MTU是1450。期望内层1500比这个上限多50字节。按有效MTU算出的TCP MSS是1410。</p><div class="guide-meta"><span>50字节</span><span>MTU 1450</span><span>MSS 1410</span><span>示例</span></div></section><div class="guide-tool-link"><strong>配套计算器</strong><p>计算器没有可覆盖本例全部输入的网址预设。按下列数值手工输入后再对照结果。</p><a href="../../../tools/mtu-calculator/zh/">打开计算器 →</a></div><div class="guide-layout"><article class="guide-article"><p>这个示例用下层MTU减去一行封装，再从剩下的长度读TCP MSS。它不抓包。</p><h2>要输入什么</h2><ul><li>下层MTU 1500。一层：库中的“外层IPv4 + UDP + VXLAN + 内层以太网”，50字节，数量1。内层IP版本IPv4。额外IP字节0。TCP选项0。外层VLAN标签0。路径数1。</li><li>跑两遍。先把期望内层MTU设为1500，再设为1450。</li></ul><h2>可复算示例</h2><ol><li>有效内层MTU = 1500 − 50 = 1450。</li><li>期望1500：差距是1500 − 1450 = 50字节。状态失败。验收标志是BLOCK。TCP MSS取自有效MTU：1450 − 20 − 20 = 1410。如果按1500字节来宣告，MSS会是1460。1460不是这条路径能承载的MSS。</li><li>这一层栈打印出的不分片ICMP载荷是1450 − 20 − 8 = 1422。计算器给出 ping -f -l 1422 DESTINATION 和 ping -M do -s 1422 DESTINATION。1500字节这个期望对应的线路帧是1568，高于1518，所以帧长警告也会出现。</li><li>期望1450：分片差距是0，MSS仍是1410。余量是0。这低于本计算器的40字节余量线，而且只输入了一条路径，所以状态是警告。验收标志是REVIEW，不是干净通过。</li></ol><h2>怎么读结果</h2><p>这50字节是该VXLAN栈的库行。这一行把<a href="https://www.rfc-editor.org/rfc/rfc7348">RFC 7348</a>当作格式参考。字节数可以改。它不是抓包，也不是厂商上限。</p><p>MSS按有效内层MTU来配，是1410。不要把50字节再减一次。ICMP没有回应，本身不能证明路径MTU更小，因为ICMP可能被过滤。本例只输入了一条路径，计算器会标出这条单路径。</p><h2>接下来核对什么</h2><ul><li>把两个期望值都填进<a href="../../../tools/mtu-calculator/zh/">MTU与MSS计算器</a>，对照1500的BLOCK和1450的REVIEW。</li><li>在真实路径上做打印出来的不分片ping，如果有备用路径再做一次。ICMP被过滤是换一种测试的理由，不是测到的MTU。</li></ul><h2>边界</h2><p>本例没有输入外层VLAN。每加一个标签会再减4字节，1450就会变。50字节这一行是可以修改的假设，不要把它当成现场测量。</p><p><a href="../../topics/ip-subnet-planning/">IP 与子网规划</a></p></article><aside class="guide-toc guide-related-side" aria-label="相关文章"><strong>相关文章</strong><ul><li><a href="../../topics/ip-subnet-planning/">IP 与子网规划</a></li></ul></aside></div></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>
