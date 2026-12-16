@@ -2773,5 +2773,370 @@
         }
       }
     ]
+  },
+  {
+    "id": "server-vcpu-and-hardware",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "power-datacenter",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Host CPU plan, then the rest of the server",
+        "description": "Count the virtual machines the CPU can carry, then open the same server's memory, RAID and load estimate."
+      },
+      "zh": {
+        "name": "先排宿主机 CPU，再看这台服务器的其余资源",
+        "description": "先算 CPU 能放多少台虚拟机，再打开同一台服务器的内存、RAID 和负载估算。"
+      },
+      "es": {
+        "name": "Primero el CPU del host y después el resto del servidor",
+        "description": "Cuente las VM que admite el CPU y abra la memoria, el RAID y la carga estimada del mismo servidor."
+      },
+      "id": {
+        "name": "Rencana CPU host, lalu sisa server",
+        "description": "Hitung VM yang dapat ditampung CPU, lalu buka memori, RAID, dan perkiraan beban server yang sama."
+      },
+      "ptBR": {
+        "name": "Primeiro a CPU do host e depois o restante do servidor",
+        "description": "Conte as VMs que a CPU comporta e abra a memória, o RAID e a carga estimada do mesmo servidor."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "server-vcpu-oversubscription-planner",
+        "translations": {
+          "en": {
+            "action": "Count logical CPUs, allocatable vCPUs and VM slots"
+          },
+          "zh": {
+            "action": "算出逻辑 CPU、可分配 vCPU 和虚拟机台数"
+          },
+          "es": {
+            "action": "Cuente CPUs lógicas, vCPU asignables y VM"
+          },
+          "id": {
+            "action": "Hitung CPU logis, vCPU teralokasi, dan slot VM"
+          },
+          "ptBR": {
+            "action": "Conte CPUs lógicas, vCPUs alocáveis e VMs"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "server-hardware-planner",
+        "translations": {
+          "en": {
+            "action": "Read usable memory, RAID capacity and estimated load for that server"
+          },
+          "zh": {
+            "action": "查看这台服务器的可用内存、RAID 容量和估算负载"
+          },
+          "es": {
+            "action": "Lea la memoria útil, la capacidad RAID y la carga estimada de ese servidor"
+          },
+          "id": {
+            "action": "Baca memori yang dapat dipakai, kapasitas RAID, dan beban perkiraan server itu"
+          },
+          "ptBR": {
+            "action": "Leia a memória útil, a capacidade de RAID e a carga estimada desse servidor"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dwdm-capacity-and-grid",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "transport",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "DWDM fill, then the ITU grid",
+        "description": "Count the waves a demand needs, then read the ITU frequency of a selected channel."
+      },
+      "zh": {
+        "name": "先算波道容量，再查 ITU 栅格",
+        "description": "先算业务要开多少波，再查看选中波道的 ITU 频率。"
+      },
+      "es": {
+        "name": "Primero el llenado DWDM y después la rejilla ITU",
+        "description": "Cuente las ondas que pide una demanda y lea la frecuencia ITU de un canal elegido."
+      },
+      "id": {
+        "name": "Isi DWDM, lalu grid ITU",
+        "description": "Hitung gelombang yang diminta kebutuhan, lalu baca frekuensi ITU kanal yang dipilih."
+      },
+      "ptBR": {
+        "name": "Primeiro o enchimento DWDM e depois a grade ITU",
+        "description": "Conte as ondas que uma demanda pede e leia a frequência ITU de um canal escolhido."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "dwdm-channel-capacity-planner",
+        "translations": {
+          "en": {
+            "action": "Read total capacity, usable capacity and the channel count"
+          },
+          "zh": {
+            "action": "查看总容量、可用容量和所需波道数"
+          },
+          "es": {
+            "action": "Lea la capacidad total, la útil y el número de canales"
+          },
+          "id": {
+            "action": "Baca kapasitas total, kapasitas terpakai, dan jumlah kanal"
+          },
+          "ptBR": {
+            "action": "Leia a capacidade total, a útil e a quantidade de canais"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "itu-dwdm-grid-calculator",
+        "translations": {
+          "en": {
+            "action": "Read the ITU frequency and wavelength of a channel"
+          },
+          "zh": {
+            "action": "查看一个波道的 ITU 频率和波长"
+          },
+          "es": {
+            "action": "Lea la frecuencia y la longitud de onda ITU de un canal"
+          },
+          "id": {
+            "action": "Baca frekuensi dan panjang gelombang ITU sebuah kanal"
+          },
+          "ptBR": {
+            "action": "Leia a frequência e o comprimento de onda ITU de um canal"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ethernet-ber-and-line-code",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "ip-networking",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "BER test time, then the line code",
+        "description": "Convert the error count and the zero-error test time, then expand the payload rate by the Ethernet line code."
+      },
+      "zh": {
+        "name": "先算误码测试时长，再看线路编码",
+        "description": "先换算误码率和零误码测试时长，再按以太网线路编码把净荷速率展开。"
+      },
+      "es": {
+        "name": "Primero el tiempo de BER y después el código de línea",
+        "description": "Convierta el recuento de errores y el tiempo sin errores, y después expanda la tasa útil con el código de línea Ethernet."
+      },
+      "id": {
+        "name": "Waktu uji BER, lalu kode saluran",
+        "description": "Ubah jumlah galat dan waktu uji tanpa galat, lalu kembangkan laju muatan dengan kode saluran Ethernet."
+      },
+      "ptBR": {
+        "name": "Primeiro o tempo de BER e depois o código de linha",
+        "description": "Converta a contagem de erros e o tempo sem erros e depois expanda a taxa útil com o código de linha Ethernet."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "ethernet-ber-test-time-calculator",
+        "translations": {
+          "en": {
+            "action": "Read transmitted bits, measured BER and the zero-error duration"
+          },
+          "zh": {
+            "action": "查看总比特数、实测 BER 和零误码时长"
+          },
+          "es": {
+            "action": "Lea los bits, el BER medido y la duración sin errores"
+          },
+          "id": {
+            "action": "Baca bit terkirim, BER terukur, dan durasi tanpa galat"
+          },
+          "ptBR": {
+            "action": "Leia os bits, o BER medido e a duração sem erros"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "ethernet-line-coding-calculator",
+        "translations": {
+          "en": {
+            "action": "Expand the payload rate by the published line code"
+          },
+          "zh": {
+            "action": "按公开的线路编码把净荷速率展开"
+          },
+          "es": {
+            "action": "Expanda la tasa útil con el código de línea publicado"
+          },
+          "id": {
+            "action": "Kembangkan laju muatan dengan kode saluran yang diterbitkan"
+          },
+          "ptBR": {
+            "action": "Expanda a taxa útil com o código de linha publicado"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "pon-user-bandwidth-and-split",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "pon",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "PON share, then splitter loss",
+        "description": "Share the PON downstream rate, then check the optical loss of that split."
+      },
+      "zh": {
+        "name": "先分每户带宽，再看分光损耗",
+        "description": "先分 PON 下行带宽，再核算这一分光比的光损耗。"
+      },
+      "es": {
+        "name": "Primero el reparto PON y después la pérdida del divisor",
+        "description": "Reparta la tasa descendente del PON y revise la pérdida óptica de esa división."
+      },
+      "id": {
+        "name": "Bagi bandwidth PON, lalu rugi splitter",
+        "description": "Bagi laju hilir PON, lalu periksa rugi optik split itu."
+      },
+      "ptBR": {
+        "name": "Primeiro a partilha PON e depois a perda do divisor",
+        "description": "Divida a taxa de descida do PON e confira a perda óptica dessa divisão."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "pon-port-user-bandwidth-calculator",
+        "translations": {
+          "en": {
+            "action": "Read connected homes, busy-hour homes and the two per-user rates"
+          },
+          "zh": {
+            "action": "查看接入用户、忙时用户和两种每户带宽"
+          },
+          "es": {
+            "action": "Lea los hogares conectados, los de hora punta y las dos tasas por usuario"
+          },
+          "id": {
+            "action": "Baca rumah terpasang, rumah jam sibuk, dan dua laju per pengguna"
+          },
+          "ptBR": {
+            "action": "Leia os lares ligados, os da hora de pico e as duas taxas por usuário"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "pon-splitter-loss",
+        "translations": {
+          "en": {
+            "action": "Check splitter loss for the same split ratio"
+          },
+          "zh": {
+            "action": "核算同一分光比的分光损耗"
+          },
+          "es": {
+            "action": "Revise la pérdida del divisor para la misma relación"
+          },
+          "id": {
+            "action": "Periksa rugi splitter untuk rasio split yang sama"
+          },
+          "ptBR": {
+            "action": "Confira a perda do divisor para a mesma razão"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ran-fronthaul-and-radio",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "wireless",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Fronthaul rate, then the radio link",
+        "description": "See whether the fronthaul interface covers the I/Q line rate, then check the radio link budget."
+      },
+      "zh": {
+        "name": "先前传速率，再看无线链路",
+        "description": "先看前传接口够不够 I/Q 线路速率，再核算无线链路预算。"
+      },
+      "es": {
+        "name": "Primero la tasa de fronthaul y después el enlace radio",
+        "description": "Vea si el interfaz de fronthaul cubre la tasa de línea I/Q y revise el presupuesto del enlace radio."
+      },
+      "id": {
+        "name": "Laju fronthaul, lalu tautan radio",
+        "description": "Lihat apakah antarmuka fronthaul menutupi laju saluran I/Q, lalu periksa anggaran tautan radio."
+      },
+      "ptBR": {
+        "name": "Primeiro a taxa de fronthaul e depois o enlace de rádio",
+        "description": "Veja se a interface de fronthaul cobre a taxa de linha I/Q e confira o orçamento do enlace de rádio."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "ran-fronthaul-bandwidth-calculator",
+        "translations": {
+          "en": {
+            "action": "Read the I/Q rate, the line rate and whether the interface is enough"
+          },
+          "zh": {
+            "action": "查看 I/Q 速率、线路速率，以及接口够不够"
+          },
+          "es": {
+            "action": "Lea la tasa I/Q, la tasa de línea y si el interfaz alcanza"
+          },
+          "id": {
+            "action": "Baca laju I/Q, laju saluran, dan apakah antarmuka cukup"
+          },
+          "ptBR": {
+            "action": "Leia a taxa I/Q, a taxa de linha e se a interface chega"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "wireless-link-budget-calculator",
+        "translations": {
+          "en": {
+            "action": "Check received level and fade margin on the radio hop"
+          },
+          "zh": {
+            "action": "核算无线跳的接收电平和衰落余量"
+          },
+          "es": {
+            "action": "Revise el nivel recibido y el margen de desvanecimiento del vano radio"
+          },
+          "id": {
+            "action": "Periksa level terima dan margin fading pada hop radio"
+          },
+          "ptBR": {
+            "action": "Confira o nível recebido e a margem de desvanecimento do enlace de rádio"
+          }
+        }
+      }
+    ]
   }
 ]

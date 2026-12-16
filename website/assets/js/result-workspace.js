@@ -278,7 +278,12 @@
     "transmission-ring-optimization-risk-analyzer": 1,
     "vlan-ip-capacity-planner": 1,
     "wifi-coverage-capacity-planner": 1,
-    "wireless-link-budget-calculator": 1
+    "wireless-link-budget-calculator": 1,
+    "server-vcpu-oversubscription-planner": 1,
+    "dwdm-channel-capacity-planner": 1,
+    "ethernet-ber-test-time-calculator": 1,
+    "pon-port-user-bandwidth-calculator": 1,
+    "ran-fronthaul-bandwidth-calculator": 1
   };
 
   // Every included calculator gets the phone field bar, numeric keypad hints,

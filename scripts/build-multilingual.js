@@ -115,7 +115,8 @@ const fieldOpsTools=new Set([
  "stp-path-cost-calculator","subnet-calculator","switch-uplink-oversubscription-calculator","tcp-mathis-throughput-estimator",
  "telecom-ac-dc-breaker-sizing","telecom-rectifier-dc-power-sizing","telecom-solar-battery-sizing-calculator",
  "transmission-ring-optimization-risk-analyzer","ups-capacity-battery-runtime-calculator","vlan-ip-capacity-planner","vm-memory-planner",
- "wifi-coverage-capacity-planner","wireless-link-budget-calculator"
+ "wifi-coverage-capacity-planner","wireless-link-budget-calculator",
+ "server-vcpu-oversubscription-planner","dwdm-channel-capacity-planner","ethernet-ber-test-time-calculator","pon-port-user-bandwidth-calculator","ran-fronthaul-bandwidth-calculator"
 ]);
 const assetVersionCache=new Map();
 function isRootDirectoryRoute(route){return rootDirectoryRoutes.has(route)}

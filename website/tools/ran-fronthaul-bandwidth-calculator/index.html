@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-nel-locale="en" data-nel-route="tools/ran-fronthaul-bandwidth-calculator/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-base" content="./">
+<title>RAN Fronthaul Bandwidth Calculator: I/Q Rate and Interface Fit | NetEngineerLab</title>
+<meta name="description" content="Size the bandwidth between a BBU/DU and an RRU/RU from sample rate, I/Q bits, antenna streams, control-word overhead and line coding, then compare it with the fronthaul interface.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" href="/assets/icons/favicon.svg?v=1.9.5-06" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="css/style.css?v=3e625a824a21">
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<meta name="theme-color" content="#176ff2">
+<meta property="og:url" content="https://netengineerlab.com/tools/ran-fronthaul-bandwidth-calculator/">
+<meta property="og:title" content="RAN Fronthaul Bandwidth Calculator: I/Q Rate and Interface Fit | NetEngineerLab">
+<meta property="og:description" content="Size the bandwidth between a BBU/DU and an RRU/RU from sample rate, I/Q bits, antenna streams, control-word overhead and line coding, then compare it with the fronthaul interface.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RAN Fronthaul Bandwidth Calculator: I/Q Rate and Interface Fit | NetEngineerLab">
+<meta name="twitter:description" content="Size the bandwidth between a BBU/DU and an RRU/RU from sample rate, I/Q bits, antenna streams, control-word overhead and line coding, then compare it with the fronthaul interface.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://netengineerlab.com/tools/"},{"@type":"ListItem","position":3,"name":"RAN Fronthaul Bandwidth Calculator","item":"https://netengineerlab.com/tools/ran-fronthaul-bandwidth-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"RAN Fronthaul Bandwidth Calculator","url":"https://netengineerlab.com/tools/ran-fronthaul-bandwidth-calculator/","description":"Size the bandwidth between a BBU/DU and an RRU/RU from sample rate, I/Q bits, antenna streams, control-word overhead and line coding, then compare it with the fronthaul interface.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../../assets/css/result-workspace.css?v=5258447fed29">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"RAN Fronthaul Bandwidth Calculator: I/Q Rate and Interface Fit | NetEngineerLab","url":"https://netengineerlab.com/tools/ran-fronthaul-bandwidth-calculator/","description":"Size the bandwidth between a BBU/DU and an RRU/RU from sample rate, I/Q bits, antenna streams, control-word overhead and line coding, then compare it with the fronthaul interface.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="en">
+<meta name="nel-route" content="tools/ran-fronthaul-bandwidth-calculator/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/ran-fronthaul-bandwidth-calculator/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/ran-fronthaul-bandwidth-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/ran-fronthaul-bandwidth-calculator/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/ran-fronthaul-bandwidth-calculator/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/ran-fronthaul-bandwidth-calculator/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/ran-fronthaul-bandwidth-calculator/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/ran-fronthaul-bandwidth-calculator/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where does 1.8432 Gbps come from?","acceptedAnswer":{"@type":"Answer","text":"30.72e6 × 2 × 15 × 2 = 1.8432 Gbps of I and Q samples."}},{"@type":"Question","name":"Why does the line rate become 2.4576 Gbps?","acceptedAnswer":{"@type":"Answer","text":"1.8432 × 16/15 × 10/8 = 2.4576. That is the CPRI control word and 8b/10b."}},{"@type":"Question","name":"Is 100% utilization enough?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enough means the interface rate is at least the line rate. Option 3 matches this LTE example exactly."}},{"@type":"Question","name":"Is this eCPRI packet bandwidth?","acceptedAnswer":{"@type":"Answer","text":"No. This is the constant-bit-rate CPRI form. Packet fronthaul uses a different overhead."}}]}</script>
+<link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../data/locales.js?v=f82271941a82"></script>
+<script defer src="../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
+<link rel="stylesheet" href="../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1" data-nel-offline-worker="1">
+<a class="skip" href="#calculator">Skip to calculator</a>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Network Engineering Intelligence Platform</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../" aria-current="page">Tools</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../../topics/">Topics</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">English</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/ran-fronthaul-bandwidth-calculator/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>English</small></a><a class="language-option" role="menuitem" href="/tools/ran-fronthaul-bandwidth-calculator/zh/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinese</small></a><a class="language-option" role="menuitem" href="/tools/ran-fronthaul-bandwidth-calculator/es/" lang="es" hreflang="es"><span>Español</span><small>Spanish</small></a><a class="language-option" role="menuitem" href="/tools/ran-fronthaul-bandwidth-calculator/id/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesian</small></a><a class="language-option" role="menuitem" href="/tools/ran-fronthaul-bandwidth-calculator/pt-br/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Brazilian Portuguese</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">Start calculating</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Breadcrumb">
+  <a href="../../">Home</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../">Tools</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">RAN Fronthaul Bandwidth Calculator</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">RADIO ACCESS</p><p class="hero-title">RAN Fronthaul Bandwidth Calculator</p><p>Size the bandwidth between a BBU/DU and an RRU/RU from sample rate, I/Q bits, antenna streams, control-word overhead and line coding, then compare it with the fronthaul interface.</p><div class="hero-tags"><span>CPRI</span><span>Fronthaul</span><span>I/Q</span></div></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid" data-engine="NEL_RanFronthaul" data-primary="lineGbps" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> <a href="../">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">RAN Fronthaul Bandwidth Calculator</span></nav>
+<h1 class="tool-page-label">RAN Fronthaul Bandwidth Calculator</h1>
+<p class="tool-lede">Size the bandwidth between a BBU/DU and an RRU/RU from sample rate, I/Q bits, antenna streams, control-word overhead and line coding, then compare it with the fronthaul interface.</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel">
+<h2 class="panel-h">Inputs</h2>
+<p class="hint">The result follows the inputs. An invalid input explains why and clears the previous numbers.</p>
+<div class="fields"><div class="field f"><label for="samplePreset">Sample-rate preset</label><div class="inp input-wrap sel"><select id="samplePreset" data-example="lte20" data-fills="{&quot;lte20&quot;:&quot;30.72&quot;,&quot;lte10&quot;:&quot;15.36&quot;,&quot;nr100&quot;:&quot;122.88&quot;}" data-fill-target="sampleRateMsps"><option value="lte20" selected>LTE 20 MHz, 30.72 Msps</option><option value="lte10">LTE 10 MHz, 15.36 Msps</option><option value="nr100">NR 100 MHz, 122.88 Msps</option><option value="custom">Custom sample rate</option></select></div></div><div class="field f"><label for="sampleRateMsps">Sample rate</label><div class="inp input-wrap"><input id="sampleRateMsps" data-field="sampleRateMsps" data-example="30.72" type="text" inputmode="decimal" value="30.72" step="0.01"><span>Msps</span></div></div><div class="field f"><label for="bitsPerSample">I/Q bits per sample</label><div class="inp input-wrap"><input id="bitsPerSample" data-field="bitsPerSample" data-example="15" type="text" inputmode="decimal" value="15"><span>bits</span></div></div><div class="field f"><label for="antennas">Antennas or streams</label><div class="inp input-wrap"><input id="antennas" data-field="antennas" data-example="2" type="text" inputmode="decimal" value="2"><span>streams</span></div></div><div class="field f"><label for="controlWord">Control-word overhead</label><div class="inp input-wrap sel"><select id="controlWord" data-example="cpri-1/16" data-field="controlWord"><option value="cpri-1/16" selected>CPRI, 1 word in 16 (×16/15)</option><option value="none">No control-word overhead</option><option value="custom">Custom fraction of the frame</option></select></div></div><div class="field f"><label for="controlFraction">Custom control-word fraction</label><div class="inp input-wrap"><input id="controlFraction" data-field="controlFraction" data-example="0.0625" type="text" inputmode="decimal" value="0.0625" step="0.0001"></div></div><div class="field f"><label for="lineCoding">Line coding</label><div class="inp input-wrap sel"><select id="lineCoding" data-example="8b10b" data-field="lineCoding"><option value="8b10b" selected>8b/10b (×10/8)</option><option value="64b66b">64b/66b (×66/64)</option><option value="none">No line coding</option></select></div></div><div class="field f"><label for="interfacePreset">Fronthaul interface preset</label><div class="inp input-wrap sel"><select id="interfacePreset" data-example="cpri3" data-fills="{&quot;cpri3&quot;:&quot;2.4576&quot;,&quot;cpri5&quot;:&quot;4.9152&quot;,&quot;10g&quot;:&quot;10&quot;,&quot;25g&quot;:&quot;25&quot;}" data-fill-target="interfaceGbps"><option value="cpri3" selected>CPRI option 3, 2.4576 Gbps</option><option value="cpri5">CPRI option 5, 4.9152 Gbps</option><option value="10g">10 GbE</option><option value="25g">25 GbE</option><option value="custom">Custom interface rate</option></select></div></div><div class="field f"><label for="interfaceGbps">Fronthaul interface rate</label><div class="inp input-wrap"><input id="interfaceGbps" data-field="interfaceGbps" data-example="2.4576" type="text" inputmode="decimal" value="2.4576" step="0.0001"><span>Gbps</span></div></div></div>
+<p id="validation" class="validation" role="alert"></p>
+<div class="input-actions"><button id="calculateBtn" class="btn btn-primary" type="button">Calculate</button><button id="exampleBtn" class="btn btn-ghost" type="button">Load example</button><button id="resetBtn" class="btn btn-ghost" type="button">Reset</button></div>
+<div class="formula-card"><h3>Formula</h3><code>I/Q payload = sample rate × 2 × bits per sample × antennas. CPRI line rate = I/Q payload × 16/15 × 10/8. Interface use = line rate ÷ interface rate.</code><p>This is a planning estimate. It is not a measurement from the live host, line system, or test set.</p></div>
+</section>
+<section class="result-panel card nel-tool-result readout" id="result" aria-live="polite">
+<h2 class="ro-h">Result</h2>
+<p id="statusLine" class="hint"></p>
+<div class="metric-grid"><article class="metric"><span class="lbl" id="lbl-iqGbps">I/Q payload rate</span><span class="val" id="out-iqGbps" data-out="iqGbps"><span class="num">—</span><span class="unit">Gbps</span></span></article><article class="metric"><span class="lbl" id="lbl-lineGbps">Fronthaul line rate</span><span class="val" id="out-lineGbps" data-out="lineGbps"><span class="num">—</span><span class="unit">Gbps</span></span></article><article class="metric"><span class="lbl" id="lbl-utilizationPercent">Interface utilization</span><span class="val" id="out-utilizationPercent" data-out="utilizationPercent"><span class="num">—</span><span class="unit">%</span></span></article><article class="metric"><span class="lbl" id="lbl-interfaceFit">Does the interface cover the line rate</span><span class="val" id="out-interfaceFit" data-out="interfaceFit"><span class="num">—</span></span></article></div>
+<div class="result-actions ro-acts"><button id="copyBtn" type="button">Copy result</button><button id="csvBtn" type="button">Export CSV</button></div>
+</section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="On this page"><h4>On this page</h4><a href="#about-scope">About and applicability</a><a href="#methodology">How it is calculated</a><a href="#faq">FAQ</a><a href="#references">References</a><a href="#nel-tool-graph">Engineering workflow</a></nav>
+<div class="prose">
+<details class="fb-fold blk" id="about-scope" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">About and applicability</span></summary><div class="fb-fold-body"><p>LTE 20 MHz samples at 30.72 Msps. With 15-bit I/Q and 2 antennas the payload is 1.8432 Gbps. The CPRI control word is 1 of every 16 words and 8b/10b expands the line, so the line rate is 2.4576 Gbps. A CPRI option 3 interface at that same rate is fully used and still covers the flow.</p><p>This is a planning estimate. It is not a measurement from the live host, line system, or test set.</p><p class="about-meta">Content reviewed: 2026-12-16</p></div></details>
+<details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">How it is calculated</span></summary><div class="fb-fold-body"><p class="eq">I/Q payload = sample rate × 2 × bits per sample × antennas. CPRI line rate = I/Q payload × 16/15 × 10/8. Interface use = line rate ÷ interface rate.</p><p>The factor of 2 counts I and Q. CPRI puts one control word beside 15 I/Q words, which is the 16/15 multiplier, and 8b/10b is the 10/8 multiplier. Choose no overhead and no line code when you only want the raw I/Q payload. The interface is enough when its rate is at least the line rate.</p></div></details>
+<div class="blk faq" id="faq"><h2>FAQ</h2><h3>Where does 1.8432 Gbps come from?</h3><p>30.72e6 × 2 × 15 × 2 = 1.8432 Gbps of I and Q samples.</p><h3>Why does the line rate become 2.4576 Gbps?</h3><p>1.8432 × 16/15 × 10/8 = 2.4576. That is the CPRI control word and 8b/10b.</p><h3>Is 100% utilization enough?</h3><p>Yes. Enough means the interface rate is at least the line rate. Option 3 matches this LTE example exactly.</p><h3>Is this eCPRI packet bandwidth?</h3><p>No. This is the constant-bit-rate CPRI form. Packet fronthaul uses a different overhead.</p></div>
+<section class="blk" id="references"><h2>References</h2><ul class="rel"><li><a href="https://www.cpri.info/spec.html">www.cpri.info/spec.html</a></li><li><a href="https://www.3gpp.org/specifications-technologies/releases">www.3gpp.org/specifications-technologies/releases</a></li></ul></section>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="ran-fronthaul-bandwidth-calculator" data-primary-workflow="ran-fronthaul-and-radio">
+<div class="section-heading"><div><p class="eyebrow">ENGINEERING WORKFLOW</p><h2 id="nel-tool-graph-title">Continue the engineering workflow</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Current workflow</span><strong>Fronthaul rate, then the radio link</strong><p>See whether the fronthaul interface covers the I/Q line rate, then check the radio link budget.</p></div><div class="nel-workflow-step"><strong>Step 1 of 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Step 1 of 2" aria-label="Step 1 of 2"><span style="width:50%"></span></div></div></div>
+<div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">Previous</span><strong>Workflow start</strong></div><a class="nel-tool-graph-card" href="/tools/wireless-link-budget-calculator/"><span class="nel-tool-graph-label">Next</span><strong>Wireless Link Budget Calculator</strong><span class="nel-tool-graph-description">Calculate EIRP, FSPL, received signal, fade margin and Fresnel-zone clearance.</span></a></div>
+<h3 class="nel-tool-graph-subtitle">Related tools</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/wireless-link-budget-calculator/"><strong>Wireless Link Budget Calculator</strong><span class="nel-tool-graph-description">Calculate EIRP, FSPL, received signal, fade margin and Fresnel-zone clearance.</span></a><a class="nel-tool-graph-card" href="/tools/ethernet-line-coding-calculator/"><strong>Ethernet Line-Coding Overhead Calculator</strong><span class="nel-tool-graph-description">Expand a payload bit rate by the published 8b/10b, 64b/66b and RS-FEC codeword ratios.</span></a><a class="nel-tool-graph-card" href="/tools/shannon-capacity-calculator/"><strong>Shannon AWGN Capacity Calculator</strong><span class="nel-tool-graph-description">Calculate the AWGN channel capacity bound C = B log2(1+S/N) from bandwidth and SNR.</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Professional online tools for telecom and network engineers.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Footer navigation">
+      <a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script type="application/json" id="nel-copy">{"calculate":"Calculate","example":"Load example","reset":"Reset","copy":"Copy result","csv":"Export CSV","invalid":"Check the highlighted limit. The previous result has been cleared.","ready":"Result updated from the current inputs.","status":{"enough":"The interface rate covers the line rate","short":"The interface rate is below the line rate"},"errors":{"empty":"Enter a value.","invalid-number":"Enter a finite decimal number.","non-finite":"The value must be finite.","overflow":"The calculation overflowed. Use a smaller input.","bad-unit":"Choose a supported unit.","sample-range":"Sample rate must be greater than 0 and at most 1000 Msps.","bit-range":"Enter 1 to 32 bits per sample.","antenna-range":"Enter 1 to 128 antennas or streams.","bad-coding":"Choose a line code.","bad-control":"Choose a control-word overhead.","control-range":"A custom control fraction must be from 0 up to, but not including, 1.","interface-range":"Interface rate must be greater than 0 and at most 800 Gbps."}}</script>
+<script src="js/engine.js?v=d90b92fb0552"></script>
+<script src="js/app.js?v=41d8f2ad7e42"></script>
+<script src="js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="../../assets/js/result-workspace.js?v=169633c35c29"></script>
+</body>
+</html>

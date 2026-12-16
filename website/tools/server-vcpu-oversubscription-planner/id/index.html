@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-nel-locale="id" data-nel-route="tools/server-vcpu-oversubscription-planner/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-base" content="../">
+<title>Perencana CPU dan vCPU server: CPU logis, vCPU, jumlah VM | NetEngineerLab</title>
+<meta name="description" content="Lihat berapa mesin virtual yang dapat ditampung satu host dari soket, inti, thread, cadangan host, dan rasio oversubscription vCPU.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" href="/assets/icons/favicon.svg?v=1.9.5-06" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="../css/style.css?v=3e625a824a21">
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<meta name="theme-color" content="#176ff2">
+<meta property="og:url" content="https://netengineerlab.com/tools/server-vcpu-oversubscription-planner/id/">
+<meta property="og:title" content="Perencana CPU dan vCPU server: CPU logis, vCPU, jumlah VM | NetEngineerLab">
+<meta property="og:description" content="Lihat berapa mesin virtual yang dapat ditampung satu host dari soket, inti, thread, cadangan host, dan rasio oversubscription vCPU.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Perencana CPU dan vCPU server: CPU logis, vCPU, jumlah VM | NetEngineerLab">
+<meta name="twitter:description" content="Lihat berapa mesin virtual yang dapat ditampung satu host dari soket, inti, thread, cadangan host, dan rasio oversubscription vCPU.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Alat","item":"https://netengineerlab.com/tools/id/"},{"@type":"ListItem","position":3,"name":"Perencana CPU dan vCPU virtualisasi server","item":"https://netengineerlab.com/tools/server-vcpu-oversubscription-planner/id/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Perencana CPU dan vCPU virtualisasi server","url":"https://netengineerlab.com/tools/server-vcpu-oversubscription-planner/id/","description":"Lihat berapa mesin virtual yang dapat ditampung satu host dari soket, inti, thread, cadangan host, dan rasio oversubscription vCPU.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"id","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../../../assets/css/result-workspace.css?v=5258447fed29">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Perencana CPU dan vCPU server: CPU logis, vCPU, jumlah VM | NetEngineerLab","url":"https://netengineerlab.com/tools/server-vcpu-oversubscription-planner/id/","description":"Lihat berapa mesin virtual yang dapat ditampung satu host dari soket, inti, thread, cadangan host, dan rasio oversubscription vCPU.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="tools/server-vcpu-oversubscription-planner/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/server-vcpu-oversubscription-planner/id/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/server-vcpu-oversubscription-planner/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/server-vcpu-oversubscription-planner/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/server-vcpu-oversubscription-planner/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/server-vcpu-oversubscription-planner/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/server-vcpu-oversubscription-planner/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/server-vcpu-oversubscription-planner/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah 2×24×2 berarti 96 inti?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Hasil itu adalah 96 CPU logis. Inti fisik adalah 2×24 = 48."}},{"@type":"Question","name":"Cadangan dikurangkan di mana?","acceptedAnswer":{"@type":"Answer","text":"Tetap untuk hypervisor dan manajemen, sebelum oversubscription."}},{"@type":"Question","name":"Mengapa jumlah VM dibulatkan ke bawah?","acceptedAnswer":{"@type":"Answer","text":"VM yang tidak penuh tidak dihitung. Pada contoh, 368 ÷ 4 habis."}},{"@type":"Question","name":"Apakah memori ikut dihitung?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Hitung CPU di sini, lalu periksa memori, disk, dan daya server yang sama."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=f82271941a82"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+<script defer src="../../../assets/js/id-launch-runtime.js?v=15e82e115f7b"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-id.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1" data-nel-offline-worker="1">
+<a class="skip" href="#calculator">Lewati ke kalkulator</a>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../id/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../../id/">Beranda</a>
+      <a href="../../id/" aria-current="page">Alat</a>
+      <a href="../../../id/guides/">Panduan</a>
+      <a href="../../../id/topics/">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/server-vcpu-oversubscription-planner/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/tools/server-vcpu-oversubscription-planner/zh/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/tools/server-vcpu-oversubscription-planner/es/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/tools/server-vcpu-oversubscription-planner/id/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/tools/server-vcpu-oversubscription-planner/pt-br/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">Mulai menghitung</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Breadcrumb">
+  <a href="../../../id/">Beranda</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../id/">Alat</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Perencana CPU dan vCPU virtualisasi server</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">KAPASITAS SERVER</p><p class="hero-title">Perencana CPU dan vCPU virtualisasi server</p><p>Lihat berapa mesin virtual yang dapat ditampung satu host dari soket, inti, thread, cadangan host, dan rasio oversubscription vCPU.</p><div class="hero-tags"><span>vCPU</span><span>Oversubscription</span><span>VM</span></div></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid" data-engine="NEL_ServerVcpu" data-primary="vmCount" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../id/">Beranda</a> <span aria-hidden="true">/</span> <a href="../../id/">Alat</a> <span aria-hidden="true">/</span> <span aria-current="page">Perencana CPU dan vCPU virtualisasi server</span></nav>
+<h1 class="tool-page-label">Perencana CPU dan vCPU virtualisasi server</h1>
+<p class="tool-lede">Lihat berapa mesin virtual yang dapat ditampung satu host dari soket, inti, thread, cadangan host, dan rasio oversubscription vCPU.</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel">
+<h2 class="panel-h">Masukan</h2>
+<p class="hint">Hasil mengikuti masukan. Masukan yang tidak sah menjelaskan penyebabnya dan menghapus angka sebelumnya.</p>
+<div class="fields"><div class="field f"><label for="sockets">Soket CPU</label><div class="inp input-wrap"><input id="sockets" data-field="sockets" data-example="2" type="text" inputmode="decimal" value="2"><span>soket</span></div></div><div class="field f"><label for="coresPerSocket">Inti per soket</label><div class="inp input-wrap"><input id="coresPerSocket" data-field="coresPerSocket" data-example="24" type="text" inputmode="decimal" value="24"><span>inti</span></div></div><div class="field f"><label for="threadsPerCore">Thread per inti</label><div class="inp input-wrap"><input id="threadsPerCore" data-field="threadsPerCore" data-example="2" type="text" inputmode="decimal" value="2"><span>thread</span></div></div><div class="field f"><label for="reservedLogical">CPU logis yang dicadangkan untuk host</label><div class="inp input-wrap"><input id="reservedLogical" data-field="reservedLogical" data-example="4" type="text" inputmode="decimal" value="4"><span>logis</span></div></div><div class="field f"><label for="oversubscription">Rasio oversubscription vCPU</label><div class="inp input-wrap"><input id="oversubscription" data-field="oversubscription" data-example="4" type="text" inputmode="decimal" value="4" step="0.1"><span>: 1</span></div></div><div class="field f"><label for="vcpuPerVm">vCPU per mesin virtual</label><div class="inp input-wrap"><input id="vcpuPerVm" data-field="vcpuPerVm" data-example="4" type="text" inputmode="decimal" value="4"><span>vCPU</span></div></div></div>
+<p id="validation" class="validation" role="alert"></p>
+<div class="input-actions"><button id="calculateBtn" class="btn btn-primary" type="button">Hitung</button><button id="exampleBtn" class="btn btn-ghost" type="button">Muat contoh</button><button id="resetBtn" class="btn btn-ghost" type="button">Atur ulang</button></div>
+<div class="formula-card"><h3>Rumus</h3><code>Inti fisik = soket × inti per soket. CPU logis = inti fisik × thread per inti. vCPU yang dapat dialokasikan = (CPU logis − cadangan) × oversubscription. Jumlah VM = floor(vCPU teralokasi ÷ vCPU per VM).</code><p>Ini perkiraan perencanaan, bukan pengukuran dari perangkat, sistem, atau alat uji yang sedang berjalan.</p></div>
+</section>
+<section class="result-panel card nel-tool-result readout" id="result" aria-live="polite">
+<h2 class="ro-h">Hasil</h2>
+<p id="statusLine" class="hint"></p>
+<div class="metric-grid"><article class="metric"><span class="lbl" id="lbl-physicalCores">Inti fisik</span><span class="val" id="out-physicalCores" data-out="physicalCores"><span class="num">—</span><span class="unit">inti</span></span></article><article class="metric"><span class="lbl" id="lbl-logicalCpus">CPU logis</span><span class="val" id="out-logicalCpus" data-out="logicalCpus"><span class="num">—</span><span class="unit">logis</span></span></article><article class="metric"><span class="lbl" id="lbl-availableLogical">CPU logis yang tersisa untuk VM</span><span class="val" id="out-availableLogical" data-out="availableLogical"><span class="num">—</span><span class="unit">logis</span></span></article><article class="metric"><span class="lbl" id="lbl-allocatableVcpu">vCPU yang dapat dialokasikan</span><span class="val" id="out-allocatableVcpu" data-out="allocatableVcpu"><span class="num">—</span><span class="unit">vCPU</span></span></article><article class="metric"><span class="lbl" id="lbl-vmCount">Mesin virtual yang muat</span><span class="val" id="out-vmCount" data-out="vmCount"><span class="num">—</span><span class="unit">VM</span></span></article></div>
+<div class="result-actions ro-acts"><button id="copyBtn" type="button">Salin hasil</button><button id="csvBtn" type="button">Ekspor CSV</button></div>
+</section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="Di halaman ini"><h4>Di halaman ini</h4><a href="#about-scope">Tentang dan penerapan</a><a href="#methodology">Cara perhitungannya</a><a href="#faq">Tanya jawab</a><a href="#references">Referensi</a><a href="#nel-tool-graph">Alur kerja rekayasa</a></nav>
+<div class="prose">
+<details class="fb-fold blk" id="about-scope" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">Tentang dan penerapan</span></summary><div class="fb-fold-body"><p>Pakai ini saat host virtualisasi diukur dari CPU. Dua soket 24 inti dengan dua thread menghasilkan 48 inti fisik dan 96 CPU logis. Cadangan 4 menyisakan 92. Pada 4:1 ada 368 vCPU yang dapat dialokasikan, dan 4 vCPU per VM menghasilkan 92 mesin virtual. Memori, penyimpanan, dan NUMA tetap diperiksa terpisah.</p><p>Ini perkiraan perencanaan, bukan pengukuran dari perangkat, sistem, atau alat uji yang sedang berjalan.</p><p class="about-meta">Content reviewed: 2026-12-16</p></div></details>
+<details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">Cara perhitungannya</span></summary><div class="fb-fold-body"><p class="eq">Inti fisik = soket × inti per soket. CPU logis = inti fisik × thread per inti. vCPU yang dapat dialokasikan = (CPU logis − cadangan) × oversubscription. Jumlah VM = floor(vCPU teralokasi ÷ vCPU per VM).</p><p>Hyper-threading membuat satu inti fisik tampil sebagai dua CPU logis, jadi jumlah thread adalah pengali, bukan inti tambahan. Cadangan tetap untuk hypervisor dan manajemen. Sisa vCPU yang tidak cukup untuk satu VM lagi dibuang oleh pembulatan ke bawah.</p></div></details>
+<div class="blk faq" id="faq"><h2>Tanya jawab</h2><h3>Apakah 2×24×2 berarti 96 inti?</h3><p>Tidak. Hasil itu adalah 96 CPU logis. Inti fisik adalah 2×24 = 48.</p><h3>Cadangan dikurangkan di mana?</h3><p>Tetap untuk hypervisor dan manajemen, sebelum oversubscription.</p><h3>Mengapa jumlah VM dibulatkan ke bawah?</h3><p>VM yang tidak penuh tidak dihitung. Pada contoh, 368 ÷ 4 habis.</p><h3>Apakah memori ikut dihitung?</h3><p>Tidak. Hitung CPU di sini, lalu periksa memori, disk, dan daya server yang sama.</p></div>
+<section class="blk" id="references"><h2>Referensi</h2><ul class="rel"><li><a href="https://www.intel.com/content/www/us/en/developer/articles/technical/intel-hyper-threading-technology.html">www.intel.com/content/www/us/en/developer/articles/technical/intel-hyper-threading-technology.html</a></li><li><a href="https://www.kernel.org/doc/html/latest/admin-guide/kernel-parameters.html">www.kernel.org/doc/html/latest/admin-guide/kernel-parameters.html</a></li></ul></section>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="server-vcpu-oversubscription-planner" data-primary-workflow="server-vcpu-and-hardware">
+<div class="section-heading"><div><p class="eyebrow">ALUR KERJA REKAYASA</p><h2 id="nel-tool-graph-title">Lanjutkan alur rekayasa</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Alur saat ini</span><strong>Rencana CPU host, lalu sisa server</strong><p>Hitung VM yang dapat ditampung CPU, lalu buka memori, RAID, dan perkiraan beban server yang sama.</p></div><div class="nel-workflow-step"><strong>Langkah 1 dari 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Langkah 1 dari 2" aria-label="Langkah 1 dari 2"><span style="width:50%"></span></div></div></div>
+<div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">Sebelumnya</span><strong>Awal alur</strong></div><a class="nel-tool-graph-card" href="/tools/server-hardware-planner/id/"><span class="nel-tool-graph-label">Berikutnya</span><strong>Perencana perangkat keras server</strong><span class="nel-tool-graph-description">Nilai satu server, NAS, atau NVR dari soket, modul memori, disk RAID, dan beban TI perkiraan.</span></a></div>
+<h3 class="nel-tool-graph-subtitle">Alat terkait</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/server-hardware-planner/id/"><strong>Perencana perangkat keras server</strong><span class="nel-tool-graph-description">Nilai satu server, NAS, atau NVR dari soket, modul memori, disk RAID, dan beban TI perkiraan.</span></a><a class="nel-tool-graph-card" href="/tools/vm-memory-planner/id/"><strong>Perencana memori VM</strong><span class="nel-tool-graph-description">Rencanakan memori VM dengan cadangan yang Anda isi: memori yang dapat dipakai, memori teralokasi, rasio overcommit terhadap memori fisik, dan kepadatan tanpa overcommit.</span></a><a class="nel-tool-graph-card" href="/tools/raid-storage-capacity-calculator/id/"><strong>Kalkulator kapasitas penyimpanan RAID</strong><span class="nel-tool-graph-description">Hitung kapasitas berguna RAID 0/1/5/6/10/50/60, hot spare, cadangan sistem berkas, dan risiko URE, atau balikkan jumlah drive NVR dari bitrate kamera dan retensi.</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../../id/about/">Tentang</a><a href="../../../id/contact/">Kontak</a><a href="../../../id/privacy/">Privasi</a><a href="../../../id/terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script type="application/json" id="nel-copy">{"calculate":"Hitung","example":"Muat contoh","reset":"Atur ulang","copy":"Salin hasil","csv":"Ekspor CSV","invalid":"Periksa batas yang ditandai. Hasil sebelumnya telah dihapus.","ready":"Hasil diperbarui dari masukan saat ini.","status":{},"errors":{"empty":"Isi sebuah nilai.","invalid-number":"Isi bilangan desimal yang finit.","non-finite":"Nilai harus finit.","overflow":"Perhitungan meluap. Gunakan masukan yang lebih kecil.","bad-unit":"Pilih satuan yang didukung.","socket-range":"Isi 1 sampai 64 soket.","core-range":"Isi 1 sampai 256 inti per soket.","thread-range":"Isi 1 sampai 16 thread per inti.","reserved-range":"Cadangan harus bilangan bulat dari 0 sampai jumlah CPU logis.","ratio-range":"Oversubscription harus lebih dari 0 dan paling banyak 64.","vcpu-range":"Isi 1 sampai 1024 vCPU per VM."}}</script>
+<script src="../js/engine.js?v=7e5fadcf51f2"></script>
+<script src="../js/app.js?v=41d8f2ad7e42"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="../../../assets/js/result-workspace.js?v=169633c35c29"></script>
+</body>
+</html>
