@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Server and Memory Planning | NetEngineerLab</title>
+<title>Server and Memory | RAM, DDR, vCPU, NIC | NetEngineerLab</title>
 <meta name="description" content="Plan installed RAM, channel bandwidth, DDR latency, DIMM population, VM demand and node utilization before you order memory.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NetEngineerLab">
-<meta property="og:title" content="Server and Memory Planning | NetEngineerLab">
+<meta property="og:title" content="Server and Memory | RAM, DDR, vCPU, NIC | NetEngineerLab">
 <meta property="og:description" content="Plan installed RAM, channel bandwidth, DDR latency, DIMM population, VM demand and node utilization before you order memory.">
 <meta property="og:url" content="https://netengineerlab.com/topics/memory-planning/">
 <meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
@@ -16,7 +16,7 @@
 <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/css/site.css">
 <link rel="stylesheet" href="../../assets/css/guide.css?v=eed8da34c5f9">
-<meta name="twitter:title" content="Server and Memory Planning | NetEngineerLab">
+<meta name="twitter:title" content="Server and Memory | RAM, DDR, vCPU, NIC | NetEngineerLab">
 <meta name="twitter:description" content="Plan installed RAM, channel bandwidth, DDR latency, DIMM population, VM demand and node utilization before you order memory.">
 <meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://netengineerlab.com/topics/"},{"@type":"ListItem","position":3,"name":"Server and Memory Planning","item":"https://netengineerlab.com/topics/memory-planning/"}]}</script>
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../assets/css/editorial-fresh.css?v=20261206-callout">
 <link rel="stylesheet" href="../../assets/css/topic-hub.css?v=5a0cf14d3558">
-<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Server and Memory Planning | NetEngineerLab","url":"https://netengineerlab.com/topics/memory-planning/","description":"Plan installed RAM, channel bandwidth, DDR latency, DIMM population, VM demand and node utilization before you order memory.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Server and Memory | RAM, DDR, vCPU, NIC | NetEngineerLab","url":"https://netengineerlab.com/topics/memory-planning/","description":"Plan installed RAM, channel bandwidth, DDR latency, DIMM population, VM demand and node utilization before you order memory.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
 <meta name="nel-locale" content="en">
 <meta name="nel-route" content="topics/memory-planning/">
@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../data/locales.js?v=a5265b065223"></script>
+<script defer src="../../data/locales.js?v=f9719004ee6e"></script>
 <script defer src="../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -107,7 +107,7 @@
   <p>Sixteen slots hold twelve 32 GB modules on eight channels. Installed capacity is 12 × 32 = 384 GB decimal. Filling every slot with the same 32 GB module would be 16 × 32 = 512 GB, so four slots stay free. Twelve does not divide by eight, so the population is not balanced across channels.</p>
   <p>A 16 GB system reserve and a 32 GB workload reserve leave 384 − 16 − 32 = 336 GB usable. Eighteen guests at 16 GB each allocate 18 × 16 = 288 GB. That fits in the 336 GB without overcommit. The overcommit ratio against the 384 GB physical memory is 288 / 384 = 0.75. Density without overcommit is 21 guests.</p>
   <p>On DDR4-3200 with a 64-bit bus and those eight channels, theoretical bandwidth is 3200 × 64 × 8 / 8 = 204800 MB/s, or 204.8 GB/s. CL16 at 3200 MT/s is 16 × 2000 / 3200 = 10 ns, and the memory clock is 1600 MHz. Enter the kit's tRCD, tRP and tRAS as well. A higher transfer rate does not by itself mean a lower nanosecond latency.</p>
-  <h2 id="calculators">Open the calculator for each check</h2>
+  <h2 id="host-nic">Host CPU and NIC ports</h2><p>After the memory checks, size the same host in two more passes. Open the vCPU planner when you need a whole-VM count from sockets, cores, threads, a reserve and a vCPU ratio. Open the NIC planner when you need to know how many ports a traffic demand takes after the utilization cap. A host that can hold the virtual machines can still run out of NIC bandwidth.</p><p>Fill-in order and how to read both results: <a href="../../guides/server-vcpu-and-nic-ports/">Server CPU and NIC ports</a>.</p><h2 id="calculators">Open the calculator for each check</h2>
   <div class="guide-related-grid">
     <a href="../../tools/ram-capacity-calculator/"><strong>RAM Capacity Calculator</strong><br>Module count times capacity, the board maximum and the capacity still free.</a>
     <a href="../../tools/memory-bandwidth-calculator/"><strong>Memory Bandwidth &amp; Channel Calculator</strong><br>Transfer rate, bus width and channels into theoretical GB/s.</a>
@@ -119,7 +119,7 @@
     <a href="../../tools/database-memory-planner/"><strong>Database Memory Planner</strong><br>Buffer pool, other cache, connection memory and a reserve you type. Remaining memory if you enter what the server has.</a>
     <a href="../../tools/memory-rank-configuration/"><strong>Memory Rank, DIMM, and Channel Configuration</strong><br>Free slots, modules per channel and ranks per channel. A warning when the modules are not balanced.</a>
     <a href="../../tools/server-hardware-planner/"><strong>Server Hardware Planner</strong><br>Sockets, modules, RAID disks and an estimated IT load.</a>
-  </div>
+  <a href="../../../tools/server-vcpu-oversubscription-planner/"><strong>Server vCPU planner</strong><br>Use this when the question is how many whole virtual machines the host CPU plan can hold. It does not size the NICs.</a><a href="../../../tools/server-nic-port-bandwidth-planner/"><strong>Server NIC port bandwidth</strong><br>Use this after the VM count, when the question is usable port bandwidth and how many ports a demand takes.</a></div>
   <h2 id="boundary">Engineering boundary</h2>
   <p>Use this page to screen a plan. It is not a vendor population rule, a certified design or a substitute for the platform memory guide. Decimal GB, MB and TB are powers of 10. Binary GiB, MiB and TiB are powers of 2. Reserves are the numbers you enter. Power, rack space and cooling for the same servers stay in the data center capacity topic.</p>
   <h2 id="faq">FAQ</h2>

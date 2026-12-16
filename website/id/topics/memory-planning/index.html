@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Perencanaan memori dan server | NetEngineerLab</title>
+<title>Memori dan server | RAM, DDR, vCPU, NIC | NetEngineerLab</title>
 <meta name="description" content="Rencanakan RAM terpasang, bandwidth kanal, latensi DDR, populasi DIMM, kebutuhan VM, dan utilisasi node sebelum memesan memori.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NetEngineerLab">
-<meta property="og:title" content="Perencanaan memori dan server | NetEngineerLab">
+<meta property="og:title" content="Memori dan server | RAM, DDR, vCPU, NIC | NetEngineerLab">
 <meta property="og:description" content="Rencanakan RAM terpasang, bandwidth kanal, latensi DDR, populasi DIMM, kebutuhan VM, dan utilisasi node sebelum memesan memori.">
 <meta property="og:url" content="https://netengineerlab.com/id/topics/memory-planning/">
 <meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="../../../assets/css/site.css">
 <link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
 <link rel="stylesheet" href="../../../assets/css/pilot-locale-toc.css?v=20261206toc">
-<meta name="twitter:title" content="Perencanaan memori dan server | NetEngineerLab">
+<meta name="twitter:title" content="Memori dan server | RAM, DDR, vCPU, NIC | NetEngineerLab">
 <meta name="twitter:description" content="Rencanakan RAM terpasang, bandwidth kanal, latensi DDR, populasi DIMM, kebutuhan VM, dan utilisasi node sebelum memesan memori.">
 <meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Topik","item":"https://netengineerlab.com/id/topics/"},{"@type":"ListItem","position":3,"name":"Perencanaan memori dan server","item":"https://netengineerlab.com/id/topics/memory-planning/"}]}</script>
@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
 <link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
-<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Perencanaan memori dan server | NetEngineerLab","url":"https://netengineerlab.com/id/topics/memory-planning/","description":"Rencanakan RAM terpasang, bandwidth kanal, latensi DDR, populasi DIMM, kebutuhan VM, dan utilisasi node sebelum memesan memori.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Memori dan server | RAM, DDR, vCPU, NIC | NetEngineerLab","url":"https://netengineerlab.com/id/topics/memory-planning/","description":"Rencanakan RAM terpasang, bandwidth kanal, latensi DDR, populasi DIMM, kebutuhan VM, dan utilisasi node sebelum memesan memori.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
 <meta name="nel-locale" content="id">
 <meta name="nel-route" content="topics/memory-planning/">
@@ -41,7 +41,7 @@
 <link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../../data/locales.js?v=a5265b065223"></script>
+<script defer src="../../../data/locales.js?v=f9719004ee6e"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -108,7 +108,7 @@
   <p>Enam belas slot terisi dua belas modul 32 GB pada delapan kanal. Kapasitas terpasang adalah 12 × 32 = 384 GB desimal. Jika setiap slot diisi modul 32 GB yang sama, batasnya 16 × 32 = 512 GB, jadi empat slot tetap kosong. Dua belas tidak habis dibagi delapan, sehingga populasi tidak seimbang di semua kanal.</p>
   <p>Cadangan sistem 16 GB dan cadangan beban 32 GB menyisakan 384 − 16 − 32 = 336 GB yang dapat dipakai. Delapan belas tamu masing-masing 16 GB mengalokasikan 18 × 16 = 288 GB. Jumlah itu muat di 336 GB tanpa overcommit. Rasio overcommit terhadap memori fisik 384 GB adalah 288 / 384 = 0.75. Kepadatan tanpa overcommit adalah 21 tamu.</p>
   <p>Pada DDR4-3200, bus 64 bit, dan delapan kanal yang sama, bandwidth teoretis adalah 3200 × 64 × 8 / 8 = 204800 MB/s, atau 204.8 GB/s. CL16 pada 3200 MT/s adalah 16 × 2000 / 3200 = 10 ns, dan jam memori 1600 MHz. Isi juga tRCD, tRP, dan tRAS kit tersebut. Laju transfer yang lebih tinggi tidak dengan sendirinya berarti latensi nanodetik yang lebih rendah.</p>
-  <h2 id="calculators">Buka kalkulator untuk tiap pemeriksaan</h2>
+  <h2 id="host-nic">CPU host dan port NIC</h2><p>Setelah pemeriksaan memori, ukur host yang sama dalam dua langkah. Buka perencana vCPU bila Anda perlu jumlah mesin virtual utuh dari soket, inti, thread, cadangan, dan rasio vCPU. Buka perencana NIC bila Anda perlu tahu berapa port yang dipakai satu permintaan setelah batas utilisasi. Host yang muat untuk mesin virtual itu masih bisa kehabisan bandwidth port.</p><p>Urutan isian dan cara membaca kedua hasil: <a href="../../guides/server-vcpu-and-nic-ports/">CPU server dan port NIC</a>.</p><h2 id="calculators">Buka kalkulator untuk tiap pemeriksaan</h2>
   <div class="guide-related-grid">
     <a href="../../../tools/ram-capacity-calculator/id/"><strong>Kalkulator kapasitas RAM</strong><br>Jumlah modul kali kapasitas, batas papan, dan kapasitas yang masih kosong.</a>
     <a href="../../../tools/memory-bandwidth-calculator/id/"><strong>Kalkulator bandwidth dan kanal memori</strong><br>Laju transfer, lebar bus, dan kanal menjadi GB/s teoretis.</a>
@@ -120,7 +120,7 @@
     <a href="../../../tools/database-memory-planner/id/"><strong>Perencana memori basis data</strong><br>Buffer pool, cache lain, memori koneksi, dan cadangan yang Anda ketik. Sisa memori bila Anda mengisi yang dimiliki server.</a>
     <a href="../../../tools/memory-rank-configuration/id/"><strong>Konfigurasi rank, DIMM, dan kanal memori</strong><br>Slot kosong, modul per kanal, dan rank per kanal. Peringatan bila modul tidak seimbang.</a>
     <a href="../../../tools/server-hardware-planner/id/"><strong>Perencana perangkat keras server</strong><br>Soket, modul, disk RAID, dan beban TI perkiraan.</a>
-  </div>
+  <a href="../../../tools/server-vcpu-oversubscription-planner/id/"><strong>Perencana vCPU server</strong><br>Pakai ini bila pertanyaannya adalah berapa mesin virtual utuh yang muat pada rencana CPU. Ini tidak mengukur NIC.</a><a href="../../../tools/server-nic-port-bandwidth-planner/id/"><strong>Bandwidth port NIC server</strong><br>Pakai ini setelah jumlah mesin, bila pertanyaannya adalah bandwidth port yang dapat dipakai dan berapa port yang dibutuhkan satu permintaan.</a></div>
   <h2 id="boundary">Batas rekayasa</h2>
   <p>Gunakan halaman ini untuk menyaring rencana. Ini bukan aturan populasi vendor, bukan desain tersertifikasi, dan bukan pengganti panduan memori platform. GB, MB, dan TB desimal adalah pangkat 10. GiB, MiB, dan TiB biner adalah pangkat 2. Cadangan adalah angka yang Anda isi. Daya, ruang rak, dan pendinginan untuk server yang sama tetap di topik kapasitas pusat data.</p>
   <h2 id="faq">Tanya jawab</h2>

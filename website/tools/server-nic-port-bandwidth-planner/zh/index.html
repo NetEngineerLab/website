@@ -48,7 +48,7 @@
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../../data/locales.js?v=a5265b065223"></script>
+<script defer src="../../../data/locales.js?v=f9719004ee6e"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -119,6 +119,7 @@
 <details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">计算方法</span></summary><div class="fb-fold-body"><p class="eq">端口总数 = 网卡数量 × 每张网卡端口数。原始总带宽 = 端口总数 × 单端口速率。可用带宽 = 原始总带宽 × 利用率上限。所需端口数 = 需求 ÷（单端口速率 × 利用率上限），向上取整。剩余 = 可用带宽 − 需求。</p><p>单端口速率用规划时的标称速率，例如 10、25 或 100 Gbps。利用率上限是你允许排进去的比例，不是现网实测利用率。不满一个端口也要占一个端口，所以所需端口数向上取整。剩余带宽是可用总量减去需求，还没有把向上取整多占的端口算回去。</p></div></details>
 <div class="blk faq" id="faq"><h2>问答</h2><h3>为什么是 3 个端口而不是 2 个？</h3><p>40 ÷（25 × 70%）是 2.286。零头也要占一个端口，所以向上取整为 3。</p><h3>为什么可用带宽是 70 Gbps？</h3><p>4 × 25 Gbps 是 100 Gbps 原始带宽。100 × 70% 是 70 Gbps。</p><h3>30 Gbps 剩余是什么？</h3><p>70 Gbps 可用减去 40 Gbps 需求。它不是单独那个空闲端口的容量。</p><h3>这里包含 CPU 规划吗？</h3><p>不包含。先在这里看网卡，再核对同一台服务器的 CPU、内存和电力。</p></div>
 <section class="blk" id="references"><h2>参考</h2><ul class="rel"><li><a href="https://standards.ieee.org/ieee/802.3/10422/">standards.ieee.org/ieee/802.3/10422/</a></li><li><a href="https://www.ieee802.org/3/">www.ieee802.org/3/</a></li></ul></section>
+<p class="hub-return">属于 <a href="../../../zh/topics/memory-planning/">服务器与内存规划</a> 专题。两页结果不要当成同一个数，先读 <a href="../../../zh/guides/server-vcpu-and-nic-ports/">服务器 CPU 与网卡端口</a>。</p>
 <!-- NEL_TOOL_GRAPH_START -->
 <section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="server-nic-port-bandwidth-planner" data-primary-workflow="server-nic-and-hardware">
 <div class="section-heading"><div><p class="eyebrow">工程工作流</p><h2 id="nel-tool-graph-title">继续下一步工程任务</h2></div></div>

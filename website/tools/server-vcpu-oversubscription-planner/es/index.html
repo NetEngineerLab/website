@@ -48,7 +48,7 @@
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../../data/locales.js?v=a5265b065223"></script>
+<script defer src="../../../data/locales.js?v=f9719004ee6e"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -120,6 +120,7 @@
 <details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">Cómo se calcula</span></summary><div class="fb-fold-body"><p class="eq">Núcleos físicos = zócalos × núcleos por zócalo. CPUs lógicas = núcleos físicos × hilos por núcleo. vCPU asignables = (CPUs lógicas − reserva) × sobreasignación. Número de VM = parte entera de vCPU asignables ÷ vCPU por VM.</p><p>Hyper-threading hace que un núcleo físico presente dos CPUs lógicas, así que los hilos multiplican y no añaden núcleos. La reserva queda en el hipervisor y la gestión. Los vCPU que no completan otra VM se descartan al redondear hacia abajo.</p></div></details>
 <div class="blk faq" id="faq"><h2>Preguntas frecuentes</h2><h3>¿2×24×2 son 96 núcleos?</h3><p>No. Ese producto son 96 CPUs lógicas. Los núcleos físicos son 2×24 = 48.</p><h3>¿Dónde se resta la reserva?</h3><p>Queda en el hipervisor y la gestión, antes de aplicar la sobreasignación.</p><h3>¿Por qué se redondea hacia abajo?</h3><p>Una VM incompleta no cuenta. En el ejemplo, 368 ÷ 4 es exacto.</p><h3>¿Incluye la memoria?</h3><p>No. Revise aquí el CPU y después la memoria, los discos y la potencia del mismo servidor.</p></div>
 <section class="blk" id="references"><h2>Referencias</h2><ul class="rel"><li><a href="https://www.intel.com/content/www/us/en/developer/articles/technical/intel-hyper-threading-technology.html">www.intel.com/content/www/us/en/developer/articles/technical/intel-hyper-threading-technology.html</a></li><li><a href="https://www.kernel.org/doc/html/latest/admin-guide/kernel-parameters.html">www.kernel.org/doc/html/latest/admin-guide/kernel-parameters.html</a></li></ul></section>
+<p class="hub-return">Forma parte del tema de <a href="../../../es/topics/memory-planning/">planificación de servidores y memoria</a>. Lea <a href="../../../es/guides/server-vcpu-and-nic-ports/">CPU del servidor y puertos NIC</a> antes de tratar los dos resultados como un solo número.</p>
 <!-- NEL_TOOL_GRAPH_START -->
 <section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="server-vcpu-oversubscription-planner" data-primary-workflow="server-vcpu-and-hardware">
 <div class="section-heading"><div><p class="eyebrow">FLUJO DE INGENIERÍA</p><h2 id="nel-tool-graph-title">Seguir el flujo de ingeniería</h2></div></div>

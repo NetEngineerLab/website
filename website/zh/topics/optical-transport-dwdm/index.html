@@ -41,7 +41,7 @@
 <link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../../data/locales.js?v=a5265b065223"></script>
+<script defer src="../../../data/locales.js?v=f9719004ee6e"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -107,14 +107,14 @@
     <li><strong>给信道命名。</strong> 方案用整数信道编号时，用 <a href="../../../tools/itu-dwdm-grid-calculator/zh/">ITU DWDM 频率栅格计算器</a>。先读频率和真空波长，再谈 1550 nm。</li>
     <li><strong>噪声、色散和模块。</strong> 先按相同跨段估算 OSNR，再看色散和 PMD，然后比较两端模块。PON 分光损耗是另一本预算。</li>
   </ul>
-  <h2 id="calculators">打开计算器</h2>
+  <h2 id="wave-slot">波道容量和 OTN 时隙</h2><p>DWDM 波道数和 OTN 时隙数回答的不是同一个问题。要按利用率上限看出一笔业务该点亮多少个波时，打开 DWDM 波道规划。要看出这笔业务在一条 OTN 链路上占多少个 ODU0 时隙时，打开 OTN 链路规划。不要把波道数填进时隙栏。</p><p>两页分别算什么、例子怎么读：<a href="../../guides/dwdm-waves-and-otn-slots/">DWDM 波道与 OTN 时隙</a>。</p><h2 id="calculators">打开计算器</h2>
   <div class="guide-related-grid">
     <a href="../../../tools/itu-dwdm-grid-calculator/zh/"><strong>ITU DWDM 频率栅格计算器</strong><br>按 ITU-T G.694.1，把以 193.1 THz 为锚点的信道序号换成光频率和真空波长。</a>
     <a href="../../../tools/edfa-ase-osnr-estimator/zh/"><strong>EDFA ASE 与 OSNR 估算器</strong><br>用增益、噪声系数、光频率、参考带宽和相同跨段数量估算 ASE 与 OSNR。</a>
     <a href="../../../tools/chromatic-dispersion-calculator/zh/"><strong>色散计算器</strong><br>计算 G.652 色散系数、累积与残余色散以及色散受限链路长度。</a>
     <a href="../../../tools/pmd-budget-calculator/zh/"><strong>偏振模色散（PMD）预算计算器</strong><br>根据 PMD 系数计算光纤与链路平均 DGD，对比码元周期容限并求 PMD 受限距离。</a>
     <a href="../../../tools/sfp-qsfp-compatibility-calculator/zh/"><strong>SFP与QSFP光模块兼容性查询</strong><br>检查SFP、SFP28、QSFP和QSFP28速率、通道、光纤、波长及光链路预算。</a>
-  </div>
+  <a href="../../../tools/dwdm-channel-capacity-planner/zh/"><strong>DWDM 波道容量规划</strong><br>要看总容量、按利用率上限的可用容量，以及业务需要多少个波道时用。这不是 ODU0 时隙数。</a><a href="../../../tools/otn-link-capacity-planner/zh/"><strong>OTN 链路容量规划</strong><br>要看一条 OTN 链路上的 ODU0 时隙和可用容量时用。这不是 DWDM 波道数。</a></div>
   <h2 id="sources">依据</h2>
   <p>下面的文件说明这些量怎么定义。打开链接，对照你填进计算器的数。</p>
   <ul>

@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../../data/locales.js?v=a5265b065223"></script>
+<script defer src="../../../data/locales.js?v=f9719004ee6e"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -98,11 +98,11 @@
   <p>先看 example.com 用户过滤和点唱机路径。它们不是某台设备的模型。换成你要写的片段和资源路径之后，复制前再核对数据存储和根。</p>
   <p>NETCONF 的预设过滤是 RFC 6241 里的 example.com 用户子树。本页不检查 YANG 模块。确认提交打开且超时留空时，元素里写出的确认超时是 600 秒。</p>
   <p>RESTCONF 的预设路径是 /data/example-jukebox:jukebox，即 RFC 8040 里的示例模块。默认主机是 example.com，同样来自那些例子。你心目中的服务器若用别的根，就改掉这个字段。页面仍然不发送请求。</p>
-  <h2 id="calculators">每一项核对打开对应计算器</h2>
+  <h2 id="yang-path">路径和请求报文放在一起看</h2><p>已经有模块名和数据节点，要整理出 YANG 路径和 RESTCONF 数据路径时，打开 YANG 路径查询。文字留在浏览器里。它不建立会话，也不代替 NETCONF rpc 页或 RESTCONF 请求页。问题是报文本身时，用那两页。</p><h2 id="calculators">每一项核对打开对应计算器</h2>
   <div class="guide-related-grid">
     <a href="../../../tools/netconf-rpc-builder/zh/"><strong>NETCONF RPC 生成</strong><br>一个 rpc 元素、基本命名空间，以及 RFC 6241 的数据存储规则。</a>
     <a href="../../../tools/restconf-request-builder/zh/"><strong>RESTCONF 请求生成</strong><br>一条 HTTP/1.1 请求、例子里的根 /restconf，以及 RFC 8040 的 yang-data 媒体类型。</a>
-  </div>
+  <a href="../../../tools/yang-path-explorer/zh/"><strong>YANG 路径查询</strong><br>用来把模块和节点整理成 YANG 路径和 RESTCONF 数据路径。它不写 rpc，也不写 HTTP 请求。</a></div>
   <h2 id="boundary">工程边界</h2>
   <p>两页都只在浏览器里写文本。没有能打开 NETCONF 会话的主机字段，RESTCONF 的 Host 行也不是连接。预设 XML 和点唱机路径是 RFC 例子。delete-config 不能以 running 为目标。片段必须是格式正确的 XML。本页不校验 YANG，也不发现 RESTCONF 的根。</p>
   <h2 id="faq">问答</h2>
