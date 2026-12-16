@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-nel-locale="es" data-nel-route="tools/otn-link-capacity-planner/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-base" content="../">
+<title>Planificador de enlace OTN: intervalos ODU0 y capacidad útil | NetEngineerLab</title>
+<meta name="description" content="Pase los intervalos ODU0 de un enlace OTN a capacidad total y útil, y cuente los intervalos que ocupa una demanda. Es una estimación de planificación.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" href="/assets/icons/favicon.svg?v=1.9.5-06" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="../css/style.css?v=3e625a824a21">
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<meta name="theme-color" content="#176ff2">
+<meta property="og:url" content="https://netengineerlab.com/tools/otn-link-capacity-planner/es/">
+<meta property="og:title" content="Planificador de enlace OTN: intervalos ODU0 y capacidad útil | NetEngineerLab">
+<meta property="og:description" content="Pase los intervalos ODU0 de un enlace OTN a capacidad total y útil, y cuente los intervalos que ocupa una demanda. Es una estimación de planificación.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Planificador de enlace OTN: intervalos ODU0 y capacidad útil | NetEngineerLab">
+<meta name="twitter:description" content="Pase los intervalos ODU0 de un enlace OTN a capacidad total y útil, y cuente los intervalos que ocupa una demanda. Es una estimación de planificación.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://netengineerlab.com/es/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://netengineerlab.com/tools/es/"},{"@type":"ListItem","position":3,"name":"Planificador de capacidad de un enlace OTN","item":"https://netengineerlab.com/tools/otn-link-capacity-planner/es/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Planificador de capacidad de un enlace OTN","url":"https://netengineerlab.com/tools/otn-link-capacity-planner/es/","description":"Pase los intervalos ODU0 de un enlace OTN a capacidad total y útil, y cuente los intervalos que ocupa una demanda. Es una estimación de planificación.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../../../assets/css/result-workspace.css?v=5258447fed29">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Planificador de enlace OTN: intervalos ODU0 y capacidad útil | NetEngineerLab","url":"https://netengineerlab.com/tools/otn-link-capacity-planner/es/","description":"Pase los intervalos ODU0 de un enlace OTN a capacidad total y útil, y cuente los intervalos que ocupa una demanda. Es una estimación de planificación.","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="es">
+<meta name="nel-route" content="tools/otn-link-capacity-planner/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/otn-link-capacity-planner/es/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/otn-link-capacity-planner/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/otn-link-capacity-planner/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/otn-link-capacity-planner/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/otn-link-capacity-planner/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/otn-link-capacity-planner/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/otn-link-capacity-planner/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Por qué el total OTU4 es 100 Gbps?","acceptedAnswer":{"@type":"Answer","text":"80 intervalos × 1,25 Gbps es el total de planificación. No es la tasa exacta de línea OTU4."}},{"@type":"Question","name":"¿Por qué 50 intervalos?","acceptedAnswer":{"@type":"Answer","text":"Al 80%, cada intervalo de 1,25 Gbps aporta 1 Gbps. 50 ÷ 1 = 50 intervalos, y quedan 30 Gbps."}},{"@type":"Question","name":"¿Qué cambia el preajuste?","acceptedAnswer":{"@type":"Answer","text":"OTU2 rellena 8 intervalos y OTU4 rellena 80. La tasa por intervalo sigue siendo la que escribió."}},{"@type":"Question","name":"¿Es lo mismo que contar ondas DWDM?","acceptedAnswer":{"@type":"Answer","text":"No. Estos son intervalos tributarios ODU0 de un enlace OTN. El número de ondas está en el planificador DWDM."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=a5265b065223"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+<script defer src="../../../assets/js/es-launch-runtime.js?v=e0fea69289b0"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-es.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1" data-nel-offline-worker="1">
+<a class="skip" href="#calculator">Saltar a la calculadora</a>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../es/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligencia para ingeniería de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegación"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegación principal">
+      <a href="../../../es/">Inicio</a>
+      <a href="../../es/" aria-current="page">Herramientas</a>
+      <a href="../../../es/guides/">Guías</a>
+      <a href="../../../es/topics/">Temas</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Español</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/otn-link-capacity-planner/" lang="en" hreflang="en"><span>English</span><small>Inglés</small></a><a class="language-option" role="menuitem" href="/tools/otn-link-capacity-planner/zh/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chino simplificado</small></a><a class="language-option" role="menuitem" href="/tools/otn-link-capacity-planner/es/" lang="es" hreflang="es" aria-current="page"><span>Español</span><small>Español</small></a><a class="language-option" role="menuitem" href="/tools/otn-link-capacity-planner/id/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesio</small></a><a class="language-option" role="menuitem" href="/tools/otn-link-capacity-planner/pt-br/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugués de Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">Empezar a calcular</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Breadcrumb">
+  <a href="../../../es/">Inicio</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../es/">Herramientas</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Planificador de capacidad de un enlace OTN</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">RED DE TRANSPORTE</p><p class="hero-title">Planificador de capacidad de un enlace OTN</p><p>Pase los intervalos ODU0 de un enlace OTN a capacidad total y útil, y cuente los intervalos que ocupa una demanda. Es una estimación de planificación.</p><div class="hero-tags"><span>OTN</span><span>ODU0</span><span>Intervalos</span></div></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid" data-engine="NEL_OtnCapacity" data-primary="neededSlots" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../es/">Inicio</a> <span aria-hidden="true">/</span> <a href="../../es/">Herramientas</a> <span aria-hidden="true">/</span> <span aria-current="page">Planificador de capacidad de un enlace OTN</span></nav>
+<h1 class="tool-page-label">Planificador de capacidad de un enlace OTN</h1>
+<p class="tool-lede">Pase los intervalos ODU0 de un enlace OTN a capacidad total y útil, y cuente los intervalos que ocupa una demanda. Es una estimación de planificación.</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel">
+<h2 class="panel-h">Datos</h2>
+<p class="hint">El resultado sigue a los datos. Un dato no válido explica el motivo y borra el valor anterior.</p>
+<div class="fields"><div class="field f"><label for="otuPreset">Preajuste de intervalos ODU0</label><div class="inp input-wrap sel"><select id="otuPreset" data-example="otu4" data-fills="{&quot;otu2&quot;:&quot;8&quot;,&quot;otu4&quot;:&quot;80&quot;}" data-fill-target="odu0Slots"><option value="otu2">OTU2, 8 ODU0</option><option value="otu4" selected>OTU4, 80 ODU0</option><option value="custom">Cantidad personalizada</option></select></div></div><div class="field f"><label for="odu0Slots">Intervalos ODU0 disponibles</label><div class="inp input-wrap"><input id="odu0Slots" data-field="odu0Slots" data-example="80" type="text" inputmode="decimal" value="80"><span>intervalos</span></div></div><div class="field f"><label for="slotRateGbps">Tasa de planificación por intervalo</label><div class="inp input-wrap"><input id="slotRateGbps" data-field="slotRateGbps" data-example="1.25" type="text" inputmode="decimal" value="1.25" step="0.000001"><span>Gbps</span></div></div><div class="field f"><label for="utilizationPercent">Tope de utilización de planificación</label><div class="inp input-wrap"><input id="utilizationPercent" data-field="utilizationPercent" data-example="80" type="text" inputmode="decimal" value="80" step="0.1"><span>%</span></div></div><div class="field f"><label for="demandGbps">Demanda de tráfico</label><div class="inp input-wrap"><input id="demandGbps" data-field="demandGbps" data-example="50" type="text" inputmode="decimal" value="50" step="0.001"><span>Gbps</span></div></div></div>
+<p id="validation" class="validation" role="alert"></p>
+<div class="input-actions"><button id="calculateBtn" class="btn btn-primary" type="button">Calcular</button><button id="exampleBtn" class="btn btn-ghost" type="button">Cargar ejemplo</button><button id="resetBtn" class="btn btn-ghost" type="button">Restablecer</button></div>
+<div class="formula-card"><h3>Fórmula</h3><code>Capacidad total = intervalos ODU0 × tasa de planificación por intervalo. Capacidad útil = total × tope. Intervalos necesarios = demanda ÷ (tasa × tope), redondeo hacia arriba. Es una estimación de planificación, no una medida de trama G.709.</code><p>Es una estimación de planificación, no una medida del equipo, del sistema o del instrumento.</p></div>
+</section>
+<section class="result-panel card nel-tool-result readout" id="result" aria-live="polite">
+<h2 class="ro-h">Resultado</h2>
+<p id="statusLine" class="hint"></p>
+<div class="metric-grid"><article class="metric"><span class="lbl" id="lbl-totalGbps">Capacidad del enlace</span><span class="val" id="out-totalGbps" data-out="totalGbps"><span class="num">—</span><span class="unit">Gbps</span></span></article><article class="metric"><span class="lbl" id="lbl-usableGbps">Capacidad útil al tope</span><span class="val" id="out-usableGbps" data-out="usableGbps"><span class="num">—</span><span class="unit">Gbps</span></span></article><article class="metric"><span class="lbl" id="lbl-neededSlots">Intervalos ODU0 necesarios</span><span class="val" id="out-neededSlots" data-out="neededSlots"><span class="num">—</span><span class="unit">intervalos</span></span></article><article class="metric"><span class="lbl" id="lbl-remainingGbps">Capacidad útil restante</span><span class="val" id="out-remainingGbps" data-out="remainingGbps"><span class="num">—</span><span class="unit">Gbps</span></span></article><article class="metric"><span class="lbl" id="lbl-slotFit">Frente a los intervalos disponibles</span><span class="val" id="out-slotFit" data-out="slotFit"><span class="num">—</span></span></article></div>
+<div class="result-actions ro-acts"><button id="copyBtn" type="button">Copiar resultado</button><button id="csvBtn" type="button">Exportar CSV</button></div>
+</section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="En esta página"><h4>En esta página</h4><a href="#about-scope">Acerca de y aplicabilidad</a><a href="#methodology">Cómo se calcula</a><a href="#faq">Preguntas frecuentes</a><a href="#references">Referencias</a><a href="#nel-tool-graph">Flujo de ingeniería</a></nav>
+<div class="prose">
+<details class="fb-fold blk" id="about-scope" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">Acerca de y aplicabilidad</span></summary><div class="fb-fold-body"><p>Una OTU4 tiene 80 intervalos tributarios ODU0 y una OTU2 tiene 8. Planificar cada intervalo a 1,25 Gbps hace que el ejemplo OTU4 sea 100 Gbps. Al 80% lo útil son 80 Gbps. Una demanda de 50 Gbps es 50 ÷ 1 = 50 intervalos y deja 30 Gbps. G.709 define la tasa ODU0 como 1,244160 Gbit/s; 1,25 Gbps aquí es la cifra de planificación y se puede cambiar.</p><p>Es una estimación de planificación, no una medida del equipo, del sistema o del instrumento.</p><p class="about-meta">Content reviewed: 2026-12-16</p></div></details>
+<details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">Cómo se calcula</span></summary><div class="fb-fold-body"><p class="eq">Capacidad total = intervalos ODU0 × tasa de planificación por intervalo. Capacidad útil = total × tope. Intervalos necesarios = demanda ÷ (tasa × tope), redondeo hacia arriba. Es una estimación de planificación, no una medida de trama G.709.</p><p>El preajuste solo rellena el número de intervalos: OTU2 escribe 8 y OTU4 escribe 80. Personalizado deja el número que escribió. La tasa por intervalo sigue siendo una entrada, así que el plan puede usar 1,25 Gbps o la tasa ODU0 de 1,244160 Gbit/s. La capacidad útil aplica el tope antes de contar intervalos. Esta página no asigna longitudes de onda; el planificador DWDM cuenta ondas.</p></div></details>
+<div class="blk faq" id="faq"><h2>Preguntas frecuentes</h2><h3>¿Por qué el total OTU4 es 100 Gbps?</h3><p>80 intervalos × 1,25 Gbps es el total de planificación. No es la tasa exacta de línea OTU4.</p><h3>¿Por qué 50 intervalos?</h3><p>Al 80%, cada intervalo de 1,25 Gbps aporta 1 Gbps. 50 ÷ 1 = 50 intervalos, y quedan 30 Gbps.</p><h3>¿Qué cambia el preajuste?</h3><p>OTU2 rellena 8 intervalos y OTU4 rellena 80. La tasa por intervalo sigue siendo la que escribió.</p><h3>¿Es lo mismo que contar ondas DWDM?</h3><p>No. Estos son intervalos tributarios ODU0 de un enlace OTN. El número de ondas está en el planificador DWDM.</p></div>
+<section class="blk" id="references"><h2>Referencias</h2><ul class="rel"><li><a href="https://www.itu.int/rec/T-REC-G.709">www.itu.int/rec/T-REC-G.709</a></li><li><a href="https://www.itu.int/rec/T-REC-G.798">www.itu.int/rec/T-REC-G.798</a></li></ul></section>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="otn-link-capacity-planner" data-primary-workflow="otn-slots-and-dwdm">
+<div class="section-heading"><div><p class="eyebrow">FLUJO DE INGENIERÍA</p><h2 id="nel-tool-graph-title">Seguir el flujo de ingeniería</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Flujo actual</span><strong>Primero los intervalos ODU0 y después el sistema DWDM</strong><p>Cuente los intervalos ODU0 de este enlace OTN y abra el planificador DWDM cuando la pregunta sea cuántas ondas pide el sistema.</p></div><div class="nel-workflow-step"><strong>Paso 1 de 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Paso 1 de 2" aria-label="Paso 1 de 2"><span style="width:50%"></span></div></div></div>
+<div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">Anterior</span><strong>Inicio del flujo</strong></div><a class="nel-tool-graph-card" href="/tools/dwdm-channel-capacity-planner/es/"><span class="nel-tool-graph-label">Siguiente</span><strong>Planificador de capacidad de canales DWDM</strong><span class="nel-tool-graph-description">Convierta un sistema DWDM en capacidad total, capacidad útil al límite de llenado y los canales que pide una demanda.</span></a></div>
+<h3 class="nel-tool-graph-subtitle">Herramientas relacionadas</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/dwdm-channel-capacity-planner/es/"><strong>Planificador de capacidad de canales DWDM</strong><span class="nel-tool-graph-description">Convierta un sistema DWDM en capacidad total, capacidad útil al límite de llenado y los canales que pide una demanda.</span></a><a class="nel-tool-graph-card" href="/tools/itu-dwdm-grid-calculator/es/"><strong>Calculadora de rejilla DWDM UIT</strong><span class="nel-tool-graph-description">Convierte un índice de canal ITU-T G.694.1 en frecuencia óptica y longitud de onda en el vacío desde el ancla de 193,1 THz.</span></a><a class="nel-tool-graph-card" href="/tools/olt-dual-uplink-transport-mse-planner/es/"><strong>Planificador de doble uplink OLT, canales de transporte y puertos MSE</strong><span class="nel-tool-graph-description">Calcula puertos de doble uplink de OLT, canales de transporte, puertos y tarjetas MSE, y verifica la capacidad ante un fallo lateral.</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Herramientas profesionales en línea para ingenieros de telecomunicaciones y redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegación del pie de página">
+      <a href="../../../es/about/">Acerca de</a><a href="../../../es/contact/">Contacto</a><a href="../../../es/privacy/">Privacidad</a><a href="../../../es/terms/">Términos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script type="application/json" id="nel-copy">{"calculate":"Calcular","example":"Cargar ejemplo","reset":"Restablecer","copy":"Copiar resultado","csv":"Exportar CSV","invalid":"Revise el límite marcado. El resultado anterior se ha borrado.","ready":"Resultado actualizado con los datos actuales.","status":{"within":"Dentro de los intervalos ODU0 disponibles","exceeds":"Hacen falta más intervalos ODU0 de los que tiene el enlace"},"errors":{"empty":"Introduzca un valor.","invalid-number":"Introduzca un decimal finito.","non-finite":"El valor debe ser finito.","overflow":"El cálculo se desbordó. Use una entrada menor.","bad-unit":"Elija una unidad admitida.","slot-range":"Indique de 1 a 800 intervalos ODU0.","rate-range":"La tasa por intervalo debe ser mayor que 0 y como máximo 100 Gbps.","util-range":"El tope debe ser mayor que 0 y como máximo 100%.","demand-range":"La demanda es 0 o una tasa positiva de hasta 100000000 Gbps."}}</script>
+<script src="../js/engine.js?v=872de720e921"></script>
+<script src="../js/app.js?v=41d8f2ad7e42"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="../../../assets/js/result-workspace.js?v=b9ed3f413098"></script>
+</body>
+</html>
