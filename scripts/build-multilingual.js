@@ -116,7 +116,8 @@ const fieldOpsTools=new Set([
  "telecom-ac-dc-breaker-sizing","telecom-rectifier-dc-power-sizing","telecom-solar-battery-sizing-calculator",
  "transmission-ring-optimization-risk-analyzer","ups-capacity-battery-runtime-calculator","vlan-ip-capacity-planner","vm-memory-planner",
  "wifi-coverage-capacity-planner","wireless-link-budget-calculator",
- "server-vcpu-oversubscription-planner","dwdm-channel-capacity-planner","ethernet-ber-test-time-calculator","pon-port-user-bandwidth-calculator","ran-fronthaul-bandwidth-calculator"
+ "server-vcpu-oversubscription-planner","dwdm-channel-capacity-planner","ethernet-ber-test-time-calculator","pon-port-user-bandwidth-calculator","ran-fronthaul-bandwidth-calculator",
+ "server-nic-port-bandwidth-planner","interface-error-packet-loss-calculator","otn-link-capacity-planner","yang-path-explorer","olt-pon-port-capacity-planner"
 ]);
 const assetVersionCache=new Map();
 function isRootDirectoryRoute(route){return rootDirectoryRoutes.has(route)}
@@ -262,6 +263,14 @@ function ensureProgressRole(html){
  });
 }
 function prerenderToolGrid(html,currentInfo,locale){
+ if(currentInfo.kind==="home"){
+  // Category counts live outside the quick-tool grid, including on the
+  // home pages that do not embed a data-tool-grid marker.
+  if(locale.folder&&locale.id!=="zh")html=html.replace(/(<a\b[^>]*data-category-link="([^"]+)"[^>]*href=")[^"]+("[^>]*><strong>)([^<]+)(<\/strong>)/g,(whole,before,category,after,title,close)=>before+`../tools/${locale.folder}/?category=`+category+after+title.replace(/(?: \(English\))+/g,"")+close);
+  const visible=toolCatalog.filter(tool=>!locale.folder||Boolean(tool.translations?.[locale.catalogKey]||tool.translations?.[locale.id]));
+  const counts=visible.reduce((map,tool)=>{map[tool.category]=(map[tool.category]||0)+1;return map},{});
+  html=html.replace(/<(b|span)\b([^>]*\bdata-category-count\s*=\s*["']([^"']+)["'][^>]*)>[\s\S]*?<\/\1>/gi,(whole,tag,attrs,category)=>`<${tag}${attrs}>${counts[category]||0}</${tag}>`);
+ }
  const grid=html.match(/<div\b(?=[^>]*\bdata-(?:tool-grid|home-quick-grid)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?)[^>]*>/i);
  if(!grid)return html;
  const mode=grid[0].match(/\bdata-mode\s*=\s*["']([^"']+)["']/i)?.[1]||"all";
@@ -274,13 +283,6 @@ function prerenderToolGrid(html,currentInfo,locale){
   const emptyClose=tail.match(/^(\s*)<\/div>/i);
   if(!emptyClose)throw new Error(`Tool grid must be empty or contain NEL tool-grid markers: ${currentInfo.route}`);
   html=html.slice(0,contentStart)+rendered+tail.slice(emptyClose[1].length);
- }
- if(currentInfo.kind==="home"){
-  // The Spanish directory now carries every category filter, so Spanish
-  // category cards open /tools/es/?category=… rather than the English list.
-  if(locale.folder&&locale.id!=="zh")html=html.replace(/(<a\b[^>]*data-category-link="([^"]+)"[^>]*href=")[^"]+("[^>]*><strong>)([^<]+)(<\/strong>)/g,(whole,before,category,after,title,close)=>before+`../tools/${locale.folder}/?category=`+category+after+title.replace(/(?: \(English\))+/g,"")+close);
-  const counts=activeTools.reduce((map,tool)=>{map[tool.category]=(map[tool.category]||0)+1;return map},{});
-  html=html.replace(/<(b|span)\b([^>]*\bdata-category-count\s*=\s*["']([^"']+)["'][^>]*)>[\s\S]*?<\/\1>/gi,(whole,tag,attrs,category)=>`<${tag}${attrs}>${counts[category]||0}</${tag}>`);
  }
  if(currentInfo.kind!=="toolsDirectory")return html;
  const localizedCatalog=toolCatalog.filter(tool=>locale.id===defaultLocale.id||Boolean(tool.translations?.[locale.catalogKey]||tool.translations?.[locale.id]));

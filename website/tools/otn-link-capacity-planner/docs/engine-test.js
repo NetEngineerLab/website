@@ -1,0 +1,16 @@
+"use strict";
+const assert = require("assert");
+const engine = require("../js/engine.js");
+const result = engine.calculate({ odu0Slots: 80, slotRateGbps: 1.25, utilizationPercent: 80, demandGbps: 50 });
+assert.equal(result.ok, true);
+assert.equal(result.values.totalGbps, 100);
+assert.equal(result.values.usableGbps, 80);
+assert.equal(result.values.neededSlots, 50);
+assert.equal(result.values.remainingGbps, 30);
+assert.equal(result.values.exceeds, false);
+const otu2 = engine.calculate({ odu0Slots: 8, slotRateGbps: 1.25, utilizationPercent: 80, demandGbps: 50 });
+assert.equal(otu2.values.totalGbps, 10);
+assert.equal(otu2.values.neededSlots, 50);
+assert.equal(otu2.values.exceeds, true);
+assert.equal(engine.calculate({ odu0Slots: 0, slotRateGbps: 1.25, utilizationPercent: 80, demandGbps: 50 }).ok, false);
+console.log("otn-link-capacity-planner engine tests PASS");

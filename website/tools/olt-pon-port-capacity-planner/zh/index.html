@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr" data-nel-locale="zh" data-nel-route="tools/olt-pon-port-capacity-planner/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-base" content="../">
+<title>OLT PON 口容量规划：规划用户所需 PON 口 | NetEngineerLab</title>
+<meta name="description" content="按规划用户数、每口分光比、实装率和预留口数，算一台 OLT 需要多少个 PON 口。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" href="/assets/icons/favicon.svg?v=1.9.5-06" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="../css/style.css?v=3e625a824a21">
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<meta name="theme-color" content="#176ff2">
+<meta property="og:url" content="https://netengineerlab.com/tools/olt-pon-port-capacity-planner/zh/">
+<meta property="og:title" content="OLT PON 口容量规划：规划用户所需 PON 口 | NetEngineerLab">
+<meta property="og:description" content="按规划用户数、每口分光比、实装率和预留口数，算一台 OLT 需要多少个 PON 口。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OLT PON 口容量规划：规划用户所需 PON 口 | NetEngineerLab">
+<meta name="twitter:description" content="按规划用户数、每口分光比、实装率和预留口数，算一台 OLT 需要多少个 PON 口。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"工具中心","item":"https://netengineerlab.com/tools/zh/"},{"@type":"ListItem","position":3,"name":"OLT PON 口容量规划器","item":"https://netengineerlab.com/tools/olt-pon-port-capacity-planner/zh/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OLT PON 口容量规划器","url":"https://netengineerlab.com/tools/olt-pon-port-capacity-planner/zh/","description":"按规划用户数、每口分光比、实装率和预留口数，算一台 OLT 需要多少个 PON 口。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../../../assets/css/result-workspace.css?v=5258447fed29">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"OLT PON 口容量规划：规划用户所需 PON 口 | NetEngineerLab","url":"https://netengineerlab.com/tools/olt-pon-port-capacity-planner/zh/","description":"按规划用户数、每口分光比、实装率和预留口数，算一台 OLT 需要多少个 PON 口。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="tools/olt-pon-port-capacity-planner/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/olt-pon-port-capacity-planner/zh/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/olt-pon-port-capacity-planner/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/olt-pon-port-capacity-planner/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/olt-pon-port-capacity-planner/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/olt-pon-port-capacity-planner/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/olt-pon-port-capacity-planner/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/olt-pon-port-capacity-planner/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么每口是 44.8 户？","acceptedAnswer":{"@type":"Answer","text":"64 × 70% = 44.8。实装率是规划比例，户数可以带小数。"}},{"@type":"Question","name":"为什么是 45 个口而不是 44 个？","acceptedAnswer":{"@type":"Answer","text":"2000 ÷ 44.8 = 44.643。不满一口也要占一个完整的 PON 口。"}},{"@type":"Question","name":"为什么预留之后是 50？","acceptedAnswer":{"@type":"Answer","text":"所需 45 个口加上预留 5 个口。预留口不再乘一次实装率。"}},{"@type":"Question","name":"这里会给出每户带宽吗？","acceptedAnswer":{"@type":"Answer","text":"不会。这里数的是 PON 口。一个口上的每户带宽用另一个计算器。"}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script defer src="../../../data/locales.js?v=a5265b065223"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-zh.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1" data-nel-offline-worker="1">
+<a class="skip" href="#calculator">跳到计算器</a>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../zh/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../../zh/">首页</a>
+      <a href="../../zh/" aria-current="page">工具中心</a>
+      <a href="../../../zh/guides/">工程指南</a>
+      <a href="../../../zh/topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/olt-pon-port-capacity-planner/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/tools/olt-pon-port-capacity-planner/zh/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/tools/olt-pon-port-capacity-planner/es/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/tools/olt-pon-port-capacity-planner/id/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/tools/olt-pon-port-capacity-planner/pt-br/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">开始计算</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Breadcrumb">
+  <a href="../../../zh/">首页</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../zh/">工具</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">OLT PON 口容量规划器</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">PON规划</p><p class="hero-title">OLT PON 口容量规划器</p><p>按规划用户数、每口分光比、实装率和预留口数，算一台 OLT 需要多少个 PON 口。</p><div class="hero-tags"><span>OLT</span><span>PON</span><span>端口</span></div></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid" data-engine="NEL_OltPonPorts" data-primary="portsRequired" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../zh/">首页</a> <span aria-hidden="true">/</span> <a href="../../zh/">工具中心</a> <span aria-hidden="true">/</span> <span aria-current="page">OLT PON 口容量规划器</span></nav>
+<h1 class="tool-page-label">OLT PON 口容量规划器</h1>
+<p class="tool-lede">按规划用户数、每口分光比、实装率和预留口数，算一台 OLT 需要多少个 PON 口。</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel">
+<h2 class="panel-h">输入</h2>
+<p class="hint">结果随当前输入变化。非法输入会说明原因，并清掉上一组数字。</p>
+<div class="fields"><div class="field f"><label for="plannedUsers">规划用户数</label><div class="inp input-wrap"><input id="plannedUsers" data-field="plannedUsers" data-example="2000" type="text" inputmode="decimal" value="2000"><span>户</span></div></div><div class="field f"><label for="splitRatio">每 PON 口分光比</label><div class="inp input-wrap"><input id="splitRatio" data-field="splitRatio" data-example="64" type="text" inputmode="decimal" value="64"><span>: 1</span></div></div><div class="field f"><label for="takeRatePercent">实装率</label><div class="inp input-wrap"><input id="takeRatePercent" data-field="takeRatePercent" data-example="70" type="text" inputmode="decimal" value="70" step="0.1"><span>%</span></div></div><div class="field f"><label for="reservePorts">预留 PON 口数</label><div class="inp input-wrap"><input id="reservePorts" data-field="reservePorts" data-example="5" type="text" inputmode="decimal" value="5"><span>个</span></div></div></div>
+<p id="validation" class="validation" role="alert"></p>
+<div class="input-actions"><button id="calculateBtn" class="btn btn-primary" type="button">计算</button><button id="exampleBtn" class="btn btn-ghost" type="button">载入示例</button><button id="resetBtn" class="btn btn-ghost" type="button">重置</button></div>
+<div class="formula-card"><h3>公式</h3><code>每口可接入用户 = 分光比 × 实装率。所需 PON 口 = 规划用户数 ÷ 每口可接入用户，向上取整。含预留 = 所需 PON 口 + 预留 PON 口数。</code><p>这是规划估算，不是现网主机、波分系统或仪表的实测值。</p></div>
+</section>
+<section class="result-panel card nel-tool-result readout" id="result" aria-live="polite">
+<h2 class="ro-h">结果</h2>
+<p id="statusLine" class="hint"></p>
+<div class="metric-grid"><article class="metric"><span class="lbl" id="lbl-usersPerPort">每个 PON 口可接入用户数</span><span class="val" id="out-usersPerPort" data-out="usersPerPort"><span class="num">—</span><span class="unit">户</span></span></article><article class="metric"><span class="lbl" id="lbl-portsRequired">满足用户数所需 PON 口</span><span class="val" id="out-portsRequired" data-out="portsRequired"><span class="num">—</span><span class="unit">个</span></span></article><article class="metric"><span class="lbl" id="lbl-portsWithReserve">加上预留后的 PON 口数</span><span class="val" id="out-portsWithReserve" data-out="portsWithReserve"><span class="num">—</span><span class="unit">个</span></span></article></div>
+<div class="result-actions ro-acts"><button id="copyBtn" type="button">复制结果</button><button id="csvBtn" type="button">导出 CSV</button></div>
+</section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="本页导航"><h4>本页导航</h4><a href="#about-scope">关于与适用范围</a><a href="#methodology">计算方法</a><a href="#faq">问答</a><a href="#references">参考</a><a href="#nel-tool-graph">工程工作流</a></nav>
+<div class="prose">
+<details class="fb-fold blk" id="about-scope" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">关于与适用范围</span></summary><div class="fb-fold-body"><p>规划 2000 户、分光比 64、实装率 70% 时，每个 PON 口可接入 44.8 户。2000 ÷ 44.8 = 44.643，向上取整为 45 个口。再预留 5 个口，合计 50 个 PON 口。这里数的是端口。它不把一个口的下行速率分到每户。</p><p>这是规划估算，不是现网主机、波分系统或仪表的实测值。</p><p class="about-meta">内容复核：2026-12-16</p></div></details>
+<details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">计算方法</span></summary><div class="fb-fold-body"><p class="eq">每口可接入用户 = 分光比 × 实装率。所需 PON 口 = 规划用户数 ÷ 每口可接入用户，向上取整。含预留 = 所需 PON 口 + 预留 PON 口数。</p><p>分光比是分光器能带的分支数，例如 32 或 64。实装率是这些分支里预计会开通的比例，所以每口用户数可以带小数。最后不满一口也要占一个 PON 口，因此向上取整。预留口加在取整之后，不再乘实装率。</p></div></details>
+<div class="blk faq" id="faq"><h2>问答</h2><h3>为什么每口是 44.8 户？</h3><p>64 × 70% = 44.8。实装率是规划比例，户数可以带小数。</p><h3>为什么是 45 个口而不是 44 个？</h3><p>2000 ÷ 44.8 = 44.643。不满一口也要占一个完整的 PON 口。</p><h3>为什么预留之后是 50？</h3><p>所需 45 个口加上预留 5 个口。预留口不再乘一次实装率。</p><h3>这里会给出每户带宽吗？</h3><p>不会。这里数的是 PON 口。一个口上的每户带宽用另一个计算器。</p></div>
+<section class="blk" id="references"><h2>参考</h2><ul class="rel"><li><a href="https://www.itu.int/rec/T-REC-G.984.1">www.itu.int/rec/T-REC-G.984.1</a></li><li><a href="https://www.itu.int/rec/T-REC-G.984.2">www.itu.int/rec/T-REC-G.984.2</a></li><li><a href="https://www.itu.int/rec/T-REC-G.9807.1">www.itu.int/rec/T-REC-G.9807.1</a></li></ul></section>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="olt-pon-port-capacity-planner" data-primary-workflow="olt-pon-ports-and-bandwidth">
+<div class="section-heading"><div><p class="eyebrow">工程工作流</p><h2 id="nel-tool-graph-title">继续下一步工程任务</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">当前流程</span><strong>先数 PON 口，再看一个口上的每户带宽</strong><p>先按 PON 口数量估算 OLT，再打开单口的每户带宽计算器。</p></div><div class="nel-workflow-step"><strong>步骤 1 / 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="步骤 1 / 2" aria-label="步骤 1 / 2"><span style="width:50%"></span></div></div></div><div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">上一步</span><strong>流程起点</strong></div><a class="nel-tool-graph-card" href="/tools/pon-port-user-bandwidth-calculator/zh/"><span class="nel-tool-graph-label">下一步</span><strong>PON 口用户带宽分配计算器</strong><span class="nel-tool-graph-description">把一个 PON 口的下行速率分给实际接入的用户，再按忙时并发用户看每户还能分到多少。</span></a></div>
+<h3 class="nel-tool-graph-subtitle">相关工具</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/pon-port-user-bandwidth-calculator/zh/"><strong>PON 口用户带宽分配计算器</strong><span class="nel-tool-graph-description">把一个 PON 口的下行速率分给实际接入的用户，再按忙时并发用户看每户还能分到多少。</span></a><a class="nel-tool-graph-card" href="/tools/pon-splitter-loss/zh/"><strong>PON分光器损耗计算器</strong><span class="nel-tool-graph-description">支持一级、二级、三级分光级联，并计算总分光比、实际插入损耗和有效距离。</span></a><a class="nel-tool-graph-card" href="/tools/ftth-cascade-splitter-topology-calculator/zh/"><strong>FTTH 级联分光拓扑计算器</strong><span class="nel-tool-graph-description">计算均衡二级级联或不均衡分路级联，并在 OLT、馈线、FAT 和 ONU 上读取实时光功率。</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../../zh/about/">关于</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私政策</a><a href="../../../zh/terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script type="application/json" id="nel-copy">{"calculate":"计算","example":"载入示例","reset":"重置","copy":"复制结果","csv":"导出 CSV","invalid":"请检查超出范围的输入。上一组结果已清除。","ready":"结果已按当前输入更新。","status":{},"errors":{"empty":"请填写数值。","invalid-number":"请填写有限的十进制数。","non-finite":"数值必须是有限数。","overflow":"计算溢出。请减小输入。","bad-unit":"请选择支持的单位。","user-range":"规划用户数请填 0 到 10000000 的整数。","split-range":"分光比请填 1 到 1024 的整数。","take-range":"实装率要大于 0，并且不超过 100%。","reserve-range":"预留 PON 口请填 0 到 1000 的整数。"}}</script>
+<script src="../js/engine.js?v=12e0b5b34444"></script>
+<script src="../js/app.js?v=41d8f2ad7e42"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="../../../assets/js/result-workspace.js?v=b9ed3f413098"></script>
+</body>
+</html>

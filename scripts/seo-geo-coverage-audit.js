@@ -87,7 +87,17 @@ const intentByTool=Object.freeze({
   "kubernetes-pod-cidr-planner":"planning",
   "kubernetes-service-cidr-planner":"planning",
   "netconf-rpc-builder":"planning",
-  "restconf-request-builder":"planning"
+  "restconf-request-builder":"planning",
+  "server-vcpu-oversubscription-planner":"planning",
+  "dwdm-channel-capacity-planner":"planning",
+  "ethernet-ber-test-time-calculator":"calculation",
+  "pon-port-user-bandwidth-calculator":"calculation",
+  "ran-fronthaul-bandwidth-calculator":"calculation",
+  "server-nic-port-bandwidth-planner":"planning",
+  "interface-error-packet-loss-calculator":"calculation",
+  "otn-link-capacity-planner":"planning",
+  "yang-path-explorer":"planning",
+  "olt-pon-port-capacity-planner":"planning"
 });
 const intentLabels=Object.freeze({
   calculation:{en:"calculation",zh:"计算",es:"cálculo"},

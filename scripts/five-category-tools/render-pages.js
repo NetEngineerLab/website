@@ -62,7 +62,8 @@ function renderField(field, locale, esc) {
   }
   const unit = field.unit && field.unit[locale] ? `<span>${esc(field.unit[locale])}</span>` : "";
   const step = field.step ? ` step="${esc(field.step)}"` : "";
-  return `<div class="field f"><label for="${esc(field.id)}">${esc(label)}</label><div class="inp input-wrap"><input id="${esc(field.id)}" data-field="${esc(field.id)}" data-example="${esc(field.example)}" type="text" inputmode="decimal" value="${esc(field.value)}"${step}>${unit}</div></div>`;
+  const mode = field.inputmode || "decimal";
+  return `<div class="field f"><label for="${esc(field.id)}">${esc(label)}</label><div class="inp input-wrap"><input id="${esc(field.id)}" data-field="${esc(field.id)}" data-example="${esc(field.example)}" type="text" inputmode="${esc(mode)}" value="${esc(field.value)}"${step}>${unit}</div></div>`;
 }
 
 function languageMenu(tool, locale, ui, esc) {
@@ -409,26 +410,54 @@ function patchLocales(root, ids) {
   fs.writeFileSync(file, JSON.stringify(doc, null, 2) + "\n");
 }
 
+function insertCoreTools(text, ids) {
+  const marker = "var CORE_TOOLS = {";
+  const start = text.indexOf(marker);
+  if (start < 0) throw new Error("CORE_TOOLS object was not found");
+  const brace = text.indexOf("{", start);
+  let depth = 0;
+  let end = -1;
+  for (let i = brace; i < text.length; i++) {
+    if (text[i] === "{") depth += 1;
+    else if (text[i] === "}") {
+      depth -= 1;
+      if (depth === 0) { end = i; break; }
+    }
+  }
+  if (end < 0) throw new Error("CORE_TOOLS object did not close");
+  const body = text.slice(brace, end);
+  const missing = ids.filter((id) => !body.includes(`"${id}"`));
+  let nextBody = body;
+  if (missing.length) {
+    const extra = missing.map((id) => `    "${id}": 1`).join(",\n");
+    nextBody = body.replace(/\s*$/, "").replace(/,\s*$/, "") + ",\n" + extra + "\n  ";
+  }
+  const next = text.slice(0, brace) + nextBody + text.slice(end);
+  const count = (nextBody.match(/"[a-z0-9-]+": 1/g) || []).length;
+  return { text: next, count };
+}
+
 function patchCoreTools(root, ids) {
   const file = path.join(root, "website/assets/js/result-workspace.js");
-  let text = fs.readFileSync(file, "utf8");
-  const additions = ids.filter((id) => !text.includes(`"${id}"`)).map((id) => `    "${id}": 1`).join(",\n");
-  if (additions) text = text.replace(`    "wireless-link-budget-calculator": 1\n  };`, `    "wireless-link-budget-calculator": 1,\n${additions}\n  };`);
-  fs.writeFileSync(file, text);
+  const inserted = insertCoreTools(fs.readFileSync(file, "utf8"), ids);
+  fs.writeFileSync(file, inserted.text);
   const build = path.join(root, "scripts/build-multilingual.js");
   let source = fs.readFileSync(build, "utf8");
-  const missing = ids.filter((id) => !source.includes(`"${id}"`));
+  const marker = "const fieldOpsTools=new Set([";
+  const start = source.indexOf(marker);
+  const end = source.indexOf("]);", start);
+  if (start < 0 || end < 0) throw new Error("fieldOpsTools set was not found");
+  const block = source.slice(start, end);
+  const missing = ids.filter((id) => !block.includes(`"${id}"`));
   if (missing.length) {
-    source = source.replace(
-      `"wifi-coverage-capacity-planner","wireless-link-budget-calculator"\n]);`,
-      `"wifi-coverage-capacity-planner","wireless-link-budget-calculator",\n ${missing.map((id) => `"${id}"`).join(",")}\n]);`
-    );
+    const addition = missing.map((id) => `"${id}"`).join(",");
+    source = source.slice(0, end).replace(/\s*$/, "") + ",\n " + addition + "\n" + source.slice(end);
     fs.writeFileSync(build, source);
   }
   const test = path.join(root, "scripts/result-workspace-test.js");
   let spec = fs.readFileSync(test, "utf8");
-  spec = spec.replace("assert.equal(Object.keys(workspace.CORE_TOOLS).length, 74);", "assert.equal(Object.keys(workspace.CORE_TOOLS).length, 79);");
-  spec = spec.replace("assert.equal(pages.length, 370);", "assert.equal(pages.length, 395);");
+  spec = spec.replace(/assert\.equal\(Object\.keys\(workspace\.CORE_TOOLS\)\.length, \d+\);/, `assert.equal(Object.keys(workspace.CORE_TOOLS).length, ${inserted.count});`);
+  spec = spec.replace(/assert\.equal\(pages\.length, \d+\);/, `assert.equal(pages.length, ${inserted.count * 5});`);
   fs.writeFileSync(test, spec);
 }
 

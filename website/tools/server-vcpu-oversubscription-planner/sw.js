@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-server-vcpu-oversubscription-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-22fb7e2b5737-ea32f69b3fd4";
+const CACHE = "nel-server-vcpu-oversubscription-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-45ff3a8a5741-2cca875015cd";
 const CORE = [
   "./",
   "./index.html",
@@ -16,11 +16,11 @@ const CORE = [
   "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
   "../../assets/images/logo.svg",
   "./js/engine.js?v=7e5fadcf51f2",
-  "../../assets/js/result-workspace.js?v=169633c35c29",
+  "../../assets/js/result-workspace.js?v=b9ed3f413098",
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
-  "../../data/locales.js?v=f82271941a82",
+  "../../data/locales.js?v=a5265b065223",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",

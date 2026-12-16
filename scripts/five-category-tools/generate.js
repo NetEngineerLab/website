@@ -235,12 +235,15 @@ const TOOLS = [
 
 TOOLS.push(...require("./tools-extra"));
 TOOLS.push(...require("./tools-pon-ran"));
-require("./render-pages").render({
-  root,
-  site,
-  tools: TOOLS,
-  esc,
-  uiFor: (locale) => UI[locale],
-  copyName,
-  copyDesc
-});
+if (require.main === module) {
+  require("./render-pages").render({
+    root,
+    site,
+    tools: TOOLS,
+    esc,
+    uiFor: (locale) => UI[locale],
+    copyName,
+    copyDesc
+  });
+}
+module.exports = { UI, esc };

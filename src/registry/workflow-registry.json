@@ -3138,5 +3138,370 @@
         }
       }
     ]
+  },
+  {
+    "id": "server-nic-and-hardware",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "power-datacenter",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "NIC ports first, then the rest of the server",
+        "description": "Count the ports a demand needs, then open memory, RAID and the load estimate for that server."
+      },
+      "zh": {
+        "name": "先排网卡端口，再看这台服务器的其余资源",
+        "description": "先算业务要占多少个端口，再打开这台服务器的内存、RAID 和负载估算。"
+      },
+      "es": {
+        "name": "Primero los puertos NIC y después el resto del servidor",
+        "description": "Cuente los puertos que pide la demanda y abra la memoria, el RAID y la carga estimada de ese servidor."
+      },
+      "id": {
+        "name": "Port NIC dulu, lalu sisa server",
+        "description": "Hitung port yang diminta kebutuhan, lalu buka memori, RAID, dan perkiraan beban server itu."
+      },
+      "ptBR": {
+        "name": "Primeiro as portas da NIC e depois o restante do servidor",
+        "description": "Conte as portas que a demanda pede e abra a memória, o RAID e a carga estimada desse servidor."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "server-nic-port-bandwidth-planner",
+        "translations": {
+          "en": {
+            "action": "Read port count, usable bandwidth and the ports the demand needs"
+          },
+          "zh": {
+            "action": "查看端口总数、可用带宽和需求所需端口"
+          },
+          "es": {
+            "action": "Lea el número de puertos, la banda útil y los puertos que pide la demanda"
+          },
+          "id": {
+            "action": "Baca jumlah port, bandwidth terpakai, dan port yang diminta kebutuhan"
+          },
+          "ptBR": {
+            "action": "Leia a quantidade de portas, a banda útil e as portas que a demanda pede"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "server-hardware-planner",
+        "translations": {
+          "en": {
+            "action": "Read usable memory, RAID capacity and estimated load for that server"
+          },
+          "zh": {
+            "action": "查看这台服务器的可用内存、RAID 容量和估算负载"
+          },
+          "es": {
+            "action": "Lea la memoria útil, la capacidad RAID y la carga estimada de ese servidor"
+          },
+          "id": {
+            "action": "Baca memori yang dapat dipakai, kapasitas RAID, dan beban perkiraan server itu"
+          },
+          "ptBR": {
+            "action": "Leia a memória útil, a capacidade de RAID e a carga estimada desse servidor"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "interface-counters-and-ber",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "ip-networking",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Packet counters first, then a bit-level BER check",
+        "description": "Read the packet error and loss rates, then open the bit error rate and test-time calculator when the question is bits rather than packets."
+      },
+      "zh": {
+        "name": "先看数据包计数，再做比特误码核对",
+        "description": "先看错包率和丢包率。问题变成比特而不是数据包时，再打开误码率和测试时长计算器。"
+      },
+      "es": {
+        "name": "Primero los contadores de paquetes y después una BER por bits",
+        "description": "Lea las tasas de error y pérdida por paquete y abra la calculadora de BER y duración cuando la pregunta sea de bits."
+      },
+      "id": {
+        "name": "Penghitung paket dulu, lalu cek BER tingkat bit",
+        "description": "Baca tingkat galat dan kehilangan paket, lalu buka kalkulator BER dan durasi uji ketika pertanyaannya adalah bit."
+      },
+      "ptBR": {
+        "name": "Primeiro os contadores de pacotes e depois uma BER por bits",
+        "description": "Leia as taxas de erro e perda por pacote e abra a calculadora de BER e duração quando a pergunta for sobre bits."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "interface-error-packet-loss-calculator",
+        "translations": {
+          "en": {
+            "action": "Read the error rate and the loss rate in percent and ppm"
+          },
+          "zh": {
+            "action": "查看百分比和 ppm 两种错包率、丢包率"
+          },
+          "es": {
+            "action": "Lea la tasa de errores y la de pérdida en porcentaje y ppm"
+          },
+          "id": {
+            "action": "Baca tingkat galat dan kehilangan dalam persen dan ppm"
+          },
+          "ptBR": {
+            "action": "Leia a taxa de erros e a de perda em percentual e ppm"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "ethernet-ber-test-time-calculator",
+        "translations": {
+          "en": {
+            "action": "Turn a line rate, a duration and bit errors into BER"
+          },
+          "zh": {
+            "action": "用线路速率、时长和比特错误计算误码率"
+          },
+          "es": {
+            "action": "Pase una tasa, una duración y errores de bit a BER"
+          },
+          "id": {
+            "action": "Ubah laju saluran, durasi, dan galat bit menjadi BER"
+          },
+          "ptBR": {
+            "action": "Transforme uma taxa, uma duração e erros de bit em BER"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "otn-slots-and-dwdm",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "transport",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "ODU0 slots first, then the DWDM line system",
+        "description": "Count the ODU0 slots on this OTN link, then open the DWDM planner when the question is how many waves the line system needs."
+      },
+      "zh": {
+        "name": "先排 ODU0 时隙，再看 DWDM 波道",
+        "description": "先算这条 OTN 链路要占多少个 ODU0 时隙。问题变成波分系统要开多少波时，再打开 DWDM 波道容量规划。"
+      },
+      "es": {
+        "name": "Primero los intervalos ODU0 y después el sistema DWDM",
+        "description": "Cuente los intervalos ODU0 de este enlace OTN y abra el planificador DWDM cuando la pregunta sea cuántas ondas pide el sistema."
+      },
+      "id": {
+        "name": "Slot ODU0 dulu, lalu sistem DWDM",
+        "description": "Hitung slot ODU0 pada link OTN ini, lalu buka perencana DWDM ketika pertanyaannya adalah berapa gelombang yang diminta sistem."
+      },
+      "ptBR": {
+        "name": "Primeiro os slots ODU0 e depois o sistema DWDM",
+        "description": "Conte os slots ODU0 deste enlace OTN e abra o planejador DWDM quando a pergunta for quantas ondas o sistema pede."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "otn-link-capacity-planner",
+        "translations": {
+          "en": {
+            "action": "Read ODU0 capacity, usable capacity and the slots the demand needs"
+          },
+          "zh": {
+            "action": "查看 ODU0 总容量、可用容量和所需时隙"
+          },
+          "es": {
+            "action": "Lea la capacidad ODU0, la útil y los intervalos que pide la demanda"
+          },
+          "id": {
+            "action": "Baca kapasitas ODU0, kapasitas terpakai, dan slot yang diminta"
+          },
+          "ptBR": {
+            "action": "Leia a capacidade ODU0, a útil e os slots que a demanda pede"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "dwdm-channel-capacity-planner",
+        "translations": {
+          "en": {
+            "action": "Count DWDM waves and usable line-system capacity"
+          },
+          "zh": {
+            "action": "计算 DWDM 波道数和波分系统可用容量"
+          },
+          "es": {
+            "action": "Cuente ondas DWDM y la capacidad útil del sistema"
+          },
+          "id": {
+            "action": "Hitung gelombang DWDM dan kapasitas terpakai sistem"
+          },
+          "ptBR": {
+            "action": "Conte ondas DWDM e a capacidade útil do sistema"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "yang-path-and-restconf",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "operations",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Build the path, then the RESTCONF request",
+        "description": "Get the YANG path and the RESTCONF data path, then open the request builder when you need the HTTP message."
+      },
+      "zh": {
+        "name": "先整理路径，再写 RESTCONF 请求",
+        "description": "先得到 YANG 路径和 RESTCONF 数据路径。需要 HTTP 报文时，再打开请求生成器。"
+      },
+      "es": {
+        "name": "Primero la ruta y después la petición RESTCONF",
+        "description": "Obtenga la ruta YANG y la ruta de datos RESTCONF, y abra el generador de peticiones cuando necesite el mensaje HTTP."
+      },
+      "id": {
+        "name": "Susun jalur, lalu permintaan RESTCONF",
+        "description": "Dapatkan jalur YANG dan jalur data RESTCONF, lalu buka pembangun permintaan ketika Anda perlu pesan HTTP."
+      },
+      "ptBR": {
+        "name": "Primeiro o caminho e depois o pedido RESTCONF",
+        "description": "Obtenha o caminho YANG e o caminho de dados RESTCONF, e abra o gerador de pedidos quando precisar da mensagem HTTP."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "yang-path-explorer",
+        "translations": {
+          "en": {
+            "action": "Read the YANG path and the RESTCONF data path"
+          },
+          "zh": {
+            "action": "查看 YANG 路径和 RESTCONF 数据路径"
+          },
+          "es": {
+            "action": "Lea la ruta YANG y la ruta de datos RESTCONF"
+          },
+          "id": {
+            "action": "Baca jalur YANG dan jalur data RESTCONF"
+          },
+          "ptBR": {
+            "action": "Leia o caminho YANG e o caminho de dados RESTCONF"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "restconf-request-builder",
+        "translations": {
+          "en": {
+            "action": "Write the RESTCONF method, headers and body around that path"
+          },
+          "zh": {
+            "action": "按这条路径写 RESTCONF 的方法、首部和报文体"
+          },
+          "es": {
+            "action": "Escriba el método, las cabeceras y el cuerpo RESTCONF alrededor de esa ruta"
+          },
+          "id": {
+            "action": "Tulis metode, header, dan isi RESTCONF di sekitar jalur itu"
+          },
+          "ptBR": {
+            "action": "Escreva o método, os cabeçalhos e o corpo RESTCONF em volta desse caminho"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "olt-pon-ports-and-bandwidth",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "pon",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Count the PON ports, then the bandwidth on one port",
+        "description": "Size the OLT by PON port count, then open the per-user bandwidth calculator for a single port."
+      },
+      "zh": {
+        "name": "先数 PON 口，再看一个口上的每户带宽",
+        "description": "先按 PON 口数量估算 OLT，再打开单口的每户带宽计算器。"
+      },
+      "es": {
+        "name": "Primero los puertos PON y después el ancho de banda de un puerto",
+        "description": "Dimensione el OLT por el número de puertos PON y abra la calculadora de ancho de banda por usuario de un puerto."
+      },
+      "id": {
+        "name": "Hitung port PON, lalu bandwidth pada satu port",
+        "description": "Ukuran OLT dari jumlah port PON, lalu buka kalkulator bandwidth per pengguna untuk satu port."
+      },
+      "ptBR": {
+        "name": "Primeiro as portas PON e depois a banda de uma porta",
+        "description": "Dimensione a OLT pelo número de portas PON e abra a calculadora de banda por usuário de uma porta."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "olt-pon-port-capacity-planner",
+        "translations": {
+          "en": {
+            "action": "Read users per port and the PON ports including reserve"
+          },
+          "zh": {
+            "action": "查看每口用户数和含预留的 PON 口数"
+          },
+          "es": {
+            "action": "Lea los usuarios por puerto y los puertos PON con reserva"
+          },
+          "id": {
+            "action": "Baca pengguna per port dan port PON termasuk cadangan"
+          },
+          "ptBR": {
+            "action": "Leia os usuários por porta e as portas PON com reserva"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "pon-port-user-bandwidth-calculator",
+        "translations": {
+          "en": {
+            "action": "Share one PON port's downstream rate across the connected homes"
+          },
+          "zh": {
+            "action": "把一个 PON 口的下行速率分到接入的用户"
+          },
+          "es": {
+            "action": "Reparta la tasa descendente de un puerto PON entre los hogares conectados"
+          },
+          "id": {
+            "action": "Bagi laju hilir satu port PON ke rumah yang terpasang"
+          },
+          "ptBR": {
+            "action": "Divida a taxa de descida de uma porta PON entre os lares ligados"
+          }
+        }
+      }
+    ]
   }
 ]
