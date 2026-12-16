@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-wireless-link-budget-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-22fb7e2b5737-7dce157246b8";
+const CACHE = "nel-wireless-link-budget-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-22fb7e2b5737-37ca54d5563a";
 const CORE = [
   "./index.html",
   "./",
