@@ -1,0 +1,18 @@
+"use strict";
+const assert = require("assert");
+const engine = require("../js/engine.js");
+const result = engine.calculate({ channels: 80, rateGbps: 100, utilizationPercent: 70, demandGbps: 4000 });
+assert.equal(result.ok, true);
+assert.equal(result.values.totalGbps, 8000);
+assert.equal(result.values.usableGbps, 5600);
+assert.equal(result.values.neededChannels, 58);
+assert.equal(result.values.remainingGbps, 1600);
+assert.equal(result.values.exceeds, false);
+assert.equal(result.display.channelFit, "within");
+const over = engine.calculate({ channels: 40, rateGbps: 100, utilizationPercent: 70, demandGbps: 4000 });
+assert.equal(over.values.neededChannels, 58);
+assert.equal(over.values.exceeds, true);
+assert.equal(engine.calculate({ channels: 80, rateGbps: 100, utilizationPercent: 0, demandGbps: 1 }).ok, false);
+const exact = engine.calculate({ channels: 10, rateGbps: 100, utilizationPercent: 100, demandGbps: 700 });
+assert.equal(exact.values.neededChannels, 7);
+console.log("dwdm-channel-capacity-planner engine tests PASS");

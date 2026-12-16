@@ -1,4 +1,4 @@
-const CACHE = "nel-odf-odn-resource-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3ddd64149d7a-349a57d7da08";
+const CACHE = "nel-odf-odn-resource-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-22fb7e2b5737-0e7776451875";
 const CORE = [
   "./index.html",
   "./",
@@ -17,8 +17,8 @@ const CORE = [
   "../../assets/css/pilot-locale-toc.css?v=20261206toc",
   "../../assets/css/result-workspace.css?v=5258447fed29",
   "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
-  "../../assets/js/result-workspace.js?v=c1779842c3c5",
-  "../../data/locales.js?v=2e0c1bb2ff73",
+  "../../assets/js/result-workspace.js?v=169633c35c29",
+  "../../data/locales.js?v=f82271941a82",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",
