@@ -48,7 +48,7 @@
 <link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
 <link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../data/locales.js?v=a5265b065223"></script>
+<script defer src="../../data/locales.js?v=f9719004ee6e"></script>
 <script defer src="../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -119,6 +119,7 @@
 <details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">How it is calculated</span></summary><div class="fb-fold-body"><p class="eq">Port count = NICs × ports per NIC. Raw bandwidth = port count × port rate. Usable bandwidth = raw bandwidth × utilization cap. Ports required = demand ÷ (port rate × utilization cap), rounded up. Remaining = usable bandwidth − demand.</p><p>The port rate is the nominal link rate you plan with, such as 10, 25 or 100 Gbps. The cap is the fraction you are willing to schedule, not a measured utilization. A fractional port still consumes a whole port, so the count rounds up. Remaining bandwidth is the usable total minus the demand, before that round-up.</p></div></details>
 <div class="blk faq" id="faq"><h2>FAQ</h2><h3>Why 3 ports and not 2?</h3><p>40 ÷ (25 × 70%) is 2.286. The leftover needs its own port, so the count rounds up to 3.</p><h3>Why is usable bandwidth 70 Gbps?</h3><p>4 × 25 Gbps is 100 Gbps raw. 100 × 70% is 70 Gbps.</p><h3>What is the 30 Gbps remainder?</h3><p>70 Gbps usable minus the 40 Gbps demand. It is not the spare capacity of the unused fourth port alone.</p><h3>Does this include the CPU plan?</h3><p>No. Close the NIC plan here, then check CPU, memory and power for the same server.</p></div>
 <section class="blk" id="references"><h2>References</h2><ul class="rel"><li><a href="https://standards.ieee.org/ieee/802.3/10422/">standards.ieee.org/ieee/802.3/10422/</a></li><li><a href="https://www.ieee802.org/3/">www.ieee802.org/3/</a></li></ul></section>
+<p class="hub-return">Part of the <a href="../../topics/memory-planning/">server and memory planning</a> topic. Read <a href="../../guides/server-vcpu-and-nic-ports/">Server CPU and NIC ports</a> before you treat the two results as one number.</p>
 <!-- NEL_TOOL_GRAPH_START -->
 <section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="server-nic-port-bandwidth-planner" data-primary-workflow="server-nic-and-hardware">
 <div class="section-heading"><div><p class="eyebrow">ENGINEERING WORKFLOW</p><h2 id="nel-tool-graph-title">Continue the engineering workflow</h2></div></div>

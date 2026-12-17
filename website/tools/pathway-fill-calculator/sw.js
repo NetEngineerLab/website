@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-pathway-fill-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-45ff3a8a5741-605b1fc22531";
+const CACHE = "nel-pathway-fill-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-31dd72a17f24-0f175c5d3db7";
 const CORE = [
   "./",
   "./index.html",
@@ -21,7 +21,7 @@ const CORE = [
   "../../assets/css/result-workspace.css?v=5258447fed29",
   "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
   "../../assets/js/result-workspace.js?v=b9ed3f413098",
-  "../../data/locales.js?v=a5265b065223",
+  "../../data/locales.js?v=f9719004ee6e",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",

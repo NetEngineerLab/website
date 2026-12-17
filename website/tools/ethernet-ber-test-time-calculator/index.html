@@ -48,7 +48,7 @@
 <link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
 <link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../data/locales.js?v=a5265b065223"></script>
+<script defer src="../../data/locales.js?v=f9719004ee6e"></script>
 <script defer src="../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -119,6 +119,7 @@
 <details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">How it is calculated</span></summary><div class="fb-fold-body"><p class="eq">Bits = line rate × duration. Measured BER = errors ÷ bits. Zero-error bits = −ln(1 − confidence) ÷ target BER. Zero-error duration = those bits ÷ line rate.</p><p>The measured BER uses the errors you actually saw. The zero-error time is a separate bound: if no errors arrive, the test length −ln(1 − confidence) ÷ target BER is what you need before saying the BER is below the target at that confidence. It does not use the observed error count.</p></div></details>
 <div class="blk faq" id="faq"><h2>FAQ</h2><h3>Why is 100 seconds at 10 Gbps equal to 10^12 bits?</h3><p>10×10^9 bit/s × 100 s = 10^12 bits.</p><h3>What does 3 errors mean?</h3><p>BER = 3 ÷ 10^12 = 3×10^−12 on that run.</p><h3>Does the zero-error time use the 3 errors?</h3><p>No. It answers a different question: how long a clean run must last at the target BER and confidence.</p><h3>Can confidence be 100%?</h3><p>No. A certainty of 100% would ask for an unbounded test.</p></div>
 <section class="blk" id="references"><h2>References</h2><ul class="rel"><li><a href="https://www.itu.int/rec/T-REC-O.150">www.itu.int/rec/T-REC-O.150</a></li><li><a href="https://www.itu.int/rec/T-REC-G.Sup39">www.itu.int/rec/T-REC-G.Sup39</a></li></ul></section>
+<p class="hub-return">Part of the <a href="../../topics/network-monitoring-observability/">network monitoring and observability</a> topic. Read <a href="../../guides/ethernet-ber-and-packet-loss/">Bit errors are not packet errors</a> before you treat the two results as one number.</p>
 <!-- NEL_TOOL_GRAPH_START -->
 <section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="ethernet-ber-test-time-calculator" data-primary-workflow="ethernet-ber-and-line-code">
 <div class="section-heading"><div><p class="eyebrow">ENGINEERING WORKFLOW</p><h2 id="nel-tool-graph-title">Continue the engineering workflow</h2></div></div>

@@ -48,7 +48,7 @@
 <link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
 <link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../data/locales.js?v=a5265b065223"></script>
+<script defer src="../../data/locales.js?v=f9719004ee6e"></script>
 <script defer src="../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -119,6 +119,7 @@
 <details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">How it is calculated</span></summary><div class="fb-fold-body"><p class="eq">Qualifier = prefix, or the module name when the prefix is empty. YANG path = /qualifier:nodes, with [key='value'] on the list. RESTCONF path = /restconf/data/qualifier:nodes, with =key and reserved characters percent-encoded in the key.</p><p>Leave the prefix empty to use the module name in both paths. A prefix replaces that qualifier in both, which is useful when you are copying a prefixed instance identifier. RESTCONF normally wants the module name, so the empty prefix matches RFC 8040. Reserved characters in the key, including slash, comma, quote, colon and space, are percent-encoded. A double quote is left as itself, matching the RFC 8040 key example.</p></div></details>
 <div class="blk faq" id="faq"><h2>FAQ</h2><h3>Why is the slash written as %2F?</h3><p>RFC 8040 percent-encodes reserved characters inside a RESTCONF key. The slash in GigabitEthernet0/0 is one of them. The YANG path keeps the slash inside quotes.</p><h3>What if the prefix is if?</h3><p>Both paths use if: instead of ietf-interfaces:. Leave it empty when you want the module name required by RESTCONF.</p><h3>Does this build the HTTP request?</h3><p>No. Copy the data path into a request builder when you need the method, headers and body.</p><h3>What if the key is missing?</h3><p>A key value without a key name is rejected and the previous paths are cleared. A container path can leave both key fields empty.</p></div>
 <section class="blk" id="references"><h2>References</h2><ul class="rel"><li><a href="https://www.rfc-editor.org/rfc/rfc7950">www.rfc-editor.org/rfc/rfc7950</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc7951">www.rfc-editor.org/rfc/rfc7951</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8040">www.rfc-editor.org/rfc/rfc8040</a></li></ul></section>
+<p class="hub-return">Part of the <a href="../../topics/network-automation/">network automation</a> topic.</p>
 <!-- NEL_TOOL_GRAPH_START -->
 <section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="yang-path-explorer" data-primary-workflow="yang-path-and-restconf">
 <div class="section-heading"><div><p class="eyebrow">ENGINEERING WORKFLOW</p><h2 id="nel-tool-graph-title">Continue the engineering workflow</h2></div></div>

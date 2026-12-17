@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>服务器与内存规划专题 | NetEngineerLab</title>
+<title>服务器与内存｜容量、时延、vCPU、网卡 | NetEngineerLab</title>
 <meta name="description" content="在订购内存之前，核对已装容量、通道带宽、DDR 时延、内存条插法、虚拟机需求和节点利用率。">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NetEngineerLab">
-<meta property="og:title" content="服务器与内存规划专题 | NetEngineerLab">
+<meta property="og:title" content="服务器与内存｜容量、时延、vCPU、网卡 | NetEngineerLab">
 <meta property="og:description" content="在订购内存之前，核对已装容量、通道带宽、DDR 时延、内存条插法、虚拟机需求和节点利用率。">
 <meta property="og:url" content="https://netengineerlab.com/zh/topics/memory-planning/">
 <meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
@@ -16,7 +16,7 @@
 <link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/css/site.css">
 <link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
-<meta name="twitter:title" content="服务器与内存规划专题 | NetEngineerLab">
+<meta name="twitter:title" content="服务器与内存｜容量、时延、vCPU、网卡 | NetEngineerLab">
 <meta name="twitter:description" content="在订购内存之前，核对已装容量、通道带宽、DDR 时延、内存条插法、虚拟机需求和节点利用率。">
 <meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"专题","item":"https://netengineerlab.com/zh/topics/"},{"@type":"ListItem","position":3,"name":"服务器与内存规划","item":"https://netengineerlab.com/zh/topics/memory-planning/"}]}</script>
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
 <link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
-<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"服务器与内存规划专题 | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/memory-planning/","description":"在订购内存之前，核对已装容量、通道带宽、DDR 时延、内存条插法、虚拟机需求和节点利用率。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"服务器与内存｜容量、时延、vCPU、网卡 | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/memory-planning/","description":"在订购内存之前，核对已装容量、通道带宽、DDR 时延、内存条插法、虚拟机需求和节点利用率。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
 <meta name="nel-locale" content="zh">
 <meta name="nel-route" content="topics/memory-planning/">
@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../../data/locales.js?v=a5265b065223"></script>
+<script defer src="../../../data/locales.js?v=f9719004ee6e"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -107,7 +107,7 @@
   <p>16 个插槽装入 12 条 32 GB 内存，通道数为 8。已装容量为 12 × 32 = 384 GB（十进制）。若每个插槽都用同样的 32 GB 内存条，上限是 16 × 32 = 512 GB，因此仍有 4 个空槽。12 不能被 8 整除，所以各通道并不均匀。</p>
   <p>系统预留 16 GB、业务预留 32 GB 之后，可用内存为 384 − 16 − 32 = 336 GB。18 台虚拟机、每台 16 GB，分配量为 18 × 16 = 288 GB，可以放进 336 GB 而不超分。相对 384 GB 物理内存的超分比是 288 / 384 = 0.75。不超分时的密度是 21 台。</p>
   <p>DDR4-3200、64 位总线、同样的 8 个通道，理论带宽为 3200 × 64 × 8 / 8 = 204800 MB/s，即 204.8 GB/s。3200 MT/s 上的 CL16 为 16 × 2000 / 3200 = 10 ns，内存时钟为 1600 MHz。套条的 tRCD、tRP 和 tRAS 仍要另行填入。传输速率更高，并不单独意味着纳秒时延更低。</p>
-  <h2 id="calculators">每一项核对打开对应计算器</h2>
+  <h2 id="host-nic">宿主机 CPU 和网卡端口</h2><p>内存核对之后，同一台宿主机还要再看两步。要由插槽、核心、线程、预留和 vCPU 超分比得到能放的整台虚拟机数量时，打开 vCPU 规划。要按利用率上限看出一笔业务占几个网卡端口时，打开网卡端口规划。CPU 够放虚拟机，不等于网卡端口带宽也够。</p><p>填写顺序和两页结果怎么读：<a href="../../guides/server-vcpu-and-nic-ports/">服务器 CPU 与网卡端口</a>。</p><h2 id="calculators">每一项核对打开对应计算器</h2>
   <div class="guide-related-grid">
     <a href="../../../tools/ram-capacity-calculator/zh/"><strong>内存容量计算器</strong><br>条数乘以单条容量、主板上限，以及仍空着的容量。</a>
     <a href="../../../tools/memory-bandwidth-calculator/zh/"><strong>内存带宽与通道计算器</strong><br>用传输速率、总线位宽和通道数得到理论 GB/s。</a>
@@ -119,7 +119,7 @@
     <a href="../../../tools/database-memory-planner/zh/"><strong>数据库内存规划</strong><br>缓冲池、其他缓存、连接内存，以及你填入的预留。填写服务器可用内存后可以看到剩余。</a>
     <a href="../../../tools/memory-rank-configuration/zh/"><strong>内存 Rank、DIMM 与通道配置</strong><br>空闲插槽、每通道内存条和每通道 rank。内存条在通道上不均匀时给出提示。</a>
     <a href="../../../tools/server-hardware-planner/zh/"><strong>服务器硬件规划</strong><br>插槽、内存条、RAID 硬盘和估算的 IT 负载。</a>
-  </div>
+  <a href="../../../tools/server-vcpu-oversubscription-planner/zh/"><strong>服务器 vCPU 规划</strong><br>问题是这台宿主机按 CPU 能放多少台完整虚拟机时用。它不算网卡。</a><a href="../../../tools/server-nic-port-bandwidth-planner/zh/"><strong>服务器网卡端口带宽</strong><br>虚拟机数量看完之后，要看可用端口带宽、以及一笔业务要占几个端口时用。</a></div>
   <h2 id="boundary">工程边界</h2>
   <p>本页用于筛查方案。它不是厂商插法规则，不是认证设计，也不能代替平台内存指南。十进制 GB、MB、TB 是 10 的幂。二进制 GiB、MiB、TiB 是 2 的幂。预留用你填入的数。同一批服务器的电力、机柜空间和制冷仍在数据中心容量专题里核对。</p>
   <h2 id="faq">问答</h2>

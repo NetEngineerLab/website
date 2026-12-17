@@ -48,7 +48,7 @@
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../../data/locales.js?v=a5265b065223"></script>
+<script defer src="../../../data/locales.js?v=f9719004ee6e"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -119,6 +119,7 @@
 <details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">计算方法</span></summary><div class="fb-fold-body"><p class="eq">限定名 = 前缀；前缀留空时用模块名。YANG 路径 = /限定名:节点，列表写成 [键='值']。RESTCONF 路径 = /restconf/data/限定名:节点，列表写成 =键值，键值里的斜杠等保留字符按百分号编码。</p><p>前缀留空时，两条路径都用模块名。填了前缀，两条路径的限定名都改成它，便于抄一份带前缀的实例标识。RESTCONF 通常要模块名，所以前缀留空才符合 RFC 8040。键值里的保留字符，包括斜杠、逗号、引号、冒号和空格，会做百分号编码。双引号按 RFC 8040 的键值例子保持原样。</p></div></details>
 <div class="blk faq" id="faq"><h2>问答</h2><h3>为什么斜杠写成 %2F？</h3><p>RFC 8040 要求 RESTCONF 键值里的保留字符做百分号编码。GigabitEthernet0/0 里的斜杠就是其中之一。YANG 路径把斜杠留在引号里面。</p><h3>前缀填 if 会怎样？</h3><p>两条路径都改用 if:，不再用 ietf-interfaces:。要 RESTCONF 所需的模块名时，把前缀留空。</p><h3>这里会生成 HTTP 请求吗？</h3><p>不会。需要方法、首部和报文体时，把数据路径抄到请求生成器里。</p><h3>没有键怎么办？</h3><p>只填键值、不填键名会被拒绝，上一组路径也会清掉。容器路径可以把两个键字段都留空。</p></div>
 <section class="blk" id="references"><h2>参考</h2><ul class="rel"><li><a href="https://www.rfc-editor.org/rfc/rfc7950">www.rfc-editor.org/rfc/rfc7950</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc7951">www.rfc-editor.org/rfc/rfc7951</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8040">www.rfc-editor.org/rfc/rfc8040</a></li></ul></section>
+<p class="hub-return">属于 <a href="../../../zh/topics/network-automation/">网络自动化</a> 专题。</p>
 <!-- NEL_TOOL_GRAPH_START -->
 <section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="yang-path-explorer" data-primary-workflow="yang-path-and-restconf">
 <div class="section-heading"><div><p class="eyebrow">工程工作流</p><h2 id="nel-tool-graph-title">继续下一步工程任务</h2></div></div>

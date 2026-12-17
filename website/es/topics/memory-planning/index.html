@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Planificación de servidores y memoria | NetEngineerLab</title>
+<title>Servidores y memoria | RAM, DDR, vCPU, NIC | NetEngineerLab</title>
 <meta name="description" content="Planifique la RAM instalada, el ancho de banda por canal, la latencia DDR, la población de DIMM, la demanda de VM y la utilización de los nodos antes de pedir memoria.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NetEngineerLab">
-<meta property="og:title" content="Planificación de servidores y memoria | NetEngineerLab">
+<meta property="og:title" content="Servidores y memoria | RAM, DDR, vCPU, NIC | NetEngineerLab">
 <meta property="og:description" content="Planifique la RAM instalada, el ancho de banda por canal, la latencia DDR, la población de DIMM, la demanda de VM y la utilización de los nodos antes de pedir memoria.">
 <meta property="og:url" content="https://netengineerlab.com/es/topics/memory-planning/">
 <meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
@@ -16,7 +16,7 @@
 <link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/css/site.css">
 <link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9">
-<meta name="twitter:title" content="Planificación de servidores y memoria | NetEngineerLab">
+<meta name="twitter:title" content="Servidores y memoria | RAM, DDR, vCPU, NIC | NetEngineerLab">
 <meta name="twitter:description" content="Planifique la RAM instalada, el ancho de banda por canal, la latencia DDR, la población de DIMM, la demanda de VM y la utilización de los nodos antes de pedir memoria.">
 <meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://netengineerlab.com/es/"},{"@type":"ListItem","position":2,"name":"Temas","item":"https://netengineerlab.com/es/topics/"},{"@type":"ListItem","position":3,"name":"Planificación de servidores y memoria","item":"https://netengineerlab.com/es/topics/memory-planning/"}]}</script>
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
 <link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
 <link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
-<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Planificación de servidores y memoria | NetEngineerLab","url":"https://netengineerlab.com/es/topics/memory-planning/","description":"Planifique la RAM instalada, el ancho de banda por canal, la latencia DDR, la población de DIMM, la demanda de VM y la utilización de los nodos antes de pedir memoria.","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"}}</script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Servidores y memoria | RAM, DDR, vCPU, NIC | NetEngineerLab","url":"https://netengineerlab.com/es/topics/memory-planning/","description":"Planifique la RAM instalada, el ancho de banda por canal, la latencia DDR, la población de DIMM, la demanda de VM y la utilización de los nodos antes de pedir memoria.","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
 <meta name="nel-locale" content="es">
 <meta name="nel-route" content="topics/memory-planning/">
@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../../data/locales.js?v=a5265b065223"></script>
+<script defer src="../../../data/locales.js?v=f9719004ee6e"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -107,7 +107,7 @@
   <p>Dieciséis ranuras llevan doce módulos de 32 GB en ocho canales. La capacidad instalada es 12 × 32 = 384 GB decimales. Llenar cada ranura con el mismo módulo de 32 GB sería 16 × 32 = 512 GB, así que quedan cuatro ranuras libres. Doce no se divide entre ocho, de modo que la población no está equilibrada entre canales.</p>
   <p>Una reserva de sistema de 16 GB y una reserva de carga de 32 GB dejan 384 − 16 − 32 = 336 GB usables. Dieciocho invitados de 16 GB cada uno asignan 18 × 16 = 288 GB. Caben en los 336 GB sin sobreasignación. La relación de sobreasignación frente a los 384 GB físicos es 288 / 384 = 0.75. La densidad sin sobreasignación es de 21 invitados.</p>
   <p>En DDR4-3200, bus de 64 bits y esos ocho canales, el ancho de banda teórico es 3200 × 64 × 8 / 8 = 204800 MB/s, o 204.8 GB/s. CL16 a 3200 MT/s es 16 × 2000 / 3200 = 10 ns, y el reloj de la memoria es 1600 MHz. Introduzca también tRCD, tRP y tRAS del módulo. Una tasa más alta no significa, por sí sola, una latencia menor en nanosegundos.</p>
-  <h2 id="calculators">Abra la calculadora de cada comprobación</h2>
+  <h2 id="host-nic">CPU del host y puertos NIC</h2><p>Después de la memoria, mida el mismo host en dos pasos. Abra el planificador de vCPU cuando necesite cuántas máquinas virtuales completas caben a partir de zócalos, núcleos, hilos, una reserva y una relación de vCPU. Abra el planificador de NIC cuando necesite cuántos puertos ocupa una demanda después del tope de utilización. Un host que admite las máquinas virtuales puede quedarse sin ancho de banda en los puertos.</p><p>Orden de entrada y lectura de los dos resultados: <a href="../../guides/server-vcpu-and-nic-ports/">CPU del servidor y puertos NIC</a>.</p><h2 id="calculators">Abra la calculadora de cada comprobación</h2>
   <div class="guide-related-grid">
     <a href="../../../tools/ram-capacity-calculator/es/"><strong>Calculadora de capacidad de RAM</strong><br>Módulos por capacidad, máximo de la placa y capacidad que sigue libre.</a>
     <a href="../../../tools/memory-bandwidth-calculator/es/"><strong>Calculadora de ancho de banda y canales de memoria</strong><br>Tasa, ancho del bus y canales, en GB/s teóricos.</a>
@@ -119,7 +119,7 @@
     <a href="../../../tools/database-memory-planner/es/"><strong>Planificador de memoria de base de datos</strong><br>Grupo de búferes, otra caché, memoria de conexiones y una reserva que usted escribe. El resto, si introduce lo que tiene el servidor.</a>
     <a href="../../../tools/memory-rank-configuration/es/"><strong>Configuración de rank, DIMM y canales de memoria</strong><br>Ranuras libres, módulos por canal y ranks por canal. Un aviso cuando los módulos no están equilibrados.</a>
     <a href="../../../tools/server-hardware-planner/es/"><strong>Planificador de hardware de servidor</strong><br>Zócalos, módulos, discos RAID y una carga de TI estimada.</a>
-  </div>
+  <a href="../../../tools/server-vcpu-oversubscription-planner/es/"><strong>Planificador de vCPU del servidor</strong><br>Úselo cuando la pregunta sea cuántas máquinas virtuales completas admite el plan de CPU. No dimensiona las NIC.</a><a href="../../../tools/server-nic-port-bandwidth-planner/es/"><strong>Ancho de banda de puertos NIC</strong><br>Úselo después del número de máquinas, cuando la pregunta sea el ancho útil y cuántos puertos ocupa una demanda.</a></div>
   <h2 id="boundary">Límite de ingeniería</h2>
   <p>Use esta página para cribar un plan. No es una regla de población del fabricante, ni un diseño certificado, ni un sustituto de la guía de memoria de la plataforma. GB, MB y TB decimales son potencias de 10. GiB, MiB y TiB binarios son potencias de 2. Las reservas son los números que usted introduce. La energía, el espacio en rack y la refrigeración de esos servidores siguen en el tema de capacidad del centro de datos.</p>
   <h2 id="faq">Preguntas frecuentes</h2>

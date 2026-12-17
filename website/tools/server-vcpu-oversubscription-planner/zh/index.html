@@ -48,7 +48,7 @@
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../../data/locales.js?v=a5265b065223"></script>
+<script defer src="../../../data/locales.js?v=f9719004ee6e"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -119,6 +119,7 @@
 <details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">计算方法</span></summary><div class="fb-fold-body"><p class="eq">物理核心 = 插槽数 × 每插槽核心数。逻辑 CPU = 物理核心 × 每核线程数。可分配 vCPU =（逻辑 CPU − 预留）× 超分比。虚拟机数 = 可分配 vCPU ÷ 每台 vCPU，向下取整。</p><p>超线程让一个物理核心呈现两个逻辑 CPU，线程数是乘数，不是额外的核心。预留留给虚拟化层和管理，不分配给虚拟机。不够再开一台的零头 vCPU 会被向下取整丢掉。</p></div></details>
 <div class="blk faq" id="faq"><h2>问答</h2><h3>2×24×2 是 96 个核心吗？</h3><p>不是。这个乘积是 96 个逻辑 CPU。物理核心是 2×24 = 48。</p><h3>预留扣在哪里？</h3><p>留给虚拟化层和管理，在乘超分比之前减掉。</p><h3>虚拟机数为什么向下取整？</h3><p>不够再开一台的零头不算。默认例子里 368÷4 正好整除，取整不改变结果。</p><h3>这里包含内存吗？</h3><p>不包含。先在这里看 CPU，再核对同一台服务器的内存、硬盘和电力。</p></div>
 <section class="blk" id="references"><h2>参考</h2><ul class="rel"><li><a href="https://www.intel.com/content/www/us/en/developer/articles/technical/intel-hyper-threading-technology.html">www.intel.com/content/www/us/en/developer/articles/technical/intel-hyper-threading-technology.html</a></li><li><a href="https://www.kernel.org/doc/html/latest/admin-guide/kernel-parameters.html">www.kernel.org/doc/html/latest/admin-guide/kernel-parameters.html</a></li></ul></section>
+<p class="hub-return">属于 <a href="../../../zh/topics/memory-planning/">服务器与内存规划</a> 专题。两页结果不要当成同一个数，先读 <a href="../../../zh/guides/server-vcpu-and-nic-ports/">服务器 CPU 与网卡端口</a>。</p>
 <!-- NEL_TOOL_GRAPH_START -->
 <section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="server-vcpu-oversubscription-planner" data-primary-workflow="server-vcpu-and-hardware">
 <div class="section-heading"><div><p class="eyebrow">工程工作流</p><h2 id="nel-tool-graph-title">继续下一步工程任务</h2></div></div>
