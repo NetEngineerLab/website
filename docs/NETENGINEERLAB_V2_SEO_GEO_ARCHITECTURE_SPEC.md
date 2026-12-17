@@ -3,6 +3,7 @@
 **版本：V2.0.0-adapted**  
 **制定日期：2026-09-01**  
 **状态：架构冻结，渐进实施**  
+**增补：2026-12-17**，第 5.1 节为中文工程指南的内容与 SEO 质量标准。它细化第 3 节和第 5 节对指南页的一般要求，不改写已发布的其他语言页面。  
 **上位文档：** [`NETENGINEERLAB_V2_ARCHITECTURE_SPEC.md`](./NETENGINEERLAB_V2_ARCHITECTURE_SPEC.md)、[`NETENGINEERLAB_V2_IMPLEMENTATION_SPEC.md`](./NETENGINEERLAB_V2_IMPLEMENTATION_SPEC.md)
 
 ## 1. 必要性与采纳结论
@@ -70,11 +71,56 @@ Calculator hub: /tools/<name>-calculators/ and the same /zh/ and /es/ suffixes
 
 SEO Resolver 的输出至少覆盖 title、description、robots、canonical、hreflang、Open Graph 和 Twitter metadata。页面不得依赖仅在客户端晚加载的脚本补齐索引关键标签；构建产物中的最终 HTML 必须可审计。
 
-JSON-LD 必须描述页面真实可见的主内容，并与 title、description、canonical、语言、面包屑、FAQ、来源和功能一致。基础策略为：站点级 `Organization`/`WebSite`，工具页 `WebPage` + 合适的 `WebApplication` 或 `SoftwareApplication` + `BreadcrumbList`，指南页 `Article`，术语页 `DefinedTerm`。只有页面确实提供可下载、可描述的数据集时才使用 `Dataset`；不得伪造评分、评论、作者、价格、功能或数据集。
+JSON-LD 必须描述页面真实可见的主内容，并与 title、description、canonical、语言、面包屑、FAQ、来源和功能一致。基础策略为：站点级 `Organization`/`WebSite`，工具页 `WebPage` + 合适的 `WebApplication` 或 `SoftwareApplication` + `BreadcrumbList`，指南页 `Article`，术语页 `DefinedTerm`。2026-12-17 起，中文工程指南改用第 5.1 节的 `TechArticle` + `FAQPage` `@graph`，不再另放一份孤立的 `Article`。只有页面确实提供可下载、可描述的数据集时才使用 `Dataset`；不得伪造评分、评论、作者、价格、功能或数据集。
 
 `WebApplication` 与 `SoftwareApplication` 是页面语义选择，不因 SEO 理由强制批量互换。FAQ 必须是可见、真实、页面相关且答案自包含的工程问题；`FAQPage` 可以保留作语义标记，但不得把 Google FAQ 富结果当作一般工具站的承诺或验收 KPI。结构化数据通过不等于获得富结果。
 
 面包屑必须同时可见且机器可读，两者名称、顺序和 URL 一致。JSON-LD 不得替代正文；任何仅为机器生成、用户不可见的重要声明都视为失败。
+
+### 5.1 中文工程指南内容与 SEO 质量标准
+
+**版本：V1**  
+**日期：2026-12-17**  
+**适用范围：** `website/zh/guides/<slug>/` 的工程指南。英文及其他语言页面在各自改版前仍沿用第 5 节的 `Article` 基线。  
+**上位文档：** [`docs/master/NETENGINEERLAB-PRODUCT-ENGINEERING-SPEC-V2.3.1.md`](master/NETENGINEERLAB-PRODUCT-ENGINEERING-SPEC-V2.3.1.md) 第 29 节（SEO / GEO / Structured Data）与第 30 节（内链）。本节是该总规范对中文指南的现行质量标准。
+
+以后新写或重写中文指南，按本节执行。计算器公式、`engine.js` 和 `app.js` 不因写指南而改动。正文里的每一个演示数字必须与对应计算器打开后的默认结果一致；改过输入才能得到的数字必须写明是改动后的结果，不能说成打开即得。
+
+#### 5.1.1 语言
+
+使用国内通信与网络工程师会写的技术中文：先给判断，再给公式、默认算例和边界。不要把英文界面词逐词译成中文。禁止「打出」「这一行」「走的这条链」「打开时打印」「抄回」这类直译腔，也禁止把页面写成计算器按钮说明书。
+
+#### 5.1.2 页面结构
+
+一篇中文工程指南按这个顺序写，右侧「本页」目录的文字与正文 `h2` 逐字相同：
+
+1. 标题与导语，说明要解决的工程问题。
+2. 核心指标速览，只放该计算器默认结果里的关键数字。
+3. 配套计算器入口，链到该工具的真实中文 URL。
+4. 核心公式，以及用默认输入做的分步推导。
+5. 计算结果汇总表。
+6. 状态、警告和风险分别表示什么，以及可以怎么处理。
+7. 工程参考标准或常用阈值，并写明它是经验范围还是这台计算器自己的分档。
+8. 边界说明：这个结果不能代替哪一类核算。
+9. 常见问题。问题必须是工程师会搜索的工程问题，不能是「计算器打开时打出什么」。
+10. 相关工具、指南和专题。专题返回条 `.hub-return` 留在 `main.guide-shell` 内、双栏布局之后，宽度与正文卡片左右对齐，圆角 16px。
+
+#### 5.1.3 SEO 与术语
+
+- `<title>` 覆盖计算公式、标准或「在线计算器」这类高搜索意图词，以 ` | NetEngineerLab` 结尾。`meta description` 用同一事实写清默认结果，不写空泛摘要。
+- 关键术语第一次出现时，用括号标出常用英文缩写，例如 EIRP、FSPL、RSSI、RTT、CIDR、VLSM、GPON、OLT、ONU。
+- 正文 `h2` 与右侧目录文案严格一致。
+- 内链锚文本使用包含目标页核心关键词的规范标题。不用「点击这里」「打开这一行」「返回去看」这类口语短句。锚文本不得与目标页 `h1` 完全相同。
+- `og:type` 为 `article`，`og:locale` 为 `zh_CN`。`og:title` 与 `og:description` 分别等于 `<title>` 和 `meta description`。
+- 保留该页已发布语言的全部 `hreflang`，并保留 `x-default`。不要删成只有中文。
+
+#### 5.1.4 结构化数据
+
+中文工程指南使用一份 `@graph`，同时包含 `TechArticle` 和 `FAQPage`。`FAQPage` 的四问四答必须与页面 `#faq` 里可见的 `<details>` 文本一致，包括标点，不多不少。
+
+`canonical`、`og:url`、`TechArticle.@id`、`TechArticle.url`、`mainEntityOfPage.@id` 和 `FAQPage.@id` 使用该指南自己的正式地址，形如 `https://netengineerlab.com/zh/guides/<slug>/`。文章与 FAQ 的片段标识分别是 `#article` 和 `#faq`。禁止把这些字段写成不带路径的裸域名。`publisher.logo.url` 使用站点真实的图标或 OG 图绝对地址，不改写到语言前缀下。
+
+`TechArticle` 至少包含 `headline`、`description`、`inLanguage`（`zh-CN`）、`datePublished`、`dateModified`、`proficiencyLevel`、`author`、`publisher` 和 `mainEntityOfPage`。`headline` 等于可见 `h1`。不要再并列一份孤立的 `Article` 或第二份 `FAQPage`。构建若发现这份 `@graph` 的问答已经与可见 FAQ 一致，就保留它，不再拆出另一份 FAQ 脚本。
 
 ## 6. 内链、主题集群与长尾问题
 
