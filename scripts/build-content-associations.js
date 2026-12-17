@@ -75,11 +75,12 @@ function labels(locale) {
 }
 
 function existingHeading(html, pageId) {
-  const match = html.match(new RegExp(`<nav class="nel-content-associations"\\b[^>]*\\bdata-association-id="${pageId}"[^>]*>\\s*<h2>([^<]*)</h2>`));
+  const match = html.match(new RegExp(`<nav class="nel-content-associations"[^>]*\\bdata-association-id="${pageId}"[^>]*>\\s*<h2([^>]*)>([^<]*)</h2>`));
   if (!match) return null;
   const aria = (match[0].match(/aria-label="([^"]*)"/) || [])[1];
   if (!aria) return null;
-  return {aria, title: match[1]};
+  const id = (match[1].match(/\bid="([^"]*)"/) || [])[1] || "";
+  return {aria, title: match[2], id};
 }
 
 function block(page, locale, links, copyOverride) {
@@ -90,7 +91,8 @@ function block(page, locale, links, copyOverride) {
     const href = relHref(fileFor(page.route, locale), fileFor(link.route, locale));
     return `<li><a href="${esc(href)}">${esc(anchor)}</a></li>`;
   }).join("");
-  return `<nav class="nel-content-associations" data-association-id="${esc(page.id)}" aria-label="${esc(copy.aria)}"><h2>${esc(copy.title)}</h2><ul>${items}</ul></nav>`;
+  const idAttr = copy.id ? ` id="${esc(copy.id)}"` : "";
+  return `<nav class="nel-content-associations" data-association-id="${esc(page.id)}" aria-label="${esc(copy.aria)}"><h2${idAttr}>${esc(copy.title)}</h2><ul>${items}</ul></nav>`;
 }
 
 function elementBounds(html, tag, openEnd) {
