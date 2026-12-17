@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>备份窗口：所需带宽、有效吞吐与链路占用 | NetEngineerLab</title><meta name="description" content="所需速率默认是 1 小时传 50 GB、以太网预设：有效吞吐 111.111 Mbps，链路 129.955 Mbps。备份预设把链路抬到 145.243 Mbps。"><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9"><meta property="og:url" content="https://netengineerlab.com/zh/guides/backup-window-bandwidth/">
+<meta property="og:title" content="备份窗口：所需带宽、有效吞吐与链路占用 | NetEngineerLab">
+<meta property="og:description" content="所需速率默认是 1 小时传 50 GB、以太网预设：有效吞吐 111.111 Mbps，链路 129.955 Mbps。备份预设把链路抬到 145.243 Mbps。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="备份窗口：所需带宽、有效吞吐与链路占用 | NetEngineerLab">
+<meta name="twitter:description" content="所需速率默认是 1 小时传 50 GB、以太网预设：有效吞吐 111.111 Mbps，链路 129.955 Mbps。备份预设把链路抬到 145.243 Mbps。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"备份窗口：所需带宽、有效吞吐与链路占用","name":"备份窗口：所需带宽、有效吞吐与链路占用","description":"所需速率默认是 1 小时传 50 GB、以太网预设：有效吞吐 111.111 Mbps，链路 129.955 Mbps。备份预设把链路抬到 145.243 Mbps。","url":"https://netengineerlab.com/zh/guides/backup-window-bandwidth/","inLanguage":"zh-CN","mainEntityOfPage":"https://netengineerlab.com/zh/guides/backup-window-bandwidth/","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"备份窗口：所需带宽、有效吞吐与链路占用","item":"https://netengineerlab.com/zh/guides/backup-window-bandwidth/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"备份窗口：所需带宽、有效吞吐与链路占用 | NetEngineerLab","url":"https://netengineerlab.com/zh/guides/backup-window-bandwidth/","description":"所需速率默认是 1 小时传 50 GB、以太网预设：有效吞吐 111.111 Mbps，链路 129.955 Mbps。备份预设把链路抬到 145.243 Mbps。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"还没切换模式时，带宽计算器打出什么？","acceptedAnswer":{"@type":"Answer","text":"它以传输时间打开，预设是一般以太网：10 GB、100 Mbps 链路、1 个任务、效率 95%、利用率 90%。合并系数是 85.5%。页面打出 15 分 35.67 秒，有效速率 85.5 Mbps。"}},{"@type":"Question","name":"所需速率的默认值要多少带宽？","acceptedAnswer":{"@type":"Answer","text":"面板保持 50 GB、1 小时、1 个任务和以太网预设。有效吞吐是 111.111 Mbps。物理链路是 129.955 Mbps，因为有效吞吐只占线路速率的 85.5%。"}},{"@type":"Question","name":"备份窗口预设改了什么？","acceptedAnswer":{"@type":"Answer","text":"文件和小时不变。效率变成 90%，利用率 85%，RTT 5 ms。合并系数是 76.5%。有效吞吐仍是 111.111 Mbps。物理链路变成 145.243 Mbps。"}},{"@type":"Question","name":"8 小时窗口打出什么？","acceptedAnswer":{"@type":"Answer","text":"页面不是以 8 小时打开的。保留备份预设和 50 GB，把窗口从 1 小时改成 8 小时。有效吞吐打出 13.889 Mbps，物理链路打出 18.155 Mbps。"}}]}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="guides/backup-window-bandwidth/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/zh/guides/backup-window-bandwidth/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/backup-window-bandwidth/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/backup-window-bandwidth/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/backup-window-bandwidth/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/backup-window-bandwidth/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/backup-window-bandwidth/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/backup-window-bandwidth/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=fe8713cf751a"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../" aria-current="page">工程指南</a>
+      <a href="../../topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/backup-window-bandwidth/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/guides/backup-window-bandwidth/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/es/guides/backup-window-bandwidth/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/id/guides/backup-window-bandwidth/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/backup-window-bandwidth/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">指南</a><span aria-hidden="true">›</span><span aria-current="page">备份窗口：所需带宽、有效吞吐与链路占用</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">备份窗口</p><h1>备份窗口：所需带宽、有效吞吐与链路占用</h1><p class="guide-lead">页面打开时问的是传输要多久。先切到所需速率，再估算必须在固定窗口里跑完的备份。</p><div class="guide-meta"><span>1 小时 50 GB</span><span>有效 111.111 Mbps</span><span>链路 129.955 Mbps</span></div></section><div class="guide-tool-link"><strong>配套计算器</strong><p>打开带宽计算器，再切到所需链路速率。</p><a href="../../../tools/bandwidth-calculator/zh/">打开带宽计算器</a></div><div class="guide-layout"><article class="guide-article"><p>带宽计算器打开时停在“传输时间”，预设是“一般以太网业务”。这个模式回答的是：链路上已经有速率时，一个文件要传多久。文件 10 GB，物理链路 100 Mbps，并发 1，有效载荷效率 95%，允许利用率 90%，RTT 1 ms，建立过程 1 个 RTT。合成系数是 95% × 90% = 85.5%。页面给出的完成时间是 15 分 35.67 秒，载荷速率是 85.5 Mbps。这是传输时间问题，算法在<a href="../bandwidth-transfer-time-guide/">带宽与文件传输时间指南</a>。备份窗口是另一个模式。</p>
+<h2 id="switch-mode">改到“所需物理链路速率”</h2>
+<p>选所需链路速率。不要改这个面板上已经填好的数，预设仍留在一般以太网业务。这些就是该模式的页面默认值：每次 50 GB，完成窗口 1 小时，并发 1，效率 95%，利用率 90%，RTT 1 ms，建立过程 1 个 RTT。</p>
+<p>要搬走的比特数是 50 GB × 8。建立时间是 1 ms × 1 = 0.001 s，所以这一小时里的数据时间是 3599.999 s。所需载荷速率显示 111.111 Mbps。所需物理链路速率显示 129.955 Mbps。链路速率更高，是因为载荷只占物理速率的 85.5%。把 111.111 Mbps 当成要采购的电路，实际占用会超过你填的 90% 上限。</p>
+<table><thead><tr><th>保持页面上的填写</th><th>页面打出的结果</th></tr></thead><tbody>
+<tr><td>50 GB、1 小时、1 个任务、以太网预设</td><td>载荷 111.111 Mbps，链路 129.955 Mbps</td></tr>
+<tr><td>合成系数</td><td>85.5%</td></tr>
+<tr><td>建立时间</td><td>0.001 s</td></tr>
+</tbody></table>
+<h2 id="backup-preset">再选“备份窗口”预设</h2>
+<p>名叫备份窗口的预设不会改 50 GB，也不会改 1 小时。它改的是预设自己负责的开销：效率 90%，利用率 85%，RTT 5 ms，建立过程 1 个 RTT。合成系数变成 90% × 85% = 76.5%。建立时间变成 0.005 s。所需载荷仍是 111.111 Mbps，因为文件和窗口都没变。所需物理链路变成 145.243 Mbps。多出来的速率来自更低的效率和更紧的占用上限，不是备份变大了。</p>
+<h2 id="eight-hours">8 小时窗口要你自己改</h2>
+<p>页面不会打开在 8 小时上。要问夜间窗口需要多少带宽，保持备份窗口预设和 50 GB，只把完成窗口从 1 小时改成 8 小时。所需载荷显示 13.889 Mbps。所需物理链路显示 18.155 Mbps。建立时间仍是 0.005 s，落在 28800 s 里面，不会带动显示速率。真实全量备份大于 50 GB，或者几个任务同时跑，就改这两个字段。并发任务会把比特数乘上去。计算器不会自己再复制一份。</p>
+<p>利用率是你愿意分给这次传输的物理链路份额。留在 85%，表示另外 15% 不在这次备份的预算里。改成 100%，等于告诉页面备份可以占满整条链路，夜间任务就会顶进生产流量。这个百分数是输入，不是电路上其他业务的测量。增量备份是同一窗口里更小的文件，不是另一套公式。摄像机和 PoE 是另一份预算，在<a href="../ip-camera-network-bandwidth-poe/">摄像机带宽与 PoE 指南</a>。</p><p>这些速率是带宽计算器自己的预设。页面不读取某套备份产品的目录。实际备份的文件、窗口或任务数不同时，改那几个字段。</p><div id="faq"><h2>常见问题</h2><details><summary>还没切换模式时，带宽计算器打出什么？</summary><p>它以传输时间打开，预设是一般以太网：10 GB、100 Mbps 链路、1 个任务、效率 95%、利用率 90%。合并系数是 85.5%。页面打出 15 分 35.67 秒，有效速率 85.5 Mbps。</p></details><details><summary>所需速率的默认值要多少带宽？</summary><p>面板保持 50 GB、1 小时、1 个任务和以太网预设。有效吞吐是 111.111 Mbps。物理链路是 129.955 Mbps，因为有效吞吐只占线路速率的 85.5%。</p></details><details><summary>备份窗口预设改了什么？</summary><p>文件和小时不变。效率变成 90%，利用率 85%，RTT 5 ms。合并系数是 76.5%。有效吞吐仍是 111.111 Mbps。物理链路变成 145.243 Mbps。</p></details><details><summary>8 小时窗口打出什么？</summary><p>页面不是以 8 小时打开的。保留备份预设和 50 GB，把窗口从 1 小时改成 8 小时。有效吞吐打出 13.889 Mbps，物理链路打出 18.155 Mbps。</p></details></div>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-backup-window-bandwidth" aria-label="已复核的工程关联"><h2>已复核的工程关联</h2><ul><li><a href="../../../tools/bandwidth-calculator/zh/">把带宽计算器切到所需速率</a></li><li><a href="../../../tools/application-bandwidth-analyzer/zh/">应用流量用它自己的分析器</a></li><li><a href="../bandwidth-transfer-time-guide/">传输时间那个问题单独读</a></li><li><a href="../ip-camera-network-bandwidth-poe/">摄像机带宽留在摄像机那一页</a></li><li><a href="../../topics/throughput-channel-capacity/">返回吞吐与信道容量</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="本页"><strong>本页</strong><ul><li><a href="#switch-mode">切到所需速率</a></li><li><a href="#backup-preset">备份预设</a></li><li><a href="#eight-hours">你改出来的 8 小时</a></li><li><a href="#faq">常见问题</a></li></ul></aside></div></main><p class="hub-return">属于<a href="../../topics/throughput-channel-capacity/">吞吐与信道容量</a>专题。</p>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script></body></html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>无线链路预算：发射功率、自由空间损耗与衰落余量 | NetEngineerLab</title><meta name="description" content="5 km、5.8 GHz 这一行打出自由空间损耗 121.7 dB、接收 -57.7 dBm、衰落余量 17.3 dB。EIRP 为 43 dBm，超过页面 36 dBm 的警告。"><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9"><meta property="og:url" content="https://netengineerlab.com/zh/guides/wireless-link-budget-fade-margin/">
+<meta property="og:title" content="无线链路预算：发射功率、自由空间损耗与衰落余量 | NetEngineerLab">
+<meta property="og:description" content="5 km、5.8 GHz 这一行打出自由空间损耗 121.7 dB、接收 -57.7 dBm、衰落余量 17.3 dB。EIRP 为 43 dBm，超过页面 36 dBm 的警告。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="无线链路预算：发射功率、自由空间损耗与衰落余量 | NetEngineerLab">
+<meta name="twitter:description" content="5 km、5.8 GHz 这一行打出自由空间损耗 121.7 dB、接收 -57.7 dBm、衰落余量 17.3 dB。EIRP 为 43 dBm，超过页面 36 dBm 的警告。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"无线链路预算：发射功率、自由空间损耗与衰落余量","name":"无线链路预算：发射功率、自由空间损耗与衰落余量","description":"5 km、5.8 GHz 这一行打出自由空间损耗 121.7 dB、接收 -57.7 dBm、衰落余量 17.3 dB。EIRP 为 43 dBm，超过页面 36 dBm 的警告。","url":"https://netengineerlab.com/zh/guides/wireless-link-budget-fade-margin/","inLanguage":"zh-CN","mainEntityOfPage":"https://netengineerlab.com/zh/guides/wireless-link-budget-fade-margin/","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"无线链路预算：发射功率、自由空间损耗与衰落余量","item":"https://netengineerlab.com/zh/guides/wireless-link-budget-fade-margin/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"无线链路预算：发射功率、自由空间损耗与衰落余量 | NetEngineerLab","url":"https://netengineerlab.com/zh/guides/wireless-link-budget-fade-margin/","description":"5 km、5.8 GHz 这一行打出自由空间损耗 121.7 dB、接收 -57.7 dBm、衰落余量 17.3 dB。EIRP 为 43 dBm，超过页面 36 dBm 的警告。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"无线链路预算计算器打开时打出什么？","acceptedAnswer":{"@type":"Answer","text":"5 km、5.8 GHz，发射功率 20 dBm，两侧馈线各 1 dB，天线各 24 dBi，附加损耗 2 dB，灵敏度 -75 dBm。EIRP 是 43 dBm，自由空间损耗是 121.7 dB，接收功率是 -57.7 dBm，衰落余量是 17.3 dB。"}},{"@type":"Question","name":"为什么徽章已经是良好，警告还在？","acceptedAnswer":{"@type":"Answer","text":"良好只表示 17.3 dB 落在 10 dB 和 20 dB 之间。警告列表仍然写着 EIRP 超过 36 dBm，因为 43 高于这条线。警告不会取消 17.3 dB。"}},{"@type":"Question","name":"这一行的菲涅尔区读数是什么？","acceptedAnswer":{"@type":"Answer","text":"障碍物在路径 50% 处时，半径是 8.04 m。半径的 60% 是 4.82 m。填入的净空 8 m 还剩 3.18 m。"}},{"@type":"Question","name":"这和光纤光功率预算是同一项核对吗？","acceptedAnswer":{"@type":"Answer","text":"不是。光纤损耗是连接器、熔接和光纤衰减的分贝。它不用 EIRP、天线增益或自由空间损耗。光纤时延是微秒，不是这个余量。"}}]}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="guides/wireless-link-budget-fade-margin/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/zh/guides/wireless-link-budget-fade-margin/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/wireless-link-budget-fade-margin/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/wireless-link-budget-fade-margin/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/wireless-link-budget-fade-margin/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/wireless-link-budget-fade-margin/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/wireless-link-budget-fade-margin/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/wireless-link-budget-fade-margin/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=fe8713cf751a"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../" aria-current="page">工程指南</a>
+      <a href="../../topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/wireless-link-budget-fade-margin/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/guides/wireless-link-budget-fade-margin/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/es/guides/wireless-link-budget-fade-margin/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/id/guides/wireless-link-budget-fade-margin/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/wireless-link-budget-fade-margin/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">指南</a><span aria-hidden="true">›</span><span aria-current="page">无线链路预算：发射功率、自由空间损耗与衰落余量</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">无线链路</p><h1>无线链路预算：发射功率、自由空间损耗与衰落余量</h1><p class="guide-lead">5 GHz Wi-Fi 预设已经填好。先读 EIRP、自由空间损耗、接收功率和衰落余量，再决定“良好”是不是全部结果。</p><div class="guide-meta"><span>自由空间 121.7 dB</span><span>接收 -57.7 dBm</span><span>余量 17.3 dB</span></div></section><div class="guide-tool-link"><strong>配套计算器</strong><p>用 5 km、5.8 GHz 预设打开无线链路预算计算器。</p><a href="../../../tools/wireless-link-budget-calculator/zh/">打开无线链路预算计算器</a></div><div class="guide-layout"><article class="guide-article"><p>无线链路预算计算器打开在 5 GHz Wi-Fi 预设上，字段里已经是这组数。链路距离 5 km。频率 5.8 GHz。发射功率 20 dBm。发射馈线损耗 1 dB。发射天线增益 24 dBi。接收天线增益 24 dBi。接收馈线损耗 1 dB。附加损耗 2 dB。接收灵敏度 -75 dBm。障碍物在路径的 50% 处。填入的净空是 8 m。后补上的雨衰、极化损耗和对准损耗都是 0。可用性目标 99.9。保护链路数是 0。变更后的余量增量是 0。计算之后按这些输出读。</p>
+<h2 id="chain">页面实际走的这条链</h2>
+<p>EIRP = 发射功率 - 发射馈线损耗 + 发射天线增益，即 20 - 1 + 24 = 43 dBm。计算器里的自由空间路径损耗是 92.45 + 20 log10(公里距离) + 20 log10(GHz 频率)。5 km、5.8 GHz 打出 121.7 dB。接收功率 = EIRP - 路径损耗 - 附加损耗 - 雨衰、极化和对准 + 接收天线增益 - 接收馈线损耗。这几项为零时：43 - 121.7 - 2 + 24 - 1 = -57.7 dBm。衰落余量 = 接收功率 - 灵敏度：-57.7 - (-75) = 17.3 dB。</p>
+<table><thead><tr><th>读数</th><th>打开时的 5 km、5.8 GHz 这一行</th></tr></thead><tbody>
+<tr><td>EIRP</td><td>43 dBm</td></tr>
+<tr><td>自由空间路径损耗</td><td>121.7 dB</td></tr>
+<tr><td>接收功率</td><td>-57.7 dBm</td></tr>
+<tr><td>衰落余量</td><td>17.3 dB</td></tr>
+<tr><td>菲涅耳半径</td><td>8.04 m</td></tr>
+<tr><td>该半径的 60%</td><td>4.82 m</td></tr>
+<tr><td>净空余量</td><td>8 - 4.82 = 3.18 m</td></tr>
+</tbody></table>
+<h2 id="status">“良好”、警告和风险各自表示什么</h2>
+<p>状态徽章是“良好”，因为 17.3 dB 至少有 10 dB，并且低于 20 dB。徽章只表示衰落余量落在哪一档。警告列表里仍然有“EIRP 超过 36 dBm”，因为 43 高于计算器自己的 36 dBm 警告线。这条警告不是频谱执照，也不会把 17.3 dB 的余量抹掉。风险一行写的是“缺少 N+1 保护链路”，因为保护链路数是 0。变更前和变更后都是 17.3 dB，因为变更增量是 0。徽章为良好、同时带着这条警告和这条风险，才是打开页面时的真实结果。不要为了让设计说明只剩徽章，把警告拿掉。</p>
+<p>障碍物在 50% 处时，菲涅耳半径是 8.04 m。页面要求的净空是这个半径的 60%，即 4.82 m。你填的 8 m 还剩 3.18 m。如果净空低于 4.82 m，净空余量变成负数，状态就不再只是衰落余量的问题。</p>
+<h2 id="not-fiber">这不是光纤功率预算</h2>
+<p>光纤的分贝是连接器、熔接和光纤衰减，不用 EIRP、天线增益或自由空间路径损耗。那一项留在<a href="../fiber-link-budget-guide/">光纤链路预算指南</a>。光纤上的传播时间是微秒，不是这份衰落余量；那一项在<a href="../fiber-propagation-rtt/">光纤时延指南</a>。一层楼要多少个接入点，是这条链路在纸面上先成立之后，再到<a href="../../../tools/wifi-coverage-capacity-planner/zh/">Wi-Fi 覆盖与容量规划</a>里看。页面自己的说明写着：这些是示例参数，不是设备规格书，实际使用的频段仍要核对功率和频谱限制。</p><p>自由空间传播见 <a href="https://www.itu.int/rec/R-REC-P.525">ITU-R P.525</a>。这台计算器实际用的是 92.45 + 20 log10(公里) + 20 log10(GHz)。121.7 dB 是这个式子在 5 km、5.8 GHz 下的结果。它不是实测路径，也不是光纤光功率预算。</p><div id="faq"><h2>常见问题</h2><details><summary>无线链路预算计算器打开时打出什么？</summary><p>5 km、5.8 GHz，发射功率 20 dBm，两侧馈线各 1 dB，天线各 24 dBi，附加损耗 2 dB，灵敏度 -75 dBm。EIRP 是 43 dBm，自由空间损耗是 121.7 dB，接收功率是 -57.7 dBm，衰落余量是 17.3 dB。</p></details><details><summary>为什么徽章已经是良好，警告还在？</summary><p>良好只表示 17.3 dB 落在 10 dB 和 20 dB 之间。警告列表仍然写着 EIRP 超过 36 dBm，因为 43 高于这条线。警告不会取消 17.3 dB。</p></details><details><summary>这一行的菲涅尔区读数是什么？</summary><p>障碍物在路径 50% 处时，半径是 8.04 m。半径的 60% 是 4.82 m。填入的净空 8 m 还剩 3.18 m。</p></details><details><summary>这和光纤光功率预算是同一项核对吗？</summary><p>不是。光纤损耗是连接器、熔接和光纤衰减的分贝。它不用 EIRP、天线增益或自由空间损耗。光纤时延是微秒，不是这个余量。</p></details></div>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-wireless-link-budget-fade-margin" aria-label="已复核的工程关联"><h2>已复核的工程关联</h2><ul><li><a href="../../../tools/wireless-link-budget-calculator/zh/">打开 5 km 的无线一行</a></li><li><a href="../../../tools/wifi-coverage-capacity-planner/zh/">这一跳算完再数接入点</a></li><li><a href="../fiber-link-budget-guide/">光纤连接器不要放进无线预算</a></li><li><a href="../fiber-propagation-rtt/">光纤微秒到光纤时延页去读</a></li><li><a href="../../topics/wifi-coverage-capacity/">返回 Wi-Fi 覆盖与容量</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="本页"><strong>本页</strong><ul><li><a href="#chain">页面实际算的链</a></li><li><a href="#status">良好、警告和风险</a></li><li><a href="#not-fiber">不是光纤光功率</a></li><li><a href="#faq">常见问题</a></li></ul></aside></div></main><p class="hub-return">属于<a href="../../topics/wifi-coverage-capacity/">Wi-Fi 覆盖与容量</a>专题。</p>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script></body></html>

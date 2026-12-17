@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>PON bandwidth and the OLT port count | NetEngineerLab</title><meta name="description" content="One GPON port at the opened defaults prints 64.8 Mbps average and 198.7 Mbps at the busy hour. The OLT planner opens at 2000 users and prints 45 ports, 50 with reserve."><link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/css/site.css"><link rel="stylesheet" href="../../assets/css/guide.css?v=eed8da34c5f9"><meta property="og:url" content="https://netengineerlab.com/guides/pon-port-bandwidth-and-olt-capacity/">
+<meta property="og:title" content="PON bandwidth and the OLT port count | NetEngineerLab">
+<meta property="og:description" content="One GPON port at the opened defaults prints 64.8 Mbps average and 198.7 Mbps at the busy hour. The OLT planner opens at 2000 users and prints 45 ports, 50 with reserve.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PON bandwidth and the OLT port count | NetEngineerLab">
+<meta name="twitter:description" content="One GPON port at the opened defaults prints 64.8 Mbps average and 198.7 Mbps at the busy hour. The OLT planner opens at 2000 users and prints 45 ports, 50 with reserve.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"PON bandwidth and the OLT port count","name":"PON bandwidth and the OLT port count","description":"One GPON port at the opened defaults prints 64.8 Mbps average and 198.7 Mbps at the busy hour. The OLT planner opens at 2000 users and prints 45 ports, 50 with reserve.","url":"https://netengineerlab.com/guides/pon-port-bandwidth-and-olt-capacity/","inLanguage":"en","mainEntityOfPage":"https://netengineerlab.com/guides/pon-port-bandwidth-and-olt-capacity/","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"PON bandwidth and the OLT port count","item":"https://netengineerlab.com/guides/pon-port-bandwidth-and-olt-capacity/"}]}</script>
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"PON bandwidth and the OLT port count | NetEngineerLab","url":"https://netengineerlab.com/guides/pon-port-bandwidth-and-olt-capacity/","description":"One GPON port at the opened defaults prints 64.8 Mbps average and 198.7 Mbps at the busy hour. The OLT planner opens at 2000 users and prints 45 ports, 50 with reserve.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the per-user PON calculator print when it opens?","acceptedAnswer":{"@type":"Answer","text":"GPON 2.48832 Gbps, split 64, take rate 60%, busy-hour concurrency 30% and payload efficiency 92%. Connected homes are 38.4. Average downstream is 64.8 Mbps. Busy-hour homes are 11.52 and busy-hour downstream prints 198.7 Mbps."}},{"@type":"Question","name":"Does 64.8 Mbps already include the 92% payload efficiency?","acceptedAnswer":{"@type":"Answer","text":"No. The average divides the line rate by the connected homes and does not apply 92%. The busy-hour figure does. The raw busy-hour value is 198.72 Mbps and the page prints 198.7 Mbps."}},{"@type":"Question","name":"What does the OLT planner print when it opens?","acceptedAnswer":{"@type":"Answer","text":"2000 planned users, split 64, take rate 70% and 5 reserve ports. Users per port are 44.8. Ports required are 45. With the reserve the count is 50."}},{"@type":"Question","name":"Can the 45 ports be copied back into the per-home rate?","acceptedAnswer":{"@type":"Answer","text":"No. The OLT page does not print Mbps per home, and the bandwidth page does not print a port total. The opened take rates are 60% and 70%. They are not interchangeable."}}]}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="en">
+<meta name="nel-route" content="guides/pon-port-bandwidth-and-olt-capacity/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/guides/pon-port-bandwidth-and-olt-capacity/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/pon-port-bandwidth-and-olt-capacity/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/pon-port-bandwidth-and-olt-capacity/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/pon-port-bandwidth-and-olt-capacity/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/pon-port-bandwidth-and-olt-capacity/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/pon-port-bandwidth-and-olt-capacity/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/pon-port-bandwidth-and-olt-capacity/">
+<link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../data/locales.js?v=fe8713cf751a"></script>
+<script defer src="../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Network Engineering Intelligence Platform</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../" aria-current="page">Guides</a>
+      <a href="../../topics/">Topics</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">English</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/pon-port-bandwidth-and-olt-capacity/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>English</small></a><a class="language-option" role="menuitem" href="/zh/guides/pon-port-bandwidth-and-olt-capacity/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinese</small></a><a class="language-option" role="menuitem" href="/es/guides/pon-port-bandwidth-and-olt-capacity/" lang="es" hreflang="es"><span>Español</span><small>Spanish</small></a><a class="language-option" role="menuitem" href="/id/guides/pon-port-bandwidth-and-olt-capacity/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesian</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/pon-port-bandwidth-and-olt-capacity/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Brazilian Portuguese</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">›</span><a href="../">Guides</a><span aria-hidden="true">›</span><span aria-current="page">PON bandwidth and the OLT port count</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">PON PORTS</p><h1>PON bandwidth and the OLT port count</h1><p class="guide-lead">One page divides one PON port among the homes on that port. The other page counts how many PON ports an OLT needs. The opened take rates are not the same number.</p><div class="guide-meta"><span>64.8 Mbps average</span><span>198.7 Mbps busy hour</span><span>45 ports, 50 with reserve</span></div></section><div class="guide-tool-link"><strong>Related calculator</strong><p>Open the per-user PON page first. The OLT port count is the other calculator.</p><a href="../../tools/pon-port-user-bandwidth-calculator/">Open the PON per-user calculator</a></div><div class="guide-layout"><article class="guide-article"><p>Two calculators answer two different questions. The <a href="../../tools/pon-port-user-bandwidth-calculator/">PON port per-user bandwidth</a> page divides one PON port’s downstream rate across the homes on that port. The <a href="../../tools/olt-pon-port-capacity-planner/">OLT PON port capacity</a> page counts how many PON ports an OLT needs for a planned user total. Neither result is an input to the other, and the take rates on the two opened forms are not the same number.</p>
+<h2 id="per-home">One PON port: average and busy hour</h2>
+<p>The per-user page opens on GPON 2.48832 Gbps, split ratio 64, take rate 60%, busy-hour concurrency 30% and payload efficiency 92%. Leave those values and calculate.</p>
+<p>Connected homes are 64 × 60% = 38.4. Average downstream is the line rate divided by those homes, and this average does not apply the 92% payload factor. The page prints 64.8 Mbps. Busy-hour homes are 38.4 × 30% = 11.52. The busy-hour row does apply payload efficiency: 2,488,320,000 bit/s × 92% / 11.52, which is 198.72 Mbps before display rounding. The page prints 198.7 Mbps.</p>
+<table><thead><tr><th>Opened per-user form</th><th>Printed result</th></tr></thead><tbody>
+<tr><td>2.48832 Gbps, 1:64, take 60%, busy 30%, payload 92%</td><td>38.4 homes, average 64.8 Mbps</td></tr>
+<tr><td>Busy-hour homes</td><td>11.52</td></tr>
+<tr><td>Busy-hour downstream</td><td>198.7 Mbps</td></tr>
+</tbody></table>
+<p>64.8 Mbps is not the busy-hour figure, and 198.7 Mbps is not what every connected home gets at once. The page does not say how many PON ports the OLT needs. Changing the preset to XGS-PON 9.95328 Gbps is a different line rate; do not compare it with the GPON row above.</p>
+<h2 id="olt-count">How many PON ports the OLT needs</h2>
+<p>Open the OLT planner separately. It opens on 2000 planned users, split ratio 64, take rate 70% and 5 reserved ports. Users per port are 64 × 70% = 44.8. Ports required are ceil(2000 / 44.8) = 45. Ports with the reserve are 45 + 5 = 50.</p>
+<table><thead><tr><th>Opened OLT form</th><th>Printed result</th></tr></thead><tbody>
+<tr><td>2000 users, 1:64, take 70%</td><td>44.8 users per port, 45 ports</td></tr>
+<tr><td>Reserved ports 5</td><td>50 ports including the reserve</td></tr>
+</tbody></table>
+<p>The 70% take rate is the OLT page’s own default. The bandwidth page opened at 60%. Copying 38.4 homes or 64.8 Mbps into the port count, or copying 45 ports back into the per-home rate, mixes the two questions. The OLT page does not print Mbps per home. The bandwidth page does not print a port total.</p>
+<h2 id="not-optical">Light level is still a separate check</h2>
+<p>A split ratio of 64 on either page does not calculate splitter insertion loss. That loss, and whether the ONU still receives enough light, stays on the <a href="../pon-splitter-loss-guide/">PON splitter loss guide</a>. Counting fibers and a ledger gap stays on the <a href="../odf-odn-resource-planning/">ODF and ODN resource guide</a>. A pass at 64.8 Mbps does not mean the optical budget passed, and 50 ports does not mean the receive level is acceptable.</p><p>The GPON line-rate family is described in <a href="https://www.itu.int/rec/T-REC-G.984.1">ITU-T G.984.1</a>. The 2.48832 Gbps, 64.8 Mbps and 45 ports on this page are the two calculators at the values they open with. Changing either take rate changes only that page.</p><div id="faq"><h2>Frequently asked questions</h2><details><summary>What does the per-user PON calculator print when it opens?</summary><p>GPON 2.48832 Gbps, split 64, take rate 60%, busy-hour concurrency 30% and payload efficiency 92%. Connected homes are 38.4. Average downstream is 64.8 Mbps. Busy-hour homes are 11.52 and busy-hour downstream prints 198.7 Mbps.</p></details><details><summary>Does 64.8 Mbps already include the 92% payload efficiency?</summary><p>No. The average divides the line rate by the connected homes and does not apply 92%. The busy-hour figure does. The raw busy-hour value is 198.72 Mbps and the page prints 198.7 Mbps.</p></details><details><summary>What does the OLT planner print when it opens?</summary><p>2000 planned users, split 64, take rate 70% and 5 reserve ports. Users per port are 44.8. Ports required are 45. With the reserve the count is 50.</p></details><details><summary>Can the 45 ports be copied back into the per-home rate?</summary><p>No. The OLT page does not print Mbps per home, and the bandwidth page does not print a port total. The opened take rates are 60% and 70%. They are not interchangeable.</p></details></div>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-pon-port-bandwidth-and-olt-capacity" aria-label="Reviewed engineering links"><h2>Reviewed engineering links</h2><ul><li><a href="../../tools/pon-port-user-bandwidth-calculator/">Open the per-home GPON row at 64.8 Mbps</a></li><li><a href="../../tools/olt-pon-port-capacity-planner/">Open the OLT count at 45 ports</a></li><li><a href="../odf-odn-resource-planning/">Count feeder cores on the ODF page</a></li><li><a href="../pon-splitter-loss-guide/">Put splitter insertion loss on the splitter page</a></li><li><a href="../../topics/pon-optical/">Return to PON and optical</a></li><li><a href="../../topics/olt-access-capacity/">Return to OLT access capacity</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#per-home">Average and busy hour</a></li><li><a href="#olt-count">How many PON ports</a></li><li><a href="#not-optical">Light level is separate</a></li><li><a href="#faq">Frequently asked questions</a></li></ul></aside></div></main><p class="hub-return">Part of the <a href="../../topics/pon-optical/">PON and optical</a> topic. The port-count question also sits on the <a href="../../topics/olt-access-capacity/">OLT access capacity</a> topic.</p>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Professional online tools for telecom and network engineers.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Footer navigation">
+      <a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script></body></html>

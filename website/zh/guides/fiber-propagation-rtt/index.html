@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>光纤传输时延：单向传播、RTT与串行化 | NetEngineerLab</title><meta name="description" content="打开即为100 km、折射率1.468：传播489.67 µs，串行化1.20 µs，单向490.87 µs，RTT 981.74 µs。排队不在模型里。"><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9"><meta property="og:url" content="https://netengineerlab.com/zh/guides/fiber-propagation-rtt/">
+<meta property="og:title" content="光纤传输时延：单向传播、RTT与串行化 | NetEngineerLab">
+<meta property="og:description" content="打开即为100 km、折射率1.468：传播489.67 µs，串行化1.20 µs，单向490.87 µs，RTT 981.74 µs。排队不在模型里。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="光纤传输时延：单向传播、RTT与串行化 | NetEngineerLab">
+<meta name="twitter:description" content="打开即为100 km、折射率1.468：传播489.67 µs，串行化1.20 µs，单向490.87 µs，RTT 981.74 µs。排队不在模型里。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"光纤传输时延：单向传播、RTT与串行化","name":"光纤传输时延：单向传播、RTT与串行化","description":"打开即为100 km、折射率1.468：传播489.67 µs，串行化1.20 µs，单向490.87 µs，RTT 981.74 µs。排队不在模型里。","url":"https://netengineerlab.com/zh/guides/fiber-propagation-rtt/","inLanguage":"zh-CN","mainEntityOfPage":"https://netengineerlab.com/zh/guides/fiber-propagation-rtt/","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"光纤传输时延：单向传播、RTT与串行化","item":"https://netengineerlab.com/zh/guides/fiber-propagation-rtt/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"光纤传输时延：单向传播、RTT与串行化 | NetEngineerLab","url":"https://netengineerlab.com/zh/guides/fiber-propagation-rtt/","description":"打开即为100 km、折射率1.468：传播489.67 µs，串行化1.20 µs，单向490.87 µs，RTT 981.74 µs。排队不在模型里。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"光纤时延计算器打开时打出什么？","acceptedAnswer":{"@type":"Answer","text":"距离 100 km，路由系数 1.0，群折射率 1.468，设备时延为 0，报文 1500 字节，10 Gbps，1 跳。传播 489.67 µs，串行化 1.20 µs，单向 490.87 µs，RTT 981.74 µs。"}},{"@type":"Question","name":"为什么 RTT 不是 979.34 µs？","acceptedAnswer":{"@type":"Answer","text":"979.34 µs 只是传播时延的两倍。打开的表单还有 1.20 µs 串行化，RTT 把这一项也翻倍，所以印出的 RTT 是 981.74 µs。"}},{"@type":"Question","name":"这一页包含排队时延吗？","acceptedAnswer":{"@type":"Answer","text":"不包含。没有排队字段。这一行的串行化是 1.20 µs。排在其他报文后面等待，要用另一台计算器。"}},{"@type":"Question","name":"每公里 4.90 µs 就是大约 5 µs 吗？","acceptedAnswer":{"@type":"Answer","text":"群折射率 1.468 时，计算器使用 4.897 µs/km。只算 1 km 传播时显示 4.90 µs。大约 5 µs/km 是这个数的四舍五入。"}}]}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="guides/fiber-propagation-rtt/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/zh/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/fiber-propagation-rtt/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=fe8713cf751a"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../" aria-current="page">工程指南</a>
+      <a href="../../topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/fiber-propagation-rtt/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/guides/fiber-propagation-rtt/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/es/guides/fiber-propagation-rtt/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/id/guides/fiber-propagation-rtt/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/fiber-propagation-rtt/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">指南</a><span aria-hidden="true">›</span><span aria-current="page">光纤传输时延：单向传播、RTT与串行化</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">光纤时延</p><h1>光纤传输时延：单向传播、RTT与串行化</h1><p class="guide-lead">先读计算器打开时的那一行：100 km、群折射率 1.468，串行化 1.20 µs 已经算在里面。RTT 把整段单向时延翻倍。</p><div class="guide-meta"><span>100 km</span><span>单向 490.87 µs</span><span>RTT 981.74 µs</span></div></section><div class="guide-tool-link"><strong>配套计算器</strong><p>用同一行 100 km 打开光纤时延计算器。</p><a href="../../../tools/fiber-latency-calculator/zh/">打开光纤时延计算器</a></div><div class="guide-layout"><article class="guide-article"><p>光纤时延计算器打开时，表单里已经有一组数。先读这一行，再改参数。路由距离是 100，单位是 km，路由系数是 1.0，所以光纤长度就是 100 km。群折射率是 1.468。路径上的有源设备是 0，每台设备时延是 0 µs。串行化仍然开着：报文 1500 字节，线路速率 10 Gbps，存储转发跳数是 1。</p>
+<h2 id="three-parts">传播、设备、串行化，然后再看 RTT</h2>
+<p>计算器使用的真空光速是 299792.458 km/s。传播时延（微秒）= 光纤公里数 × 群折射率 ÷ 这个光速 × 1,000,000。设备时延 = 设备台数 × 每台时延。串行化（微秒）= 跳数 ×（字节数 × 8）÷（Gbps 速率 × 1,000,000,000）× 1,000,000。单向时延是这三项之和。对称路径上，RTT 是单向时延的两倍。</p>
+<table><thead><tr><th>分项</th><th>打开页面时的这一行</th></tr></thead><tbody>
+<tr><td>光纤长度</td><td>100 km × 1.0 = 100 km</td></tr>
+<tr><td>传播</td><td>489.67 µs</td></tr>
+<tr><td>设备</td><td>0 × 0 µs = 0.00 µs</td></tr>
+<tr><td>串行化</td><td>1 × (1500 × 8) / (10 × 1e9) × 1e6 = 1.20 µs</td></tr>
+<tr><td>单向</td><td>490.87 µs</td></tr>
+<tr><td>RTT</td><td>981.74 µs</td></tr>
+</tbody></table>
+<p>群折射率 1.468 对应每公里 4.897 µs。只算 1 km 传播时，页面显示 4.90 µs。现场常说的“大约 5 µs/km”是这个数的四舍五入，不是工具里的另一个常数。打开页面的 100 km 传播项是 489.67 µs，也就是 100 × 4.897 µs 再保留两位小数。</p>
+<h2 id="read-rtt">RTT 该怎么读</h2>
+<p>先读三项，再读合计。RTT 把整段单向时延翻倍，串行化和设备时延都在里面。只把传播翻倍是 979.34 µs。页面上的 RTT 是 981.74 µs，因为 1.20 µs 的串行化也被翻倍了：1.20 × 2 = 2.40，979.34 + 2.40 = 981.74。</p>
+<p>如果只想看传播，把报文长度改成 0，或者把跳数改成 0，设备台数保持 0。同样的 100 km、折射率 1.468、路由系数 1.0，单向变成 489.67 µs，RTT 变成 979.34 µs。这是改过的表单，不是页面打开时的那一行。</p>
+<h2 id="not-queue">排队不在这张表单里</h2>
+<p>这里没有排队字段。排在别的报文后面等待的时间，不在 490.87 µs 里面。把一帧时钟送到线路上，才是串行化；这一行在 10 Gbps 上只有 1.20 µs。同一帧 1500 字节如果走 1 Gbps，每一跳是 12 µs，把线路速率改掉就能核对。<a href="../../../tools/ethernet-serialization-delay-calculator/zh/">以太网串行化时延计算器</a>只回答这一项。<a href="../../../tools/mm1-queue-delay-calculator/zh/">M/M/1 排队时延计算器</a>才回答等待时间。不要把估出来的排队时间加进光纤合计，再当成光纤页已经算过的结果。</p>
+<h2 id="route-factor">路由系数和实测长度</h2>
+<p>路由系数是因为沿街、沿铁路的路径往往比直线长。打开的例子系数是 1.0，光纤长度就等于你填的距离。已经有 OTDR 或缆长时，把那个长度填进距离，系数保持 1.0。系数大于 1，会先把光纤拉长再算时延。ping 高于 981.74 µs，并不能单独说明 1.468 这个折射率错了：光纤可能更长，设备可能另有时延，队列也可能正忙。这一页不能代替测到的 RTT。</p>
+<h2 id="not-db">这不是光功率预算</h2>
+<p>连接器、熔接和光纤衰减的分贝，是另一项核对，换不成这些微秒。损耗和余量留在<a href="../fiber-link-budget-guide/">光纤链路预算指南</a>。误码比又是另一个分母，留在<a href="../ethernet-ber-and-packet-loss/">误码与丢包指南</a>。</p><p>真空光速和单模光纤建议的公开出处：<a href="https://www.bipm.org/en/si-base-units/metre">BIPM 米定义</a>与 <a href="https://www.itu.int/rec/T-REC-G.652">ITU-T G.652</a>。4.897 µs/km 是这台计算器在群折射率 1.468 下的结果，不是从建议书里另抄的常数。</p><div id="faq"><h2>常见问题</h2><details><summary>光纤时延计算器打开时打出什么？</summary><p>距离 100 km，路由系数 1.0，群折射率 1.468，设备时延为 0，报文 1500 字节，10 Gbps，1 跳。传播 489.67 µs，串行化 1.20 µs，单向 490.87 µs，RTT 981.74 µs。</p></details><details><summary>为什么 RTT 不是 979.34 µs？</summary><p>979.34 µs 只是传播时延的两倍。打开的表单还有 1.20 µs 串行化，RTT 把这一项也翻倍，所以印出的 RTT 是 981.74 µs。</p></details><details><summary>这一页包含排队时延吗？</summary><p>不包含。没有排队字段。这一行的串行化是 1.20 µs。排在其他报文后面等待，要用另一台计算器。</p></details><details><summary>每公里 4.90 µs 就是大约 5 µs 吗？</summary><p>群折射率 1.468 时，计算器使用 4.897 µs/km。只算 1 km 传播时显示 4.90 µs。大约 5 µs/km 是这个数的四舍五入。</p></details></div>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-fiber-propagation-rtt" aria-label="已复核的工程关联"><h2>已复核的工程关联</h2><ul><li><a href="../../../tools/fiber-latency-calculator/zh/">打开这一行 100 km 光纤</a></li><li><a href="../../../tools/ethernet-serialization-delay-calculator/zh/">把 1.20 µs 串行化单独拿出来</a></li><li><a href="../ethernet-ber-and-packet-loss/">误码仍用它自己的分母</a></li><li><a href="../fiber-link-budget-guide/">光损耗留在光纤功率预算里</a></li><li><a href="../../topics/link-delay-latency/">返回链路时延专题</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="本页"><strong>本页</strong><ul><li><a href="#three-parts">三项再看 RTT</a></li><li><a href="#read-rtt">RTT 怎么读</a></li><li><a href="#not-queue">排队另算</a></li><li><a href="#route-factor">路由系数</a></li><li><a href="#not-db">不是光功率</a></li><li><a href="#faq">常见问题</a></li></ul></aside></div></main><p class="hub-return">属于<a href="../../topics/link-delay-latency/">链路时延</a>专题。</p>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script></body></html>

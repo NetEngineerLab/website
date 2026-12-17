@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="id" dir="ltr" data-nel-locale="id" data-nel-route="guides/pon-port-bandwidth-and-olt-capacity/"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bandwidth PON dan jumlah port OLT | NetEngineerLab</title><meta name="description" content="Satu port GPON yang terbuka mencetak rata-rata 64.8 Mbps dan 198.7 Mbps pada jam sibuk. Perencana OLT pada 2000 pengguna mencetak 45 port, 50 dengan cadangan."><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9"><meta property="og:url" content="https://netengineerlab.com/id/guides/pon-port-bandwidth-and-olt-capacity/">
+<meta property="og:title" content="Bandwidth PON dan jumlah port OLT | NetEngineerLab">
+<meta property="og:description" content="Satu port GPON yang terbuka mencetak rata-rata 64.8 Mbps dan 198.7 Mbps pada jam sibuk. Perencana OLT pada 2000 pengguna mencetak 45 port, 50 dengan cadangan.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bandwidth PON dan jumlah port OLT | NetEngineerLab">
+<meta name="twitter:description" content="Satu port GPON yang terbuka mencetak rata-rata 64.8 Mbps dan 198.7 Mbps pada jam sibuk. Perencana OLT pada 2000 pengguna mencetak 45 port, 50 dengan cadangan.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Bandwidth PON dan jumlah port OLT","name":"Bandwidth PON dan jumlah port OLT","description":"Satu port GPON yang terbuka mencetak rata-rata 64.8 Mbps dan 198.7 Mbps pada jam sibuk. Perencana OLT pada 2000 pengguna mencetak 45 port, 50 dengan cadangan.","url":"https://netengineerlab.com/id/guides/pon-port-bandwidth-and-olt-capacity/","inLanguage":"id","mainEntityOfPage":"https://netengineerlab.com/id/guides/pon-port-bandwidth-and-olt-capacity/","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Bandwidth PON dan jumlah port OLT","item":"https://netengineerlab.com/id/guides/pon-port-bandwidth-and-olt-capacity/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Bandwidth PON dan jumlah port OLT | NetEngineerLab","url":"https://netengineerlab.com/id/guides/pon-port-bandwidth-and-olt-capacity/","description":"Satu port GPON yang terbuka mencetak rata-rata 64.8 Mbps dan 198.7 Mbps pada jam sibuk. Perencana OLT pada 2000 pengguna mencetak 45 port, 50 dengan cadangan.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apa yang dicetak kalkulator PON per rumah saat terbuka?","acceptedAnswer":{"@type":"Answer","text":"GPON 2.48832 Gbps, rasio 64, tingkat pemasangan 60%, konkurensi jam sibuk 30%, dan efisiensi muatan 92%. Rumah terhubung 38.4. Rata-rata hilir 64.8 Mbps. Rumah pada jam sibuk 11.52 dan hilir jam sibuk mencetak 198.7 Mbps."}},{"@type":"Question","name":"Apakah 64.8 Mbps sudah memuat efisiensi muatan 92%?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Rata-rata membagi laju saluran dengan rumah terhubung dan tidak menerapkan 92%. Angka jam sibuk yang menerapkannya. Nilai mentah jam sibuk adalah 198.72 Mbps dan halaman mencetak 198.7 Mbps."}},{"@type":"Question","name":"Apa yang dicetak perencana OLT saat terbuka?","acceptedAnswer":{"@type":"Answer","text":"2000 pengguna terencana, rasio 64, tingkat pemasangan 70%, dan 5 port cadangan. Pengguna per port 44.8. Port yang dibutuhkan 45. Dengan cadangan menjadi 50."}},{"@type":"Question","name":"Bisakah 45 port disalin kembali ke laju per rumah?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Halaman OLT tidak mencetak Mbps per rumah, dan halaman bandwidth tidak mencetak jumlah port. Tingkat pemasangan yang terbuka adalah 60% dan 70%. Keduanya tidak saling menggantikan."}}]}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="guides/pon-port-bandwidth-and-olt-capacity/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/id/guides/pon-port-bandwidth-and-olt-capacity/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/pon-port-bandwidth-and-olt-capacity/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/pon-port-bandwidth-and-olt-capacity/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/pon-port-bandwidth-and-olt-capacity/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/pon-port-bandwidth-and-olt-capacity/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/pon-port-bandwidth-and-olt-capacity/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/pon-port-bandwidth-and-olt-capacity/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=fe8713cf751a"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../">Beranda</a>
+      <a href="../../../tools/id/">Alat</a>
+      <a href="../" aria-current="page">Panduan</a>
+      <a href="../../topics/">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/pon-port-bandwidth-and-olt-capacity/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/zh/guides/pon-port-bandwidth-and-olt-capacity/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/es/guides/pon-port-bandwidth-and-olt-capacity/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/id/guides/pon-port-bandwidth-and-olt-capacity/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/pon-port-bandwidth-and-olt-capacity/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Jejak navigasi"><a href="../../">Beranda</a><span aria-hidden="true">›</span><a href="../">Panduan</a><span aria-hidden="true">›</span><span aria-current="page">Bandwidth PON dan jumlah port OLT</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">PORT PON</p><h1>Bandwidth PON dan jumlah port OLT</h1><p class="guide-lead">Satu halaman membagi satu port PON di antara rumah pada port itu. Halaman lain menghitung berapa port PON yang dibutuhkan OLT. Tingkat pemasangan yang terbuka bukan angka yang sama.</p><div class="guide-meta"><span>rata-rata 64.8 Mbps</span><span>sibuk 198.7 Mbps</span><span>45 port, 50 dengan cadangan</span></div></section><div class="guide-tool-link"><strong>Kalkulator terkait</strong><p>Buka dulu halaman per rumah. Jumlah port OLT adalah kalkulator yang lain.</p><a href="../../../tools/pon-port-user-bandwidth-calculator/id/">Buka kalkulator PON per rumah</a></div><div class="guide-layout"><article class="guide-article"><p>Dua kalkulator menjawab dua pertanyaan yang berbeda. Halaman <a href="../../../tools/pon-port-user-bandwidth-calculator/id/">bandwidth per pengguna port PON</a> membagi laju hilir satu port PON ke rumah pada port itu. Halaman <a href="../../../tools/olt-pon-port-capacity-planner/id/">kapasitas port PON OLT</a> menghitung berapa port PON yang dibutuhkan OLT untuk total pengguna terencana. Hasil yang satu bukan masukan bagi yang lain, dan tingkat pemasangan pada dua formulir yang terbuka bukan angka yang sama.</p>
+<h2 id="per-home">Satu port PON: rata-rata dan jam sibuk</h2>
+<p>Halaman per pengguna terbuka pada GPON 2.48832 Gbps, rasio split 64, tingkat pemasangan 60%, konkurensi jam sibuk 30%, dan efisiensi muatan 92%. Biarkan nilai itu lalu hitung.</p>
+<p>Rumah yang tersambung adalah 64 × 60% = 38.4. Rata-rata hilir adalah laju saluran dibagi rumah itu, dan rata-rata ini tidak memakai faktor muatan 92%. Halaman mencetak 64.8 Mbps. Rumah jam sibuk adalah 38.4 × 30% = 11.52. Baris jam sibuk memakai efisiensi muatan: 2.488.320.000 bit/s × 92% / 11.52, yaitu 198.72 Mbps sebelum pembulatan tampilan. Halaman mencetak 198.7 Mbps.</p>
+<table><thead><tr><th>Formulir per pengguna</th><th>Hasil yang tercetak</th></tr></thead><tbody>
+<tr><td>2.48832 Gbps, 1:64, pasang 60%, sibuk 30%, muatan 92%</td><td>38.4 rumah, rata-rata 64.8 Mbps</td></tr>
+<tr><td>Rumah jam sibuk</td><td>11.52</td></tr>
+<tr><td>Hilir jam sibuk</td><td>198.7 Mbps</td></tr>
+</tbody></table>
+<p>64.8 Mbps bukan angka jam sibuk, dan 198.7 Mbps bukan laju yang didapat setiap rumah tersambung pada saat yang sama. Halaman ini tidak mengatakan berapa port PON yang dibutuhkan OLT. Mengganti preset ke XGS-PON 9.95328 Gbps adalah laju saluran lain.</p>
+<h2 id="olt-count">Berapa port PON yang dibutuhkan OLT</h2>
+<p>Buka perencana OLT secara terpisah. Ia terbuka pada 2000 pengguna terencana, rasio 64, tingkat pemasangan 70%, dan 5 port cadangan. Pengguna per port adalah 64 × 70% = 44.8. Port yang diperlukan adalah ceil(2000 / 44.8) = 45. Dengan cadangan menjadi 45 + 5 = 50.</p>
+<table><thead><tr><th>Formulir OLT</th><th>Hasil yang tercetak</th></tr></thead><tbody>
+<tr><td>2000 pengguna, 1:64, pasang 70%</td><td>44.8 pengguna per port, 45 port</td></tr>
+<tr><td>Cadangan 5 port</td><td>50 port termasuk cadangan</td></tr>
+</tbody></table>
+<p>70% adalah tingkat pemasangan bawaan halaman OLT. Halaman bandwidth terbuka pada 60%. Menyalin 38.4 rumah atau 64.8 Mbps ke hitungan port, atau menyalin 45 port kembali ke laju per rumah, mencampur dua pertanyaan. Halaman OLT tidak mencetak Mbps per rumah. Halaman bandwidth tidak mencetak total port.</p>
+<h2 id="not-optical">Level cahaya tetap pemeriksaan terpisah</h2>
+<p>Rasio 64 di salah satu halaman tidak menghitung rugi sisipan splitter. Rugi itu, dan apakah ONU masih menerima cahaya, ada di <a href="../pon-splitter-loss-guide/">panduan rugi splitter PON</a>. Hitungan inti dan selisih buku ada di <a href="../odf-odn-resource-planning/">panduan sumber daya ODF dan ODN</a>. Lolos pada 64.8 Mbps tidak berarti anggaran optik lolos, dan 50 port tidak berarti level terima dapat diterima.</p><p>Keluarga laju saluran GPON diuraikan di <a href="https://www.itu.int/rec/T-REC-G.984.1">ITU-T G.984.1</a>. Angka 2.48832 Gbps, 64.8 Mbps, dan 45 port pada halaman ini adalah dua kalkulator pada nilai yang membuka masing-masing. Mengubah salah satu tingkat pemasangan hanya mengubah halaman itu.</p><div id="faq"><h2>Pertanyaan yang sering diajukan</h2><details><summary>Apa yang dicetak kalkulator PON per rumah saat terbuka?</summary><p>GPON 2.48832 Gbps, rasio 64, tingkat pemasangan 60%, konkurensi jam sibuk 30%, dan efisiensi muatan 92%. Rumah terhubung 38.4. Rata-rata hilir 64.8 Mbps. Rumah pada jam sibuk 11.52 dan hilir jam sibuk mencetak 198.7 Mbps.</p></details><details><summary>Apakah 64.8 Mbps sudah memuat efisiensi muatan 92%?</summary><p>Tidak. Rata-rata membagi laju saluran dengan rumah terhubung dan tidak menerapkan 92%. Angka jam sibuk yang menerapkannya. Nilai mentah jam sibuk adalah 198.72 Mbps dan halaman mencetak 198.7 Mbps.</p></details><details><summary>Apa yang dicetak perencana OLT saat terbuka?</summary><p>2000 pengguna terencana, rasio 64, tingkat pemasangan 70%, dan 5 port cadangan. Pengguna per port 44.8. Port yang dibutuhkan 45. Dengan cadangan menjadi 50.</p></details><details><summary>Bisakah 45 port disalin kembali ke laju per rumah?</summary><p>Tidak. Halaman OLT tidak mencetak Mbps per rumah, dan halaman bandwidth tidak mencetak jumlah port. Tingkat pemasangan yang terbuka adalah 60% dan 70%. Keduanya tidak saling menggantikan.</p></details></div>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-pon-port-bandwidth-and-olt-capacity" aria-label="Tautan rekayasa yang ditinjau"><h2>Tautan rekayasa yang ditinjau</h2><ul><li><a href="../../../tools/pon-port-user-bandwidth-calculator/id/">Buka baris per rumah pada 64.8 Mbps</a></li><li><a href="../../../tools/olt-pon-port-capacity-planner/id/">Buka hitungan OLT pada 45 port</a></li><li><a href="../odf-odn-resource-planning/">Hitung inti feeder di halaman ODF</a></li><li><a href="../pon-splitter-loss-guide/">Tinggalkan rugi sisipan di halaman splitter</a></li><li><a href="../../topics/pon-optical/">Kembali ke PON dan optik</a></li><li><a href="../../topics/olt-access-capacity/">Kembali ke kapasitas akses OLT</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="Di halaman ini"><strong>Di halaman ini</strong><ul><li><a href="#per-home">Rata-rata dan jam sibuk</a></li><li><a href="#olt-count">Berapa port PON</a></li><li><a href="#not-optical">Level cahaya terpisah</a></li><li><a href="#faq">Pertanyaan yang sering diajukan</a></li></ul></aside></div></main><p class="hub-return">Bagian dari topik <a href="../../topics/pon-optical/">PON dan optik</a>. Pertanyaan jumlah port juga ada di topik <a href="../../topics/olt-access-capacity/">kapasitas akses OLT</a>.</p>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../about/">Tentang</a><a href="../../contact/">Kontak</a><a href="../../privacy/">Privasi</a><a href="../../terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script></body></html>

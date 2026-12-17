@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="id" dir="ltr" data-nel-locale="id" data-nel-route="guides/fiber-propagation-rtt/"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Latensi serat: tundaan searah, RTT, dan serialisasi | NetEngineerLab</title><meta name="description" content="Formulir yang terbuka adalah 100 km pada indeks 1.468: propagasi 489.67 µs, serialisasi 1.20 µs, searah 490.87 µs, RTT 981.74 µs. Antrean tidak ada di model."><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=eed8da34c5f9"><meta property="og:url" content="https://netengineerlab.com/id/guides/fiber-propagation-rtt/">
+<meta property="og:title" content="Latensi serat: tundaan searah, RTT, dan serialisasi | NetEngineerLab">
+<meta property="og:description" content="Formulir yang terbuka adalah 100 km pada indeks 1.468: propagasi 489.67 µs, serialisasi 1.20 µs, searah 490.87 µs, RTT 981.74 µs. Antrean tidak ada di model.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Latensi serat: tundaan searah, RTT, dan serialisasi | NetEngineerLab">
+<meta name="twitter:description" content="Formulir yang terbuka adalah 100 km pada indeks 1.468: propagasi 489.67 µs, serialisasi 1.20 µs, searah 490.87 µs, RTT 981.74 µs. Antrean tidak ada di model.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Latensi serat: tundaan searah, RTT, dan serialisasi","name":"Latensi serat: tundaan searah, RTT, dan serialisasi","description":"Formulir yang terbuka adalah 100 km pada indeks 1.468: propagasi 489.67 µs, serialisasi 1.20 µs, searah 490.87 µs, RTT 981.74 µs. Antrean tidak ada di model.","url":"https://netengineerlab.com/id/guides/fiber-propagation-rtt/","inLanguage":"id","mainEntityOfPage":"https://netengineerlab.com/id/guides/fiber-propagation-rtt/","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Latensi serat: tundaan searah, RTT, dan serialisasi","item":"https://netengineerlab.com/id/guides/fiber-propagation-rtt/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Latensi serat: tundaan searah, RTT, dan serialisasi | NetEngineerLab","url":"https://netengineerlab.com/id/guides/fiber-propagation-rtt/","description":"Formulir yang terbuka adalah 100 km pada indeks 1.468: propagasi 489.67 µs, serialisasi 1.20 µs, searah 490.87 µs, RTT 981.74 µs. Antrean tidak ada di model.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apa yang dicetak kalkulator latensi serat saat terbuka?","acceptedAnswer":{"@type":"Answer","text":"Jarak 100 km, faktor rute 1.0, indeks grup 1.468, tanpa tundaan perangkat, paket 1500 byte, 10 Gbps, dan 1 lompatan. Propagasi 489.67 µs, serialisasi 1.20 µs, searah 490.87 µs, dan RTT 981.74 µs."}},{"@type":"Question","name":"Mengapa RTT bukan 979.34 µs?","acceptedAnswer":{"@type":"Answer","text":"979.34 µs hanya dua kali propagasi. Formulir yang terbuka juga menserialisasi 1.20 µs, dan RTT menggandakan suku itu, jadi RTT yang tercetak adalah 981.74 µs."}},{"@type":"Question","name":"Apakah halaman ini memuat tundaan antrean?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Tidak ada kolom antrean. Serialisasi pada baris ini 1.20 µs. Menunggu di belakang paket lain adalah kalkulator lain."}},{"@type":"Question","name":"Apakah 4.90 µs per kilometer sama dengan sekitar 5 µs/km?","acceptedAnswer":{"@type":"Answer","text":"Pada indeks grup 1.468 kalkulator memakai 4.897 µs/km. Pemeriksaan 1 km mencetak 4.90 µs. Sekitar 5 µs/km adalah pembulatan angka itu."}}]}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="guides/fiber-propagation-rtt/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/id/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/fiber-propagation-rtt/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=fe8713cf751a"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../">Beranda</a>
+      <a href="../../../tools/id/">Alat</a>
+      <a href="../" aria-current="page">Panduan</a>
+      <a href="../../topics/">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/fiber-propagation-rtt/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/zh/guides/fiber-propagation-rtt/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/es/guides/fiber-propagation-rtt/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/id/guides/fiber-propagation-rtt/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/fiber-propagation-rtt/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Jejak navigasi"><a href="../../">Beranda</a><span aria-hidden="true">›</span><a href="../">Panduan</a><span aria-hidden="true">›</span><span aria-current="page">Latensi serat: tundaan searah, RTT, dan serialisasi</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">LATENSI SERAT</p><h1>Latensi serat: tundaan searah, RTT, dan serialisasi</h1><p class="guide-lead">Baca baris yang sudah terbuka: 100 km, indeks grup 1.468, dan serialisasi 1.20 µs sudah termasuk. RTT menggandakan seluruh tundaan searah.</p><div class="guide-meta"><span>100 km</span><span>490.87 µs searah</span><span>RTT 981.74 µs</span></div></section><div class="guide-tool-link"><strong>Kalkulator terkait</strong><p>Buka kalkulator latensi serat pada baris 100 km yang sama.</p><a href="../../../tools/fiber-latency-calculator/id/">Buka kalkulator latensi serat</a></div><div class="guide-layout"><article class="guide-article"><p>Kalkulator latensi serat terbuka dengan rute yang sudah terisi. Baca baris itu sebelum mengubah apa pun. Jarak rute 100, satuannya km, dan faktor rute 1.0, jadi panjang serat 100 km. Indeks grup 1.468. Perangkat aktif 0 dan tundaan per perangkat 0 µs. Serialisasi tetap hidup: paket 1500 byte, laju 10 Gbps, dan 1 lompatan simpan-dan-teruskan.</p>
+<h2 id="three-parts">Propagasi, perangkat, serialisasi, lalu RTT</h2>
+<p>Kalkulator memakai c = 299792.458 km/s. Propagasi dalam mikrodetik adalah kilometer serat kali indeks grup, dibagi c, kali 1.000.000. Tundaan perangkat adalah jumlah perangkat kali tundaan masing-masing. Serialisasi dalam mikrodetik adalah lompatan kali (byte × 8), dibagi (Gbps × 1.000.000.000), kali 1.000.000. Tundaan searah adalah jumlah ketiganya. Pada jalur simetris, RTT adalah dua kali tundaan searah.</p>
+<table><thead><tr><th>Komponen</th><th>Contoh yang sudah terbuka</th></tr></thead><tbody>
+<tr><td>Panjang serat</td><td>100 km × 1.0 = 100 km</td></tr>
+<tr><td>Propagasi</td><td>489.67 µs</td></tr>
+<tr><td>Perangkat</td><td>0 × 0 µs = 0.00 µs</td></tr>
+<tr><td>Serialisasi</td><td>1 × (1500 × 8) / (10 × 1e9) × 1e6 = 1.20 µs</td></tr>
+<tr><td>Searah</td><td>490.87 µs</td></tr>
+<tr><td>RTT</td><td>981.74 µs</td></tr>
+</tbody></table>
+<p>Pada indeks grup 1.468 tundaan adalah 4.897 µs per kilometer. Pemeriksaan propagasi saja sejauh 1 km mencetak 4.90 µs. Kebiasaan lapangan “sekitar 5 µs/km” adalah pembulatan angka itu, bukan konstanta kedua di alat. Baris 100 km mencetak propagasi 489.67 µs.</p>
+<h2 id="read-rtt">Cara membaca RTT</h2>
+<p>Baca ketiga komponen sebelum total. RTT menggandakan seluruh tundaan searah, termasuk serialisasi dan perangkat. Propagasi saja, digandakan, adalah 979.34 µs. RTT yang tercetak adalah 981.74 µs karena 1.20 µs serialisasi juga digandakan: 1.20 × 2 = 2.40, dan 979.34 + 2.40 = 981.74.</p>
+<p>Untuk melihat propagasi saja, setel ukuran paket ke 0 atau jumlah lompatan ke 0, dan biarkan jumlah perangkat 0. 100 km, indeks 1.468, dan faktor 1.0 yang sama lalu mencetak 489.67 µs searah dan 979.34 µs RTT. Itu formulir yang sudah diubah, bukan baris saat halaman terbuka.</p>
+<h2 id="not-queue">Antrean tidak ada di formulir ini</h2>
+<p>Tidak ada kolom antrean. Menunggu di belakang paket lain tidak masuk ke dalam 490.87 µs. Menaikkan bingkai ke kawat adalah suku serialisasi, dan pada baris ini hanya 1.20 µs pada 10 Gbps. Bingkai 1500 byte yang sama pada 1 Gbps adalah 12 µs per lompatan; ubah laju tautan untuk memeriksanya. <a href="../../../tools/ethernet-serialization-delay-calculator/id/">Kalkulator tundaan serialisasi Ethernet</a> menjawab suku itu saja. <a href="../../../tools/mm1-queue-delay-calculator/id/">Kalkulator antrean M/M/1</a> menjawab waktu tunggu. Jangan menambahkan antrean tebakan ke total serat ini lalu menganggap jumlah itu hasil halaman serat.</p>
+<h2 id="route-factor">Faktor rute dan panjang terukur</h2>
+<p>Faktor rute ada karena jalur mengikuti jalan atau rel sering lebih panjang daripada garis lurus. Contoh yang terbuka memakai 1.0, jadi panjang serat sama dengan jarak yang diketik. Jika ada panjang OTDR atau kabel, masukkan panjang itu ke jarak dan biarkan faktor 1.0. Faktor di atas 1 memanjangkan serat sebelum tundaan dihitung. Ping di atas 981.74 µs tidak dengan sendirinya membuktikan indeks 1.468 salah: serat bisa lebih panjang, perangkat bisa menambah tundaan, atau antrean bisa sedang penuh. Halaman ini tidak menggantikan RTT terukur.</p>
+<h2 id="not-db">Ini bukan anggaran daya optik</h2>
+<p>Desibel konektor, sambungan, dan redaman serat adalah pemeriksaan lain dan tidak berubah menjadi mikrodetik ini. Biarkan pemeriksaan itu di <a href="../fiber-link-budget-guide/">panduan anggaran tautan serat</a>. Rasio kesalahan bit punya penyebut lain; pemeriksaan itu ada di <a href="../ethernet-ber-and-packet-loss/">panduan kesalahan bit dan kehilangan paket</a>.</p><p>Rujukan publik untuk laju di ruang hampa dan rekomendasi serat mode tunggal: <a href="https://www.bipm.org/en/si-base-units/metre">BIPM, meter</a> dan <a href="https://www.itu.int/rec/T-REC-G.652">ITU-T G.652</a>. Angka 4.897 µs/km adalah kalkulator ini pada indeks 1.468, bukan konstanta lain yang disalin dari rekomendasi.</p><div id="faq"><h2>Pertanyaan yang sering diajukan</h2><details><summary>Apa yang dicetak kalkulator latensi serat saat terbuka?</summary><p>Jarak 100 km, faktor rute 1.0, indeks grup 1.468, tanpa tundaan perangkat, paket 1500 byte, 10 Gbps, dan 1 lompatan. Propagasi 489.67 µs, serialisasi 1.20 µs, searah 490.87 µs, dan RTT 981.74 µs.</p></details><details><summary>Mengapa RTT bukan 979.34 µs?</summary><p>979.34 µs hanya dua kali propagasi. Formulir yang terbuka juga menserialisasi 1.20 µs, dan RTT menggandakan suku itu, jadi RTT yang tercetak adalah 981.74 µs.</p></details><details><summary>Apakah halaman ini memuat tundaan antrean?</summary><p>Tidak. Tidak ada kolom antrean. Serialisasi pada baris ini 1.20 µs. Menunggu di belakang paket lain adalah kalkulator lain.</p></details><details><summary>Apakah 4.90 µs per kilometer sama dengan sekitar 5 µs/km?</summary><p>Pada indeks grup 1.468 kalkulator memakai 4.897 µs/km. Pemeriksaan 1 km mencetak 4.90 µs. Sekitar 5 µs/km adalah pembulatan angka itu.</p></details></div>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-fiber-propagation-rtt" aria-label="Tautan rekayasa yang ditinjau"><h2>Tautan rekayasa yang ditinjau</h2><ul><li><a href="../../../tools/fiber-latency-calculator/id/">Buka baris serat 100 km</a></li><li><a href="../../../tools/ethernet-serialization-delay-calculator/id/">Pisahkan suku serialisasi 1.20 µs</a></li><li><a href="../ethernet-ber-and-packet-loss/">Biarkan kesalahan bit pada penyebutnya sendiri</a></li><li><a href="../fiber-link-budget-guide/">Tinggalkan rugi optik di anggaran daya serat</a></li><li><a href="../../topics/link-delay-latency/">Kembali ke tundaan dan latensi tautan</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="Di halaman ini"><strong>Di halaman ini</strong><ul><li><a href="#three-parts">Tiga komponen</a></li><li><a href="#read-rtt">Cara membaca RTT</a></li><li><a href="#not-queue">Antrean terpisah</a></li><li><a href="#route-factor">Faktor rute</a></li><li><a href="#not-db">Bukan daya optik</a></li><li><a href="#faq">Pertanyaan yang sering diajukan</a></li></ul></aside></div></main><p class="hub-return">Bagian dari topik <a href="../../topics/link-delay-latency/">tundaan dan latensi tautan</a>.</p>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../about/">Tentang</a><a href="../../contact/">Kontak</a><a href="../../privacy/">Privasi</a><a href="../../terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script></body></html>
