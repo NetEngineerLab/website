@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fiber latency: one-way delay, RTT and serialization | NetEngineerLab</title><meta name="description" content="The opened form is 100 km at group index 1.468: propagation 489.67 µs, serialization 1.20 µs, one-way 490.87 µs, RTT 981.74 µs. Queueing is not in the model."><link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/css/site.css"><link rel="stylesheet" href="../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:url" content="https://netengineerlab.com/guides/fiber-propagation-rtt/">
+<meta property="og:title" content="Fiber latency: one-way delay, RTT and serialization | NetEngineerLab">
+<meta property="og:description" content="The opened form is 100 km at group index 1.468: propagation 489.67 µs, serialization 1.20 µs, one-way 490.87 µs, RTT 981.74 µs. Queueing is not in the model.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fiber latency: one-way delay, RTT and serialization | NetEngineerLab">
+<meta name="twitter:description" content="The opened form is 100 km at group index 1.468: propagation 489.67 µs, serialization 1.20 µs, one-way 490.87 µs, RTT 981.74 µs. Queueing is not in the model.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Fiber latency: one-way delay, RTT and serialization","name":"Fiber latency: one-way delay, RTT and serialization","description":"The opened form is 100 km at group index 1.468: propagation 489.67 µs, serialization 1.20 µs, one-way 490.87 µs, RTT 981.74 µs. Queueing is not in the model.","url":"https://netengineerlab.com/guides/fiber-propagation-rtt/","inLanguage":"en","mainEntityOfPage":"https://netengineerlab.com/guides/fiber-propagation-rtt/","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"Fiber latency: one-way delay, RTT and serialization","item":"https://netengineerlab.com/guides/fiber-propagation-rtt/"}]}</script>
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Fiber latency: one-way delay, RTT and serialization | NetEngineerLab","url":"https://netengineerlab.com/guides/fiber-propagation-rtt/","description":"The opened form is 100 km at group index 1.468: propagation 489.67 µs, serialization 1.20 µs, one-way 490.87 µs, RTT 981.74 µs. Queueing is not in the model.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the fiber latency calculator print when it opens?","acceptedAnswer":{"@type":"Answer","text":"Distance 100 km, route factor 1.0, group index 1.468, no equipment delay, a 1500 byte packet, 10 Gbps and 1 hop. Propagation is 489.67 µs, serialization is 1.20 µs, one-way delay is 490.87 µs and RTT is 981.74 µs."}},{"@type":"Question","name":"Why is the RTT not 979.34 µs?","acceptedAnswer":{"@type":"Answer","text":"979.34 µs is twice the propagation only. The opened form also serializes 1.20 µs, and RTT doubles that term as well, so the printed RTT is 981.74 µs."}},{"@type":"Question","name":"Does this page include queueing delay?","acceptedAnswer":{"@type":"Answer","text":"No. There is no queue field. Serialization on this row is 1.20 µs. Waiting behind other packets is a separate calculator."}},{"@type":"Question","name":"Is 4.90 µs per kilometre the same as 5 µs/km?","acceptedAnswer":{"@type":"Answer","text":"At group index 1.468 the calculator uses 4.897 µs/km. A 1 km propagation check prints 4.90 µs. About 5 µs/km is that figure rounded."}}]}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="en">
+<meta name="nel-route" content="guides/fiber-propagation-rtt/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/fiber-propagation-rtt/">
+<link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../data/locales.js?v=fe8713cf751a"></script>
+<script defer src="../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Network Engineering Intelligence Platform</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../" aria-current="page">Guides</a>
+      <a href="../../topics/">Topics</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">English</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/fiber-propagation-rtt/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>English</small></a><a class="language-option" role="menuitem" href="/zh/guides/fiber-propagation-rtt/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinese</small></a><a class="language-option" role="menuitem" href="/es/guides/fiber-propagation-rtt/" lang="es" hreflang="es"><span>Español</span><small>Spanish</small></a><a class="language-option" role="menuitem" href="/id/guides/fiber-propagation-rtt/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesian</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/fiber-propagation-rtt/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Brazilian Portuguese</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">›</span><a href="../">Guides</a><span aria-hidden="true">›</span><span aria-current="page">Fiber latency: one-way delay, RTT and serialization</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">FIBER LATENCY</p><h1>Fiber latency: one-way delay, RTT and serialization</h1><p class="guide-lead">Read the row the calculator opens with: 100 km, group index 1.468, and 1.20 µs of serialization already included. RTT doubles that whole one-way sum.</p><div class="guide-meta"><span>100 km</span><span>490.87 µs one way</span><span>981.74 µs RTT</span></div></section><div class="guide-tool-link"><strong>Related calculator</strong><p>Open the fiber latency calculator on this same 100 km row.</p><a href="../../tools/fiber-latency-calculator/">Open the fiber latency calculator</a></div><div class="guide-layout"><article class="guide-article"><p>The fiber latency calculator opens with a route already filled in. Read that row before you change anything. Route distance is 100, the unit is km, and the route factor is 1.0, so the fiber length is 100 km. The group index is 1.468. Active devices are 0 and the delay per device is 0 µs. Serialization is still on: the packet size is 1500 bytes, the line rate is 10 Gbps, and store-and-forward hops are 1.</p>
+<h2 id="three-parts">Propagation, equipment, serialization, then RTT</h2>
+<p>The calculator uses c = 299792.458 km/s. Propagation in microseconds is fiber kilometres times the group index, divided by c, times 1,000,000. Equipment delay is the device count times the per-device delay. Serialization in microseconds is hops times (packet bytes times 8), divided by (line rate in Gbps times 1,000,000,000), times 1,000,000. One-way delay is the sum of those three. On a symmetric path, RTT is twice the one-way total.</p>
+<table><thead><tr><th>Component</th><th>This opened example</th></tr></thead><tbody>
+<tr><td>Fiber length</td><td>100 km × 1.0 = 100 km</td></tr>
+<tr><td>Propagation</td><td>489.67 µs</td></tr>
+<tr><td>Equipment</td><td>0 × 0 µs = 0.00 µs</td></tr>
+<tr><td>Serialization</td><td>1 × (1500 × 8) / (10 × 1e9) × 1e6 = 1.20 µs</td></tr>
+<tr><td>One-way</td><td>490.87 µs</td></tr>
+<tr><td>RTT</td><td>981.74 µs</td></tr>
+</tbody></table>
+<p>At group index 1.468 the delay is 4.897 µs per kilometre. A 1 km propagation-only check prints 4.90 µs. The field habit of saying “about 5 µs/km” is that figure rounded, not a second constant in the tool. The opened 100 km row prints 489.67 µs of propagation, which is 100 times 4.897 µs, rounded to two decimals.</p>
+<h2 id="read-rtt">How to read the RTT</h2>
+<p>Read the three components before you read the total. RTT doubles the whole one-way sum, including serialization and equipment. Propagation alone, doubled, is 979.34 µs. The printed RTT is 981.74 µs because the 1.20 µs of serialization is doubled as well (1.20 × 2 = 2.40, and 979.34 + 2.40 = 981.74).</p>
+<p>To see propagation by itself, set the packet size to 0 or the hop count to 0, and leave the device count at 0. The same 100 km, index 1.468 and route factor 1.0 then print 489.67 µs one way and 979.34 µs RTT. That is a changed form, not the row the page opens with.</p>
+<h2 id="not-queue">Queueing is not on this form</h2>
+<p>There is no queue field. Waiting behind other packets is not inside 490.87 µs. Clocking a frame onto the wire is the serialization term, and on this row it is only 1.20 µs at 10 Gbps. A 1 Gbps hop with the same 1500 byte frame would be 12 µs per hop, which you can check by changing the line rate. The <a href="../../tools/ethernet-serialization-delay-calculator/">Ethernet serialization calculator</a> is the page for that term alone. The <a href="../../tools/mm1-queue-delay-calculator/">M/M/1 queue calculator</a> is the page for waiting time. Do not add a guessed queue into this fiber total and then treat the sum as something the fiber page calculated.</p>
+<h2 id="route-factor">Route factor and a measured length</h2>
+<p>The route factor exists because a street or rail path is often longer than the straight line. The opened example uses 1.0, so fiber length equals the distance you typed. If you have an OTDR or cable length, put that length in the distance and keep the factor at 1.0. Raising the factor above 1 stretches the fiber before the delay is calculated. A ping above 981.74 µs does not by itself mean the index 1.468 is wrong: the fiber may be longer, a device may add delay, or a queue may be busy. This page does not replace a measured RTT.</p>
+<h2 id="not-db">This is not an optical power budget</h2>
+<p>Decibels of connector, splice and fiber loss are a different check. They do not convert into these microseconds. Keep loss and margin on the <a href="../fiber-link-budget-guide/">fiber link budget guide</a>. A bit-error ratio is a different denominator again; that check stays on the <a href="../ethernet-ber-and-packet-loss/">bit error and packet loss guide</a>.</p><p>Public references for the vacuum speed and the single-mode fiber recommendation: <a href="https://www.bipm.org/en/si-base-units/metre">BIPM, the metre</a> and <a href="https://www.itu.int/rec/T-REC-G.652">ITU-T G.652</a>. The 4.897 µs/km figure is this calculator at group index 1.468. It is not a second constant copied out of the recommendation.</p><div id="faq"><h2>Frequently asked questions</h2><details><summary>What does the fiber latency calculator print when it opens?</summary><p>Distance 100 km, route factor 1.0, group index 1.468, no equipment delay, a 1500 byte packet, 10 Gbps and 1 hop. Propagation is 489.67 µs, serialization is 1.20 µs, one-way delay is 490.87 µs and RTT is 981.74 µs.</p></details><details><summary>Why is the RTT not 979.34 µs?</summary><p>979.34 µs is twice the propagation only. The opened form also serializes 1.20 µs, and RTT doubles that term as well, so the printed RTT is 981.74 µs.</p></details><details><summary>Does this page include queueing delay?</summary><p>No. There is no queue field. Serialization on this row is 1.20 µs. Waiting behind other packets is a separate calculator.</p></details><details><summary>Is 4.90 µs per kilometre the same as 5 µs/km?</summary><p>At group index 1.468 the calculator uses 4.897 µs/km. A 1 km propagation check prints 4.90 µs. About 5 µs/km is that figure rounded.</p></details></div>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-fiber-propagation-rtt" aria-label="Reviewed engineering links"><h2>Reviewed engineering links</h2><ul><li><a href="../../tools/fiber-latency-calculator/">Open the 100 km fiber row</a></li><li><a href="../../tools/ethernet-serialization-delay-calculator/">Separate the 1.20 µs serialization term</a></li><li><a href="../ethernet-ber-and-packet-loss/">Keep bit errors on their own denominator</a></li><li><a href="../fiber-link-budget-guide/">Leave optical loss in the fiber power budget</a></li><li><a href="../../topics/link-delay-latency/">Return to link delay and latency</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#three-parts">Three components</a></li><li><a href="#read-rtt">How to read the RTT</a></li><li><a href="#not-queue">Queueing is separate</a></li><li><a href="#route-factor">Route factor</a></li><li><a href="#not-db">Not a power budget</a></li><li><a href="#faq">Frequently asked questions</a></li></ul></aside></div><p class="hub-return">Part of the <a href="../../topics/link-delay-latency/">link delay and latency</a> topic.</p></main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Professional online tools for telecom and network engineers.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Footer navigation">
+      <a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script></body></html>

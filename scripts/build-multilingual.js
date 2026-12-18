@@ -498,6 +498,7 @@ function localizeSiteUrl(value,locale){
  try{
   const parsed=new URL(value);
   const route=routeFromSitePath(parsed.pathname);
+  if(/\.[a-z0-9]+$/i.test(route))return value;
   const suffix=parsed.search+parsed.hash;
   let localizedPath=urlForRoute(route,locale);
   if(parsed.pathname.endsWith("/")&&!localizedPath.endsWith("/"))localizedPath+="/";

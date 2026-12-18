@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="es" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resumen de rutas: prefijo común y alineación | NetEngineerLab</title><meta name="description" content="La lista abierta es 10.0.0.0/24, 10.0.1.0/24 y 10.0.0.0/25. El resumen es 10.0.0.0/23. 10.0.0.0/25 ya está cubierto."><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:url" content="https://netengineerlab.com/es/guides/route-summarization-alignment/">
+<meta property="og:title" content="Resumen de rutas: prefijo común y alineación | NetEngineerLab">
+<meta property="og:description" content="La lista abierta es 10.0.0.0/24, 10.0.1.0/24 y 10.0.0.0/25. El resumen es 10.0.0.0/23. 10.0.0.0/25 ya está cubierto.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Resumen de rutas: prefijo común y alineación | NetEngineerLab">
+<meta name="twitter:description" content="La lista abierta es 10.0.0.0/24, 10.0.1.0/24 y 10.0.0.0/25. El resumen es 10.0.0.0/23. 10.0.0.0/25 ya está cubierto.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Resumen de rutas: prefijo común y alineación","name":"Resumen de rutas: prefijo común y alineación","description":"La lista abierta es 10.0.0.0/24, 10.0.1.0/24 y 10.0.0.0/25. El resumen es 10.0.0.0/23. 10.0.0.0/25 ya está cubierto.","url":"https://netengineerlab.com/es/guides/route-summarization-alignment/","inLanguage":"es","mainEntityOfPage":"https://netengineerlab.com/es/guides/route-summarization-alignment/","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://netengineerlab.com/es/"},{"@type":"ListItem","position":2,"name":"Resumen de rutas: prefijo común y alineación","item":"https://netengineerlab.com/es/guides/route-summarization-alignment/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Resumen de rutas: prefijo común y alineación | NetEngineerLab","url":"https://netengineerlab.com/es/guides/route-summarization-alignment/","description":"La lista abierta es 10.0.0.0/24, 10.0.1.0/24 y 10.0.0.0/25. El resumen es 10.0.0.0/23. 10.0.0.0/25 ya está cubierto.","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"}}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué imprime la calculadora de resumen de rutas al abrirse?","acceptedAnswer":{"@type":"Answer","text":"Tres líneas: 10.0.0.0/24, 10.0.1.0/24 y 10.0.0.0/25. Agregados es 1, el agregado es 10.0.0.0/23 y las rutas quitadas son 1 porque 10.0.0.0/25 ya está cubierto."}},{"@type":"Question","name":"¿Por qué 10.0.1.0/24 y 10.0.2.0/24 siguen siendo dos prefijos?","acceptedAnswer":{"@type":"Answer","text":"Tienen la misma longitud pero no forman un par alineado, así que no se doblan en un /23. Ese par es una lista que usted escribe en lugar del ejemplo abierto. Agregados sigue en 2 y las rutas quitadas son 0."}},{"@type":"Question","name":"¿Qué hace la calculadora con un hueco en 10.0.2.0/24?","acceptedAnswer":{"@type":"Answer","text":"10.0.0.0/24, 10.0.1.0/24 y 10.0.3.0/24 se resumen en 10.0.0.0/23 y 10.0.3.0/24. Las rutas quitadas son 1. La calculadora no inventa 10.0.0.0/22."}},{"@type":"Question","name":"¿Por qué un resumen más corto es un problema de enrutamiento?","acceptedAnswer":{"@type":"Answer","text":"Un prefijo más corto cubre direcciones que no estaban en la lista. Si ese espacio no es suyo, el anuncio puede crear un agujero negro o filtrar tráfico. La calculadora no sabe de quién es el espacio."}}]}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="es">
+<meta name="nel-route" content="guides/route-summarization-alignment/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/es/guides/route-summarization-alignment/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/route-summarization-alignment/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/route-summarization-alignment/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/route-summarization-alignment/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/route-summarization-alignment/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/route-summarization-alignment/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/route-summarization-alignment/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=fe8713cf751a"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligencia para ingeniería de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegación"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegación principal">
+      <a href="../../">Inicio</a>
+      <a href="../../../tools/es/">Herramientas</a>
+      <a href="../" aria-current="page">Guías</a>
+      <a href="../../topics/">Temas</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Español</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/route-summarization-alignment/" lang="en" hreflang="en"><span>English</span><small>Inglés</small></a><a class="language-option" role="menuitem" href="/zh/guides/route-summarization-alignment/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chino simplificado</small></a><a class="language-option" role="menuitem" href="/es/guides/route-summarization-alignment/" lang="es" hreflang="es" aria-current="page"><span>Español</span><small>Español</small></a><a class="language-option" role="menuitem" href="/id/guides/route-summarization-alignment/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesio</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/route-summarization-alignment/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugués de Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Migas de pan"><a href="../../">Inicio</a><span aria-hidden="true">›</span><a href="../">Guías</a><span aria-hidden="true">›</span><span aria-current="page">Resumen de rutas: prefijo común y alineación</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">RESUMEN DE RUTAS</p><h1>Resumen de rutas: prefijo común y alineación</h1><p class="guide-lead">La página ya tiene tres prefijos y la longitud mínima vacía. Lea 10.0.0.0/23 antes de acortar un resumen a mano.</p><div class="guide-meta"><span>10.0.0.0/23</span><span>1 agregado</span><span>1 ruta cubierta</span></div></section><div class="guide-tool-link"><strong>Calculadora relacionada</strong><p>Abra la calculadora de resumen de rutas con los tres prefijos que carga.</p><a href="../../../tools/route-summarization-calculator/es/">Abrir la calculadora de resumen de rutas</a></div><div class="guide-layout"><article class="guide-article"><p>La calculadora de sumarización carga un ejemplo al abrir la página. El cuadro ya tiene tres líneas y la longitud mínima de prefijo está vacía. No hace falta pulsar el ejemplo otra vez. Lea primero el resultado de esa lista.</p>
+<pre>10.0.0.0/24
+10.0.1.0/24
+10.0.0.0/25</pre>
+<h2 id="loaded-result">Qué imprime esa lista</h2>
+<p>Agregados es 1. La lista de agregados es 10.0.0.0/23. Rutas eliminadas es 1. La lista de duplicado o ya cubierto es 10.0.0.0/25. La página escribe dos notas: quite un prefijo duplicado o ya cubierto antes de publicar el resumen, y estos prefijos pueden anunciarse como un conjunto más pequeño de agregados.</p>
+<table><thead><tr><th>Campo</th><th>Ejemplo cargado</th></tr></thead><tbody>
+<tr><td>Líneas</td><td>3</td></tr>
+<tr><td>Rutas agregadas</td><td>1, que es 10.0.0.0/23</td></tr>
+<tr><td>Rutas eliminadas</td><td>1</td></tr>
+<tr><td>Duplicado o cubierto</td><td>10.0.0.0/25</td></tr>
+</tbody></table>
+<h2 id="why-23">Por qué el prefijo común más largo es /23</h2>
+<p>10.0.0.0/24 y 10.0.1.0/24 tienen la misma longitud y quedan contiguos en el límite de un /23. El prefijo común más largo tiene 23 bits y es 10.0.0.0/23. Ese /23 cubre exactamente esos dos /24 y no cubre 10.0.2.0/24. 10.0.0.0/25 ya está dentro de 10.0.0.0/24, así que está cubierto. Anunciarlo otra vez no añade un destino. La herramienta lo lista como duplicado o cubierto y pide quitarlo antes de publicar, salvo que quiera a propósito una excepción más específica.</p>
+<p>Compruebe un prefijo suelto, dirección de red y hosts, en la <a href="../../../tools/subnet-calculator/es/">calculadora de subredes IP</a>, y el mismo reparto en la <a href="../subnet-calculator-guide/">guía de subredes IPv4</a>. La sumarización no calcula hosts útiles. Solo pliega prefijos que ya están alineados.</p>
+<h2 id="aligned">Qué pasa si el par no está alineado</h2>
+<p>Sustituya el cuadro por estas dos líneas y calcule de nuevo. No es la lista con la que se abrió la página.</p>
+<pre>10.0.1.0/24
+10.0.2.0/24</pre>
+<p>Agregados sigue en 2. Rutas eliminadas es 0. Tienen la misma longitud, pero no forman un par alineado, así que no se pliegan en un /23. Un error habitual es acortarlos a mano hasta 10.0.0.0/22 porque los números parecen cercanos. Ese /22 también cubre 10.0.0.0/24 y 10.0.3.0/24, que no estaban en la lista.</p>
+<h2 id="hole">Un hueco tiene que seguir siendo un hueco</h2>
+<p>Sustituya el cuadro por estas tres líneas:</p>
+<pre>10.0.0.0/24
+10.0.1.0/24
+10.0.3.0/24</pre>
+<p>La calculadora imprime dos agregados, 10.0.0.0/23 y 10.0.3.0/24, y rutas eliminadas es 1. No inventa 10.0.0.0/22. El 10.0.2.0/24 que falta queda fuera. Si aun así anuncia 10.0.0.0/22, está cubriendo espacio que no estaba en la lista. Si ese espacio es de otro, el prefijo más corto puede crear un agujero negro o anunciar una ruta que no es suya. Si el espacio es suyo pero no está conectado, el prefijo más corto atrae tráfico hacia un hueco. La calculadora no sabe de quién es el espacio. Su propio límite dice que un agregado más corto cubre direcciones que no estaban en la lista y que hay que confirmar ese espacio antes de publicarlo.</p>
+<p>Dejar vacía la longitud mínima no autoriza a acortar a mano sin límite. Solo permite plegar pares alineados. No salta un hueco. El recuento de direcciones por VLAN es otra comprobación, en la <a href="../vlan-ip-segmentation/">guía de capacidad VLAN e IP</a>.</p><p>El modelo de enrutamiento entre dominios sin clases de esta longitud está en el <a href="https://www.rfc-editor.org/rfc/rfc4632.html">RFC 4632</a>. La calculadora solo dobla pares que ya están alineados. No decide de quién son las direcciones que cubriría un prefijo más corto.</p><div id="faq"><h2>Preguntas frecuentes</h2><details><summary>¿Qué imprime la calculadora de resumen de rutas al abrirse?</summary><p>Tres líneas: 10.0.0.0/24, 10.0.1.0/24 y 10.0.0.0/25. Agregados es 1, el agregado es 10.0.0.0/23 y las rutas quitadas son 1 porque 10.0.0.0/25 ya está cubierto.</p></details><details><summary>¿Por qué 10.0.1.0/24 y 10.0.2.0/24 siguen siendo dos prefijos?</summary><p>Tienen la misma longitud pero no forman un par alineado, así que no se doblan en un /23. Ese par es una lista que usted escribe en lugar del ejemplo abierto. Agregados sigue en 2 y las rutas quitadas son 0.</p></details><details><summary>¿Qué hace la calculadora con un hueco en 10.0.2.0/24?</summary><p>10.0.0.0/24, 10.0.1.0/24 y 10.0.3.0/24 se resumen en 10.0.0.0/23 y 10.0.3.0/24. Las rutas quitadas son 1. La calculadora no inventa 10.0.0.0/22.</p></details><details><summary>¿Por qué un resumen más corto es un problema de enrutamiento?</summary><p>Un prefijo más corto cubre direcciones que no estaban en la lista. Si ese espacio no es suyo, el anuncio puede crear un agujero negro o filtrar tráfico. La calculadora no sabe de quién es el espacio.</p></details></div>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-route-summarization-alignment" aria-label="Enlaces de ingeniería revisados"><h2>Enlaces de ingeniería revisados</h2><ul><li><a href="../../../tools/route-summarization-calculator/es/">Vuelva a cargar los tres prefijos que se resumen en /23</a></li><li><a href="../../../tools/subnet-calculator/es/">Compruebe un prefijo antes de resumirlo</a></li><li><a href="../subnet-calculator-guide/">Cuente primero los hosts de un prefijo</a></li><li><a href="../vlan-ip-segmentation/">Deje el recuento de direcciones VLAN en su página</a></li><li><a href="../../topics/ip-subnet-planning/">Volver a la planificación de subredes IP</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="En esta página"><strong>En esta página</strong><ul><li><a href="#loaded-result">El resultado cargado</a></li><li><a href="#why-23">Por qué el prefijo es /23</a></li><li><a href="#aligned">Cuando un par no se dobla</a></li><li><a href="#hole">Un hueco sigue siendo un hueco</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ul></aside></div><p class="hub-return">Forma parte del tema de <a href="../../topics/ip-subnet-planning/">planificación de subredes IP</a>.</p></main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Herramientas profesionales en línea para ingenieros de telecomunicaciones y redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegación del pie de página">
+      <a href="../../about/">Acerca de</a><a href="../../contact/">Contacto</a><a href="../../privacy/">Privacidad</a><a href="../../terms/">Términos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script></body></html>

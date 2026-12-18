@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Route summarization: longest prefix and alignment | NetEngineerLab</title><meta name="description" content="The opened list is 10.0.0.0/24, 10.0.1.0/24 and 10.0.0.0/25. It summarizes to 10.0.0.0/23. 10.0.0.0/25 is already covered."><link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/css/site.css"><link rel="stylesheet" href="../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:url" content="https://netengineerlab.com/guides/route-summarization-alignment/">
+<meta property="og:title" content="Route summarization: longest prefix and alignment | NetEngineerLab">
+<meta property="og:description" content="The opened list is 10.0.0.0/24, 10.0.1.0/24 and 10.0.0.0/25. It summarizes to 10.0.0.0/23. 10.0.0.0/25 is already covered.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Route summarization: longest prefix and alignment | NetEngineerLab">
+<meta name="twitter:description" content="The opened list is 10.0.0.0/24, 10.0.1.0/24 and 10.0.0.0/25. It summarizes to 10.0.0.0/23. 10.0.0.0/25 is already covered.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Route summarization: longest prefix and alignment","name":"Route summarization: longest prefix and alignment","description":"The opened list is 10.0.0.0/24, 10.0.1.0/24 and 10.0.0.0/25. It summarizes to 10.0.0.0/23. 10.0.0.0/25 is already covered.","url":"https://netengineerlab.com/guides/route-summarization-alignment/","inLanguage":"en","mainEntityOfPage":"https://netengineerlab.com/guides/route-summarization-alignment/","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"Route summarization: longest prefix and alignment","item":"https://netengineerlab.com/guides/route-summarization-alignment/"}]}</script>
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Route summarization: longest prefix and alignment | NetEngineerLab","url":"https://netengineerlab.com/guides/route-summarization-alignment/","description":"The opened list is 10.0.0.0/24, 10.0.1.0/24 and 10.0.0.0/25. It summarizes to 10.0.0.0/23. 10.0.0.0/25 is already covered.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the route summarization calculator print when it opens?","acceptedAnswer":{"@type":"Answer","text":"Three lines: 10.0.0.0/24, 10.0.1.0/24 and 10.0.0.0/25. Aggregates is 1, the aggregate is 10.0.0.0/23, and routes removed is 1 because 10.0.0.0/25 is already covered."}},{"@type":"Question","name":"Why do 10.0.1.0/24 and 10.0.2.0/24 stay as two prefixes?","acceptedAnswer":{"@type":"Answer","text":"They have the same length but they are not an aligned pair, so they do not fold into a /23. That pair is a list you type in place of the opened example. Aggregates stays 2 and routes removed is 0."}},{"@type":"Question","name":"What does the calculator do with a hole at 10.0.2.0/24?","acceptedAnswer":{"@type":"Answer","text":"10.0.0.0/24, 10.0.1.0/24 and 10.0.3.0/24 summarize to 10.0.0.0/23 and 10.0.3.0/24. Routes removed is 1. The calculator does not invent 10.0.0.0/22."}},{"@type":"Question","name":"Why is a shorter summary a routing problem?","acceptedAnswer":{"@type":"Answer","text":"A shorter prefix covers addresses that were not in the list. If that space is not yours, the advertisement can black-hole or leak traffic. The calculator does not know who owns the space."}}]}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="en">
+<meta name="nel-route" content="guides/route-summarization-alignment/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/guides/route-summarization-alignment/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/route-summarization-alignment/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/route-summarization-alignment/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/route-summarization-alignment/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/route-summarization-alignment/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/route-summarization-alignment/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/route-summarization-alignment/">
+<link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../data/locales.js?v=fe8713cf751a"></script>
+<script defer src="../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Network Engineering Intelligence Platform</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../" aria-current="page">Guides</a>
+      <a href="../../topics/">Topics</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">English</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/route-summarization-alignment/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>English</small></a><a class="language-option" role="menuitem" href="/zh/guides/route-summarization-alignment/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinese</small></a><a class="language-option" role="menuitem" href="/es/guides/route-summarization-alignment/" lang="es" hreflang="es"><span>Español</span><small>Spanish</small></a><a class="language-option" role="menuitem" href="/id/guides/route-summarization-alignment/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesian</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/route-summarization-alignment/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Brazilian Portuguese</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">›</span><a href="../">Guides</a><span aria-hidden="true">›</span><span aria-current="page">Route summarization: longest prefix and alignment</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">ROUTE SUMMARY</p><h1>Route summarization: longest prefix and alignment</h1><p class="guide-lead">The page already holds three prefixes and an empty minimum length. Read 10.0.0.0/23 before you type a shorter summary by hand.</p><div class="guide-meta"><span>10.0.0.0/23</span><span>1 aggregate</span><span>1 covered route</span></div></section><div class="guide-tool-link"><strong>Related calculator</strong><p>Open the route summarization calculator on the three prefixes it loads.</p><a href="../../tools/route-summarization-calculator/">Open the route summarization calculator</a></div><div class="guide-layout"><article class="guide-article"><p>The route summarization calculator loads an example as soon as the page opens. The prefix box already contains three lines, and the minimum prefix length is empty. Calculate is not waiting for you to press Load example. Read the result of that loaded list first.</p>
+<pre>10.0.0.0/24
+10.0.1.0/24
+10.0.0.0/25</pre>
+<h2 id="loaded-result">What that list prints</h2>
+<p>Aggregates is 1. The aggregate list is 10.0.0.0/23. Routes removed is 1. The duplicate-or-covered list is 10.0.0.0/25. The page then prints two notes: remove a duplicate or already-covered prefix before you publish a summary, and the listed prefixes can be advertised as a smaller set of aggregate routes.</p>
+<table><thead><tr><th>Field on the page</th><th>Loaded example</th></tr></thead><tbody>
+<tr><td>Lines in the box</td><td>3</td></tr>
+<tr><td>Aggregate routes</td><td>1, which is 10.0.0.0/23</td></tr>
+<tr><td>Routes removed</td><td>1</td></tr>
+<tr><td>Duplicate or covered</td><td>10.0.0.0/25</td></tr>
+</tbody></table>
+<h2 id="why-23">Why the longest common prefix is /23</h2>
+<p>10.0.0.0/24 and 10.0.1.0/24 are the same length and they sit next to each other on a /23 boundary. Their longest shared prefix is 23 bits, and that prefix is 10.0.0.0/23. The /23 covers exactly those two /24s. It does not cover 10.0.2.0/24. 10.0.0.0/25 is already inside 10.0.0.0/24, so it is covered. Advertising the /25 as well as the /24 does not add a new destination; the tool lists it under duplicate or covered and tells you to remove it before you publish, unless you deliberately want a more-specific exception.</p>
+<p>Check one of those prefixes on its own, network address and hosts, in the <a href="../../tools/subnet-calculator/">IP subnet calculator</a>, and walk the same split in the <a href="../subnet-calculator-guide/">IPv4 subnet guide</a>. Summarization does not calculate usable hosts. It only folds prefixes that are already aligned.</p>
+<h2 id="aligned">What fails when the pair is not aligned</h2>
+<p>Replace the box with only these two lines and calculate again. This is a different list from the one the page loaded.</p>
+<pre>10.0.1.0/24
+10.0.2.0/24</pre>
+<p>Aggregates stays 2. Routes removed is 0. The two prefixes are the same length, but they are not an aligned pair, so they do not fold into one /23. A common mistake is to shorten both by hand to 10.0.0.0/22 because the numbers look close. That /22 also covers 10.0.0.0/24 and 10.0.3.0/24, which were not in the list.</p>
+<h2 id="hole">A hole must stay a hole</h2>
+<p>Replace the box with these three lines:</p>
+<pre>10.0.0.0/24
+10.0.1.0/24
+10.0.3.0/24</pre>
+<p>The calculator prints two aggregates, 10.0.0.0/23 and 10.0.3.0/24, and routes removed is 1. It does not invent 10.0.0.0/22. The missing 10.0.2.0/24 stays outside the summary. If you advertise 10.0.0.0/22 anyway, you are covering address space that was not in the list. If that space belongs to someone else, the shorter prefix can black-hole their traffic or advertise a route you do not own. If that space is yours but not connected, the shorter prefix can draw traffic into a hole. The calculator does not know who owns the space. Its own limit line says a shorter aggregate covers addresses that were not in the list, and that you should confirm that space before you publish.</p>
+<p>The empty minimum-prefix field does not mean “summarize as far as you like by hand.” It only means the tool may fold aligned pairs. It will not jump a hole. VLAN address counts are a separate check, on the <a href="../vlan-ip-segmentation/">VLAN and IP capacity guide</a>.</p><p>The classless inter-domain routing model used for this prefix length is <a href="https://www.rfc-editor.org/rfc/rfc4632.html">RFC 4632</a>. The calculator still only folds pairs that are already aligned. It does not decide who owns the addresses a shorter prefix would cover.</p><div id="faq"><h2>Frequently asked questions</h2><details><summary>What does the route summarization calculator print when it opens?</summary><p>Three lines: 10.0.0.0/24, 10.0.1.0/24 and 10.0.0.0/25. Aggregates is 1, the aggregate is 10.0.0.0/23, and routes removed is 1 because 10.0.0.0/25 is already covered.</p></details><details><summary>Why do 10.0.1.0/24 and 10.0.2.0/24 stay as two prefixes?</summary><p>They have the same length but they are not an aligned pair, so they do not fold into a /23. That pair is a list you type in place of the opened example. Aggregates stays 2 and routes removed is 0.</p></details><details><summary>What does the calculator do with a hole at 10.0.2.0/24?</summary><p>10.0.0.0/24, 10.0.1.0/24 and 10.0.3.0/24 summarize to 10.0.0.0/23 and 10.0.3.0/24. Routes removed is 1. The calculator does not invent 10.0.0.0/22.</p></details><details><summary>Why is a shorter summary a routing problem?</summary><p>A shorter prefix covers addresses that were not in the list. If that space is not yours, the advertisement can black-hole or leak traffic. The calculator does not know who owns the space.</p></details></div>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-route-summarization-alignment" aria-label="Reviewed engineering links"><h2>Reviewed engineering links</h2><ul><li><a href="../../tools/route-summarization-calculator/">Reload the three prefixes that summarize to /23</a></li><li><a href="../../tools/subnet-calculator/">Check one prefix before you summarize it</a></li><li><a href="../subnet-calculator-guide/">Count hosts on one prefix first</a></li><li><a href="../vlan-ip-segmentation/">Leave VLAN address counts on their own page</a></li><li><a href="../../topics/ip-subnet-planning/">Return to IP subnet planning</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#loaded-result">The loaded result</a></li><li><a href="#why-23">Why the prefix is /23</a></li><li><a href="#aligned">When a pair does not fold</a></li><li><a href="#hole">A hole stays a hole</a></li><li><a href="#faq">Frequently asked questions</a></li></ul></aside></div><p class="hub-return">Part of the <a href="../../topics/ip-subnet-planning/">IP subnet planning</a> topic.</p></main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Professional online tools for telecom and network engineers.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Footer navigation">
+      <a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script></body></html>

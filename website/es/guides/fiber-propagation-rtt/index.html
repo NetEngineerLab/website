@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="es" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Latencia de fibra: ida, RTT y serialización | NetEngineerLab</title><meta name="description" content="El formulario abierto es 100 km con índice 1.468: propagación 489.67 µs, serialización 1.20 µs, ida 490.87 µs y RTT 981.74 µs. La cola no está en el modelo."><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:url" content="https://netengineerlab.com/es/guides/fiber-propagation-rtt/">
+<meta property="og:title" content="Latencia de fibra: ida, RTT y serialización | NetEngineerLab">
+<meta property="og:description" content="El formulario abierto es 100 km con índice 1.468: propagación 489.67 µs, serialización 1.20 µs, ida 490.87 µs y RTT 981.74 µs. La cola no está en el modelo.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Latencia de fibra: ida, RTT y serialización | NetEngineerLab">
+<meta name="twitter:description" content="El formulario abierto es 100 km con índice 1.468: propagación 489.67 µs, serialización 1.20 µs, ida 490.87 µs y RTT 981.74 µs. La cola no está en el modelo.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Latencia de fibra: ida, RTT y serialización","name":"Latencia de fibra: ida, RTT y serialización","description":"El formulario abierto es 100 km con índice 1.468: propagación 489.67 µs, serialización 1.20 µs, ida 490.87 µs y RTT 981.74 µs. La cola no está en el modelo.","url":"https://netengineerlab.com/es/guides/fiber-propagation-rtt/","inLanguage":"es","mainEntityOfPage":"https://netengineerlab.com/es/guides/fiber-propagation-rtt/","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://netengineerlab.com/es/"},{"@type":"ListItem","position":2,"name":"Latencia de fibra: ida, RTT y serialización","item":"https://netengineerlab.com/es/guides/fiber-propagation-rtt/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Latencia de fibra: ida, RTT y serialización | NetEngineerLab","url":"https://netengineerlab.com/es/guides/fiber-propagation-rtt/","description":"El formulario abierto es 100 km con índice 1.468: propagación 489.67 µs, serialización 1.20 µs, ida 490.87 µs y RTT 981.74 µs. La cola no está en el modelo.","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"}}</script>
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué imprime la calculadora de latencia de fibra al abrirse?","acceptedAnswer":{"@type":"Answer","text":"Distancia 100 km, factor de ruta 1.0, índice de grupo 1.468, sin retardo de equipos, trama de 1500 bytes, 10 Gbps y 1 salto. La propagación es 489.67 µs, la serialización es 1.20 µs, la ida es 490.87 µs y el RTT es 981.74 µs."}},{"@type":"Question","name":"¿Por qué el RTT no es 979.34 µs?","acceptedAnswer":{"@type":"Answer","text":"979.34 µs es solo el doble de la propagación. El formulario abierto también serializa 1.20 µs, y el RTT duplica ese término, así que el RTT impreso es 981.74 µs."}},{"@type":"Question","name":"¿Esta página incluye el retardo de cola?","acceptedAnswer":{"@type":"Answer","text":"No. No hay campo de cola. La serialización de esta fila es 1.20 µs. Esperar detrás de otras tramas es otra calculadora."}},{"@type":"Question","name":"¿4.90 µs por kilómetro es lo mismo que unos 5 µs/km?","acceptedAnswer":{"@type":"Answer","text":"Con índice de grupo 1.468 la calculadora usa 4.897 µs/km. Una comprobación de 1 km imprime 4.90 µs. Unos 5 µs/km es ese valor redondeado."}}]}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="es">
+<meta name="nel-route" content="guides/fiber-propagation-rtt/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/es/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/fiber-propagation-rtt/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/fiber-propagation-rtt/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=fe8713cf751a"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligencia para ingeniería de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegación"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegación principal">
+      <a href="../../">Inicio</a>
+      <a href="../../../tools/es/">Herramientas</a>
+      <a href="../" aria-current="page">Guías</a>
+      <a href="../../topics/">Temas</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Español</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/fiber-propagation-rtt/" lang="en" hreflang="en"><span>English</span><small>Inglés</small></a><a class="language-option" role="menuitem" href="/zh/guides/fiber-propagation-rtt/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chino simplificado</small></a><a class="language-option" role="menuitem" href="/es/guides/fiber-propagation-rtt/" lang="es" hreflang="es" aria-current="page"><span>Español</span><small>Español</small></a><a class="language-option" role="menuitem" href="/id/guides/fiber-propagation-rtt/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesio</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/fiber-propagation-rtt/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugués de Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Migas de pan"><a href="../../">Inicio</a><span aria-hidden="true">›</span><a href="../">Guías</a><span aria-hidden="true">›</span><span aria-current="page">Latencia de fibra: ida, RTT y serialización</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">LATENCIA DE FIBRA</p><h1>Latencia de fibra: ida, RTT y serialización</h1><p class="guide-lead">Lea la fila con la que abre la calculadora: 100 km, índice de grupo 1.468 y 1.20 µs de serialización ya incluidos. El RTT duplica toda esa ida.</p><div class="guide-meta"><span>100 km</span><span>490.87 µs de ida</span><span>RTT 981.74 µs</span></div></section><div class="guide-tool-link"><strong>Calculadora relacionada</strong><p>Abra la calculadora de latencia de fibra en esta misma fila de 100 km.</p><a href="../../../tools/fiber-latency-calculator/es/">Abrir la calculadora de latencia de fibra</a></div><div class="guide-layout"><article class="guide-article"><p>La calculadora de latencia de fibra se abre con una ruta ya rellena. Lea esa fila antes de cambiar nada. La distancia es 100, la unidad es km y el factor de ruta es 1.0, así que la fibra mide 100 km. El índice de grupo es 1.468. Los equipos activos son 0 y el retardo por equipo es 0 µs. La serialización sigue activa: trama de 1500 bytes, tasa de 10 Gbps y 1 salto de almacenamiento y reenvío.</p>
+<h2 id="three-parts">Propagación, equipo, serialización y después el RTT</h2>
+<p>La calculadora usa c = 299792.458 km/s. La propagación en microsegundos es kilómetros de fibra por el índice de grupo, dividido por c y multiplicado por 1.000.000. El retardo de equipos es el número de equipos por el retardo de cada uno. La serialización en microsegundos es saltos por (bytes × 8), dividido por (Gbps × 1.000.000.000) y multiplicado por 1.000.000. El retardo de ida es la suma de las tres partes. En un camino simétrico, el RTT es el doble de esa ida.</p>
+<table><thead><tr><th>Componente</th><th>Ejemplo con el que se abre la página</th></tr></thead><tbody>
+<tr><td>Longitud de fibra</td><td>100 km × 1.0 = 100 km</td></tr>
+<tr><td>Propagación</td><td>489.67 µs</td></tr>
+<tr><td>Equipos</td><td>0 × 0 µs = 0.00 µs</td></tr>
+<tr><td>Serialización</td><td>1 × (1500 × 8) / (10 × 1e9) × 1e6 = 1.20 µs</td></tr>
+<tr><td>Ida</td><td>490.87 µs</td></tr>
+<tr><td>RTT</td><td>981.74 µs</td></tr>
+</tbody></table>
+<p>Con índice de grupo 1.468 el retardo es 4.897 µs por kilómetro. Una comprobación de solo propagación a 1 km imprime 4.90 µs. Decir “unos 5 µs/km” es ese valor redondeado, no otra constante de la herramienta. La fila de 100 km imprime 489.67 µs de propagación.</p>
+<h2 id="read-rtt">Cómo leer el RTT</h2>
+<p>Lea las tres partes antes del total. El RTT duplica toda la ida, serialización y equipos incluidos. Solo la propagación, duplicada, es 979.34 µs. El RTT impreso es 981.74 µs porque los 1.20 µs de serialización también se duplican: 1.20 × 2 = 2,40 y 979.34 + 2,40 = 981.74.</p>
+<p>Para ver solo la propagación, ponga el tamaño de trama en 0 o los saltos en 0, y deje los equipos en 0. Los mismos 100 km, índice 1.468 y factor 1.0 imprimen 489.67 µs de ida y 979.34 µs de RTT. Ese formulario ya no es el de apertura.</p>
+<h2 id="not-queue">La cola no está en este formulario</h2>
+<p>No hay campo de cola. Esperar detrás de otras tramas no forma parte de 490.87 µs. Poner la trama en el cable es la serialización, y en esta fila son 1.20 µs a 10 Gbps. La misma trama de 1500 bytes a 1 Gbps son 12 µs por salto: cámbiese la tasa y se comprueba. La <a href="../../../tools/ethernet-serialization-delay-calculator/es/">calculadora de serialización Ethernet</a> responde solo a ese término. La <a href="../../../tools/mm1-queue-delay-calculator/es/">calculadora de cola M/M/1</a> responde a la espera. No sume una cola estimada a este total y lo trate como un resultado de la página de fibra.</p>
+<h2 id="route-factor">Factor de ruta y longitud medida</h2>
+<p>El factor existe porque una canalización por calle o ferrocarril suele ser más larga que la recta. El ejemplo abierto usa 1.0, así que la fibra coincide con la distancia escrita. Si hay longitud de OTDR o de cable, escríbala en la distancia y deje el factor en 1.0. Un factor mayor que 1 alarga la fibra antes del cálculo. Un ping por encima de 981.74 µs no demuestra por sí solo que el índice 1.468 esté mal: la fibra puede ser más larga, un equipo puede añadir retardo o una cola puede estar ocupada. Esta página no sustituye un RTT medido.</p>
+<h2 id="not-db">Esto no es un presupuesto de potencia óptica</h2>
+<p>Los decibelios de conectores, empalmes y fibra son otra comprobación y no se convierten en estos microsegundos. Déjelos en la <a href="../fiber-link-budget-guide/">guía de presupuesto del enlace de fibra</a>. Una tasa de error de bit tiene otro denominador; esa comprobación está en la <a href="../ethernet-ber-and-packet-loss/">guía de errores de bit y pérdida de paquetes</a>.</p><p>Referencias públicas de la velocidad en el vacío y de la recomendación de fibra monomodo: <a href="https://www.bipm.org/en/si-base-units/metre">BIPM, el metro</a> y <a href="https://www.itu.int/rec/T-REC-G.652">ITU-T G.652</a>. Los 4.897 µs/km son esta calculadora con índice 1.468, no otra constante copiada de la recomendación.</p><div id="faq"><h2>Preguntas frecuentes</h2><details><summary>¿Qué imprime la calculadora de latencia de fibra al abrirse?</summary><p>Distancia 100 km, factor de ruta 1.0, índice de grupo 1.468, sin retardo de equipos, trama de 1500 bytes, 10 Gbps y 1 salto. La propagación es 489.67 µs, la serialización es 1.20 µs, la ida es 490.87 µs y el RTT es 981.74 µs.</p></details><details><summary>¿Por qué el RTT no es 979.34 µs?</summary><p>979.34 µs es solo el doble de la propagación. El formulario abierto también serializa 1.20 µs, y el RTT duplica ese término, así que el RTT impreso es 981.74 µs.</p></details><details><summary>¿Esta página incluye el retardo de cola?</summary><p>No. No hay campo de cola. La serialización de esta fila es 1.20 µs. Esperar detrás de otras tramas es otra calculadora.</p></details><details><summary>¿4.90 µs por kilómetro es lo mismo que unos 5 µs/km?</summary><p>Con índice de grupo 1.468 la calculadora usa 4.897 µs/km. Una comprobación de 1 km imprime 4.90 µs. Unos 5 µs/km es ese valor redondeado.</p></details></div>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-fiber-propagation-rtt" aria-label="Enlaces de ingeniería revisados"><h2>Enlaces de ingeniería revisados</h2><ul><li><a href="../../../tools/fiber-latency-calculator/es/">Abrir la fila de fibra de 100 km</a></li><li><a href="../../../tools/ethernet-serialization-delay-calculator/es/">Separe el término de serialización de 1.20 µs</a></li><li><a href="../ethernet-ber-and-packet-loss/">Deje los errores de bit en su propio denominador</a></li><li><a href="../fiber-link-budget-guide/">Deje la pérdida óptica en el presupuesto de potencia</a></li><li><a href="../../topics/link-delay-latency/">Volver al retardo y la latencia del enlace</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="En esta página"><strong>En esta página</strong><ul><li><a href="#three-parts">Tres componentes</a></li><li><a href="#read-rtt">Cómo leer el RTT</a></li><li><a href="#not-queue">La cola va aparte</a></li><li><a href="#route-factor">Factor de ruta</a></li><li><a href="#not-db">No es potencia óptica</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ul></aside></div><p class="hub-return">Forma parte del tema de <a href="../../topics/link-delay-latency/">retardo y latencia del enlace</a>.</p></main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Herramientas profesionales en línea para ingenieros de telecomunicaciones y redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegación del pie de página">
+      <a href="../../about/">Acerca de</a><a href="../../contact/">Contacto</a><a href="../../privacy/">Privacidad</a><a href="../../terms/">Términos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script></body></html>
