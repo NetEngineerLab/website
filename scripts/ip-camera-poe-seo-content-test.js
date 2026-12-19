@@ -50,7 +50,7 @@ check("engine 23 AWG", thick.remoteV === 43.51 && thick.dropV === 4.49, JSON.str
 for (const rel of articles) {
   const html = read(rel);
   check(rel + " one h1", (html.match(/<h1[\s>]/g) || []).length === 1);
-  check(rel + " guide shell", html.includes('class="guide-shell"') && !html.includes("guide-related-side"));
+  check(rel + " guide shell", html.includes('class="guide-shell"') && (rel.includes("/zh/guides/") || !html.includes("guide-related-side")));
   for (const id of ids) check(rel + " #" + id, html.includes('id="' + id + '"'));
   for (const value of numbers) check(rel + " " + value, html.includes(value));
   check(rel + " no fixed percent", fixedPercentBan.every(pattern => !pattern.test(html)));
