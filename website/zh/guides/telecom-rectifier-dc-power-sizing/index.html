@@ -1,10 +1,19 @@
-<!doctype html><html lang="zh-CN" dir="ltr" data-nel-locale="zh" data-nel-route="guides/telecom-rectifier-dc-power-sizing/"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>通信整流器容量配置：N+1/N+2、回充与故障校核 | NetEngineerLab</title><meta name="description" content="结合负载增长、电池回充峰值、N+1/N+2冗余、降额和N-1/N-2故障校核配置通信整流模块。"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><meta property="og:type" content="article"><meta property="og:site_name" content="NetEngineerLab"><meta property="og:title" content="通信整流器容量配置：N+1/N+2、回充与故障校核 | NetEngineerLab"><meta property="og:description" content="结合负载增长、电池回充峰值、N+1/N+2冗余、降额和N-1/N-2故障校核配置通信整流模块。"><meta property="og:url" content="https://netengineerlab.com/zh/guides/telecom-rectifier-dc-power-sizing/"><meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="通信整流器容量配置：N+1/N+2、回充与故障校核"><meta name="twitter:description" content="结合负载增长、电池回充峰值、N+1/N+2冗余、降额和N-1/N-2故障校核配置通信整流模块。"><meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://netengineerlab.com/zh/guides/telecom-rectifier-dc-power-sizing/","url":"https://netengineerlab.com/zh/guides/telecom-rectifier-dc-power-sizing/","name":"通信整流器容量配置：N+1/N+2、回充与故障校核","description":"结合负载增长、电池回充峰值、N+1/N+2冗余、降额和N-1/N-2故障校核配置通信整流模块。","inLanguage":"zh-CN","breadcrumb":{"@id":"https://netengineerlab.com/zh/guides/telecom-rectifier-dc-power-sizing/#breadcrumb"}},{"@type":"Article","@id":"https://netengineerlab.com/zh/guides/telecom-rectifier-dc-power-sizing/#content","headline":"通信整流器容量配置：N+1/N+2、回充与故障校核","description":"结合负载增长、电池回充峰值、N+1/N+2冗余、降额和N-1/N-2故障校核配置通信整流模块。","url":"https://netengineerlab.com/zh/guides/telecom-rectifier-dc-power-sizing/","inLanguage":"zh-CN","datePublished":"2026-10-05","dateModified":"2026-10-05"},{"@type":"BreadcrumbList","@id":"https://netengineerlab.com/zh/guides/telecom-rectifier-dc-power-sizing/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"通信整流器容量配置","item":"https://netengineerlab.com/zh/guides/telecom-rectifier-dc-power-sizing/"}]}]}</script><link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
-<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
-<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>通信整流器容量计算公式：N+1、回充与故障校核（附在线计算器） | NetEngineerLab</title><meta name="description" content="默认负载180 A、回充60 A。最坏工况需求352.5 A，建议10个50 A模块。现有10个模块时N-1剩余450 A，校核通过。附在线计算器与计算公式。"><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://netengineerlab.com/zh/guides/telecom-rectifier-dc-power-sizing/">
+<meta property="og:title" content="通信整流器容量计算公式：N+1、回充与故障校核（附在线计算器） | NetEngineerLab">
+<meta property="og:description" content="默认负载180 A、回充60 A。最坏工况需求352.5 A，建议10个50 A模块。现有10个模块时N-1剩余450 A，校核通过。附在线计算器与计算公式。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="通信整流器容量计算公式：N+1、回充与故障校核（附在线计算器） | NetEngineerLab">
+<meta name="twitter:description" content="默认负载180 A、回充60 A。最坏工况需求352.5 A，建议10个50 A模块。现有10个模块时N-1剩余450 A，校核通过。附在线计算器与计算公式。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/zh/guides/telecom-rectifier-dc-power-sizing/#article","headline":"通信整流器容量怎么配置？","description":"默认负载180 A、回充60 A。最坏工况需求352.5 A，建议10个50 A模块。现有10个模块时N-1剩余450 A，校核通过。附在线计算器与计算公式。","url":"https://netengineerlab.com/zh/guides/telecom-rectifier-dc-power-sizing/","inLanguage":"zh-CN","datePublished":"2026-10-05","dateModified":"2026-12-19","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/zh/guides/telecom-rectifier-dc-power-sizing/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"默认工况下最坏需求电流是多少？","acceptedAnswer":{"@type":"Answer","text":"负载增长到 207 A，回充峰值 75 A，余量按 25% 计，需求 (207 + 75) × 1.25 = 352.5 A。这是打开计算器后的默认最坏工况。"}},{"@type":"Question","name":"为什么建议10个模块，而不是按276 A只配7个？","acceptedAnswer":{"@type":"Answer","text":"276 A 只是当前负载加回充再乘 15% 余量的基线。默认还会校核 15% 增长、25% 回充峰值和额外 10 个百分点保守余量。最坏工况 352.5 A，规划单模块电流 40 A，向上取整 9 个运行模块，N+1 后建议 10 个。"}},{"@type":"Question","name":"现有10个模块时，N-1还能否承担352.5 A？","acceptedAnswer":{"@type":"Answer","text":"能。环境未降额时单模块 50 A，9 个模块剩余 450 A，高于 352.5 A，N-1 通过。N-2 剩余 400 A，也通过。"}},{"@type":"Question","name":"为什么故障校核用50 A，规划却用40 A？","acceptedAnswer":{"@type":"Answer","text":"目标负载率 80% 只用于规划台数，单模块按 40 A 计。故障校核使用环境降额后的物理容量，默认温度 25°C、海拔 0 m，物理容量仍是 50 A。两者不能互相替代。"}}],"@id":"https://netengineerlab.com/zh/guides/telecom-rectifier-dc-power-sizing/#faq"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"通信整流器容量怎么配置？","item":"https://netengineerlab.com/zh/guides/telecom-rectifier-dc-power-sizing/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
-<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"通信整流器容量配置：N+1/N+2、回充与故障校核 | NetEngineerLab","url":"https://netengineerlab.com/zh/guides/telecom-rectifier-dc-power-sizing/","description":"结合负载增长、电池回充峰值、N+1/N+2冗余、降额和N-1/N-2故障校核配置通信整流模块。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
-<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么要计入电池回充电流？","acceptedAnswer":{"@type":"Answer","text":"整流器既要承担通信负载，也要在市电恢复后为电池回充；两者叠加可能形成最高的持续需求。"}},{"@type":"Question","name":"N+1 和 N+2 应配置多少模块？","acceptedAnswer":{"@type":"Answer","text":"先将负载、回充和余量所需的运行模块数向上取整，再增加 1 个或 2 个冗余模块。"}},{"@type":"Question","name":"N-1 故障容量校核说明什么？","acceptedAnswer":{"@type":"Answer","text":"它校核停用 1 个模块后，剩余已安装模块是否仍能承担设计电流。"}}]}</script>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"通信整流器容量计算公式：N+1、回充与故障校核（附在线计算器） | NetEngineerLab","url":"https://netengineerlab.com/zh/guides/telecom-rectifier-dc-power-sizing/","description":"默认负载180 A、回充60 A。最坏工况需求352.5 A，建议10个50 A模块。现有10个模块时N-1剩余450 A，校核通过。附在线计算器与计算公式。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
 <meta name="nel-locale" content="zh">
 <meta name="nel-route" content="guides/telecom-rectifier-dc-power-sizing/">
@@ -22,7 +31,8 @@
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
 <script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
-</head><body class="guide-page guide-fresh"><!-- NEL_HEADER_START -->
+</head><body>
+<!-- NEL_HEADER_START -->
 <header class="site-header site-shell-header" data-nav-open="false">
   <div class="site-shell-header-inner">
     <a class="site-shell-brand brand" href="../../">
@@ -42,7 +52,48 @@
     </div>
   </div>
 </header>
-<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../">首页</a> / <a href="../">指南</a> / <span aria-current="page">通信整流器容量配置</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">通信电源指南</p><h1>通信整流器容量配置：N+1/N+2、回充与故障校核</h1><p class="guide-lead">可靠的 -48 V 直流系统需要在机框和利用率限制内应对负载增长、电池回充峰值及整流模块故障。</p><div class="guide-meta"><span>-48 V 直流</span><span>整流器容量</span><span>N+1/N+2</span><span>N-1/N-2</span></div></section><div class="guide-layout"><article class="guide-article"><h2 id="answer">快速结论</h2><p>计入运行负载和回充电流，加入工程余量，将运行模块数向上取整，再增加所选冗余。校核停用 1 个和 2 个模块后是否仍能承担同一设计电流。</p><h2 id="formula">容量公式</h2><div class="guide-callout"><p><strong>所需电流 I</strong> = (I load + I recharge) × (1 + headroom)</p><p><strong>规划单模块电流 I</strong> = I module × derating × target utilization</p><p><strong>推荐模块数 N</strong> = ceil(I required ÷ I planning,module) + N redundancy</p><p><strong>N-1 容量</strong> = (N installed − 1) × I module × derating</p></div><h2 id="example">180 A负载实例</h2><p>在 180 A 负载、60 A 回充、15% 余量、15% 增长和 25% 回充峰值条件下，叠加工况为 <strong>(180 × 1.15 + 60 × 1.25) × 1.15 = 324.3 A</strong>。这是用于压力校核的峰值设计电流；而计算器针对当前 180 A + 60 A 基线、按 50 A 模块和 N+1 策略计算时，推荐 7 个模块。两者分别对应峰值校核与基线配置，不能混为同一个输入。</p><div class="guide-cta"><strong>运行整流器容量校核</strong><p>比较增长、回充、N+1/N+2 和 N-1/N-2 场景，并导出可供评审的报告。</p><a href="../../../tools/telecom-rectifier-dc-power-sizing/zh/">打开通信整流器计算器 →</a></div><h2 id="checks">会改变结果的设计校核</h2><ul><li>在故障容量校核前应用温度和海拔降额。</li><li>遵守机框最大模块数和可用槽位；机框满载时报告扩容模块或回充限流。</li><li>比较正常利用率与 N-1、N-2 余存容量。</li><li>将估算交流输入作为规划值，并核对保护、导体、接地及厂商限制。</li></ul><h2 id="reports">让评审可追溯</h2><p>计算器可导出包含输入、假设、场景、故障裕量、机框限制和生成时间的 JSON、CSV 及 BOM 风格报告。将厂商降额曲线、电池充电策略和现场测量记录与设计文件一并保存。</p><h2 id="faq">常见问题</h2><details><summary>为什么要计入电池回充电流？</summary><p>整流器既要承担通信负载，也要在市电恢复后为电池回充；两者叠加可能形成最高的持续需求。</p></details><details><summary>N+1 和 N+2 应配置多少模块？</summary><p>先将负载、回充和余量所需的运行模块数向上取整，再增加 1 个或 2 个冗余模块。</p></details><details><summary>N-1 故障容量校核说明什么？</summary><p>它校核停用 1 个模块后，剩余已安装模块是否仍能承担设计电流。</p></details><h2>工程参考与复核</h2><p>工程方法 · <a href="https://www.itu.int/rec/T-REC-L.1200" rel="noopener">ITU-T L.1200</a> · <a href="https://www.iec.ch/" rel="noopener">IEC</a></p><p>内容和公式复核日期：2026-10-05。</p><section class="guide-related"><h2>继续本专题</h2><div class="guide-related-grid"><a href="../../../tools/telecom-ac-dc-breaker-sizing/zh/"><strong>通信交直流断路器容量</strong><br>估算直流系统周边馈线和支路电流。</a><a href="../../../tools/48v-battery-runtime/zh/"><strong>-48V 电池续航</strong><br>核对电池续航时间和所需安时数。</a><a href="../../../tools/dc-plant-efficiency-load-sharing/zh/"><strong>直流系统负载均分</strong><br>检查模块均流和转换效率。</a></div></section></article><aside class="guide-toc" aria-label="本页目录"><strong>本页目录</strong><a href="#answer">快速结论</a><a href="#formula">公式</a><a href="#example">计算实例</a><a href="#faq">FAQ</a></aside></div></main><!-- NEL_FOOTER_START -->
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">指南</a><span aria-hidden="true">›</span><span aria-current="page">通信整流器容量怎么配置？</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">通信电源</p><h1>通信整流器容量怎么配置？</h1><p class="guide-lead">通信整流器既要承担直流（DC）负载，也要在市电恢复后给蓄电池回充。默认负载 180 A、回充 60 A，叠加上增长、回充峰值和保守余量后，最坏工况需求 352.5 A。按 50 A 模块和 80% 目标负载率，建议 10 个模块。页面默认已填 10 个现有模块，N-1 剩余 450 A，校核通过。</p><div class="guide-meta"><span>需求 352.5 A</span><span>建议 10 模块</span><span>N-1 剩余 450 A</span><span>负载率 70.5%</span></div></section><div class="guide-tool-link"><strong>通信开关电源与整流模块容量配置计算器</strong><p>默认加载 53.5 V、负载 180 A、回充 60 A、模块 50 A、现有 10 个、N+1、余量 15%、增长 15%、回充峰值 25%、保守余量 10 个百分点、目标负载率 80%。</p><a href="../../../tools/telecom-rectifier-dc-power-sizing/zh/">通信整流器在线计算器</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="formula">核心计算公式</h2>
+<p>整流模块数量由需求电流和规划单模块电流决定。需求电流包含负载、回充和余量。N+1 在运行模块数上再加备用模块。故障校核看停用模块后的物理容量。直流母线按 -48 V 系统填写。</p>
+<div class="guide-formula"><p>基线需求 = (负载电流 + 回充电流) × (1 + 工程余量)</p></div>
+<div class="guide-formula"><p>最坏需求 = (负载 × (1 + 增长) + 回充 × (1 + 回充峰值)) × (1 + 工程余量 + 保守余量)</p></div>
+<div class="guide-formula"><p>规划单模块电流 = 额定电流 × 环境降额 × 目标负载率</p></div>
+<div class="guide-formula"><p>建议模块数 = 向上取整(最坏需求 / 规划单模块电流) + 冗余模块数</p></div>
+<div class="guide-formula"><p>N-1 容量 = (安装模块数 − 1) × 额定电流 × 环境降额</p></div>
+<p>直流母线按 -48 V 系统的正幅值填写。默认电压 53.5 V。</p>
+<h2 id="case">本页示例逐步推演</h2>
+<p>默认输入是负载 180 A、回充 60 A、模块 50 A、现有 10 个、N+1、余量 15%、增长 15%、回充峰值 25%、保守余量 10 个百分点、目标负载率 80%、温度 25°C、海拔 0 m。</p>
+<div class="guide-formula"><p>基线需求 = (180 + 60) × 1.15 = 276 A</p></div>
+<div class="guide-formula"><p>增长后负载 = 180 × 1.15 = 207 A；回充峰值 = 60 × 1.25 = 75 A</p></div>
+<div class="guide-formula"><p>增长与回充叠加 = (207 + 75) × 1.15 = 324.3 A</p></div>
+<div class="guide-formula"><p>最坏需求 = (207 + 75) × 1.25 = 352.5 A</p></div>
+<div class="guide-formula"><p>规划单模块电流 = 50 × 1.00 × 0.80 = 40 A；运行模块 = 向上取整(352.5 / 40) = 9；建议模块 = 10</p></div>
+<p>现有 10 个模块时，正常容量 500 A，负载率 70.5%，余量 147.5 A。N-1 剩余 450 A，N-2 剩余 400 A，均通过。直流输出约 15.087 kW，交流输入约 16.05 kW。</p>
+<h2 id="results">计算结果汇总</h2>
+<table><thead><tr><th>项目</th><th>默认结果</th></tr></thead><tbody>
+<tr><td>基线需求</td><td>276 A</td></tr>
+<tr><td>增长与回充叠加</td><td>324.3 A</td></tr>
+<tr><td>最坏工况需求</td><td>352.5 A</td></tr>
+<tr><td>建议模块数</td><td>10</td></tr>
+<tr><td>现有模块正常容量</td><td>500 A</td></tr>
+<tr><td>最坏工况负载率</td><td>70.5%</td></tr>
+<tr><td>N-1 剩余容量</td><td>450 A，通过</td></tr>
+<tr><td>N-2 剩余容量</td><td>400 A，通过</td></tr>
+<tr><td>交流输入估算</td><td>约 16.05 kW，约 73.5 A</td></tr>
+</tbody></table>
+<h2 id="status">状态、告警与风险解读</h2>
+<p>默认风险为低，没有 N-1 或 N-2 失败。机框上限和已装槽位默认都是 12，10 个模块未超限。</p>
+<p>若把现有模块改成少于 10，计算器会提示现有数量低于建议值。温度升到 45°C 或海拔升高后，物理容量下降，原来通过的 N-1 可能转为失败。处理是按厂家曲线重填降额，或增加模块。</p>
+<h2 id="standards">工程标准与常用门限</h2>
+<p>ITU-T L.1200 给出通信直流供电接口的电压范围。YD/T 1051 等通信电源标准要求整流器容量覆盖负载和蓄电池充电。这些标准不直接给出本例的 10 个模块。</p>
+<p>80% 目标负载率和线性温度、海拔降额是计算器默认规划假设，要和厂家曲线核对。交流输入电流是规划估算，还要另选断路器和导体。</p>
+<h2 id="boundary">边界条件与多场景对比</h2>
+<p>本计算不代替蓄电池续航，也不代替共用交流馈线的保护配合。回充限流要核对电池恢复时间和控制器设置。</p>
+<p>若只按基线 276 A 配置，会得到更少的模块数，但默认页面校核的是 352.5 A 最坏工况。两套口径不能混写成同一个结果。</p><div id="faq"><h2>常见问题</h2><details><summary>默认工况下最坏需求电流是多少？</summary><p>负载增长到 207 A，回充峰值 75 A，余量按 25% 计，需求 (207 + 75) × 1.25 = 352.5 A。这是打开计算器后的默认最坏工况。</p></details><details><summary>为什么建议10个模块，而不是按276 A只配7个？</summary><p>276 A 只是当前负载加回充再乘 15% 余量的基线。默认还会校核 15% 增长、25% 回充峰值和额外 10 个百分点保守余量。最坏工况 352.5 A，规划单模块电流 40 A，向上取整 9 个运行模块，N+1 后建议 10 个。</p></details><details><summary>现有10个模块时，N-1还能否承担352.5 A？</summary><p>能。环境未降额时单模块 50 A，9 个模块剩余 450 A，高于 352.5 A，N-1 通过。N-2 剩余 400 A，也通过。</p></details><details><summary>为什么故障校核用50 A，规划却用40 A？</summary><p>目标负载率 80% 只用于规划台数，单模块按 40 A 计。故障校核使用环境降额后的物理容量，默认温度 25°C、海拔 0 m，物理容量仍是 50 A。两者不能互相替代。</p></details></div>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-telecom-rectifier-dc-power-sizing" aria-label="相关工程工具与指南"><h2 id="related">相关工程工具与指南</h2><ul><li><a href="../../../tools/telecom-rectifier-dc-power-sizing/zh/">通信整流器在线计算器</a></li><li><a href="../../../tools/48v-battery-runtime/zh/">48V蓄电池续航在线计算器</a></li><li><a href="../../../tools/telecom-ac-dc-breaker-sizing/zh/">通信站点交直流空开配置工具</a></li><li><a href="../48v-string-four-hour-runtime/">48V蓄电池4小时续航案例</a></li><li><a href="../dc-feeder-46v-floor/">直流馈线46V末端电压案例</a></li><li><a href="../../topics/telecom-power-energy/">通信电源与能源规划专题</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="本页"><strong>本页</strong><ul><li><a href="#formula">核心计算公式</a></li><li><a href="#case">本页示例逐步推演</a></li><li><a href="#results">计算结果汇总</a></li><li><a href="#status">状态、告警与风险解读</a></li><li><a href="#standards">工程标准与常用门限</a></li><li><a href="#boundary">边界条件与多场景对比</a></li><li><a href="#faq">常见问题</a></li><li><a href="#related">相关工程工具与指南</a></li></ul></aside></div><p class="hub-return">属于<a href="../../topics/telecom-power-energy/">通信电源</a>专题。</p></main><!-- NEL_FOOTER_START -->
 <footer class="site-shell-footer">
   <div class="site-shell-footer-inner">
     <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
@@ -52,6 +103,6 @@
     <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
   </div>
 </footer>
-<!-- NEL_FOOTER_END --><script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script></body></html>
-
-
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>
