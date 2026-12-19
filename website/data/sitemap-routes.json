@@ -1234,8 +1234,8 @@
           "description": "Access line rate ÷ active uplink line rate, written as X:1. Worked 1:1, 2:1, 4:1, 8:1 and 48-port 10/25/40/100G examples. A ratio is not congestion."
         },
         "zh": {
-          "title": "如何计算超售比：分母是上联线速 | NetEngineerLab",
-          "description": "超售比＝接入线速÷正在转发的上联线速。含1:1至8:1与48口10/25/40/100G示例，比例不是拥塞。"
+          "title": "交换机超售比计算公式：1:1 到 8:1 与 70% 门限（附在线计算器） | NetEngineerLab",
+          "description": "超售比等于接入容量除以上联容量。默认 48×1G 对 2×10G 是 2.4:1，需求约 6.91 Gbps，上联利用率 34.6%。1:1、2:1、4:1、8:1 要改上联才能对照。附在线计算器。"
         },
         "es": {
           "title": "Cómo calcular la relación de sobresuscripción | NetEngineerLab",
@@ -1406,8 +1406,8 @@
           "description": "LAG aggregate bandwidth adds member line rates. A 2×10G bundle is 20 Gbps, but one flow stays on one member. The uplink calculator models line rate and N-1, not hash congestion."
         },
         "zh": {
-          "title": "LACP成员拥塞：一条满、另一条空闲 | NetEngineerLab",
-          "description": "一条流留在一个LACP成员上。2×10G聚合可以只使用一半，而一条10G成员已经打满。比值不是这次拥塞。"
+          "title": "LACP 成员链路拥塞计算公式：单流上限与聚合带宽（附在线计算器） | NetEngineerLab",
+          "description": "链路聚合控制协议（LACP）把多条成员链路捆成一条逻辑链路。单条流通常只走一条成员。默认 2×10G 上联总容量 20 Gbps，单流仍受一条成员限制。附在线计算器。"
         },
         "es": {
           "title": "Congestión de un miembro LACP | NetEngineerLab",
@@ -1773,8 +1773,8 @@
           "description": "Estimate telecom generator runtime from a manufacturer fuel curve, time-varying site load and usable tank fuel. Includes a worked example and key limits."
         },
         "zh": {
-          "title": "通信油机一箱油能运行多久？计算负载曲线与可用油量 | NetEngineerLab",
-          "description": "根据厂家油耗曲线、分时站点负载和油箱可用燃油估算通信油机续航，附计算示例与工程限制。"
+          "title": "发电机燃油续航计算公式：可用油量与负载曲线（附在线计算器） | NetEngineerLab",
+          "description": "燃油计算器默认额定 30 kW，油箱 120 L，预留 10%，不可用 5 L，可用油量 103 L。三段负载耗油 99.12 L，平均 4.13 L/h，续航约 24.9 h。附在线计算器。"
         },
         "id": {
           "title": "Berapa lama generator telekomunikasi berjalan dengan satu tangki? | NetEngineerLab",
@@ -2105,8 +2105,8 @@
           "description": "Add the camera streams on one link, then multiply by an overhead allowance. 16 × (4.0 + 0.5) Mbit/s = 72 Mbit/s; × 1.15 = 82.8 Mbit/s. PoE watts are separate."
         },
         "zh": {
-          "title": "如何评估 PoE 网络摄像机数据吞吐量 | NetEngineerLab",
-          "description": "16台×（4.0+0.5）Mbit/s＝72 Mbit/s，再×1.15开销＝82.8 Mbit/s。用摄像头码率规划器继续算吞吐量、PoE瓦数与NVR。"
+          "title": "网络摄像机带宽计算公式：码率、存储与 PoE 功率（附在线计算器） | NetEngineerLab",
+          "description": "摄像机规划器默认 100 台、1080p、H.265、15 fps，单台 0.72 Mbps，总带宽 86.4 Mbps，PoE 预算 1875 W。改输入后，16 台主码流加子码流为 72.0 Mbps。附在线计算器。"
         },
         "es": {
           "title": "Cómo evaluar el caudal de datos de una cámara IP PoE | NetEngineerLab",
@@ -2235,8 +2235,8 @@
           "description": "Compare tasas nominales de 10G, 25G, 40G y 100G con la demanda medida. La relación nominal no es congestión."
         },
         "zh": {
-          "title": "10G与25G上联：何时升级 | NetEngineerLab",
-          "description": "比较10G、25G、40G和100G的标称上联速率与实测需求。标称比值不是拥塞。"
+          "title": "10G 与 25G 上联计算公式：超售比与 80% 门限（附在线计算器） | NetEngineerLab",
+          "description": "48 个 1G 接入按 20% 利用率、60% 并发和 20% 开销，需求约 6.91 Gbps。2×10G 超售比 2.4:1，上联利用率 34.6%。1×40G 为 1.2:1，1×100G 为 0.48:1。附在线计算器。"
         },
         "id": {
           "title": "Uplink switch 10G vs 25G: keputusan upgrade | NetEngineerLab",
@@ -4506,8 +4506,8 @@
           "description": "Transfer time = data ÷ bandwidth (file size in bits). 100 GB is about 800 gigabits: 800 seconds (13 min 20 s) at line rate, or about 15 min 41 s at 85%."
         },
         "zh": {
-          "title": "如何计算文件传输时间与下载时间 | NetEngineerLab",
-          "description": "传输时间 = 数据量 ÷ 带宽（文件大小先换成比特）。100 GB 约等于 800 gigabit，线速 800 秒 = 13 分 20 秒，85% 效率约 15 分 41 秒。可用带宽计算器复算。"
+          "title": "文件传输时间计算公式：带宽、效率与下载时长（附在线计算器） | NetEngineerLab",
+          "description": "带宽计算器默认传输 10 GB、链路 100 Mbps、效率 95%、利用率 90%。有效载荷速率 85.5 Mbps，传输时间约 935.67 秒，即 15 分 35.67 秒。附在线计算器。"
         },
         "id": {
           "title": "Cara menghitung bandwidth dan waktu transfer file | NetEngineerLab",
@@ -4590,8 +4590,8 @@
           "description": "Add connector, splice and fiber attenuation, then reserve engineering margin before comparing the link budget with transceiver power limits."
         },
         "zh": {
-          "title": "光纤链路预算计算：损耗、余量与最大距离 | NetEngineerLab",
-          "description": "通过汇总连接器、熔接点和光纤衰减损耗规划光纤链路，在与收发器功率上限比较前预留工程余量。"
+          "title": "光纤链路预算计算公式：损耗、余量与最大距离（附在线计算器） | NetEngineerLab",
+          "description": "光纤损耗计算器默认 20 km、0.20 dB/km，物理损耗 5.8 dB，设计损耗 8.8 dB，剩余预算 19.2 dB。改输入后的短距案例设计损耗 7.9 dB，长距案例 12.8 dB，可达约 27.4 km。附在线计算器。"
         },
         "id": {
           "title": "Anggaran tautan serat: rugi, margin, dan jangkauan | NetEngineerLab",
@@ -4676,8 +4676,8 @@
           "description": "Compare 10 log10(N) ideal split loss with this site’s planning insertion loss for 1:2 through 1:64, then add fiber, connector and splice loss before checking ONU receive power."
         },
         "zh": {
-          "title": "PON分光损耗：1:2至1:64的理想分光与插入损耗 | NetEngineerLab",
-          "description": "对照10 log10(N)理想分光损耗和本站1:2至1:64的规划插入损耗，再加入光纤、连接器和熔接损耗，然后检查ONU收光。"
+          "title": "PON 分光损耗计算公式：10 log10(N) 与插入损耗（附在线计算器） | NetEngineerLab",
+          "description": "分光计算器默认二级 1:8 × 1:8，总分光比 1:64，分光损耗 21 dB，物理损耗 25.3 dB，接收 −22.3 dBm。改输入后的 1:32 示例物理损耗 21.3 dB，接收 -18.3 dBm。理想损耗按 10 log10(N)。这不是验收测量。附在线计算器。"
         },
         "es": {
           "title": "Pérdida del divisor PON: ideal e inserción de 1:2 a 1:64 | NetEngineerLab",
@@ -4761,8 +4761,8 @@
           "description": "Calculate IPv4 subnets from CIDR notation, find network and broadcast addresses, and verify usable host capacity with a repeatable engineering method."
         },
         "zh": {
-          "title": "如何计算 IPv4 子网：CIDR、主机数与可用地址范围 | NetEngineerLab",
-          "description": "根据 CIDR 表示法计算 IPv4 子网，确定网络地址和广播地址，并用可重复的工程方法验证可用主机容量。"
+          "title": "IPv4 子网计算公式：CIDR、主机数与可用地址（附在线计算器） | NetEngineerLab",
+          "description": "子网计算器默认地址 192.168.10.130/24。网络地址 192.168.10.0，广播地址 192.168.10.255，可用主机 192.168.10.1 到 192.168.10.254，共 254 个。附在线计算器。"
         },
         "id": {
           "title": "Perhitungan subnet IPv4: CIDR dan host | NetEngineerLab",
@@ -5715,8 +5715,8 @@
           "description": "STP path cost reference tables for the long and short calculation modes, root path cost addition, a topology you can recalculate, and the checks when the root port is wrong."
         },
         "zh": {
-          "title": "STP 路径开销说明：参考表、根路径开销与计算 | NetEngineerLab",
-          "description": "分别列出 STP 长开销与短开销参考表、根路径开销累加、可复算拓扑，以及根端口选错时的核对步骤。"
+          "title": "STP 路径开销计算公式：参考表与根路径选择（附在线计算器） | NetEngineerLab",
+          "description": "STP 路径开销计算器默认路径 A 为 10000, 10000，路径 B 为 1000。长模式根路径开销 4,000 对 20,000，差值 16,000，路径 A 胜出。短模式下两侧都是 4，结果为平局。附在线计算器。"
         },
         "es": {
           "title": "Coste de ruta STP: tabla de referencia, coste a la raíz y cálculo | NetEngineerLab",
@@ -6233,8 +6233,8 @@
           "description": "How to calculate PUE: divide total data-center energy by IT equipment energy for the same period and boundary. Definition, formula, kW versus kWh, and an assumed example."
         },
         "zh": {
-          "title": "数据中心 PUE 计算：公式、测量与演算示例 | NetEngineerLab",
-          "description": "如何计算PUE：在同一周期和同一边界内，用数据中心总能耗除以IT设备能耗。说明定义、公式、kW与kWh的差别，并给出标明为假设、不是测量的演算。"
+          "title": "数据中心 PUE 计算公式：ISO/IEC 30134-2 与演算示例（附在线计算器） | NetEngineerLab",
+          "description": "PUE 计算器默认总功率 500 kW、IT 功率 350 kW，PUE 显示 1.429，非 IT 功率 150 kW。改输入后，150000 ÷ 100000 = 1.50。这是演算，不是测量。附在线计算器。"
         },
         "es": {
           "title": "Cálculo del PUE del centro de datos: fórmula, medición y ejemplos resueltos | NetEngineerLab",
@@ -6579,8 +6579,8 @@
           "description": "Optical fiber loss in dB/km is the attenuation coefficient times length. At 1550 nm the G.652.D cable maximum is 0.30 dB/km, so 12 km is 3.60 dB before connectors."
         },
         "zh": {
-          "title": "每公里光纤损耗：dB/km 公式与示例 | NetEngineerLab",
-          "description": "每公里光纤损耗是衰减系数（dB/km）乘以长度。这一项不是整条链路。12 km 按 G.652.D 在 1550 nm 的 0.30 dB/km 上限，光纤项是 3.60 dB，还不包含连接器。"
+          "title": "每公里光纤损耗计算公式：dB/km 与路径总损耗（附在线计算器） | NetEngineerLab",
+          "description": "光纤损耗计算器默认 20 km、0.20 dB/km，光纤损耗 4 dB。改输入后，0.30 dB/km 走 12 km 是 3.60 dB，0.40 dB/km 是 4.80 dB。附在线计算器。"
         },
         "es": {
           "title": "Pérdida por kilómetro: fórmula dB/km y ejemplos | NetEngineerLab",
@@ -6667,8 +6667,8 @@
           "description": "ONU receive power is the downstream level at the ONU. OLT receive power is the upstream level from the ONU laser. They are different readings. An unnamed equipment model has an UNKNOWN threshold."
         },
         "zh": {
-          "title": "ONU收光故障排查：读数与故障定位 | NetEngineerLab",
-          "description": "ONU收光是ONU处的下行功率。OLT收光是ONU激光器经线路后的上行功率。两者不是同一次读数。设备型号没有写明时，门限是 UNKNOWN。"
+          "title": "ONU 收光功率计算公式：灵敏度余量与过载判断（附在线计算器） | NetEngineerLab",
+          "description": "ONU 收光计算器默认实测 −18 dBm，告警余量 3 dB。灵敏度余量 9 dB，过载余量 10 dB，状态正常。门限缺失时保持 UNKNOWN。附在线计算器。"
         },
         "es": {
           "title": "Diagnóstico de potencia RX de la ONU | NetEngineerLab",
@@ -6754,8 +6754,8 @@
           "description": "Worked conversions for 300, 600, 3600, 14400 and 86400 second DNS TTLs, plus why expiry is not a network-wide cutover."
         },
         "zh": {
-          "title": "DNS TTL说明：秒、分钟、小时与可复算示例 | NetEngineerLab",
-          "description": "用300、600、3600、14400、86400秒演示换算，并说明缓存到期不是全网同步。"
+          "title": "DNS TTL 计算公式：缓存剩余时间与记录变更（附在线计算器） | NetEngineerLab",
+          "description": "DNS TTL 计算器默认旧 TTL 3600 秒、新 TTL 300 秒、已经过 0 秒、权威延迟 60 秒。剩余 60 秒，典型完成 31 秒，最坏 61 秒。TTL 变更不是全网同步。附在线计算器。"
         },
         "es": {
           "title": "TTL DNS explicado: segundos, minutos, horas y ejemplos reales | NetEngineerLab",
@@ -7425,8 +7425,8 @@
           "description": "See how many virtual machines one host can hold from sockets, cores and a vCPU ratio, then how many NIC ports a demand needs."
         },
         "zh": {
-          "title": "服务器 CPU 与网卡端口｜虚拟机数量、端口带宽 | NetEngineerLab",
-          "description": "先用插槽、核心、线程、预留和超分比看能放多少台虚拟机，再用网卡端口和利用率上限看业务要占几个端口。"
+          "title": "服务器 vCPU 与网卡端口计算公式：虚拟机数量与端口带宽（附在线计算器） | NetEngineerLab",
+          "description": "vCPU 规划器默认 2 插槽、每槽 24 核、每核 2 线程、预留 4、超分比 4、每台 4 个 vCPU，可放 92 台虚拟机。网卡规划器默认 4 个 25 Gbps 端口、利用率 70%、需求 40 Gbps，需要 3 个端口。附在线计算器。"
         },
         "es": {
           "title": "CPU y puertos NIC | máquinas y ancho de puerto | NetEngineerLab",
@@ -7515,8 +7515,8 @@
           "description": "A DWDM wave count and an OTN ODU0 slot count answer different questions. Read the fill, the rounded count and the usable capacity left."
         },
         "zh": {
-          "title": "DWDM 波道与 OTN 时隙｜两种容量不要混用 | NetEngineerLab",
-          "description": "DWDM 波道数和 OTN 的 ODU0 时隙数回答不同的问题。看利用率上限、取整后的数量，以及还剩的可用容量。"
+          "title": "DWDM 波道与 OTN 时隙计算公式：容量不要混用（附在线计算器） | NetEngineerLab",
+          "description": "DWDM 默认 80 波、单波 100 Gbps、利用率 70%、需求 4000 Gbps，可用 5600 Gbps，需要 58 个波。OTN 默认 80 个时隙、每时隙 1.25 Gbps、利用率 80%、需求 50 Gbps，需要 50 个时隙。附在线计算器。"
         },
         "es": {
           "title": "Ondas DWDM y ranuras OTN | dos capacidades | NetEngineerLab",
@@ -7605,8 +7605,8 @@
           "description": "A bit error ratio uses line rate and test duration. An interface error or loss ratio uses packet counters. Read them as different denominators."
         },
         "zh": {
-          "title": "以太网误码与接口丢包｜比特比率不是包比率 | NetEngineerLab",
-          "description": "比特误码率用线路速率和测试时长。接口错包率或丢包率用数据包计数。两个分母不一样，结果不能互换。"
+          "title": "以太网误码率计算公式：BER 测试时长与接口丢包（附在线计算器） | NetEngineerLab",
+          "description": "误码率计算器默认 10 Gbps、100 秒、3 个误码、目标 1e-12、置信度 95%。比特数 1e12，实测 BER 3e-12。接口默认 1000000 个包中 25 个错包、10 个丢包，错包率 25 ppm。附在线计算器。"
         },
         "es": {
           "title": "BER y pérdida de paquetes | bits no son paquetes | NetEngineerLab",
