@@ -1,11 +1,11 @@
 "use strict";
-const CACHE = "nel-dns-ttl-propagation-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-132401b740f4";
+const CACHE = "nel-dns-ttl-propagation-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-ec77eb77892f";
 const CORE = [
   "./index.html",
   "./",
   "./offline.html",
   "./manifest.webmanifest",
-  "./css/style.css?v=cf2d273de957",
+  "./css/style.css?v=20bcc71cbbcc",
   "./js/engine.js?v=20260919-v2",
   "./js/app.js?v=1f8dd105e257",
   "./images/logo.svg",

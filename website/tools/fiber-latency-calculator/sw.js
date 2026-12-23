@@ -1,6 +1,6 @@
 "use strict";
 // t316: tool-isolated exact-version fallback; online documents/styles/scripts always refresh.
-const CACHE = "nel-fiber-latency-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-bdba06dfb0da";
+const CACHE = "nel-fiber-latency-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-c6868b633a70";
 const CORE = [
   "./",
   "./index.html",
@@ -29,7 +29,7 @@ const CORE = [
   "/assets/js/es-launch-runtime.js?v=3f188aa72208",
   "/tools/fiber-latency-calculator/manifest-es.webmanifest",
   "./manifest.webmanifest",
-  "./css/style.css?v=7fe982d34755",
+  "./css/style.css?v=78b0e7499cd3",
   "../../assets/css/tool-layout.css?v=268d0f012ab8",
   "../../assets/images/logo.svg",
   "./js/engine.js?v=11269b52819a",
