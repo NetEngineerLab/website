@@ -1,11 +1,11 @@
 "use strict";
-const CACHE = "nel-ethernet-serialization-delay-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-e4812e04bafb";
+const CACHE = "nel-ethernet-serialization-delay-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-6546de952cda";
 const CORE = [
   "./index.html",
   "./",
   "./offline.html",
   "./manifest.webmanifest",
-  "./css/style.css?v=10eb0d12cf4d",
+  "./css/style.css?v=7cbd79919ea9",
   "./js/app.js?v=eedd73862a66",
   "./js/engine.js",
   "./images/logo.svg",
