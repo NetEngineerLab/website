@@ -19,7 +19,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet"/>
 <link href="/assets/css/fb-v3.css?v=b1f693e941a5" rel="stylesheet"/>
 <link href="/assets/css/fb-v3-prod.css?v=1f1b69d09674" rel="stylesheet"/>
-<script defer="" src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<script defer="" src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+
 <link href="css/style.css?v=1c2507f8f263" rel="stylesheet"/>
 <link rel="stylesheet" href="../../assets/css/result-workspace.css?v=5258447fed29">
 <script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"IPv4 Subnet Calculator | CIDR, VLSM and Hosts | NetEngineerLab","url":"https://netengineerlab.com/tools/subnet-calculator/","description":"IPv4 subnet calculator for CIDR, subnet masks, wildcard masks, usable hosts and VLSM. This page also includes an IPv6 prefix view.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
@@ -166,10 +167,26 @@
 </section></div>
 <div class="below"><nav aria-label="On this page" class="toc"><h4>On this page</h4><a href="#methodology">How it’s calculated</a><a href="#component-check">Component check</a><a href="#faq">FAQ</a><a href="#history">Recent calculations</a><a href="#references">Official references</a><a href="#nel-tool-graph">Engineering workflow</a></nav><div class="prose"><details class="fb-fold blk bw-standard-card" data-nel-v3-title-normalized="1" id="methodology"><summary class="fb-fold-sum"><span class="fb-fold-title">Methodology</span></summary><div class="fb-fold-body"><section class="content-section nel-tool-supporting-section"><p class="eyebrow">METHODOLOGY</p><div class="method-defs"><article><h3>CIDR calculation</h3><p>The prefix length creates a contiguous subnet mask. Network and broadcast addresses are derived with bitwise AND and wildcard operations.</p></article><article><h3>/31 and /32</h3><p>A /31 is treated as a two-address point-to-point subnet, while a /32 represents one host route.</p></article><article><h3>VLSM allocation</h3><p>Requirements are sorted from largest to smallest and aligned to the next valid network boundary before allocation.</p></article><article><h3>IPv6 prefixes</h3><p>IPv6 results use 128-bit integer arithmetic and show the network, last address, host bits and subnet count from the parent prefix.</p></article></div>
 <div class="sources"><strong>Primary references:</strong>
-<a href="https://www.rfc-editor.org/rfc/rfc1918" rel="noopener">RFC 1918</a> ·
-<a href="https://www.rfc-editor.org/rfc/rfc3021" rel="noopener">RFC 3021</a> ·
-<a href="https://www.rfc-editor.org/rfc/rfc4632" rel="noopener">RFC 4632</a> ·
-<a href="https://www.rfc-editor.org/rfc/rfc4291" rel="noopener">RFC 4291</a> ·
+<a href="https://www.rfc-editor.org/rfc/rfc1918" rel="noopener">RFC 1918</a> ·
+
+
+
+
+<a href="https://www.rfc-editor.org/rfc/rfc3021" rel="noopener">RFC 3021</a> ·
+
+
+
+
+<a href="https://www.rfc-editor.org/rfc/rfc4632" rel="noopener">RFC 4632</a> ·
+
+
+
+
+<a href="https://www.rfc-editor.org/rfc/rfc4291" rel="noopener">RFC 4291</a> ·
+
+
+
+
 <a href="https://www.rfc-editor.org/rfc/rfc4193" rel="noopener">RFC 4193</a>
 </div></section><h2>Subnet sizing method</h2><section class="content-section nel-tool-supporting-section seo-p1p2-content"><p>For IPv4 prefix length p, total addresses are <strong>2<sup>32−p</sup></strong>. A conventional subnet has total minus two usable hosts; /31 point-to-point links follow RFC 3021 and /32 is a single host route. VLSM assigns the smallest prefix that fits required hosts plus reserved addresses, then aligns each block on its prefix boundary.</p><p>Example: a department needing 50 hosts plus 4 reserved addresses requires 54 addresses; the next power of two is 64, so use /26 with 62 conventional usable hosts. Record gateway, infrastructure and growth reservations explicitly.</p><h3>Engineering limits and links</h3><p>Address fit does not prove a suitable broadcast or failure domain. Review routing summarization, security zones, DHCP scope and IPv6 policy in the <a href="../../guides/subnet-calculator-guide/">subnet planning guide</a>. Pair the result with <a href="../network-capacity-forecast-planner/">network capacity forecasting</a>.</p><h3>FAQ</h3><p><strong>Does VLSM reserve a gateway automatically?</strong> No. Use the reserve field for gateways, redundancy, infrastructure and growth.</p><p><strong>Can IPv6 counts be exact?</strong> Yes; the tool uses integer arithmetic, but operational allocation should still follow site prefix policy.</p></section></div></details><details class="fb-fold blk bw-standard-card" data-nel-v3-title-normalized="1" id="component-check"><summary class="fb-fold-sum"><span class="fb-fold-title" id="scenarios-title">Typical engineering scenarios</span></summary><div class="fb-fold-body"><section aria-labelledby="scenarios-title" class="content-section nel-tool-supporting-section" id="scenarios">
 <div class="section-heading"><div><p class="eyebrow">WORKED EXAMPLES</p></div></div>
@@ -183,7 +200,7 @@
 <div class="section-heading"><div><p class="eyebrow">STANDARDS</p></div></div>
 <p>Authoritative documents behind the formulas and default values above.</p>
 <ul class="nel-standards-list"><li><strong>RFC 4632</strong> <small>(linked in the references section)</small> — Classless Inter-Domain Routing (CIDR) prefixes and route aggregation. <small>[Checked]</small></li><li><a class="std-chip" href="https://www.rfc-editor.org/rfc/rfc950" rel="noopener">RFC 950</a> — Internet standard subnetting procedure and subnet masks. <small>[Checked]</small></li><li><strong>RFC 3021</strong> <small>(linked in the references section)</small> — Using 31-bit prefixes on IPv4 point-to-point links. <small>[Checked]</small></li><li><strong>RFC 1918</strong> <small>(linked in the references section)</small> — Address allocation for private internets (10/8, 172.16/12, 192.168/16). <small>[Checked]</small></li><li><strong>RFC 4291</strong> <small>(linked in the references section)</small> — IPv6 addressing architecture. <small>[Checked]</small></li></ul>
-</section></div></section><p class="hub-return bw-standard-card">Part of the <a href="../switching-bandwidth-calculators/">switching and bandwidth calculators</a> hub.</p><p class="hub-return">Part of the <a href="../../topics/ip-subnet-planning/">IP and Subnet Planning</a> topic.</p>
+</section></div></section><p>When several LAN prefixes can collapse, open the <a href="../route-summarization-calculator/">route summarization calculator</a> before advertising a shorter aggregate.</p><p class="hub-return bw-standard-card">Part of the <a href="../switching-bandwidth-calculators/">switching and bandwidth calculators</a> hub.</p><p class="hub-return">Part of the <a href="../../topics/ip-subnet-planning/">IP and Subnet Planning</a> topic.</p>
 <!-- NEL_TOOL_GRAPH_START -->
 <section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="subnet-calculator" data-primary-workflow="enterprise-lan-ip-planning">
 <div class="section-heading"><div><p class="eyebrow">ENGINEERING WORKFLOW</p><h2 id="nel-tool-graph-title">Continue the engineering workflow</h2></div></div>
