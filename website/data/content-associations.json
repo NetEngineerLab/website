@@ -56,13 +56,13 @@
       "mode": "verify",
       "kind": "article",
       "route": "/guides/switch-oversubscription-n-1/",
-      "locales": ["en", "zh", "es"],
+      "locales": ["en", "es"],
       "links": [
-        {"kind": "tool", "route": "/tools/switch-uplink-oversubscription-calculator/", "locales": ["en", "zh", "es"]},
-        {"kind": "tool", "route": "/tools/network-capacity-forecast-planner/", "locales": ["en", "zh"]},
-        {"kind": "article", "route": "/guides/switch-oversubscription-ratio/", "locales": ["en", "zh", "es"]},
-        {"kind": "article", "route": "/guides/lacp-member-congestion/", "locales": ["en", "zh", "es"]},
-        {"kind": "topic", "role": "return", "route": "/topics/switch-oversubscription/", "locales": ["en", "zh", "es"]}
+        {"kind": "tool", "route": "/tools/switch-uplink-oversubscription-calculator/", "locales": ["en", "es"]},
+        {"kind": "tool", "route": "/tools/network-capacity-forecast-planner/", "locales": ["en"]},
+        {"kind": "article", "route": "/guides/switch-oversubscription-ratio/", "locales": ["en", "es"]},
+        {"kind": "article", "route": "/guides/lacp-member-congestion/", "locales": ["en", "es"]},
+        {"kind": "topic", "role": "return", "route": "/topics/switch-oversubscription/", "locales": ["en", "es"]}
       ],
       "exceptions": [
         {"rule": "articleMinTools", "locales": ["es"], "reason": "Spanish N-1 only needs the uplink calculator. Forecast, fabric, SFP and bandwidth tools do not compute this failure and do not simulate LACP hashing."}
@@ -169,11 +169,11 @@
       "route": "/guides/data-center-cooling-load-calculation/",
       "locales": ["en", "zh"],
       "links": [
-        {"kind": "tool", "route": "/tools/data-center-cooling-load-calculator/", "locales": ["en", "zh"], "anchors": {"en": "Recalculate the sensible load with your own kilowatts", "zh": "用你的千瓦数重算显热负荷"}},
-        {"kind": "tool", "route": "/tools/data-center-airflow-containment-planner/", "locales": ["en", "zh"], "anchors": {"en": "Turn the same heat into an airflow check", "zh": "把同一热量换成风量校核"}},
-        {"kind": "article", "route": "/guides/data-center-cooling-n-plus-one/", "locales": ["en", "zh"], "anchors": {"en": "Test the unit count after one cooling unit fails", "zh": "一台制冷单元失效后再数剩余台数"}},
-        {"kind": "article", "route": "/guides/server-room-airflow-from-delta-t/", "locales": ["en", "zh"], "anchors": {"en": "Derive airflow from the room temperature rise", "zh": "用房间温升反推所需风量"}},
-        {"kind": "topic", "role": "return", "route": "/topics/data-center-cooling-capacity/", "locales": ["en", "zh"], "anchors": {"en": "Return to the cooling capacity topic", "zh": "返回制冷容量专题"}}
+        {"kind": "tool", "route": "/tools/data-center-cooling-load-calculator/", "locales": ["en", "zh"], "anchors": {"en": "Recalculate the sensible load with your own kilowatts", "zh": "制冷负荷在线计算器"}},
+        {"kind": "tool", "route": "/tools/data-center-airflow-containment-planner/", "locales": ["en", "zh"], "anchors": {"en": "Turn the same heat into an airflow check", "zh": "气流组织与冷热通道规划"}},
+        {"kind": "article", "route": "/guides/data-center-cooling-n-plus-one/", "locales": ["en", "zh"], "anchors": {"en": "Test the unit count after one cooling unit fails", "zh": "制冷N+1容量与故障校核"}},
+        {"kind": "article", "route": "/guides/server-room-airflow-from-delta-t/", "locales": ["en", "zh"], "anchors": {"en": "Derive airflow from the room temperature rise", "zh": "机房送回风温差与风量案例"}},
+        {"kind": "topic", "role": "return", "route": "/topics/data-center-cooling-capacity/", "locales": ["en", "zh"], "anchors": {"en": "Return to the cooling capacity topic", "zh": "数据中心制冷负荷专题"}}
       ]
     },
     {
@@ -3050,6 +3050,113 @@
         },
         "role": "return"
       }
+    ]
+  },
+  {
+    "id": "guide-48-port-switch-2x10g-enough",
+    "tier": "integrated-new",
+    "status": "active",
+    "kind": "article",
+    "route": "/guides/48-port-switch-2x10g-enough/",
+    "locales": ["zh"],
+    "links": [
+      {"kind": "tool", "route": "/tools/switch-uplink-oversubscription-calculator/", "locales": ["zh"], "anchors": {"zh": "交换机上联在线计算器"}},
+      {"kind": "tool", "route": "/tools/switching-bandwidth-calculators/", "locales": ["zh"], "anchors": {"zh": "交换与带宽计算器入口"}},
+      {"kind": "article", "route": "/guides/48-port-switch-oversubscription/", "locales": ["zh"], "anchors": {"zh": "48口交换机超售比计算案例"}},
+      {"kind": "article", "route": "/guides/switch-oversubscription-n-1/", "locales": ["zh"], "anchors": {"zh": "上联N-1故障后容量说明"}},
+      {"kind": "topic", "role": "return", "route": "/topics/switch-oversubscription/", "locales": ["zh"], "anchors": {"zh": "交换机超售比与上联容量专题"}}
+    ]
+  },
+  {
+    "id": "guide-48-port-switch-oversubscription",
+    "tier": "integrated-new",
+    "status": "active",
+    "kind": "article",
+    "route": "/guides/48-port-switch-oversubscription/",
+    "locales": ["zh"],
+    "links": [
+      {"kind": "tool", "route": "/tools/switch-uplink-oversubscription-calculator/", "locales": ["zh"], "anchors": {"zh": "交换机上联在线计算器"}},
+      {"kind": "tool", "route": "/tools/switching-bandwidth-calculators/", "locales": ["zh"], "anchors": {"zh": "交换与带宽计算器入口"}},
+      {"kind": "article", "route": "/guides/48-port-switch-2x10g-enough/", "locales": ["zh"], "anchors": {"zh": "48口交换机2×10G上联校核"}},
+      {"kind": "article", "route": "/guides/switch-oversubscription-n-1/", "locales": ["zh"], "anchors": {"zh": "上联N-1故障后容量说明"}},
+      {"kind": "topic", "role": "return", "route": "/topics/switch-oversubscription/", "locales": ["zh"], "anchors": {"zh": "交换机超售比与上联容量专题"}}
+    ]
+  },
+  {
+    "id": "guide-switch-oversubscription-n-1",
+    "tier": "integrated-new",
+    "status": "active",
+    "kind": "article",
+    "route": "/guides/switch-oversubscription-n-1/",
+    "locales": ["zh"],
+    "links": [
+      {"kind": "tool", "route": "/tools/switch-uplink-oversubscription-calculator/", "locales": ["zh"], "anchors": {"zh": "交换机上联在线计算器"}},
+      {"kind": "tool", "route": "/tools/network-capacity-forecast-planner/", "locales": ["zh"], "anchors": {"zh": "网络容量增长预测规划器入口"}},
+      {"kind": "article", "route": "/guides/switch-oversubscription-ratio/", "locales": ["zh"], "anchors": {"zh": "交换机上联超售比计算说明"}},
+      {"kind": "article", "route": "/guides/lacp-member-congestion/", "locales": ["zh"], "anchors": {"zh": "LACP成员链路拥塞说明"}},
+      {"kind": "article", "route": "/guides/10g-vs-25g-uplinks/", "locales": ["zh"], "anchors": {"zh": "10G与25G上联升级对照"}},
+      {"kind": "topic", "role": "return", "route": "/topics/switch-oversubscription/", "locales": ["zh"], "anchors": {"zh": "交换机超售比与上联容量专题"}}
+    ]
+  },
+  {
+    "id": "guide-data-center-cooling-n-plus-one",
+    "tier": "integrated-new",
+    "status": "active",
+    "kind": "article",
+    "route": "/guides/data-center-cooling-n-plus-one/",
+    "locales": ["zh"],
+    "links": [
+      {"kind": "tool", "route": "/tools/data-center-cooling-load-calculator/", "locales": ["zh"], "anchors": {"zh": "制冷负荷在线计算器"}},
+      {"kind": "tool", "route": "/tools/datacenter-power-calculators/", "locales": ["zh"], "anchors": {"zh": "数据中心电源与制冷计算器入口"}},
+      {"kind": "article", "route": "/guides/data-center-cooling-load-calculation/", "locales": ["zh"], "anchors": {"zh": "数据中心制冷负荷计算指南"}},
+      {"kind": "article", "route": "/guides/5kw-server-closet-cooling-n-plus-one/", "locales": ["zh"], "anchors": {"zh": "5kW小间制冷与N+1案例"}},
+      {"kind": "topic", "role": "return", "route": "/topics/data-center-cooling-capacity/", "locales": ["zh"], "anchors": {"zh": "数据中心制冷负荷专题"}}
+    ]
+  },
+  {
+    "id": "guide-how-many-tons-of-cooling-for-server-room",
+    "tier": "integrated-new",
+    "status": "active",
+    "kind": "article",
+    "route": "/guides/how-many-tons-of-cooling-for-server-room/",
+    "locales": ["zh"],
+    "links": [
+      {"kind": "tool", "route": "/tools/data-center-cooling-load-calculator/", "locales": ["zh"], "anchors": {"zh": "制冷负荷在线计算器"}},
+      {"kind": "tool", "route": "/tools/datacenter-power-calculators/", "locales": ["zh"], "anchors": {"zh": "数据中心电源与制冷计算器入口"}},
+      {"kind": "article", "route": "/guides/data-center-cooling-load-calculation/", "locales": ["zh"], "anchors": {"zh": "数据中心制冷负荷计算指南"}},
+      {"kind": "article", "route": "/guides/server-room-heat-load-calculation/", "locales": ["zh"], "anchors": {"zh": "服务器机房热负荷计算指南"}},
+      {"kind": "topic", "role": "return", "route": "/topics/data-center-cooling-capacity/", "locales": ["zh"], "anchors": {"zh": "数据中心制冷负荷专题"}}
+    ]
+  },
+  {
+    "id": "guide-server-room-heat-load-calculation",
+    "tier": "integrated-new",
+    "status": "active",
+    "kind": "article",
+    "route": "/guides/server-room-heat-load-calculation/",
+    "locales": ["zh"],
+    "links": [
+      {"kind": "tool", "route": "/tools/data-center-cooling-load-calculator/", "locales": ["zh"], "anchors": {"zh": "制冷负荷在线计算器"}},
+      {"kind": "tool", "route": "/tools/datacenter-power-calculators/", "locales": ["zh"], "anchors": {"zh": "数据中心电源与制冷计算器入口"}},
+      {"kind": "article", "route": "/guides/data-center-cooling-load-calculation/", "locales": ["zh"], "anchors": {"zh": "数据中心制冷负荷计算指南"}},
+      {"kind": "article", "route": "/guides/server-room-extra-sensible-heat-unit-count/", "locales": ["zh"], "anchors": {"zh": "附加显热与机组台数案例"}},
+      {"kind": "topic", "role": "return", "route": "/topics/data-center-cooling-capacity/", "locales": ["zh"], "anchors": {"zh": "数据中心制冷负荷专题"}}
+    ]
+  },
+  {
+    "id": "guide-telecom-rectifier-dc-power-sizing",
+    "tier": "integrated-new",
+    "status": "active",
+    "kind": "article",
+    "route": "/guides/telecom-rectifier-dc-power-sizing/",
+    "locales": ["zh"],
+    "links": [
+      {"kind": "tool", "route": "/tools/telecom-rectifier-dc-power-sizing/", "locales": ["zh"], "anchors": {"zh": "通信整流器在线计算器"}},
+      {"kind": "tool", "route": "/tools/48v-battery-runtime/", "locales": ["zh"], "anchors": {"zh": "48V蓄电池续航在线计算器"}},
+      {"kind": "tool", "route": "/tools/telecom-ac-dc-breaker-sizing/", "locales": ["zh"], "anchors": {"zh": "通信站点交直流空开配置工具"}},
+      {"kind": "article", "route": "/guides/48v-string-four-hour-runtime/", "locales": ["zh"], "anchors": {"zh": "48V蓄电池4小时续航案例"}},
+      {"kind": "article", "route": "/guides/dc-feeder-46v-floor/", "locales": ["zh"], "anchors": {"zh": "直流馈线46V末端电压案例"}},
+      {"kind": "topic", "role": "return", "route": "/topics/telecom-power-energy/", "locales": ["zh"], "anchors": {"zh": "通信电源与能源规划专题"}}
     ]
   }
   ]
