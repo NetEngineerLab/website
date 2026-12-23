@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#176ff2">
 <title>Ethernet Serialization Delay Calculator | NetEngineerLab</title>
 <meta name="description" content="Calculate Ethernet serialization delay, PPS and line occupancy from frame size and link speed, including preamble, IFG and store-and-forward hops.">
-<link rel="stylesheet" href="css/style.css?v=10eb0d12cf4d">
+<link rel="stylesheet" href="css/style.css?v=7cbd79919ea9">
 <meta name="app-base" content="./">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta property="og:type" content="website">
@@ -146,6 +146,17 @@
 <div class="method-grid">
 <article><h3>How to use</h3><ol><li>Enter the frame size from destination MAC to FCS (64–1518 bytes for standard frames).</li><li>Pick a line rate or choose Custom.</li><li>Enter how many store-and-forward devices the frame crosses.</li><li>Read per-hop and total delay, wire time, frames per second and L2 efficiency.</li></ol></article><article><h3>Serialization formula</h3><p>Serialization delay = frame bytes × 8 ÷ line rate. On the wire every frame is preceded by a 7-byte preamble and 1-byte SFD and followed by a minimum 96-bit (12-byte) inter-packet gap, so it occupies frame + 20 bytes. Wire time = (frame + 20) × 8 ÷ rate.</p></article><article><h3>Frame rate and efficiency</h3><p>Maximum frames per second = rate ÷ ((frame + 20) × 8). L2 efficiency = frame ÷ (frame + 20); L2 throughput = efficiency × rate. 64-byte frames at 10 Gbps give 14,880,952 fps and 76.19% efficiency; 1518-byte frames give 812,743 fps and 98.70%.</p></article>
 </div>
+<div class="example-box"><h3>Serialization delay = frame bits ÷ line rate</h3>
+<p>64-byte and 1500-byte frames, payload bits only, before preamble and IFG. Multi-hop store-and-forward adds this delay once per hop. Cable length is propagation, not serialization.</p>
+<table class="compare-table">
+<thead><tr><th>Frame</th><th>1 Gbps</th><th>10 Gbps</th><th>25 Gbps</th><th>100 Gbps</th></tr></thead>
+<tbody>
+<tr><td>64 B (512 bit)</td><td>0.512 µs</td><td>51.2 ns</td><td>20.48 ns</td><td>5.12 ns</td></tr>
+<tr><td>1500 B (12,000 bit)</td><td>12.0 µs</td><td>1.20 µs</td><td>0.480 µs</td><td>0.120 µs</td></tr>
+<tr><td>1518 B (12,144 bit)</td><td>12.144 µs</td><td>1.214 µs</td><td>0.486 µs</td><td>0.121 µs</td></tr>
+</tbody>
+</table>
+<p>Three store-and-forward hops multiply the per-hop figure by 3. A 1500-byte frame at 10 Gbps is 1.20 µs per hop and 3.60 µs over three hops.</p></div>
 <div class="example-box"><h3>Worked case: 64 B and 1518 B at 10 Gbps</h3><p>A 64-byte frame takes 51.20 ns per hop, 153.60 ns over three store-and-forward hops, and occupies 84 bytes (67.20 ns) on the wire: 14,880,952 fps. A 1518-byte frame takes 1.214 µs per hop and 3.643 µs over three hops; at 1 Gbps the same frame takes 12.144 µs per hop.</p></div>
 </section></div></details><div class="blk faq" id="faq" data-nel-v3-title-normalized="1"><h2 id="faq-title">Frequently asked questions</h2><section aria-labelledby="faq-title" class="content-section faq-section nel-tool-supporting-section">
 <div class="section-heading"><div><p class="eyebrow">FAQ</p></div></div>
