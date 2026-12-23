@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-ups-capacity-battery-runtime-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-014ee0563a01";
+"use strict";const CACHE = "nel-ups-capacity-battery-runtime-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-578f009ccb77";
 const CORE = [
   "./",
   "./index.html",

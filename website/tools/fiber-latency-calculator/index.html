@@ -42,7 +42,7 @@ body.nel-opb-v3 .ro-acts button{display:flex;align-items:center;justify-content:
 <link href="/assets/css/fb-v3.css?v=b1f693e941a5" rel="stylesheet"/>
 <link href="/assets/css/fb-v3-prod.css?v=1f1b69d09674" rel="stylesheet"/>
 <script defer="" src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
-<link href="css/style.css?v=7fe982d34755" rel="stylesheet"/>
+<link href="css/style.css?v=78b0e7499cd3" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/result-workspace.css?v=5258447fed29">
 <script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Fiber Latency Calculator: 4.9 µs/km and RTT | NetEngineerLab","url":"https://netengineerlab.com/tools/fiber-latency-calculator/","description":"Calculate one-way fiber latency and RTT from distance. Single-mode fiber is about 4.9 µs/km (0.49 ms over 100 km), plus route factor, equipment delay and serialization.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
 <meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
@@ -219,6 +219,14 @@ body.nel-opb-v3 .ro-acts button{display:flex;align-items:center;justify-content:
 <tr><td data-label="Distance">1,000 km</td><td data-label="One-way">4.897 ms</td><td data-label="RTT">9.793 ms</td><td data-label="Vacuum one-way">3.336 ms</td></tr>
 <tr><td data-label="Distance">5,000 km</td><td data-label="One-way">24.484 ms</td><td data-label="RTT">48.967 ms</td><td data-label="Vacuum one-way">16.678 ms</td></tr>
 </table>
+<table class="t latency-index-table">
+<tr><th>Group index</th><th>One-way per km</th><th>RTT per km</th><th>Use</th></tr>
+<tr><td>1.468 generic single-mode</td><td>4.90 µs</td><td>9.79 µs</td><td>Default planning row</td></tr>
+<tr><td>1.4677 G.652 at 1310 nm</td><td>4.90 µs</td><td>9.79 µs</td><td>Published group-index preset</td></tr>
+<tr><td>1.4682 G.652 at 1550 nm</td><td>4.90 µs</td><td>9.79 µs</td><td>Published group-index preset</td></tr>
+<tr><td>1.000 vacuum reference</td><td>3.34 µs</td><td>6.67 µs</td><td>Not a fiber; comparison only</td></tr>
+</table>
+<p>About 4.9 µs/km one-way and about 9.8 µs/km RTT is the single-mode rule of thumb before equipment. Serialization is separate: open the <a href="/tools/ethernet-serialization-delay-calculator/">Ethernet serialization delay calculator</a> for frame bits ÷ line rate.</p>
 <article class="latency-worked-example"><h3>Worked case: 80 km DCI and 1,000 km × 1.3</h3><p>80 km, n_g 1.468, factor 1.0, 2 devices × 5 µs and 1500 bytes at 10 Gbps × 1 hop: propagation 391.74 µs, equipment 10 µs, serialization 1.2 µs, one-way 402.94 µs, RTT 805.88 µs. A 1,000 km city pair with route factor 1.3 is 1,300 km of fiber: 6.366 ms one-way and 12.731 ms RTT from propagation alone. Straight-line vacuum over 1,000 km would be 3.336 ms one-way. Rule of thumb: a 1 ms RTT budget is about 102 km of fiber (1000 µs ÷ 9.793 µs/km).</p></article>
 </div>
 </details><div class="blk faq" data-nel-v3-title-normalized="1" id="faq"><h2>Frequently asked questions</h2>

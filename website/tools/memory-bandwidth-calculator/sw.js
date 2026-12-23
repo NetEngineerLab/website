@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-memory-bandwidth-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-8608cf36da9c";
+"use strict";const CACHE = "nel-memory-bandwidth-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-f6ab953d179f";
 const CORE = [
   "./",
   "./index.html",
