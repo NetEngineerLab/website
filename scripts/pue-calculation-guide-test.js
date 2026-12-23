@@ -38,14 +38,20 @@ for (const locale of ['', 'zh/', 'es/']) {
   check(file + ' no savings percent', !/\d+(?:\.\d+)?\s*%\s*(?:saving|savings|ahorro|节能)/i.test(html));
   const aside = (html.match(/<aside class="guide-toc guide-related-side"[\s\S]*?<\/aside>/) || [''])[0];
   const links = [...aside.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)];
-  check(file + ' sidebar count', links.length >= 2 && links.length <= 5, String(links.length));
-  if (locale === 'es/') check(file + ' sidebar stays in Spanish', !aside.includes('/zh/') && !aside.includes('/guides/'));
-  for (const [, href, text] of links) {
-    const target = path.resolve(path.dirname(path.join(root, file)), href, 'index.html');
-    const targetHtml = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '';
-    const targetH1 = ((targetHtml.match(/<h1[^>]*>([^<]+)/) || [])[1] || '').replace(/&amp;/g, '&');
-    const rewrittenZh = locale === 'zh/' && (href.includes('data-center-cooling-load-calculation/') || href.includes('server-room-heat-load-calculation/'));
-    check(file + ' link ' + href, rewrittenZh ? Boolean(targetH1) : targetH1 && text.replace(/&amp;/g, '&') === targetH1, text + ' vs ' + targetH1);
+  if (locale === 'zh/') {
+    const toc = [...aside.matchAll(/<a href="#([^"]+)">([^<]+)<\/a>/g)];
+    const h2 = [...html.matchAll(/<h2(?:\s[^>]*)?>([^<]+)<\/h2>/g)].map(match => match[1]);
+    check(file + ' toc matches h2', toc.length === h2.length && toc.every((item, index) => item[2] === h2[index]), toc.map(item => item[2]).join(' | '));
+  } else {
+    check(file + ' sidebar count', links.length >= 2 && links.length <= 5, String(links.length));
+    if (locale === 'es/') check(file + ' sidebar stays in Spanish', !aside.includes('/zh/') && !aside.includes('/guides/'));
+    for (const [, href, text] of links) {
+      const target = path.resolve(path.dirname(path.join(root, file)), href, 'index.html');
+      const targetHtml = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '';
+      const targetH1 = ((targetHtml.match(/<h1[^>]*>([^<]+)/) || [])[1] || '').replace(/&amp;/g, '&');
+      const rewrittenZh = locale === 'zh/' && (href.includes('data-center-cooling-load-calculation/') || href.includes('server-room-heat-load-calculation/'));
+      check(file + ' link ' + href, rewrittenZh ? Boolean(targetH1) : targetH1 && text.replace(/&amp;/g, '&') === targetH1, text + ' vs ' + targetH1);
+    }
   }
   check(file + ' calculator', html.includes('pue-data-center-energy-efficiency'));
   check(file + ' cooling calculator', html.includes('data-center-cooling-load-calculator'));

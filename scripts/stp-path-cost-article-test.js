@@ -78,12 +78,18 @@ for (const [locale, file] of Object.entries(pages)) {
   check(file + " no protocol default conflation", banned.every(phrase => !html.includes(phrase)));
   const aside = (html.match(/<aside class="guide-toc guide-related-side"[\s\S]*?<\/aside>/) || [])[0] || "";
   const links = [...aside.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)];
-  check(file + " sidebar count", links.length === 2, String(links.length));
-  for (const [, href, text] of links) {
-    const target = path.resolve(path.dirname(path.join(root, file)), href, "index.html");
-    const targetHtml = fs.existsSync(target) ? fs.readFileSync(target, "utf8") : "";
-    const targetH1 = ((targetHtml.match(/<h1[^>]*>([^<]+)/) || [])[1] || "").replace(/&amp;/g, "&");
-    check(file + " sidebar " + href, targetH1 === text.replace(/&amp;/g, "&"), targetH1);
+  if (locale === "zh") {
+    const toc = [...aside.matchAll(/<a href="#([^"]+)">([^<]+)<\/a>/g)];
+    const h2 = [...html.matchAll(/<h2(?:\s[^>]*)?>([^<]+)<\/h2>/g)].map(match => match[1]);
+    check(file + " toc matches h2", toc.length === h2.length && toc.every((item, index) => item[2] === h2[index]), toc.map(item => item[2]).join(" | "));
+  } else {
+    check(file + " sidebar count", links.length === 2, String(links.length));
+    for (const [, href, text] of links) {
+      const target = path.resolve(path.dirname(path.join(root, file)), href, "index.html");
+      const targetHtml = fs.existsSync(target) ? fs.readFileSync(target, "utf8") : "";
+      const targetH1 = ((targetHtml.match(/<h1[^>]*>([^<]+)/) || [])[1] || "").replace(/&amp;/g, "&");
+      check(file + " sidebar " + href, targetH1 === text.replace(/&amp;/g, "&"), targetH1);
+    }
   }
   const toolFile = locale === "en"
     ? "website/tools/stp-path-cost-calculator/index.html"
