@@ -1,0 +1,14 @@
+"use strict";
+const assert = require("assert");
+const engine = require("../js/engine.js");
+const result = engine.calculate({ bandwidthMHz: 20, modulationBits: 6, codeRate: "5/6", spatialStreams: 2, efficiencyFactor: 0.75, macEfficiencyPercent: 80 });
+assert.equal(result.ok, true);
+assert.equal(result.values.rawPhyMbps, 150);
+assert.equal(result.values.netMbps, 120);
+assert.equal(result.values.perStreamMbps, 75);
+assert.equal(result.values.spectralBpsHz, 7.5);
+assert.equal(engine.calculate({ bandwidthMHz: 20, modulationBits: 6, codeRate: 5 / 6, spatialStreams: 2, efficiencyFactor: 0.75, macEfficiencyPercent: 80 }).values.rawPhyMbps, 150);
+assert.equal(engine.calculate({ bandwidthMHz: 0, modulationBits: 6, codeRate: "5/6", spatialStreams: 2, efficiencyFactor: 0.75, macEfficiencyPercent: 80 }).ok, false);
+assert.equal(engine.calculate({ bandwidthMHz: 20, modulationBits: 6, codeRate: "6/5", spatialStreams: 2, efficiencyFactor: 0.75, macEfficiencyPercent: 80 }).ok, false);
+assert.equal(engine.calculate({ bandwidthMHz: 20, modulationBits: 6, codeRate: "5/6", spatialStreams: 9, efficiencyFactor: 0.75, macEfficiencyPercent: 80 }).ok, false);
+console.log("mimo-throughput-estimator engine tests PASS");

@@ -8467,5 +8467,645 @@
         "https://www.itu.int/rec/T-REC-G.9807.1"
       ]
     }
+  },
+  {
+    "id": "server-storage-iops-planner",
+    "publishedAt": "2026-12-27",
+    "order": 89,
+    "status": "active",
+    "category": "server",
+    "icon": "IO",
+    "translations": {
+      "en": {
+        "name": "Server Storage IOPS and Throughput Planner",
+        "description": "Turn drive count and per-drive random IOPS into raw array IOPS, usable IOPS after the RAID write penalty, and estimated throughput.",
+        "tags": [
+          "IOPS",
+          "RAID",
+          "Throughput"
+        ]
+      },
+      "zh": {
+        "name": "服务器存储 IOPS 与吞吐规划计算器",
+        "description": "用硬盘数量和单盘随机 IOPS 算出阵列原始 IOPS、计入 RAID 写惩罚后的可用 IOPS，以及估算吞吐。",
+        "tags": [
+          "IOPS",
+          "RAID",
+          "吞吐"
+        ]
+      },
+      "es": {
+        "name": "Planificador de IOPS y rendimiento de almacenamiento",
+        "description": "Pase el número de discos y los IOPS aleatorios por disco a IOPS brutos, IOPS útiles tras la penalización RAID y un rendimiento estimado.",
+        "tags": [
+          "IOPS",
+          "RAID",
+          "Rendimiento"
+        ]
+      },
+      "id": {
+        "name": "Perencana IOPS dan throughput penyimpanan server",
+        "description": "Ubah jumlah drive dan IOPS acak per drive menjadi IOPS array mentah, IOPS terpakai setelah penalti tulis RAID, dan perkiraan throughput.",
+        "tags": [
+          "IOPS",
+          "RAID",
+          "Throughput"
+        ]
+      },
+      "ptBR": {
+        "name": "Planejador de IOPS e vazão de armazenamento",
+        "description": "Transforme a quantidade de discos e os IOPS aleatórios por disco em IOPS brutos, IOPS úteis após a penalidade RAID e uma vazão estimada.",
+        "tags": [
+          "IOPS",
+          "RAID",
+          "Vazão"
+        ]
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "domain": "power-datacenter",
+    "capabilities": [
+      "calculate",
+      "plan"
+    ],
+    "maturity": "production",
+    "routes": {
+      "en": "/tools/server-storage-iops-planner/",
+      "zh-CN": "/tools/server-storage-iops-planner/zh/",
+      "es": "/tools/server-storage-iops-planner/es/",
+      "id": "/tools/server-storage-iops-planner/id/",
+      "pt-BR": "/tools/server-storage-iops-planner/pt-br/"
+    },
+    "relationships": {
+      "related": [
+        "raid-storage-capacity-calculator",
+        "server-hardware-planner",
+        "server-nic-port-bandwidth-planner"
+      ]
+    },
+    "pageContent": {
+      "searchIntent": {
+        "en": "Turn drive count and per-drive random IOPS into raw array IOPS, usable IOPS after the RAID write penalty, and estimated throughput.",
+        "zh": "用硬盘数量和单盘随机 IOPS 算出阵列原始 IOPS、计入 RAID 写惩罚后的可用 IOPS，以及估算吞吐。",
+        "es": "Pase el número de discos y los IOPS aleatorios por disco a IOPS brutos, IOPS útiles tras la penalización RAID y un rendimiento estimado.",
+        "id": "Ubah jumlah drive dan IOPS acak per drive menjadi IOPS array mentah, IOPS terpakai setelah penalti tulis RAID, dan perkiraan throughput.",
+        "ptBR": "Transforme a quantidade de discos e os IOPS aleatórios por disco em IOPS brutos, IOPS úteis após a penalidade RAID e uma vazão estimada."
+      },
+      "reviewedAt": {
+        "en": "2026-12-27",
+        "zh": "2026-12-27",
+        "es": "2026-12-27",
+        "id": "2026-12-27",
+        "ptBR": "2026-12-27"
+      },
+      "longTailQuestions": {
+        "en": [
+          "Why is usable IOPS 640 and not 800?",
+          "Where does 10 MB/s come from?",
+          "Is 200 IOPS a disk rating?",
+          "Does this replace the RAID capacity calculator?"
+        ],
+        "zh": [
+          "为什么可用 IOPS 是 640 而不是 800？",
+          "10 MB/s 从哪里来？",
+          "200 IOPS 是硬盘标称吗？",
+          "这能代替 RAID 容量计算器吗？"
+        ],
+        "es": [
+          "¿Por qué los IOPS útiles son 640 y no 800?",
+          "¿De dónde salen los 10 MB/s?",
+          "¿200 IOPS es una cifra de disco?",
+          "¿Sustituye a la calculadora de capacidad RAID?"
+        ],
+        "id": [
+          "Mengapa IOPS terpakai 640, bukan 800?",
+          "Dari mana 10 MB/s?",
+          "Apakah 200 IOPS adalah rating disk?",
+          "Apakah ini mengganti kalkulator kapasitas RAID?"
+        ],
+        "ptBR": [
+          "Por que os IOPS úteis são 640 e não 800?",
+          "De onde vêm os 10 MB/s?",
+          "200 IOPS é uma cifra de disco?",
+          "Isto substitui a calculadora de capacidade RAID?"
+        ]
+      },
+      "sources": [
+        "https://www.snia.org/",
+        "https://www.t10.org/"
+      ]
+    }
+  },
+  {
+    "id": "mimo-throughput-estimator",
+    "publishedAt": "2026-12-27",
+    "order": 90,
+    "status": "active",
+    "category": "wireless",
+    "icon": "MI",
+    "translations": {
+      "en": {
+        "name": "MIMO Throughput Estimator",
+        "description": "Estimate a MIMO PHY bit rate from bandwidth, modulation, code rate, spatial streams and a planning efficiency factor. This is not the Shannon limit.",
+        "tags": [
+          "MIMO",
+          "PHY",
+          "bps/Hz"
+        ]
+      },
+      "zh": {
+        "name": "MIMO 吞吐估算计算器",
+        "description": "用带宽、调制、码率、空间流和规划效率因子估算 MIMO 物理层比特率。这不是香农极限。",
+        "tags": [
+          "MIMO",
+          "物理层",
+          "bps/Hz"
+        ]
+      },
+      "es": {
+        "name": "Estimador de rendimiento MIMO",
+        "description": "Estime la tasa PHY MIMO a partir del ancho, la modulación, la tasa de código, los flujos y un factor de eficiencia. No es el límite de Shannon.",
+        "tags": [
+          "MIMO",
+          "PHY",
+          "bps/Hz"
+        ]
+      },
+      "id": {
+        "name": "Estimator throughput MIMO",
+        "description": "Perkirakan laju bit PHY MIMO dari lebar pita, modulasi, laju kode, aliran spasial, dan faktor efisiensi. Ini bukan batas Shannon.",
+        "tags": [
+          "MIMO",
+          "PHY",
+          "bps/Hz"
+        ]
+      },
+      "ptBR": {
+        "name": "Estimador de vazão MIMO",
+        "description": "Estime a taxa PHY MIMO a partir da largura, da modulação, da taxa de código, dos fluxos e de um fator de eficiência. Não é o limite de Shannon.",
+        "tags": [
+          "MIMO",
+          "PHY",
+          "bps/Hz"
+        ]
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "domain": "wireless",
+    "capabilities": [
+      "calculate",
+      "plan"
+    ],
+    "maturity": "production",
+    "routes": {
+      "en": "/tools/mimo-throughput-estimator/",
+      "zh-CN": "/tools/mimo-throughput-estimator/zh/",
+      "es": "/tools/mimo-throughput-estimator/es/",
+      "id": "/tools/mimo-throughput-estimator/id/",
+      "pt-BR": "/tools/mimo-throughput-estimator/pt-br/"
+    },
+    "relationships": {
+      "related": [
+        "shannon-capacity-calculator",
+        "wifi-coverage-capacity-planner",
+        "ran-fronthaul-bandwidth-calculator"
+      ]
+    },
+    "pageContent": {
+      "searchIntent": {
+        "en": "Estimate a MIMO PHY bit rate from bandwidth, modulation, code rate, spatial streams and a planning efficiency factor. This is not the Shannon limit.",
+        "zh": "用带宽、调制、码率、空间流和规划效率因子估算 MIMO 物理层比特率。这不是香农极限。",
+        "es": "Estime la tasa PHY MIMO a partir del ancho, la modulación, la tasa de código, los flujos y un factor de eficiencia. No es el límite de Shannon.",
+        "id": "Perkirakan laju bit PHY MIMO dari lebar pita, modulasi, laju kode, aliran spasial, dan faktor efisiensi. Ini bukan batas Shannon.",
+        "ptBR": "Estime a taxa PHY MIMO a partir da largura, da modulação, da taxa de código, dos fluxos e de um fator de eficiência. Não é o limite de Shannon."
+      },
+      "reviewedAt": {
+        "en": "2026-12-27",
+        "zh": "2026-12-27",
+        "es": "2026-12-27",
+        "id": "2026-12-27",
+        "ptBR": "2026-12-27"
+      },
+      "longTailQuestions": {
+        "en": [
+          "Why is the raw PHY 150 Mbps?",
+          "Why is the net rate 120 Mbps?",
+          "Is 7.5 bps/Hz the Shannon limit?",
+          "Can I type 0.833 instead of 5/6?"
+        ],
+        "zh": [
+          "为什么原始物理层是 150 Mbps？",
+          "为什么净速率是 120 Mbps？",
+          "7.5 bps/Hz 是香农极限吗？",
+          "可以填 0.833 而不是 5/6 吗？"
+        ],
+        "es": [
+          "¿Por qué la PHY bruta es 150 Mbps?",
+          "¿Por qué la tasa neta es 120 Mbps?",
+          "¿7,5 bps/Hz es el límite de Shannon?",
+          "¿Puedo escribir 0,833 en lugar de 5/6?"
+        ],
+        "id": [
+          "Mengapa PHY mentah 150 Mbps?",
+          "Mengapa laju bersih 120 Mbps?",
+          "Apakah 7,5 bps/Hz adalah batas Shannon?",
+          "Bisakah saya mengetik 0,833, bukan 5/6?"
+        ],
+        "ptBR": [
+          "Por que a PHY bruta é 150 Mbps?",
+          "Por que a taxa líquida é 120 Mbps?",
+          "7,5 bps/Hz é o limite de Shannon?",
+          "Posso digitar 0,833 em vez de 5/6?"
+        ]
+      },
+      "sources": [
+        "https://www.ieee802.org/11/",
+        "https://www.3gpp.org/"
+      ]
+    }
+  },
+  {
+    "id": "netflow-ipfix-storage-calculator",
+    "publishedAt": "2026-12-27",
+    "order": 91,
+    "status": "active",
+    "category": "operations",
+    "icon": "NF",
+    "translations": {
+      "en": {
+        "name": "NetFlow and IPFIX Storage Calculator",
+        "description": "Turn exported flows per second and bytes per record into collector bandwidth, daily storage and retention volume.",
+        "tags": [
+          "NetFlow",
+          "IPFIX",
+          "Retention"
+        ]
+      },
+      "zh": {
+        "name": "NetFlow 与 IPFIX 存储计算器",
+        "description": "用每秒导出流数和每条记录字节数，算出采集带宽、每日存储和保留容量。",
+        "tags": [
+          "NetFlow",
+          "IPFIX",
+          "保留"
+        ]
+      },
+      "es": {
+        "name": "Calculadora de almacenamiento NetFlow e IPFIX",
+        "description": "Pase los flujos exportados por segundo y los bytes por registro a ancho del colector, almacenamiento diario y volumen de retención.",
+        "tags": [
+          "NetFlow",
+          "IPFIX",
+          "Retención"
+        ]
+      },
+      "id": {
+        "name": "Kalkulator penyimpanan NetFlow dan IPFIX",
+        "description": "Ubah aliran terekspor per detik dan byte per rekaman menjadi bandwidth kolektor, penyimpanan harian, dan volume retensi.",
+        "tags": [
+          "NetFlow",
+          "IPFIX",
+          "Retensi"
+        ]
+      },
+      "ptBR": {
+        "name": "Calculadora de armazenamento NetFlow e IPFIX",
+        "description": "Transforme os fluxos exportados por segundo e os bytes por registro em banda do coletor, armazenamento diário e volume de retenção.",
+        "tags": [
+          "NetFlow",
+          "IPFIX",
+          "Retenção"
+        ]
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "domain": "operations",
+    "capabilities": [
+      "calculate",
+      "plan"
+    ],
+    "maturity": "production",
+    "routes": {
+      "en": "/tools/netflow-ipfix-storage-calculator/",
+      "zh-CN": "/tools/netflow-ipfix-storage-calculator/zh/",
+      "es": "/tools/netflow-ipfix-storage-calculator/es/",
+      "id": "/tools/netflow-ipfix-storage-calculator/id/",
+      "pt-BR": "/tools/netflow-ipfix-storage-calculator/pt-br/"
+    },
+    "relationships": {
+      "related": [
+        "bandwidth-calculator",
+        "network-capacity-forecast-planner",
+        "yang-path-explorer"
+      ]
+    },
+    "pageContent": {
+      "searchIntent": {
+        "en": "Turn exported flows per second and bytes per record into collector bandwidth, daily storage and retention volume.",
+        "zh": "用每秒导出流数和每条记录字节数，算出采集带宽、每日存储和保留容量。",
+        "es": "Pase los flujos exportados por segundo y los bytes por registro a ancho del colector, almacenamiento diario y volumen de retención.",
+        "id": "Ubah aliran terekspor per detik dan byte per rekaman menjadi bandwidth kolektor, penyimpanan harian, dan volume retensi.",
+        "ptBR": "Transforme os fluxos exportados por segundo e os bytes por registro em banda do coletor, armazenamento diário e volume de retenção."
+      },
+      "reviewedAt": {
+        "en": "2026-12-27",
+        "zh": "2026-12-27",
+        "es": "2026-12-27",
+        "id": "2026-12-27",
+        "ptBR": "2026-12-27"
+      },
+      "longTailQuestions": {
+        "en": [
+          "Why is ingress 3.84 Mbps?",
+          "Why is raw storage 41.472 GB/day?",
+          "What does the 2× ratio change?",
+          "Are 48, 72 and 96 bytes exact exporter sizes?"
+        ],
+        "zh": [
+          "为什么入口带宽是 3.84 Mbps？",
+          "为什么原始存储是 41.472 GB/天？",
+          "压缩比 2 改变了什么？",
+          "48、72、96 字节是精确的导出大小吗？"
+        ],
+        "es": [
+          "¿Por qué el ingreso es 3,84 Mbps?",
+          "¿Por qué el almacenamiento bruto es 41,472 GB/día?",
+          "¿Qué cambia el ratio 2?",
+          "¿48, 72 y 96 bytes son tamaños exactos?"
+        ],
+        "id": [
+          "Mengapa bandwidth masuk 3,84 Mbps?",
+          "Mengapa penyimpanan mentah 41,472 GB/hari?",
+          "Apa yang diubah rasio 2?",
+          "Apakah 48, 72, dan 96 byte adalah ukuran pengekspor yang persis?"
+        ],
+        "ptBR": [
+          "Por que o ingresso é 3,84 Mbps?",
+          "Por que o armazenamento bruto é 41,472 GB/dia?",
+          "O que a razão 2 muda?",
+          "48, 72 e 96 bytes são tamanhos exatos do exportador?"
+        ]
+      },
+      "sources": [
+        "https://www.rfc-editor.org/rfc/rfc3954",
+        "https://www.rfc-editor.org/rfc/rfc7011"
+      ]
+    }
+  },
+  {
+    "id": "syslog-eps-storage-calculator",
+    "publishedAt": "2026-12-27",
+    "order": 92,
+    "status": "active",
+    "category": "maintenance",
+    "icon": "SY",
+    "translations": {
+      "en": {
+        "name": "Syslog EPS and Log Retention Calculator",
+        "description": "Turn device count, events per second and message size into cluster EPS, ingest bandwidth, daily log volume and retention storage.",
+        "tags": [
+          "Syslog",
+          "EPS",
+          "Retention"
+        ]
+      },
+      "zh": {
+        "name": "Syslog EPS 与日志保留计算器",
+        "description": "用设备数量、每秒事件数和消息大小，算出集群 EPS、采集带宽、每日日志量和保留存储。",
+        "tags": [
+          "Syslog",
+          "EPS",
+          "保留"
+        ]
+      },
+      "es": {
+        "name": "Calculadora de EPS syslog y retención de registros",
+        "description": "Pase el número de equipos, los eventos por segundo y el tamaño del mensaje a EPS del conjunto, ancho de ingesta, volumen diario y retención.",
+        "tags": [
+          "Syslog",
+          "EPS",
+          "Retención"
+        ]
+      },
+      "id": {
+        "name": "Kalkulator EPS syslog dan retensi log",
+        "description": "Ubah jumlah perangkat, peristiwa per detik, dan ukuran pesan menjadi EPS klaster, bandwidth ingest, volume log harian, dan penyimpanan retensi.",
+        "tags": [
+          "Syslog",
+          "EPS",
+          "Retensi"
+        ]
+      },
+      "ptBR": {
+        "name": "Calculadora de EPS syslog e retenção de logs",
+        "description": "Transforme a quantidade de equipamentos, os eventos por segundo e o tamanho da mensagem em EPS do conjunto, banda de ingestão, volume diário e retenção.",
+        "tags": [
+          "Syslog",
+          "EPS",
+          "Retenção"
+        ]
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "domain": "ip-networking",
+    "capabilities": [
+      "calculate",
+      "plan"
+    ],
+    "maturity": "production",
+    "routes": {
+      "en": "/tools/syslog-eps-storage-calculator/",
+      "zh-CN": "/tools/syslog-eps-storage-calculator/zh/",
+      "es": "/tools/syslog-eps-storage-calculator/es/",
+      "id": "/tools/syslog-eps-storage-calculator/id/",
+      "pt-BR": "/tools/syslog-eps-storage-calculator/pt-br/"
+    },
+    "relationships": {
+      "related": [
+        "bandwidth-calculator",
+        "network-capacity-forecast-planner",
+        "interface-error-packet-loss-calculator"
+      ]
+    },
+    "pageContent": {
+      "searchIntent": {
+        "en": "Turn device count, events per second and message size into cluster EPS, ingest bandwidth, daily log volume and retention storage.",
+        "zh": "用设备数量、每秒事件数和消息大小，算出集群 EPS、采集带宽、每日日志量和保留存储。",
+        "es": "Pase el número de equipos, los eventos por segundo y el tamaño del mensaje a EPS del conjunto, ancho de ingesta, volumen diario y retención.",
+        "id": "Ubah jumlah perangkat, peristiwa per detik, dan ukuran pesan menjadi EPS klaster, bandwidth ingest, volume log harian, dan penyimpanan retensi.",
+        "ptBR": "Transforme a quantidade de equipamentos, os eventos por segundo e o tamanho da mensagem em EPS do conjunto, banda de ingestão, volume diário e retenção."
+      },
+      "reviewedAt": {
+        "en": "2026-12-27",
+        "zh": "2026-12-27",
+        "es": "2026-12-27",
+        "id": "2026-12-27",
+        "ptBR": "2026-12-27"
+      },
+      "longTailQuestions": {
+        "en": [
+          "Why is cluster EPS 1,000?",
+          "Why is ingest 1.6 Mbps?",
+          "Why is retention 777.6 GB?",
+          "Does a zero EPS clear the page?"
+        ],
+        "zh": [
+          "为什么集群 EPS 是 1,000？",
+          "为什么采集带宽是 1.6 Mbps？",
+          "为什么保留量是 777.6 GB？",
+          "EPS 为 0 会清掉页面吗？"
+        ],
+        "es": [
+          "¿Por qué el EPS del conjunto es 1.000?",
+          "¿Por qué la ingesta es 1,6 Mbps?",
+          "¿Por qué la retención es 777,6 GB?",
+          "¿Un EPS 0 borra la página?"
+        ],
+        "id": [
+          "Mengapa EPS klaster 1.000?",
+          "Mengapa ingest 1,6 Mbps?",
+          "Mengapa retensi 777,6 GB?",
+          "Apakah EPS 0 menghapus halaman?"
+        ],
+        "ptBR": [
+          "Por que o EPS do conjunto é 1.000?",
+          "Por que a ingestão é 1,6 Mbps?",
+          "Por que a retenção é 777,6 GB?",
+          "Um EPS 0 apaga a página?"
+        ]
+      },
+      "sources": [
+        "https://www.rfc-editor.org/rfc/rfc5424",
+        "https://www.rfc-editor.org/rfc/rfc5426"
+      ]
+    }
+  },
+  {
+    "id": "lacp-member-failure-planner",
+    "publishedAt": "2026-12-27",
+    "order": 93,
+    "status": "active",
+    "category": "network",
+    "icon": "LA",
+    "translations": {
+      "en": {
+        "name": "LACP Member Failure Planner",
+        "description": "Compare LAG capacity before and after member failures, then check utilization against a planning threshold. Hash imbalance can reduce real balance.",
+        "tags": [
+          "LACP",
+          "LAG",
+          "N-1"
+        ]
+      },
+      "zh": {
+        "name": "LACP 成员故障规划计算器",
+        "description": "比较成员故障前后的聚合容量，再按规划阈值核对利用率。哈希不均会降低实际均衡。",
+        "tags": [
+          "LACP",
+          "LAG",
+          "N-1"
+        ]
+      },
+      "es": {
+        "name": "Planificador de fallo de miembros LACP",
+        "description": "Compare la capacidad del LAG antes y después de fallos de miembros, y contraste la utilización con un umbral. El desequilibrio de hash puede reducir el balance real.",
+        "tags": [
+          "LACP",
+          "LAG",
+          "N-1"
+        ]
+      },
+      "id": {
+        "name": "Perencana kegagalan anggota LACP",
+        "description": "Bandingkan kapasitas LAG sebelum dan sesudah kegagalan anggota, lalu periksa utilisasi terhadap ambang perencanaan. Ketidakseimbangan hash dapat mengurangi keseimbangan nyata.",
+        "tags": [
+          "LACP",
+          "LAG",
+          "N-1"
+        ]
+      },
+      "ptBR": {
+        "name": "Planejador de falha de membros LACP",
+        "description": "Compare a capacidade do LAG antes e depois de falhas de membros, e confira a utilização contra um limiar. O desequilíbrio de hash pode reduzir o balanceamento real.",
+        "tags": [
+          "LACP",
+          "LAG",
+          "N-1"
+        ]
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "domain": "ip-networking",
+    "capabilities": [
+      "calculate",
+      "plan"
+    ],
+    "maturity": "production",
+    "routes": {
+      "en": "/tools/lacp-member-failure-planner/",
+      "zh-CN": "/tools/lacp-member-failure-planner/zh/",
+      "es": "/tools/lacp-member-failure-planner/es/",
+      "id": "/tools/lacp-member-failure-planner/id/",
+      "pt-BR": "/tools/lacp-member-failure-planner/pt-br/"
+    },
+    "relationships": {
+      "related": [
+        "switch-uplink-oversubscription-calculator",
+        "bandwidth-calculator",
+        "ethernet-line-coding-calculator"
+      ]
+    },
+    "pageContent": {
+      "searchIntent": {
+        "en": "Compare LAG capacity before and after member failures, then check utilization against a planning threshold. Hash imbalance can reduce real balance.",
+        "zh": "比较成员故障前后的聚合容量，再按规划阈值核对利用率。哈希不均会降低实际均衡。",
+        "es": "Compare la capacidad del LAG antes y después de fallos de miembros, y contraste la utilización con un umbral. El desequilibrio de hash puede reducir el balance real.",
+        "id": "Bandingkan kapasitas LAG sebelum dan sesudah kegagalan anggota, lalu periksa utilisasi terhadap ambang perencanaan. Ketidakseimbangan hash dapat mengurangi keseimbangan nyata.",
+        "ptBR": "Compare a capacidade do LAG antes e depois de falhas de membros, e confira a utilização contra um limiar. O desequilíbrio de hash pode reduzir o balanceamento real."
+      },
+      "reviewedAt": {
+        "en": "2026-12-27",
+        "zh": "2026-12-27",
+        "es": "2026-12-27",
+        "id": "2026-12-27",
+        "ptBR": "2026-12-27"
+      },
+      "longTailQuestions": {
+        "en": [
+          "Why is surviving capacity 30 Gbps?",
+          "Why is post-failure utilization 66.6667%?",
+          "When is the result a warning rather than a fail?",
+          "Does this model hash imbalance?"
+        ],
+        "zh": [
+          "为什么幸存容量是 30 Gbps？",
+          "为什么故障后利用率是 66.6667%？",
+          "什么时候是警告而不是失败？",
+          "这里模拟哈希不均了吗？"
+        ],
+        "es": [
+          "¿Por qué la capacidad superviviente es 30 Gbps?",
+          "¿Por qué la utilización tras el fallo es 66,6667%?",
+          "¿Cuándo el resultado es un aviso y no un fallo?",
+          "¿Esto modela el desequilibrio de hash?"
+        ],
+        "id": [
+          "Mengapa kapasitas tersisa 30 Gbps?",
+          "Mengapa utilisasi setelah gagal 66,6667%?",
+          "Kapan hasilnya peringatan, bukan gagal?",
+          "Apakah ini memodelkan ketidakseimbangan hash?"
+        ],
+        "ptBR": [
+          "Por que a capacidade sobrevivente é 30 Gbps?",
+          "Por que a utilização após a falha é 66,6667%?",
+          "Quando o resultado é um aviso e não uma falha?",
+          "Isto modela o desequilíbrio de hash?"
+        ]
+      },
+      "sources": [
+        "https://standards.ieee.org/ieee/802.1AX/6768/",
+        "https://www.ieee802.org/1/pages/802.1ax.html"
+      ]
+    }
   }
 ]

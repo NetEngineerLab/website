@@ -1,0 +1,15 @@
+"use strict";
+const assert = require("assert");
+const engine = require("../js/engine.js");
+const result = engine.calculate({ flowsPerSecond: 10000, bytesPerRecord: 48, compressionRatio: 2, retentionDays: 30 });
+assert.equal(result.ok, true);
+assert.equal(result.values.ingressMbps, 3.84);
+assert.equal(result.values.rawDailyGB, 41.472);
+assert.equal(result.values.compressedDailyGB, 20.736);
+assert.equal(result.values.retentionGB, 622.08);
+assert.equal(result.display.retentionTB, "0.62208");
+assert.ok(Math.abs(result.values.retentionTB - 0.62208) < 1e-12);
+assert.equal(engine.calculate({ flowsPerSecond: 0, bytesPerRecord: 48, compressionRatio: 2, retentionDays: 30 }).ok, false);
+assert.equal(engine.calculate({ flowsPerSecond: 10000, bytesPerRecord: 48, compressionRatio: 0.5, retentionDays: 30 }).ok, false);
+assert.equal(engine.calculate({ flowsPerSecond: 10000, bytesPerRecord: -48, compressionRatio: 2, retentionDays: 30 }).ok, false);
+console.log("netflow-ipfix-storage-calculator engine tests PASS");

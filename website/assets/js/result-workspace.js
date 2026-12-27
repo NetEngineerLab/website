@@ -288,7 +288,12 @@
     "interface-error-packet-loss-calculator": 1,
     "otn-link-capacity-planner": 1,
     "yang-path-explorer": 1,
-    "olt-pon-port-capacity-planner": 1
+    "olt-pon-port-capacity-planner": 1,
+    "server-storage-iops-planner": 1,
+    "mimo-throughput-estimator": 1,
+    "netflow-ipfix-storage-calculator": 1,
+    "syslog-eps-storage-calculator": 1,
+    "lacp-member-failure-planner": 1
   };
 
   // Every included calculator gets the phone field bar, numeric keypad hints,

@@ -3503,5 +3503,370 @@
         }
       }
     ]
+  },
+  {
+    "id": "storage-iops-and-raid-capacity",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "power-datacenter",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Random IOPS first, then RAID usable capacity",
+        "description": "Read usable IOPS and throughput, then open the RAID capacity calculator when the question is terabytes rather than IOPS."
+      },
+      "zh": {
+        "name": "先看随机 IOPS，再看 RAID 可用容量",
+        "description": "先看可用 IOPS 和吞吐。问题变成太字节而不是 IOPS 时，再打开 RAID 容量计算器。"
+      },
+      "es": {
+        "name": "Primero los IOPS aleatorios y después la capacidad RAID",
+        "description": "Lea los IOPS útiles y el rendimiento, y abra la calculadora de capacidad RAID cuando la pregunta sea de terabytes."
+      },
+      "id": {
+        "name": "IOPS acak dulu, lalu kapasitas RAID yang dapat dipakai",
+        "description": "Baca IOPS terpakai dan throughput, lalu buka kalkulator kapasitas RAID ketika pertanyaannya adalah terabyte."
+      },
+      "ptBR": {
+        "name": "Primeiro os IOPS aleatórios e depois a capacidade RAID",
+        "description": "Leia os IOPS úteis e a vazão, e abra a calculadora de capacidade RAID quando a pergunta for de terabytes."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "server-storage-iops-planner",
+        "translations": {
+          "en": {
+            "action": "Read raw IOPS, usable IOPS after the write penalty, and estimated throughput"
+          },
+          "zh": {
+            "action": "查看原始 IOPS、计入写惩罚后的可用 IOPS 和估算吞吐"
+          },
+          "es": {
+            "action": "Lea los IOPS brutos, los IOPS útiles tras la penalización y el rendimiento estimado"
+          },
+          "id": {
+            "action": "Baca IOPS mentah, IOPS terpakai setelah penalti tulis, dan perkiraan throughput"
+          },
+          "ptBR": {
+            "action": "Leia os IOPS brutos, os IOPS úteis após a penalidade e a vazão estimada"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "raid-storage-capacity-calculator",
+        "translations": {
+          "en": {
+            "action": "Size RAID usable capacity, hot spares and rebuild risk"
+          },
+          "zh": {
+            "action": "计算 RAID 可用容量、热备和重建风险"
+          },
+          "es": {
+            "action": "Dimensione la capacidad útil RAID, los repuestos y el riesgo de reconstrucción"
+          },
+          "id": {
+            "action": "Hitung kapasitas RAID yang dapat dipakai, hot spare, dan risiko rebuild"
+          },
+          "ptBR": {
+            "action": "Dimensione a capacidade útil de RAID, hot spares e o risco de reconstrução"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mimo-estimate-and-shannon-bound",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "wireless",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "MIMO planning estimate first, then the Shannon bound",
+        "description": "Read the PHY and net throughput, then open the Shannon calculator when the question is the AWGN capacity bound from bandwidth and SNR."
+      },
+      "zh": {
+        "name": "先做 MIMO 规划估算，再看香农上界",
+        "description": "先看物理层和净吞吐。问题变成由带宽和信噪比得到的 AWGN 容量上界时，再打开香农计算器。"
+      },
+      "es": {
+        "name": "Primero la estimación MIMO y después la cota de Shannon",
+        "description": "Lea la PHY y el rendimiento neto, y abra Shannon cuando la pregunta sea la cota AWGN a partir del ancho y la SNR."
+      },
+      "id": {
+        "name": "Perkiraan MIMO dulu, lalu batas Shannon",
+        "description": "Baca PHY dan throughput bersih, lalu buka kalkulator Shannon ketika pertanyaannya adalah batas AWGN dari lebar pita dan SNR."
+      },
+      "ptBR": {
+        "name": "Primeiro a estimativa MIMO e depois o limite de Shannon",
+        "description": "Leia a PHY e a vazão líquida, e abra Shannon quando a pergunta for o limite AWGN a partir da largura e da SNR."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "mimo-throughput-estimator",
+        "translations": {
+          "en": {
+            "action": "Read raw PHY rate, net throughput, per-stream rate and spectral efficiency"
+          },
+          "zh": {
+            "action": "查看原始物理层速率、净吞吐、每流速率和频谱效率"
+          },
+          "es": {
+            "action": "Lea la tasa PHY, el rendimiento neto, la tasa por flujo y la eficiencia espectral"
+          },
+          "id": {
+            "action": "Baca laju PHY mentah, throughput bersih, laju per aliran, dan efisiensi spektrum"
+          },
+          "ptBR": {
+            "action": "Leia a taxa PHY, a vazão líquida, a taxa por fluxo e a eficiência espectral"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "shannon-capacity-calculator",
+        "translations": {
+          "en": {
+            "action": "Calculate the AWGN Shannon capacity bound from bandwidth and SNR"
+          },
+          "zh": {
+            "action": "用带宽和信噪比计算 AWGN 香农容量上界"
+          },
+          "es": {
+            "action": "Calcule la cota de Shannon AWGN a partir del ancho y la SNR"
+          },
+          "id": {
+            "action": "Hitung batas kapasitas Shannon AWGN dari lebar pita dan SNR"
+          },
+          "ptBR": {
+            "action": "Calcule o limite de Shannon AWGN a partir da largura e da SNR"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "netflow-storage-and-link-rate",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "operations",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Flow storage first, then the link that carries the export",
+        "description": "Read collector bandwidth and retention volume, then open the bandwidth calculator when the question is transfer time for that volume."
+      },
+      "zh": {
+        "name": "先算流记录存储，再看承载导出的链路",
+        "description": "先看采集带宽和保留容量。问题变成这些数据要传多久时，再打开带宽计算器。"
+      },
+      "es": {
+        "name": "Primero el almacenamiento de flujos y después el enlace que lleva la exportación",
+        "description": "Lea el ancho del colector y el volumen de retención, y abra la calculadora de ancho cuando la pregunta sea el tiempo de transferencia."
+      },
+      "id": {
+        "name": "Penyimpanan aliran dulu, lalu tautan yang membawa ekspor",
+        "description": "Baca bandwidth kolektor dan volume retensi, lalu buka kalkulator bandwidth ketika pertanyaannya adalah waktu transfer volume itu."
+      },
+      "ptBR": {
+        "name": "Primeiro o armazenamento de fluxos e depois o enlace que leva a exportação",
+        "description": "Leia a banda do coletor e o volume de retenção, e abra a calculadora de banda quando a pergunta for o tempo de transferência desse volume."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "netflow-ipfix-storage-calculator",
+        "translations": {
+          "en": {
+            "action": "Read collector bandwidth, daily storage and retention volume"
+          },
+          "zh": {
+            "action": "查看采集带宽、每日存储和保留容量"
+          },
+          "es": {
+            "action": "Lea el ancho del colector, el almacenamiento diario y el volumen de retención"
+          },
+          "id": {
+            "action": "Baca bandwidth kolektor, penyimpanan harian, dan volume retensi"
+          },
+          "ptBR": {
+            "action": "Leia a banda do coletor, o armazenamento diário e o volume de retenção"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "bandwidth-calculator",
+        "translations": {
+          "en": {
+            "action": "Turn a data volume and a link rate into transfer time"
+          },
+          "zh": {
+            "action": "用数据量和链路速率计算传输时间"
+          },
+          "es": {
+            "action": "Pase un volumen y una tasa de enlace a tiempo de transferencia"
+          },
+          "id": {
+            "action": "Ubah volume data dan laju tautan menjadi waktu transfer"
+          },
+          "ptBR": {
+            "action": "Transforme um volume e uma taxa de enlace em tempo de transferência"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "syslog-storage-and-link-rate",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "ip-networking",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Syslog volume first, then the link that carries the logs",
+        "description": "Read cluster EPS, ingest bandwidth and retention volume, then open the bandwidth calculator when the question is transfer time."
+      },
+      "zh": {
+        "name": "先算 syslog 容量，再看承载日志的链路",
+        "description": "先看集群 EPS、采集带宽和保留容量。问题变成传输时间时，再打开带宽计算器。"
+      },
+      "es": {
+        "name": "Primero el volumen syslog y después el enlace que lleva los registros",
+        "description": "Lea el EPS del conjunto, el ancho de ingesta y el volumen de retención, y abra la calculadora de ancho cuando la pregunta sea el tiempo de transferencia."
+      },
+      "id": {
+        "name": "Volume syslog dulu, lalu tautan yang membawa log",
+        "description": "Baca EPS klaster, bandwidth ingest, dan volume retensi, lalu buka kalkulator bandwidth ketika pertanyaannya adalah waktu transfer."
+      },
+      "ptBR": {
+        "name": "Primeiro o volume syslog e depois o enlace que leva os logs",
+        "description": "Leia o EPS do conjunto, a banda de ingestão e o volume de retenção, e abra a calculadora de banda quando a pergunta for o tempo de transferência."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "syslog-eps-storage-calculator",
+        "translations": {
+          "en": {
+            "action": "Read cluster EPS, ingest bandwidth, daily volume and retention storage"
+          },
+          "zh": {
+            "action": "查看集群 EPS、采集带宽、每日日志量和保留存储"
+          },
+          "es": {
+            "action": "Lea el EPS del conjunto, el ancho de ingesta, el volumen diario y la retención"
+          },
+          "id": {
+            "action": "Baca EPS klaster, bandwidth ingest, volume harian, dan penyimpanan retensi"
+          },
+          "ptBR": {
+            "action": "Leia o EPS do conjunto, a banda de ingestão, o volume diário e a retenção"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "bandwidth-calculator",
+        "translations": {
+          "en": {
+            "action": "Turn a data volume and a link rate into transfer time"
+          },
+          "zh": {
+            "action": "用数据量和链路速率计算传输时间"
+          },
+          "es": {
+            "action": "Pase un volumen y una tasa de enlace a tiempo de transferencia"
+          },
+          "id": {
+            "action": "Ubah volume data dan laju tautan menjadi waktu transfer"
+          },
+          "ptBR": {
+            "action": "Transforme um volume e uma taxa de enlace em tempo de transferência"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lacp-failure-and-uplink-oversubscription",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "ip-networking",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "LAG member loss first, then access-port oversubscription",
+        "description": "Read surviving LAG capacity and post-failure utilization, then open the switch uplink calculator when the question is access ports versus uplink capacity."
+      },
+      "zh": {
+        "name": "先看聚合成员丢失，再看接入端口超售",
+        "description": "先看幸存聚合容量和故障后利用率。问题变成接入端口相对上联容量时，再打开交换机上联计算器。"
+      },
+      "es": {
+        "name": "Primero la pérdida de un miembro del LAG y después la sobresuscripción de acceso",
+        "description": "Lea la capacidad superviviente y la utilización tras el fallo, y abra la calculadora de uplink cuando la pregunta sea puertos de acceso frente a capacidad de uplink."
+      },
+      "id": {
+        "name": "Kehilangan anggota LAG dulu, lalu oversubscription port akses",
+        "description": "Baca kapasitas LAG tersisa dan utilisasi setelah gagal, lalu buka kalkulator uplink ketika pertanyaannya adalah port akses dibanding kapasitas uplink."
+      },
+      "ptBR": {
+        "name": "Primeiro a perda de um membro do LAG e depois a sobressubscrição de acesso",
+        "description": "Leia a capacidade sobrevivente e a utilização após a falha, e abra a calculadora de uplink quando a pergunta for portas de acesso versus capacidade de uplink."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "lacp-member-failure-planner",
+        "translations": {
+          "en": {
+            "action": "Read nominal capacity, surviving capacity, utilization and pass, warning or fail"
+          },
+          "zh": {
+            "action": "查看标称容量、幸存容量、利用率，以及通过、警告或失败"
+          },
+          "es": {
+            "action": "Lea la capacidad nominal, la superviviente, la utilización y el resultado de pasa, aviso o falla"
+          },
+          "id": {
+            "action": "Baca kapasitas nominal, kapasitas tersisa, utilisasi, dan hasil lulus, peringatan, atau gagal"
+          },
+          "ptBR": {
+            "action": "Leia a capacidade nominal, a sobrevivente, a utilização e o resultado de passa, aviso ou falha"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "switch-uplink-oversubscription-calculator",
+        "translations": {
+          "en": {
+            "action": "Size switch uplinks from access ports, utilization and redundancy"
+          },
+          "zh": {
+            "action": "按接入端口、利用率和冗余规划交换机上联"
+          },
+          "es": {
+            "action": "Dimensione los uplinks del switch según puertos de acceso, utilización y redundancia"
+          },
+          "id": {
+            "action": "Hitung uplink switch dari port akses, utilisasi, dan redundansi"
+          },
+          "ptBR": {
+            "action": "Dimensione os uplinks do switch a partir das portas de acesso, da utilização e da redundância"
+          }
+        }
+      }
+    ]
   }
 ]
