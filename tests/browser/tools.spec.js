@@ -59,6 +59,11 @@ const calculationOutputs={
   ,"pathway-fill-calculator":["#out-fillPercent .num","—"]
   ,"copper-propagation-delay-calculator":["#out-delayNs .num","—"]
   ,"shannon-capacity-calculator":["#out-capacityMbps .num","—"]
+  ,"server-storage-iops-planner":["#out-effectiveIops .num","—"]
+  ,"mimo-throughput-estimator":["#out-netMbps .num","—"]
+  ,"netflow-ipfix-storage-calculator":["#out-retentionGB .num","—"]
+  ,"syslog-eps-storage-calculator":["#out-retentionGB .num","—"]
+  ,"lacp-member-failure-planner":["#out-survivingGbps .num","—"]
 };
 const contentContracts={
   "fiber-loss":{
