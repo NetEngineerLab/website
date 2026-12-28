@@ -117,7 +117,8 @@ const fieldOpsTools=new Set([
  "transmission-ring-optimization-risk-analyzer","ups-capacity-battery-runtime-calculator","vlan-ip-capacity-planner","vm-memory-planner",
  "wifi-coverage-capacity-planner","wireless-link-budget-calculator",
  "server-vcpu-oversubscription-planner","dwdm-channel-capacity-planner","ethernet-ber-test-time-calculator","pon-port-user-bandwidth-calculator","ran-fronthaul-bandwidth-calculator",
- "server-nic-port-bandwidth-planner","interface-error-packet-loss-calculator","otn-link-capacity-planner","yang-path-explorer","olt-pon-port-capacity-planner"
+ "server-nic-port-bandwidth-planner","interface-error-packet-loss-calculator","otn-link-capacity-planner","yang-path-explorer","olt-pon-port-capacity-planner",
+ "firewall-throughput-sizing-calculator","cloud-nat-port-capacity-calculator","snmp-polling-capacity-calculator","dhcp-scope-capacity-calculator","wan-failover-capacity-planner"
 ]);
 const assetVersionCache=new Map();
 function isRootDirectoryRoute(route){return rootDirectoryRoutes.has(route)}

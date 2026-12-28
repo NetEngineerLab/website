@@ -3503,5 +3503,370 @@
         }
       }
     ]
+  },
+  {
+    "id": "firewall-throughput-and-packet-rate",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "ip-networking",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Size the firewall, then read the packet rate on the wire",
+        "description": "Turn peak traffic and sessions into required firewall capacity, then open the Ethernet serialization calculator for frame timing."
+      },
+      "zh": {
+        "name": "先估算防火墙容量，再看线路上的包速率",
+        "description": "先把峰值流量和会话换成防火墙所需容量，再打开以太网串行化计算器看帧时序。"
+      },
+      "es": {
+        "name": "Dimensione el cortafuegos y después lea la tasa de paquetes en el cable",
+        "description": "Pase el tráfico pico y las sesiones a la capacidad del cortafuegos y abra la calculadora de serialización Ethernet."
+      },
+      "id": {
+        "name": "Ukur firewall, lalu baca laju paket di kabel",
+        "description": "Ubah trafik puncak dan sesi menjadi kapasitas firewall, lalu buka kalkulator serialisasi Ethernet."
+      },
+      "ptBR": {
+        "name": "Dimensione o firewall e depois leia a taxa de pacotes no fio",
+        "description": "Transforme o tráfego de pico e as sessões na capacidade do firewall e abra a calculadora de serialização Ethernet."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "firewall-throughput-sizing-calculator",
+        "translations": {
+          "en": {
+            "action": "Read required throughput, packet rate, sessions and CPS"
+          },
+          "zh": {
+            "action": "查看所需吞吐、包速率、会话和每秒新建连接"
+          },
+          "es": {
+            "action": "Lea el rendimiento, la tasa de paquetes, las sesiones y las CPS"
+          },
+          "id": {
+            "action": "Baca throughput, laju paket, sesi, dan CPS yang diperlukan"
+          },
+          "ptBR": {
+            "action": "Leia a vazão, a taxa de pacotes, as sessões e as CPS necessárias"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "ethernet-serialization-delay-calculator",
+        "translations": {
+          "en": {
+            "action": "Turn a frame size and a line rate into serialization delay and frames per second"
+          },
+          "zh": {
+            "action": "用帧长和线路速率计算串行化时延和每秒帧数"
+          },
+          "es": {
+            "action": "Pase un tamaño de trama y una tasa a retardo de serialización y tramas por segundo"
+          },
+          "id": {
+            "action": "Ubah ukuran bingkai dan laju saluran menjadi tunda serialisasi dan bingkai per detik"
+          },
+          "ptBR": {
+            "action": "Transforme um tamanho de quadro e uma taxa em atraso de serialização e quadros por segundo"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cloud-nat-ports-and-ipv6",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "ip-networking",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Count the SNAT ports, then plan the IPv6 NAT layout",
+        "description": "Size the cloud NAT port pool, then open the IPv6 NAT planner for prefix and translation layout."
+      },
+      "zh": {
+        "name": "先数 SNAT 端口，再规划 IPv6 NAT",
+        "description": "先估算云 NAT 端口池，再打开 IPv6 NAT 规划器看前缀和转换布局。"
+      },
+      "es": {
+        "name": "Cuente los puertos SNAT y después planifique el NAT IPv6",
+        "description": "Dimensione el pool de puertos NAT y abra el planificador NAT IPv6."
+      },
+      "id": {
+        "name": "Hitung port SNAT, lalu rencanakan NAT IPv6",
+        "description": "Ukur kolam port NAT awan, lalu buka perencana NAT IPv6."
+      },
+      "ptBR": {
+        "name": "Conte as portas SNAT e depois planeje o NAT IPv6",
+        "description": "Dimensione o pool de portas NAT e abra o planejador de NAT IPv6."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "cloud-nat-port-capacity-calculator",
+        "translations": {
+          "en": {
+            "action": "Read the port pool, allocation and SNAT exhaustion status"
+          },
+          "zh": {
+            "action": "查看端口池、分配和 SNAT 耗尽状态"
+          },
+          "es": {
+            "action": "Lea el pool, la asignación y el estado de agotamiento SNAT"
+          },
+          "id": {
+            "action": "Baca kolam port, alokasi, dan status kehabisan SNAT"
+          },
+          "ptBR": {
+            "action": "Leia o pool, a alocação e o estado de esgotamento SNAT"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "ipv6-nat-planner",
+        "translations": {
+          "en": {
+            "action": "Plan IPv6 NAT prefixes and translation layout"
+          },
+          "zh": {
+            "action": "规划 IPv6 NAT 前缀和转换布局"
+          },
+          "es": {
+            "action": "Planifique los prefijos NAT IPv6 y el diseño de traducción"
+          },
+          "id": {
+            "action": "Rencanakan prefiks NAT IPv6 dan tata letak translasi"
+          },
+          "ptBR": {
+            "action": "Planeje os prefixos de NAT IPv6 e o desenho da tradução"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "snmp-polling-and-capacity-forecast",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "operations",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Size the SNMP poll, then forecast collector capacity",
+        "description": "Count OIDs, rate and daily volume, then open the network capacity forecast planner."
+      },
+      "zh": {
+        "name": "先估算 SNMP 轮询，再预测采集容量",
+        "description": "先算出 OID、速率和日流量，再打开网络容量预测规划器。"
+      },
+      "es": {
+        "name": "Dimensione el sondeo SNMP y después prevea la capacidad del colector",
+        "description": "Cuente OID, tasa y volumen diario, y abra el planificador de previsión de capacidad."
+      },
+      "id": {
+        "name": "Ukur polling SNMP, lalu perkirakan kapasitas kolektor",
+        "description": "Hitung OID, laju, dan volume harian, lalu buka perencana perkiraan kapasitas jaringan."
+      },
+      "ptBR": {
+        "name": "Dimensione o polling SNMP e depois preveja a capacidade do coletor",
+        "description": "Conte OIDs, taxa e volume diário, e abra o planejador de previsão de capacidade."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "snmp-polling-capacity-calculator",
+        "translations": {
+          "en": {
+            "action": "Read OIDs per cycle, polling rate, bandwidth and daily volume"
+          },
+          "zh": {
+            "action": "查看每周期 OID、轮询速率、带宽和日流量"
+          },
+          "es": {
+            "action": "Lea OID por ciclo, tasa, ancho de banda y volumen diario"
+          },
+          "id": {
+            "action": "Baca OID per siklus, laju polling, bandwidth, dan volume harian"
+          },
+          "ptBR": {
+            "action": "Leia OIDs por ciclo, taxa, banda e volume diário"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "network-capacity-forecast-planner",
+        "translations": {
+          "en": {
+            "action": "Forecast growth of the monitored network"
+          },
+          "zh": {
+            "action": "预测被监控网络的增长"
+          },
+          "es": {
+            "action": "Prevea el crecimiento de la red monitorizada"
+          },
+          "id": {
+            "action": "Perkirakan pertumbuhan jaringan yang dipantau"
+          },
+          "ptBR": {
+            "action": "Preveja o crescimento da rede monitorada"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dhcp-scope-and-vlan-capacity",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "ip-networking",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Size the DHCP pool, then check the VLAN address plan",
+        "description": "Count the dynamic pool and lease renewals, then open the VLAN and IP capacity planner."
+      },
+      "zh": {
+        "name": "先估算 DHCP 地址池，再核对 VLAN 地址规划",
+        "description": "先算出动态地址池和续租次数，再打开 VLAN 与 IP 容量规划器。"
+      },
+      "es": {
+        "name": "Dimensione el pool DHCP y después revise el plan de direcciones VLAN",
+        "description": "Cuente el pool dinámico y las renovaciones, y abra el planificador de capacidad VLAN e IP."
+      },
+      "id": {
+        "name": "Ukur kolam DHCP, lalu periksa rencana alamat VLAN",
+        "description": "Hitung kolam dinamis dan pembaruan sewa, lalu buka perencana kapasitas VLAN dan IP."
+      },
+      "ptBR": {
+        "name": "Dimensione o pool DHCP e depois confira o plano de endereços VLAN",
+        "description": "Conte o pool dinâmico e as renovações, e abra o planejador de capacidade VLAN e IP."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "dhcp-scope-capacity-calculator",
+        "translations": {
+          "en": {
+            "action": "Read pool size, utilization, renewals and threshold status"
+          },
+          "zh": {
+            "action": "查看地址池大小、利用率、续租和阈值状态"
+          },
+          "es": {
+            "action": "Lea el tamaño del pool, la utilización, las renovaciones y el estado"
+          },
+          "id": {
+            "action": "Baca ukuran kolam, utilisasi, pembaruan, dan status ambang"
+          },
+          "ptBR": {
+            "action": "Leia o tamanho do pool, a utilização, as renovações e o estado"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "vlan-ip-capacity-planner",
+        "translations": {
+          "en": {
+            "action": "Check VLAN host capacity, reserved addresses and growth"
+          },
+          "zh": {
+            "action": "核对 VLAN 主机容量、保留地址和增长"
+          },
+          "es": {
+            "action": "Revise la capacidad de hosts VLAN, las reservas y el crecimiento"
+          },
+          "id": {
+            "action": "Periksa kapasitas host VLAN, alamat cadangan, dan pertumbuhan"
+          },
+          "ptBR": {
+            "action": "Confira a capacidade de hosts VLAN, as reservas e o crescimento"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "wan-failover-and-capacity-forecast",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "transport",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Check WAN failover capacity, then forecast growth",
+        "description": "See whether the backup holds all traffic or only critical traffic, then open the network capacity forecast planner."
+      },
+      "zh": {
+        "name": "先核对广域网切换容量，再预测增长",
+        "description": "先看备份链路能保住全部流量还是仅关键流量，再打开网络容量预测规划器。"
+      },
+      "es": {
+        "name": "Revise la capacidad de conmutación WAN y después prevea el crecimiento",
+        "description": "Vea si el respaldo sostiene todo el tráfico o solo el crítico, y abra el planificador de previsión de capacidad."
+      },
+      "id": {
+        "name": "Periksa kapasitas failover WAN, lalu perkirakan pertumbuhan",
+        "description": "Lihat apakah cadangan menahan semua trafik atau hanya trafik kritis, lalu buka perencana perkiraan kapasitas."
+      },
+      "ptBR": {
+        "name": "Confira a capacidade de failover WAN e depois preveja o crescimento",
+        "description": "Veja se o backup sustenta todo o tráfego ou só o crítico, e abra o planejador de previsão de capacidade."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "wan-failover-capacity-planner",
+        "translations": {
+          "en": {
+            "action": "Read failover utilization, headroom and survival status"
+          },
+          "zh": {
+            "action": "查看切换利用率、余量和能否保住"
+          },
+          "es": {
+            "action": "Lea la utilización, el margen y el estado de supervivencia"
+          },
+          "id": {
+            "action": "Baca utilisasi failover, sisa, dan status kelangsungan"
+          },
+          "ptBR": {
+            "action": "Leia a utilização, a folga e o estado de sobrevivência"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "network-capacity-forecast-planner",
+        "translations": {
+          "en": {
+            "action": "Forecast growth of the WAN demand"
+          },
+          "zh": {
+            "action": "预测广域网需求的增长"
+          },
+          "es": {
+            "action": "Prevea el crecimiento de la demanda WAN"
+          },
+          "id": {
+            "action": "Perkirakan pertumbuhan kebutuhan WAN"
+          },
+          "ptBR": {
+            "action": "Preveja o crescimento da demanda WAN"
+          }
+        }
+      }
+    ]
   }
 ]

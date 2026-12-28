@@ -59,6 +59,11 @@ const calculationOutputs={
   ,"pathway-fill-calculator":["#out-fillPercent .num","—"]
   ,"copper-propagation-delay-calculator":["#out-delayNs .num","—"]
   ,"shannon-capacity-calculator":["#out-capacityMbps .num","—"]
+  ,"firewall-throughput-sizing-calculator":["#out-requiredThroughputGbps .num","—"]
+  ,"cloud-nat-port-capacity-calculator":["#out-totalPortPool .num","—"]
+  ,"snmp-polling-capacity-calculator":["#out-totalOids .num","—"]
+  ,"dhcp-scope-capacity-calculator":["#out-poolSize .num","—"]
+  ,"wan-failover-capacity-planner":["#out-failoverAllPercent .num","—"]
 };
 const contentContracts={
   "fiber-loss":{

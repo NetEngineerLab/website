@@ -97,7 +97,12 @@ const intentByTool=Object.freeze({
   "interface-error-packet-loss-calculator":"calculation",
   "otn-link-capacity-planner":"planning",
   "yang-path-explorer":"planning",
-  "olt-pon-port-capacity-planner":"planning"
+  "olt-pon-port-capacity-planner":"planning",
+  "firewall-throughput-sizing-calculator":"sizing",
+  "cloud-nat-port-capacity-calculator":"planning",
+  "snmp-polling-capacity-calculator":"planning",
+  "dhcp-scope-capacity-calculator":"planning",
+  "wan-failover-capacity-planner":"planning"
 });
 const intentLabels=Object.freeze({
   calculation:{en:"calculation",zh:"计算",es:"cálculo"},
