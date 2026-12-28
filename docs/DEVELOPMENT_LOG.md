@@ -18,6 +18,13 @@
 
 ## 已完成批次
 
+### 2026-12-28 — 五个网络与运维容量工具
+
+- 状态：`LOCAL PASS`（本地引擎测试、`build:i18n`、链接检查和桌面/375px 页面核验已通过；用户尚未审核，不是 `VALIDATOR PASS`，也不是线上验收）。
+- 实现提交：`baa127782`。预览分支 `cursor/five-network-ops-tools-de56`，未合并，未部署生产。
+- 范围：新增防火墙吞吐与会话规模、云 NAT 端口容量、SNMP 轮询容量、DHCP 地址池容量、WAN 故障切换容量五个工具。每个工具提供英文、简体中文、西班牙语、印尼语和巴西葡萄牙语页面，并接入 registry、sitemap、hreflang、五语工具目录和结果工作区。未改动已有工具公式、行为和 slug，也未纳入未合并的 PR #119 与 PR #142。
+- 本地验证：五个引擎测试 PASS；`npm run validate:i18n` PASS（929 sitemap URLs）；内部链接 PASS（1028 HTML）；result workspace PASS（445 tool pages）。默认例题在加载后算出：防火墙 13 Gbps，NAT 端口池 129024，SNMP 96000 OIDs，DHCP 动态池 244，WAN 备份链路全流量利用率 70%。无效输入会清空旧结果。1440px 与 375px 无横向溢出。`npm run validate:architecture` 仍报告与本次五个工具无关的既有问题。
+
 ### 2026-10-18 — 去掉重复的可见 FAQ
 
 - 状态：`LOCAL PASS`（本地构建、`npm test` 和浏览器套件已通过；用户尚未审核，不是 `VALIDATOR PASS`，也不是线上验收）。

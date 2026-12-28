@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-snmp-polling-capacity-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-8e66bb1f9726-80389ee8e713";
+const CACHE = "nel-snmp-polling-capacity-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-8e66bb1f9726-bda9cc11a4cf";
 const CORE = [
   "./",
   "./index.html",
@@ -9,6 +9,17 @@ const CORE = [
   "./js/app.js?v=41d8f2ad7e42",
   "./js/engine.js",
   "./js/pwa.js",
+  "../../assets/icons/favicon.svg?v=1.9.5-06",
+  "../../assets/css/mobile-branding.css?v=345784b6b020",
+  "../../assets/css/result-workspace.css?v=5258447fed29",
+  "../../assets/css/tool-layout.css?v=268d0f012ab8",
+  "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
+  "../../assets/images/logo.svg",
+  "./js/engine.js?v=78d7becb60eb",
+  "../../assets/js/result-workspace.js?v=0a6f9818699b",
+  "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
+  "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
+  "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
   "../../data/locales.js?v=7789cba6302b",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
@@ -44,18 +55,7 @@ const CORE = [
   "./manifest-id.webmanifest",
   "./pt-br/",
   "./pt-br/index.html",
-  "./manifest-pt-br.webmanifest",
-  "../../assets/icons/favicon.svg?v=1.9.5-06",
-  "../../assets/css/mobile-branding.css?v=345784b6b020",
-  "../../assets/css/result-workspace.css?v=5258447fed29",
-  "../../assets/css/tool-layout.css?v=268d0f012ab8",
-  "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
-  "../../assets/images/logo.svg",
-  "./js/engine.js?v=78d7becb60eb",
-  "../../assets/js/result-workspace.js?v=0a6f9818699b",
-  "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
-  "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
-  "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d"
+  "./manifest-pt-br.webmanifest"
 ];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));
