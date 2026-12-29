@@ -1,0 +1,23 @@
+"use strict";
+const assert = require("assert");
+const engine = require("../js/engine.js");
+function reference(hops) { return hops.reduce((sum, item) => sum + item, 0); }
+const normal = engine.calculate({ metricStyle: "narrow", hopMetrics: "10, 10, 20" });
+assert.equal(normal.ok, true);
+assert.equal(normal.values.pathMetric, reference([10, 10, 20]));
+assert.equal(normal.values.hopCount, 3);
+assert.equal(normal.values.maxPath, 1023);
+assert.equal(normal.values.remaining, 1023 - 40);
+const wide = engine.calculate({ metricStyle: "wide", hopMetrics: "100, 200" });
+assert.equal(wide.ok, true);
+assert.equal(wide.values.pathMetric, 300);
+assert.equal(wide.values.maxInterface, 16777214);
+assert.notStrictEqual(wide.values.pathMetric, normal.values.pathMetric);
+assert.equal(engine.calculate({ metricStyle: "narrow", hopMetrics: "64" }).ok, false);
+assert.equal(engine.calculate({ metricStyle: "narrow", hopMetrics: "" }).ok, false);
+assert.equal(engine.calculate({ metricStyle: "wide", hopMetrics: "16777215" }).ok, false);
+assert.equal(engine.calculate({ metricStyle: "other", hopMetrics: "10" }).ok, false);
+const boundary = engine.calculate({ metricStyle: "narrow", hopMetrics: "63" });
+assert.equal(boundary.ok, true);
+assert.equal(boundary.values.pathMetric, 63);
+console.log("isis-metric-calculator engine tests PASS");

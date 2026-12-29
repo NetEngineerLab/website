@@ -3503,5 +3503,735 @@
         }
       }
     ]
+  },
+  {
+    "id": "isis-metric-and-ospf-cost",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "routing",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "IS-IS path metric first, then OSPF cost if that protocol is in use",
+        "description": "Add the IS-IS hop metrics, then open the OSPF cost calculator when the same path is also planned with OSPF."
+      },
+      "zh": {
+        "name": "先算 IS-IS 路径度量，若现网用 OSPF 再看开销",
+        "description": "先加总 IS-IS 各跳度量。同一条路径若还用 OSPF 规划，再打开 OSPF 开销计算器。"
+      },
+      "es": {
+        "name": "Primero la métrica IS-IS y después el coste OSPF si ese protocolo está en uso",
+        "description": "Sume las métricas IS-IS y abra la calculadora de coste OSPF cuando el mismo camino también se planifique con OSPF."
+      },
+      "id": {
+        "name": "Metrik jalur IS-IS dulu, lalu biaya OSPF jika protokol itu dipakai",
+        "description": "Jumlahkan metrik hop IS-IS, lalu buka kalkulator biaya OSPF jika jalur yang sama juga direncana dengan OSPF."
+      },
+      "ptBR": {
+        "name": "Primeiro a métrica IS-IS e depois o custo OSPF se esse protocolo estiver em uso",
+        "description": "Some as métricas IS-IS e abra a calculadora de custo OSPF quando o mesmo caminho também for planejado com OSPF."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "isis-metric-calculator",
+        "translations": {
+          "en": {
+            "action": "Add hop metrics and check the narrow or wide path limit"
+          },
+          "zh": {
+            "action": "加总各跳度量并核对窄度量或宽度量路径上限"
+          },
+          "es": {
+            "action": "Sume las métricas de salto y compruebe el límite estrecho o ancho"
+          },
+          "id": {
+            "action": "Jumlahkan metrik hop dan periksa batas jalur sempit atau lebar"
+          },
+          "ptBR": {
+            "action": "Some as métricas de salto e confira o limite estreito ou largo"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "ospf-cost-calculator",
+        "translations": {
+          "en": {
+            "action": "Compute OSPF interface cost from reference and interface bandwidth"
+          },
+          "zh": {
+            "action": "用参考带宽和接口带宽计算 OSPF 接口开销"
+          },
+          "es": {
+            "action": "Calcule el coste OSPF a partir del ancho de referencia y de la interfaz"
+          },
+          "id": {
+            "action": "Hitung biaya antarmuka OSPF dari bandwidth acuan dan antarmuka"
+          },
+          "ptBR": {
+            "action": "Calcule o custo OSPF a partir da largura de referência e da interface"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "satellite-delay-and-fiber-latency",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "wireless",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Satellite delay first, then a fiber hop if the path continues on fiber",
+        "description": "Read the one-way and round-trip satellite delay, then open the fiber latency calculator when the gateway continues over fiber."
+      },
+      "zh": {
+        "name": "先算卫星时延，路径若继续走光纤再看光纤时延",
+        "description": "先看卫星单程和往返时延。信关站之后若走光纤，再打开光纤时延计算器。"
+      },
+      "es": {
+        "name": "Primero el retardo de satélite y después el salto de fibra si el camino sigue por fibra",
+        "description": "Lea el retardo de satélite de ida y de ida y vuelta, y abra la calculadora de latencia de fibra cuando la pasarela continúe por fibra."
+      },
+      "id": {
+        "name": "Tunda satelit dulu, lalu lompatan serat jika jalur berlanjut di serat",
+        "description": "Baca tunda satelit satu arah dan pulang-pergi, lalu buka kalkulator latensi serat ketika gateway berlanjut melalui serat."
+      },
+      "ptBR": {
+        "name": "Primeiro o atraso de satélite e depois o salto de fibra se o caminho seguir na fibra",
+        "description": "Leia o atraso de satélite de ida e de ida e volta e abra a calculadora de latência da fibra quando o gateway continuar pela fibra."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "satellite-propagation-delay-calculator",
+        "translations": {
+          "en": {
+            "action": "Read slant range, one-way delay and round-trip delay"
+          },
+          "zh": {
+            "action": "查看斜距、单程时延和往返时延"
+          },
+          "es": {
+            "action": "Lea la distancia oblicua, el retardo de ida y el de ida y vuelta"
+          },
+          "id": {
+            "action": "Baca jarak miring, tunda satu arah, dan tunda pulang-pergi"
+          },
+          "ptBR": {
+            "action": "Leia a distância oblíqua, o atraso de ida e o de ida e volta"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "fiber-latency-calculator",
+        "translations": {
+          "en": {
+            "action": "Compute one-way and round-trip fiber propagation delay"
+          },
+          "zh": {
+            "action": "计算光纤单程和往返传播时延"
+          },
+          "es": {
+            "action": "Calcule el retardo de propagación de fibra de ida y de ida y vuelta"
+          },
+          "id": {
+            "action": "Hitung tunda propagasi serat satu arah dan pulang-pergi"
+          },
+          "ptBR": {
+            "action": "Calcule o atraso de propagação da fibra de ida e de ida e volta"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "satellite-doppler-and-link-budget",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "wireless",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Doppler offset first, then the radio link budget",
+        "description": "Read the carrier shift, then open the wireless link budget when the question is power and fade margin."
+      },
+      "zh": {
+        "name": "先算多普勒偏移，再看无线链路预算",
+        "description": "先看载波频移。问题变成功率和衰落余量时，再打开无线链路预算。"
+      },
+      "es": {
+        "name": "Primero el desplazamiento Doppler y después el presupuesto del radioenlace",
+        "description": "Lea el desplazamiento de la portadora y abra el presupuesto inalámbrico cuando la pregunta sea potencia y margen."
+      },
+      "id": {
+        "name": "Ofset Doppler dulu, lalu anggaran tautan radio",
+        "description": "Baca geseran pembawa, lalu buka anggaran tautan nirkabel ketika pertanyaannya daya dan margin fading."
+      },
+      "ptBR": {
+        "name": "Primeiro o desvio Doppler e depois o orçamento do enlace de rádio",
+        "description": "Leia o desvio da portadora e abra o orçamento sem fio quando a pergunta for potência e margem."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "satellite-doppler-shift-calculator",
+        "translations": {
+          "en": {
+            "action": "Read Doppler shift, signed offset and received frequency"
+          },
+          "zh": {
+            "action": "查看多普勒频移、带符号偏移和接收频率"
+          },
+          "es": {
+            "action": "Lea el desplazamiento Doppler, el offset con signo y la frecuencia recibida"
+          },
+          "id": {
+            "action": "Baca geseran Doppler, ofset bertanda, dan frekuensi terima"
+          },
+          "ptBR": {
+            "action": "Leia o desvio Doppler, o deslocamento com sinal e a frequência recebida"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "wireless-link-budget-calculator",
+        "translations": {
+          "en": {
+            "action": "Read EIRP, free-space loss, fade margin and Fresnel clearance"
+          },
+          "zh": {
+            "action": "查看 EIRP、自由空间损耗、衰落余量和菲涅尔间隙"
+          },
+          "es": {
+            "action": "Lea EIRP, pérdida en espacio libre, margen de desvanecimiento y despeje de Fresnel"
+          },
+          "id": {
+            "action": "Baca EIRP, rugi ruang bebas, margin fading, dan kelonggaran Fresnel"
+          },
+          "ptBR": {
+            "action": "Leia EIRP, perda no espaço livre, margem de desvanecimento e folga de Fresnel"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dhcp-scope-and-subnet",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "ip-networking",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "DHCP pool first, then the subnet that holds it",
+        "description": "Size the lease pool, then open the subnet calculator to confirm the prefix that contains those addresses."
+      },
+      "zh": {
+        "name": "先算 DHCP 地址池，再核对它所在的子网",
+        "description": "先估算租约地址池，再打开子网计算器，确认包含这些地址的前缀。"
+      },
+      "es": {
+        "name": "Primero el grupo DHCP y después la subred que lo contiene",
+        "description": "Dimensione el grupo de arrendamientos y abra la calculadora de subred para confirmar el prefijo que contiene esas direcciones."
+      },
+      "id": {
+        "name": "Kolam DHCP dulu, lalu subnet yang menampungnya",
+        "description": "Ukur kolam sewa, lalu buka kalkulator subnet untuk memastikan prefiks yang memuat alamat itu."
+      },
+      "ptBR": {
+        "name": "Primeiro o pool DHCP e depois a sub-rede que o contém",
+        "description": "Dimensione o pool de concessões e abra a calculadora de sub-rede para confirmar o prefixo que contém esses endereços."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "dhcp-scope-capacity-calculator",
+        "translations": {
+          "en": {
+            "action": "Count usable leases and remaining pool capacity"
+          },
+          "zh": {
+            "action": "统计可用租约和地址池剩余容量"
+          },
+          "es": {
+            "action": "Cuente los arrendamientos útiles y la capacidad restante"
+          },
+          "id": {
+            "action": "Hitung sewa terpakai dan sisa kapasitas kolam"
+          },
+          "ptBR": {
+            "action": "Conte as concessões úteis e a capacidade restante"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "subnet-calculator",
+        "translations": {
+          "en": {
+            "action": "Read network, broadcast and usable hosts for the prefix"
+          },
+          "zh": {
+            "action": "查看该前缀的网络地址、广播地址和可用主机"
+          },
+          "es": {
+            "action": "Lea red, difusión y hosts útiles del prefijo"
+          },
+          "id": {
+            "action": "Baca jaringan, siaran, dan host terpakai untuk prefiks itu"
+          },
+          "ptBR": {
+            "action": "Leia rede, broadcast e hosts úteis do prefixo"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "snmp-poll-and-interface-counters",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "operations",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Polling load first, then interface counters",
+        "description": "Size the SNMP poll, then open the interface error calculator when the collected counters need a loss rate."
+      },
+      "zh": {
+        "name": "先算轮询负载，再看接口计数",
+        "description": "先估算 SNMP 轮询。采集到的计数需要算丢包率时，再打开接口错包计算器。"
+      },
+      "es": {
+        "name": "Primero la carga de sondeo y después los contadores de interfaz",
+        "description": "Dimensione el sondeo SNMP y abra la calculadora de errores cuando los contadores necesiten una tasa de pérdida."
+      },
+      "id": {
+        "name": "Beban polling dulu, lalu penghitung antarmuka",
+        "description": "Ukur polling SNMP, lalu buka kalkulator galat antarmuka ketika penghitung yang dikumpulkan perlu tingkat kehilangan."
+      },
+      "ptBR": {
+        "name": "Primeiro a carga de sondagem e depois os contadores da interface",
+        "description": "Dimensione a sondagem SNMP e abra a calculadora de erros quando os contadores precisarem de uma taxa de perda."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "snmp-polling-capacity-calculator",
+        "translations": {
+          "en": {
+            "action": "Read poll rate, bytes per cycle and polling bandwidth"
+          },
+          "zh": {
+            "action": "查看轮询速率、每周期字节和轮询带宽"
+          },
+          "es": {
+            "action": "Lea la tasa de sondeo, los bytes por ciclo y el ancho de banda"
+          },
+          "id": {
+            "action": "Baca laju polling, byte per siklus, dan bandwidth polling"
+          },
+          "ptBR": {
+            "action": "Leia a taxa de sondagem, os bytes por ciclo e a banda"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "interface-error-packet-loss-calculator",
+        "translations": {
+          "en": {
+            "action": "Turn interface packet counters into error and loss rates"
+          },
+          "zh": {
+            "action": "用接口数据包计数算出错包率和丢包率"
+          },
+          "es": {
+            "action": "Pase los contadores de paquetes a tasas de error y pérdida"
+          },
+          "id": {
+            "action": "Ubah penghitung paket antarmuka menjadi tingkat galat dan kehilangan"
+          },
+          "ptBR": {
+            "action": "Transforme os contadores de pacotes em taxas de erro e perda"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ipfix-storage-and-export",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "operations",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Flow storage first, then the management poll that feeds operations",
+        "description": "Size retained IPFIX records, then open the bandwidth calculator when the export rate itself must fit a collector link."
+      },
+      "zh": {
+        "name": "先算流记录存储，再看运维采集",
+        "description": "先估算保留的 IPFIX 记录。导出速率本身要放进采集链路时，再打开带宽计算器。"
+      },
+      "es": {
+        "name": "Primero el almacén de flujos y después el sondeo de gestión",
+        "description": "Dimensione los registros IPFIX y abra la calculadora de ancho de banda cuando la tasa de exportación deba caber en el enlace del colector."
+      },
+      "id": {
+        "name": "Penyimpanan aliran dulu, lalu polling manajemen",
+        "description": "Ukur rekaman IPFIX, lalu buka kalkulator bandwidth ketika laju ekspor harus muat di tautan kolektor."
+      },
+      "ptBR": {
+        "name": "Primeiro o armazenamento de fluxos e depois a sondagem de gestão",
+        "description": "Dimensione os registros IPFIX e abra a calculadora de banda quando a taxa de exportação precisar caber no enlace do coletor."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "ipfix-storage-calculator",
+        "translations": {
+          "en": {
+            "action": "Read retained records and stored volume in GiB and GB"
+          },
+          "zh": {
+            "action": "查看保留记录数以及 GiB、GB 两种存储容量"
+          },
+          "es": {
+            "action": "Lea los registros retenidos y el volumen en GiB y GB"
+          },
+          "id": {
+            "action": "Baca rekaman yang disimpan dan volume dalam GiB dan GB"
+          },
+          "ptBR": {
+            "action": "Leia os registros retidos e o volume em GiB e GB"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "bandwidth-calculator",
+        "translations": {
+          "en": {
+            "action": "Turn a file size and a link rate into transfer time"
+          },
+          "zh": {
+            "action": "用文件大小和链路速率计算传输时间"
+          },
+          "es": {
+            "action": "Pase un tamaño de archivo y una tasa de enlace a tiempo de transferencia"
+          },
+          "id": {
+            "action": "Ubah ukuran berkas dan laju tautan menjadi waktu transfer"
+          },
+          "ptBR": {
+            "action": "Transforme um tamanho de arquivo e uma taxa de enlace em tempo de transferência"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "qos-queues-and-uplink",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "switching",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Queue shares first, then uplink capacity",
+        "description": "Split the link among queues, then open the uplink oversubscription calculator when the question is access versus uplink capacity."
+      },
+      "zh": {
+        "name": "先分队列份额，再看上联容量",
+        "description": "先把链路分给各队列。问题变成接入与上联容量时，再打开上联超分计算器。"
+      },
+      "es": {
+        "name": "Primero las partes de cola y después la capacidad del uplink",
+        "description": "Reparta el enlace entre colas y abra la calculadora de sobreasignación cuando la pregunta sea acceso frente a uplink."
+      },
+      "id": {
+        "name": "Bagian antrean dulu, lalu kapasitas uplink",
+        "description": "Bagi tautan ke antrean, lalu buka kalkulator oversubscription uplink ketika pertanyaannya akses versus kapasitas uplink."
+      },
+      "ptBR": {
+        "name": "Primeiro as partes das filas e depois a capacidade do uplink",
+        "description": "Reparta o enlace entre filas e abra a calculadora de oversubscription quando a pergunta for acesso versus uplink."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "qos-queue-bandwidth-allocator",
+        "translations": {
+          "en": {
+            "action": "Read the weighted bandwidth of each queue"
+          },
+          "zh": {
+            "action": "查看每个队列按权重得到的带宽"
+          },
+          "es": {
+            "action": "Lea el ancho ponderado de cada cola"
+          },
+          "id": {
+            "action": "Baca bandwidth berbobot setiap antrean"
+          },
+          "ptBR": {
+            "action": "Leia a banda ponderada de cada fila"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "switch-uplink-oversubscription-calculator",
+        "translations": {
+          "en": {
+            "action": "Compare access bandwidth with uplink capacity and oversubscription"
+          },
+          "zh": {
+            "action": "比较接入带宽、上联容量和超分比"
+          },
+          "es": {
+            "action": "Compare el ancho de acceso con la capacidad del uplink y la sobreasignación"
+          },
+          "id": {
+            "action": "Bandingkan bandwidth akses dengan kapasitas uplink dan oversubscription"
+          },
+          "ptBR": {
+            "action": "Compare a banda de acesso com a capacidade do uplink e a oversubscription"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "erlang-b-and-queue-delay",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "ip-networking",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Blocking first, then waiting delay if the system queues",
+        "description": "Read Erlang B blocking, then open the M/M/1 queue delay calculator when blocked work waits instead of being lost."
+      },
+      "zh": {
+        "name": "先算阻塞，系统若排队再看等待时延",
+        "description": "先看 Erlang B 阻塞。被阻塞的业务若改为等待而不是丢失，再打开 M/M/1 排队时延计算器。"
+      },
+      "es": {
+        "name": "Primero el bloqueo y después el retardo de espera si el sistema encola",
+        "description": "Lea el bloqueo Erlang B y abra la calculadora M/M/1 cuando el trabajo bloqueado espere en lugar de perderse."
+      },
+      "id": {
+        "name": "Pemblokiran dulu, lalu tunda tunggu jika sistem mengantre",
+        "description": "Baca pemblokiran Erlang B, lalu buka kalkulator tunda antrean M/M/1 ketika pekerjaan yang terblokir menunggu, bukan hilang."
+      },
+      "ptBR": {
+        "name": "Primeiro o bloqueio e depois o atraso de espera se o sistema enfileirar",
+        "description": "Leia o bloqueio Erlang B e abra a calculadora M/M/1 quando o trabalho bloqueado esperar em vez de se perder."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "erlang-b-blocking-calculator",
+        "translations": {
+          "en": {
+            "action": "Read blocking, grade of service, carried load and lost load"
+          },
+          "zh": {
+            "action": "查看阻塞、服务等级、完成话务量和损失话务量"
+          },
+          "es": {
+            "action": "Lea el bloqueo, el grado de servicio, la carga cursada y la perdida"
+          },
+          "id": {
+            "action": "Baca pemblokiran, tingkat layanan, beban terlayani, dan beban hilang"
+          },
+          "ptBR": {
+            "action": "Leia o bloqueio, o grau de serviço, a carga cursada e a perdida"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "mm1-queue-delay-calculator",
+        "translations": {
+          "en": {
+            "action": "Read M/M/1 waiting time from arrival and service rates"
+          },
+          "zh": {
+            "action": "用到达率和服务率计算 M/M/1 等待时间"
+          },
+          "es": {
+            "action": "Lea el tiempo de espera M/M/1 a partir de las tasas de llegada y servicio"
+          },
+          "id": {
+            "action": "Baca waktu tunggu M/M/1 dari laju kedatangan dan layanan"
+          },
+          "ptBR": {
+            "action": "Leia o tempo de espera M/M/1 a partir das taxas de chegada e serviço"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "voip-delay-and-fiber-latency",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "ip-networking",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Mouth-to-ear budget first, then the fiber hop",
+        "description": "Add the voice delays, then open the fiber latency calculator when the network delay comes from a fiber path."
+      },
+      "zh": {
+        "name": "先算嘴到耳预算，再看光纤那一跳",
+        "description": "先加总语音时延。网络时延来自光纤路径时，再打开光纤时延计算器。"
+      },
+      "es": {
+        "name": "Primero el presupuesto boca-oído y después el salto de fibra",
+        "description": "Sume los retardos de voz y abra la calculadora de latencia de fibra cuando el retardo de red venga de un camino de fibra."
+      },
+      "id": {
+        "name": "Anggaran mulut-ke-telinga dulu, lalu lompatan serat",
+        "description": "Jumlahkan tunda suara, lalu buka kalkulator latensi serat ketika tunda jaringan berasal dari jalur serat."
+      },
+      "ptBR": {
+        "name": "Primeiro o orçamento boca-orelha e depois o salto de fibra",
+        "description": "Some os atrasos de voz e abra a calculadora de latência da fibra quando o atraso de rede vier de um caminho de fibra."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "voip-delay-budget-calculator",
+        "translations": {
+          "en": {
+            "action": "Read packetization, mouth-to-ear delay and the G.114 grade"
+          },
+          "zh": {
+            "action": "查看打包时延、嘴到耳时延和 G.114 等级"
+          },
+          "es": {
+            "action": "Lea la paquetización, el retardo boca-oído y el grado G.114"
+          },
+          "id": {
+            "action": "Baca paketisasi, tunda mulut-ke-telinga, dan tingkat G.114"
+          },
+          "ptBR": {
+            "action": "Leia o empacotamento, o atraso boca-orelha e o grau G.114"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "fiber-latency-calculator",
+        "translations": {
+          "en": {
+            "action": "Compute one-way and round-trip fiber propagation delay"
+          },
+          "zh": {
+            "action": "计算光纤单程和往返传播时延"
+          },
+          "es": {
+            "action": "Calcule el retardo de propagación de fibra de ida y de ida y vuelta"
+          },
+          "id": {
+            "action": "Hitung tunda propagasi serat satu arah dan pulang-pergi"
+          },
+          "ptBR": {
+            "action": "Calcule o atraso de propagação da fibra de ida e de ida e volta"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nyquist-and-shannon-capacity",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "wireless",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Noiseless Nyquist ceiling first, then the Shannon noisy bound",
+        "description": "Read the noiseless symbol and bit limits, then open the Shannon calculator when SNR sets a lower noisy bound."
+      },
+      "zh": {
+        "name": "先算无噪声奈奎斯特上限，再看有噪声的香农界",
+        "description": "先看无噪声符号上限和比特上限。信噪比给出更低的有噪声上限时，再打开香农计算器。"
+      },
+      "es": {
+        "name": "Primero el techo de Nyquist sin ruido y después el límite de Shannon con ruido",
+        "description": "Lea los límites sin ruido y abra la calculadora de Shannon cuando la SNR fije un límite con ruido más bajo."
+      },
+      "id": {
+        "name": "Langit-langit Nyquist tanpa derau dulu, lalu batas Shannon berderau",
+        "description": "Baca batas simbol dan bit tanpa derau, lalu buka kalkulator Shannon ketika SNR menetapkan batas berderau yang lebih rendah."
+      },
+      "ptBR": {
+        "name": "Primeiro o teto de Nyquist sem ruído e depois o limite de Shannon com ruído",
+        "description": "Leia os limites sem ruído e abra a calculadora de Shannon quando a SNR fixar um limite com ruído mais baixo."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "nyquist-symbol-rate-calculator",
+        "translations": {
+          "en": {
+            "action": "Read bits per symbol, maximum baud and the noiseless bit-rate limit"
+          },
+          "zh": {
+            "action": "查看每符号比特、最大波特和无噪声比特率上限"
+          },
+          "es": {
+            "action": "Lea bits por símbolo, baudios máximos y el límite de bits sin ruido"
+          },
+          "id": {
+            "action": "Baca bit per simbol, baud maksimum, dan batas laju bit tanpa derau"
+          },
+          "ptBR": {
+            "action": "Leia bits por símbolo, baud máximo e o limite de bits sem ruído"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "shannon-capacity-calculator",
+        "translations": {
+          "en": {
+            "action": "Compute the AWGN capacity bound from bandwidth and SNR"
+          },
+          "zh": {
+            "action": "用带宽和信噪比计算 AWGN 容量上限"
+          },
+          "es": {
+            "action": "Calcule el límite AWGN a partir del ancho y la SNR"
+          },
+          "id": {
+            "action": "Hitung batas kapasitas AWGN dari bandwidth dan SNR"
+          },
+          "ptBR": {
+            "action": "Calcule o limite AWGN a partir da largura e da SNR"
+          }
+        }
+      }
+    ]
   }
 ]
