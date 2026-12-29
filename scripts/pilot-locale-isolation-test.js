@@ -12,7 +12,7 @@ const pilots = new Set(["bandwidth-calculator", "subnet-calculator", "fiber-late
   "ram-capacity-calculator","memory-bandwidth-calculator","ram-latency-calculator","server-hardware-planner",
   "vm-memory-planner","server-memory-planner","memory-utilization-calculator","memory-cost-calculator","database-memory-planner","memory-rank-configuration",
   "gpu-cluster-network-bandwidth","ai-training-fabric-capacity-planner","vpc-cidr-planner","multi-vpc-cidr-conflict-checker","kubernetes-pod-cidr-planner",
-  "kubernetes-service-cidr-planner","netconf-rpc-builder","restconf-request-builder"]);
+  "kubernetes-service-cidr-planner","netconf-rpc-builder","restconf-request-builder","ieee8023-poe-class-power-calculator","tia568-copper-channel-loss-calculator","clos-leaf-spine-radix-calculator","ieee8023-oma-power-calculator","ieee8023-pcs-lane-rate-calculator"]);
 const locales = new Set(["id", "pt-br"]);
 
 assert.ok(fs.existsSync(path.join(drafts, "id", "index.html")), "Indonesian home draft must stay outside website/");

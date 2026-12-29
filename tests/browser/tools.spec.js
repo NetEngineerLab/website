@@ -57,6 +57,11 @@ const calculationOutputs={
   ,"path-availability-calculator":["#out-availability .num","—"]
   ,"dc-feeder-voltage-drop-calculator":["#out-dropV .num","—"]
   ,"pathway-fill-calculator":["#out-fillPercent .num","—"]
+  ,"ieee8023-pcs-lane-rate-calculator":["#out-laneRateGbps .num","—"]
+  ,"ieee8023-oma-power-calculator":["#out-omaDbm .num","—"]
+  ,"clos-leaf-spine-radix-calculator":["#out-oversub .num","—"]
+  ,"tia568-copper-channel-loss-calculator":["#out-limitDb .num","—"]
+  ,"ieee8023-poe-class-power-calculator":["#out-pdMaxW .num","—"]
   ,"copper-propagation-delay-calculator":["#out-delayNs .num","—"]
   ,"shannon-capacity-calculator":["#out-capacityMbps .num","—"]
 };

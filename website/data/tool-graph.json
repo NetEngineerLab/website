@@ -124,6 +124,13 @@
           "total": 4,
           "previous": "fiber-loss",
           "next": null
+        },
+        {
+          "workflowId": "pcs-lane-and-budget",
+          "step": 2,
+          "total": 2,
+          "previous": "ieee8023-pcs-lane-rate-calculator",
+          "next": null
         }
       ],
       "primaryWorkflow": "optical-link-design",
@@ -707,6 +714,13 @@
           "total": 5,
           "previous": "wireless-link-budget-calculator",
           "next": "poe-voltage-drop-calculator"
+        },
+        {
+          "workflowId": "poe-class-and-budget",
+          "step": 2,
+          "total": 2,
+          "previous": "ieee8023-poe-class-power-calculator",
+          "next": null
         }
       ],
       "primaryWorkflow": "poe-rack-power-design",
@@ -763,6 +777,13 @@
           "total": 5,
           "previous": "data-center-network-convergence-fabric-capacity-planner",
           "next": "network-change-planner-mop-generator"
+        },
+        {
+          "workflowId": "oma-and-module-check",
+          "step": 2,
+          "total": 2,
+          "previous": "ieee8023-oma-power-calculator",
+          "next": null
         }
       ],
       "primaryWorkflow": "enterprise-lan-ip-planning",
@@ -1889,6 +1910,13 @@
           "total": 2,
           "previous": "all-reduce-traffic-estimator",
           "next": null
+        },
+        {
+          "workflowId": "clos-radix-and-fabric",
+          "step": 2,
+          "total": 2,
+          "previous": "clos-leaf-spine-radix-calculator",
+          "next": null
         }
       ],
       "primaryWorkflow": "data-center-network-fabric-planning",
@@ -2907,6 +2935,13 @@
           "total": 3,
           "previous": "dc-feeder-voltage-drop-calculator",
           "next": "path-availability-calculator"
+        },
+        {
+          "workflowId": "copper-channel-and-pathway",
+          "step": 2,
+          "total": 2,
+          "previous": "tia568-copper-channel-loss-calculator",
+          "next": null
         }
       ],
       "primaryWorkflow": "facility-power-pathway",
@@ -4542,6 +4577,251 @@
       "primaryWorkflow": "olt-pon-ports-and-bandwidth",
       "previous": null,
       "next": "pon-port-user-bandwidth-calculator"
+    },
+    "ieee8023-poe-class-power-calculator": {
+      "id": "ieee8023-poe-class-power-calculator",
+      "routes": {
+        "en": "/tools/ieee8023-poe-class-power-calculator/",
+        "zh-CN": "/tools/ieee8023-poe-class-power-calculator/zh/",
+        "es": "/tools/ieee8023-poe-class-power-calculator/es/",
+        "id": "/tools/ieee8023-poe-class-power-calculator/id/",
+        "pt-BR": "/tools/ieee8023-poe-class-power-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "IEEE 802.3 PoE Class Power Calculator",
+          "description": "Look up IEEE 802.3 PD class power, PSE minimum watts, and pair current from the class and the PD voltage."
+        },
+        "zh": {
+          "name": "IEEE 802.3 PoE 分级功率计算器",
+          "description": "按 IEEE 802.3 分级查出受电设备最大功率、供电设备最小功率，并由分级和受电电压算出线对电流。"
+        },
+        "es": {
+          "name": "Calculadora de potencia de clase PoE IEEE 802.3",
+          "description": "Consulte la potencia de clase PD, los vatios mínimos del PSE y la corriente de par a partir de la clase y la tensión del PD."
+        },
+        "id": {
+          "name": "Kalkulator daya kelas PoE IEEE 802.3",
+          "description": "Lihat daya kelas PD IEEE 802.3, watt minimum PSE, dan arus pasangan dari kelas serta tegangan PD."
+        },
+        "ptBR": {
+          "name": "Calculadora de potência de classe PoE IEEE 802.3",
+          "description": "Consulte a potência de classe do PD, os watts mínimos do PSE e a corrente do par a partir da classe e da tensão do PD."
+        }
+      },
+      "related": [
+        "poe-power-budget-calculator",
+        "poe-voltage-drop-calculator",
+        "tia568-copper-channel-loss-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "poe-class-and-budget",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "poe-power-budget-calculator"
+        }
+      ],
+      "primaryWorkflow": "poe-class-and-budget",
+      "previous": null,
+      "next": "poe-power-budget-calculator"
+    },
+    "tia568-copper-channel-loss-calculator": {
+      "id": "tia568-copper-channel-loss-calculator",
+      "routes": {
+        "en": "/tools/tia568-copper-channel-loss-calculator/",
+        "zh-CN": "/tools/tia568-copper-channel-loss-calculator/zh/",
+        "es": "/tools/tia568-copper-channel-loss-calculator/es/",
+        "id": "/tools/tia568-copper-channel-loss-calculator/id/",
+        "pt-BR": "/tools/tia568-copper-channel-loss-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "TIA-568 Copper Channel Loss Calculator",
+          "description": "Scale the TIA-568.2-D 100 MHz channel insertion-loss limit by length and frequency, then compare a measured loss."
+        },
+        "zh": {
+          "name": "TIA-568 铜缆信道损耗计算器",
+          "description": "按长度和频率缩放 TIA-568.2-D 在 100 MHz 的信道插入损耗限值，并与实测损耗比较。"
+        },
+        "es": {
+          "name": "Calculadora de pérdida de canal de cobre TIA-568",
+          "description": "Escale el límite de pérdida de inserción TIA-568.2-D a 100 MHz por longitud y frecuencia, y compare una pérdida medida."
+        },
+        "id": {
+          "name": "Kalkulator rugi kanal tembaga TIA-568",
+          "description": "Skala batas rugi sisipan kanal TIA-568.2-D 100 MHz menurut panjang dan frekuensi, lalu bandingkan rugi terukur."
+        },
+        "ptBR": {
+          "name": "Calculadora de perda de canal de cobre TIA-568",
+          "description": "Escale o limite de perda de inserção TIA-568.2-D a 100 MHz por comprimento e frequência e compare uma perda medida."
+        }
+      },
+      "related": [
+        "pathway-fill-calculator",
+        "poe-voltage-drop-calculator",
+        "ieee8023-poe-class-power-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "copper-channel-and-pathway",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "pathway-fill-calculator"
+        }
+      ],
+      "primaryWorkflow": "copper-channel-and-pathway",
+      "previous": null,
+      "next": "pathway-fill-calculator"
+    },
+    "clos-leaf-spine-radix-calculator": {
+      "id": "clos-leaf-spine-radix-calculator",
+      "routes": {
+        "en": "/tools/clos-leaf-spine-radix-calculator/",
+        "zh-CN": "/tools/clos-leaf-spine-radix-calculator/zh/",
+        "es": "/tools/clos-leaf-spine-radix-calculator/es/",
+        "id": "/tools/clos-leaf-spine-radix-calculator/id/",
+        "pt-BR": "/tools/clos-leaf-spine-radix-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "Clos Leaf-Spine Radix Calculator",
+          "description": "Size a folded Clos from leaf downlinks, uplinks, leaf count, spine count, and spine radix, including oversubscription."
+        },
+        "zh": {
+          "name": "Clos 叶脊基数计算器",
+          "description": "根据叶交换机下行、上行、叶数量、脊数量和脊基数，估算折叠 Clos 的超订比和是否装得下。"
+        },
+        "es": {
+          "name": "Calculadora de radix hoja-espina Clos",
+          "description": "Dimensione un Clos plegado a partir de bajadas y subidas de hoja, número de hojas, número de espinas y radix de espina, incluida la sobresuscripción."
+        },
+        "id": {
+          "name": "Kalkulator radix leaf-spine Clos",
+          "description": "Ukur Clos terlipat dari downlink dan uplink leaf, jumlah leaf, jumlah spine, dan radix spine, termasuk oversubscription."
+        },
+        "ptBR": {
+          "name": "Calculadora de radix folha-espinha Clos",
+          "description": "Dimensione um Clos dobrado a partir de downlinks e uplinks da folha, quantidade de folhas, quantidade de espinhas e radix da espinha, incluindo a sobressubscrição."
+        }
+      },
+      "related": [
+        "data-center-network-convergence-fabric-capacity-planner",
+        "switch-uplink-oversubscription-calculator",
+        "ieee8023-pcs-lane-rate-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "clos-radix-and-fabric",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "data-center-network-convergence-fabric-capacity-planner"
+        }
+      ],
+      "primaryWorkflow": "clos-radix-and-fabric",
+      "previous": null,
+      "next": "data-center-network-convergence-fabric-capacity-planner"
+    },
+    "ieee8023-oma-power-calculator": {
+      "id": "ieee8023-oma-power-calculator",
+      "routes": {
+        "en": "/tools/ieee8023-oma-power-calculator/",
+        "zh-CN": "/tools/ieee8023-oma-power-calculator/zh/",
+        "es": "/tools/ieee8023-oma-power-calculator/es/",
+        "id": "/tools/ieee8023-oma-power-calculator/id/",
+        "pt-BR": "/tools/ieee8023-oma-power-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "IEEE 802.3 OMA Power Calculator",
+          "description": "Convert IEEE 802.3 optical average power and OMA from extinction ratio, in either direction, for a module check."
+        },
+        "zh": {
+          "name": "IEEE 802.3 OMA 功率计算器",
+          "description": "按消光比在 IEEE 802.3 光平均功率和 OMA 之间双向换算，用于光模块核对。"
+        },
+        "es": {
+          "name": "Calculadora de potencia OMA IEEE 802.3",
+          "description": "Convierta la potencia óptica media y la OMA de IEEE 802.3 a partir de la relación de extinción, en ambos sentidos, para revisar un módulo."
+        },
+        "id": {
+          "name": "Kalkulator daya OMA IEEE 802.3",
+          "description": "Ubah daya optik rata-rata IEEE 802.3 dan OMA dari rasio ekstinsi, dua arah, untuk pemeriksaan modul."
+        },
+        "ptBR": {
+          "name": "Calculadora de potência OMA IEEE 802.3",
+          "description": "Converta a potência óptica média e a OMA da IEEE 802.3 a partir da razão de extinção, nos dois sentidos, para conferir um módulo."
+        }
+      },
+      "related": [
+        "sfp-qsfp-compatibility-calculator",
+        "optical-power-budget",
+        "ieee8023-pcs-lane-rate-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "oma-and-module-check",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "sfp-qsfp-compatibility-calculator"
+        }
+      ],
+      "primaryWorkflow": "oma-and-module-check",
+      "previous": null,
+      "next": "sfp-qsfp-compatibility-calculator"
+    },
+    "ieee8023-pcs-lane-rate-calculator": {
+      "id": "ieee8023-pcs-lane-rate-calculator",
+      "routes": {
+        "en": "/tools/ieee8023-pcs-lane-rate-calculator/",
+        "zh-CN": "/tools/ieee8023-pcs-lane-rate-calculator/zh/",
+        "es": "/tools/ieee8023-pcs-lane-rate-calculator/es/",
+        "id": "/tools/ieee8023-pcs-lane-rate-calculator/id/",
+        "pt-BR": "/tools/ieee8023-pcs-lane-rate-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "IEEE 802.3 PCS Lane Rate Calculator",
+          "description": "Divide an IEEE 802.3 aggregate rate by the PCS lane count, then convert NRZ or PAM4 lane rate into baud."
+        },
+        "zh": {
+          "name": "IEEE 802.3 PCS 通道速率计算器",
+          "description": "用 IEEE 802.3 聚合速率除以 PCS 通道数，再把 NRZ 或 PAM4 通道速率换成波特率。"
+        },
+        "es": {
+          "name": "Calculadora de velocidad de carril PCS IEEE 802.3",
+          "description": "Divida una velocidad agregada IEEE 802.3 por el número de carriles PCS y convierta la velocidad NRZ o PAM4 en baudios."
+        },
+        "id": {
+          "name": "Kalkulator laju jalur PCS IEEE 802.3",
+          "description": "Bagi laju agregat IEEE 802.3 dengan jumlah jalur PCS, lalu ubah laju jalur NRZ atau PAM4 menjadi baud."
+        },
+        "ptBR": {
+          "name": "Calculadora de taxa de via PCS IEEE 802.3",
+          "description": "Divida uma taxa agregada IEEE 802.3 pelo número de vias PCS e converta a taxa NRZ ou PAM4 em baud."
+        }
+      },
+      "related": [
+        "optical-power-budget",
+        "sfp-qsfp-compatibility-calculator",
+        "ieee8023-oma-power-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "pcs-lane-and-budget",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "optical-power-budget"
+        }
+      ],
+      "primaryWorkflow": "pcs-lane-and-budget",
+      "previous": null,
+      "next": "optical-power-budget"
     }
   },
   "workflows": {
@@ -7988,6 +8268,356 @@
             },
             "ptBR": {
               "action": "Divida a taxa de descida de uma porta PON entre os lares ligados"
+            }
+          }
+        }
+      ]
+    },
+    "poe-class-and-budget": {
+      "id": "poe-class-and-budget",
+      "domain": "power-datacenter",
+      "translations": {
+        "en": {
+          "name": "Read the PoE class, then the switch budget",
+          "description": "Turn the PD class into watts and current, then size the switch budget."
+        },
+        "zh": {
+          "name": "先看 PoE 分级，再看交换机预算",
+          "description": "把受电分级换成功率和电流，再估算交换机预算。"
+        },
+        "es": {
+          "name": "Lea la clase PoE y después el presupuesto del switch",
+          "description": "Convierta la clase PD en vatios y corriente, y dimensione el presupuesto del switch."
+        },
+        "id": {
+          "name": "Baca kelas PoE, lalu anggaran switch",
+          "description": "Ubah kelas PD menjadi watt dan arus, lalu ukur anggaran switch."
+        },
+        "ptBR": {
+          "name": "Leia a classe PoE e depois o orçamento do switch",
+          "description": "Converta a classe do PD em watts e corrente e dimensione o orçamento do switch."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "ieee8023-poe-class-power-calculator",
+          "translations": {
+            "en": {
+              "action": "Read PD watts, PSE watts and pair current"
+            },
+            "zh": {
+              "action": "查看受电功率、供电功率和线对电流"
+            },
+            "es": {
+              "action": "Lea los vatios del PD, del PSE y la corriente de par"
+            },
+            "id": {
+              "action": "Baca watt PD, watt PSE, dan arus pasangan"
+            },
+            "ptBR": {
+              "action": "Leia os watts do PD, do PSE e a corrente do par"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "poe-power-budget-calculator",
+          "translations": {
+            "en": {
+              "action": "Add the powered devices into a switch budget"
+            },
+            "zh": {
+              "action": "把受电设备加进交换机预算"
+            },
+            "es": {
+              "action": "Sume los dispositivos alimentados en un presupuesto de switch"
+            },
+            "id": {
+              "action": "Jumlahkan perangkat berdaya ke anggaran switch"
+            },
+            "ptBR": {
+              "action": "Some os dispositivos alimentados num orçamento de switch"
+            }
+          }
+        }
+      ]
+    },
+    "copper-channel-and-pathway": {
+      "id": "copper-channel-and-pathway",
+      "domain": "switching",
+      "translations": {
+        "en": {
+          "name": "Check copper channel loss, then pathway fill",
+          "description": "Scale the channel insertion-loss limit, then check pathway fill for the same cable run."
+        },
+        "zh": {
+          "name": "先核对铜缆信道损耗，再看桥架填充",
+          "description": "先缩放信道插入损耗限值，再核对同一条电缆路径的桥架填充。"
+        },
+        "es": {
+          "name": "Revise la pérdida del canal de cobre y después el llenado de la canalización",
+          "description": "Escale el límite de pérdida de inserción y revise el llenado de la canalización del mismo tendido."
+        },
+        "id": {
+          "name": "Periksa rugi kanal tembaga, lalu isi jalur",
+          "description": "Skala batas rugi sisipan kanal, lalu periksa isi jalur untuk rute kabel yang sama."
+        },
+        "ptBR": {
+          "name": "Verifique a perda do canal de cobre e depois o preenchimento da via",
+          "description": "Escale o limite de perda de inserção e verifique o preenchimento da via do mesmo percurso."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "tia568-copper-channel-loss-calculator",
+          "translations": {
+            "en": {
+              "action": "Scale the channel loss limit and margin"
+            },
+            "zh": {
+              "action": "缩放信道损耗限值和余量"
+            },
+            "es": {
+              "action": "Escale el límite de pérdida y el margen"
+            },
+            "id": {
+              "action": "Skala batas rugi kanal dan margin"
+            },
+            "ptBR": {
+              "action": "Escale o limite de perda e a margem"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "pathway-fill-calculator",
+          "translations": {
+            "en": {
+              "action": "Check pathway fill for the same cable run"
+            },
+            "zh": {
+              "action": "核对同一条电缆路径的桥架填充"
+            },
+            "es": {
+              "action": "Revise el llenado de la canalización del mismo tendido"
+            },
+            "id": {
+              "action": "Periksa isi jalur untuk rute kabel yang sama"
+            },
+            "ptBR": {
+              "action": "Verifique o preenchimento da via do mesmo percurso"
+            }
+          }
+        }
+      ]
+    },
+    "clos-radix-and-fabric": {
+      "id": "clos-radix-and-fabric",
+      "domain": "switching",
+      "translations": {
+        "en": {
+          "name": "Size the Clos, then check fabric utilization",
+          "description": "Count leaf and spine ports, then check whether the fabric is oversubscribed in use."
+        },
+        "zh": {
+          "name": "先估算 Clos 规模，再看 Fabric 利用率",
+          "description": "先统计叶脊端口，再核对 Fabric 在用时是否超订。"
+        },
+        "es": {
+          "name": "Dimensione el Clos y después revise la utilización del fabric",
+          "description": "Cuente los puertos de hoja y espina, y revise si el fabric está sobresuscrito en uso."
+        },
+        "id": {
+          "name": "Ukur Clos, lalu periksa utilisasi fabric",
+          "description": "Hitung port leaf dan spine, lalu periksa apakah fabric oversubscribe saat dipakai."
+        },
+        "ptBR": {
+          "name": "Dimensione o Clos e depois verifique a utilização do fabric",
+          "description": "Conte as portas de folha e espinha e verifique se o fabric está sobressubscrito em uso."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "clos-leaf-spine-radix-calculator",
+          "translations": {
+            "en": {
+              "action": "Count host ports, fabric links and spine radix"
+            },
+            "zh": {
+              "action": "统计主机口、Fabric 链路和脊基数"
+            },
+            "es": {
+              "action": "Cuente puertos de host, enlaces de fabric y radix de espina"
+            },
+            "id": {
+              "action": "Hitung port host, tautan fabric, dan radix spine"
+            },
+            "ptBR": {
+              "action": "Conte portas de host, enlaces do fabric e radix da espinha"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "data-center-network-convergence-fabric-capacity-planner",
+          "translations": {
+            "en": {
+              "action": "Check live fabric utilization"
+            },
+            "zh": {
+              "action": "核对在线 Fabric 利用率"
+            },
+            "es": {
+              "action": "Revise la utilización en vivo del fabric"
+            },
+            "id": {
+              "action": "Periksa utilisasi fabric langsung"
+            },
+            "ptBR": {
+              "action": "Verifique a utilização ao vivo do fabric"
+            }
+          }
+        }
+      ]
+    },
+    "oma-and-module-check": {
+      "id": "oma-and-module-check",
+      "domain": "optical",
+      "translations": {
+        "en": {
+          "name": "Convert OMA, then check the module",
+          "description": "Convert average power and OMA, then check the module form factor and rate."
+        },
+        "zh": {
+          "name": "先换算 OMA，再核对光模块",
+          "description": "先换算平均功率和 OMA，再核对模块外形和速率。"
+        },
+        "es": {
+          "name": "Convierta la OMA y después revise el módulo",
+          "description": "Convierta potencia media y OMA, y revise el factor de forma y la velocidad del módulo."
+        },
+        "id": {
+          "name": "Ubah OMA, lalu periksa modul",
+          "description": "Ubah daya rata-rata dan OMA, lalu periksa faktor bentuk dan laju modul."
+        },
+        "ptBR": {
+          "name": "Converta a OMA e depois confira o módulo",
+          "description": "Converta potência média e OMA e confira o fator de forma e a taxa do módulo."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "ieee8023-oma-power-calculator",
+          "translations": {
+            "en": {
+              "action": "Convert average power and OMA"
+            },
+            "zh": {
+              "action": "换算平均功率和 OMA"
+            },
+            "es": {
+              "action": "Convierta potencia media y OMA"
+            },
+            "id": {
+              "action": "Ubah daya rata-rata dan OMA"
+            },
+            "ptBR": {
+              "action": "Converta potência média e OMA"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "sfp-qsfp-compatibility-calculator",
+          "translations": {
+            "en": {
+              "action": "Check SFP and QSFP compatibility"
+            },
+            "zh": {
+              "action": "核对 SFP 与 QSFP 兼容性"
+            },
+            "es": {
+              "action": "Revise la compatibilidad SFP y QSFP"
+            },
+            "id": {
+              "action": "Periksa kompatibilitas SFP dan QSFP"
+            },
+            "ptBR": {
+              "action": "Verifique a compatibilidade SFP e QSFP"
+            }
+          }
+        }
+      ]
+    },
+    "pcs-lane-and-budget": {
+      "id": "pcs-lane-and-budget",
+      "domain": "optical",
+      "translations": {
+        "en": {
+          "name": "Split the PCS lanes, then check the fiber budget",
+          "description": "Divide the aggregate rate across lanes, then check the optical power budget."
+        },
+        "zh": {
+          "name": "先拆 PCS 通道，再核对光纤预算",
+          "description": "先把聚合速率分到各通道，再核对光功率预算。"
+        },
+        "es": {
+          "name": "Separe los carriles PCS y después revise el presupuesto de fibra",
+          "description": "Divida la velocidad agregada entre carriles y revise el presupuesto de potencia óptica."
+        },
+        "id": {
+          "name": "Pisahkan jalur PCS, lalu periksa anggaran serat",
+          "description": "Bagi laju agregat ke jalur, lalu periksa anggaran daya optik."
+        },
+        "ptBR": {
+          "name": "Separe as vias PCS e depois verifique o orçamento de fibra",
+          "description": "Divida a taxa agregada pelas vias e verifique o orçamento de potência óptica."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "ieee8023-pcs-lane-rate-calculator",
+          "translations": {
+            "en": {
+              "action": "Divide the aggregate rate and convert baud"
+            },
+            "zh": {
+              "action": "拆分聚合速率并换算波特率"
+            },
+            "es": {
+              "action": "Divida la velocidad agregada y convierta los baudios"
+            },
+            "id": {
+              "action": "Bagi laju agregat dan ubah baud"
+            },
+            "ptBR": {
+              "action": "Divida a taxa agregada e converta o baud"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "optical-power-budget",
+          "translations": {
+            "en": {
+              "action": "Check the optical power budget"
+            },
+            "zh": {
+              "action": "核对光功率预算"
+            },
+            "es": {
+              "action": "Revise el presupuesto de potencia óptica"
+            },
+            "id": {
+              "action": "Periksa anggaran daya optik"
+            },
+            "ptBR": {
+              "action": "Verifique o orçamento de potência óptica"
             }
           }
         }

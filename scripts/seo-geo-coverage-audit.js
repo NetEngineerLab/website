@@ -97,7 +97,12 @@ const intentByTool=Object.freeze({
   "interface-error-packet-loss-calculator":"calculation",
   "otn-link-capacity-planner":"planning",
   "yang-path-explorer":"planning",
-  "olt-pon-port-capacity-planner":"planning"
+  "olt-pon-port-capacity-planner":"planning",
+  "ieee8023-pcs-lane-rate-calculator":"calculation",
+  "ieee8023-oma-power-calculator":"calculation",
+  "clos-leaf-spine-radix-calculator":"planning",
+  "tia568-copper-channel-loss-calculator":"validation",
+  "ieee8023-poe-class-power-calculator":"sizing"
 });
 const intentLabels=Object.freeze({
   calculation:{en:"calculation",zh:"计算",es:"cálculo"},
