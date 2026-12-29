@@ -1,11 +1,17 @@
 /* Cascade workbench. Shared shell owns the 1124 / 354 page width. */
+/* The V3 shell is a 664|440 grid. The cascade workbench is one child, so it
+   spans both columns; otherwise the cards sit in the left track only. */
 body.nel-tool-v3 #calculator > .workspace {
   display: grid !important;
+  grid-column: 1 / -1 !important;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr) !important;
   gap: 20px !important;
   align-items: start !important;
   width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
   margin: 0 !important;
+  box-sizing: border-box !important;
 }
 
 body.nel-tool-v3 #calculator > .workspace > .input-panel,
