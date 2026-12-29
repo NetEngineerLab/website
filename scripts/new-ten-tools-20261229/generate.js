@@ -46,8 +46,8 @@ const missing = TOOLS.filter((tool) => !seo.includes(`"${tool.id}"`));
 if (missing.length) {
   const block = missing.map((tool) => `  "${tool.id}":"${tool.intent}"`).join(",\n");
   const next = seo.replace(
-    /  "olt-pon-port-capacity-planner":"planning"\n\}\);/,
-    `  "olt-pon-port-capacity-planner":"planning",\n${block}\n});`
+    /  "nyquist-symbol-rate-calculator":"calculation"\n\}\);/,
+    `  "nyquist-symbol-rate-calculator":"calculation",\n${block}\n});`
   );
   if (next === seo) throw new Error("Could not insert search intents for the new tools");
   seo = next;

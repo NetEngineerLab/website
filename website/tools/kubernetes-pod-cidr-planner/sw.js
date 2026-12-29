@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-kubernetes-pod-cidr-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-40e9e0e63dde-faf1cda7a811";
+"use strict";const CACHE = "nel-kubernetes-pod-cidr-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-d81bfa930719-f8c8f3f2edc2";
 const CORE = [
   "./",
   "./index.html",
@@ -16,11 +16,11 @@ const CORE = [
   "../../assets/images/logo.svg",
   "./js/engine.js?v=a940d2010127",
   "./js/pwa.js",
-  "../../assets/js/result-workspace.js?v=918e3c74f8e5",
+  "../../assets/js/result-workspace.js?v=f4434e103311",
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
-  "../../data/locales.js?v=7dbf60ecc89d",
+  "../../data/locales.js?v=994690100449",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",

@@ -101,13 +101,13 @@ const intentByTool=Object.freeze({
   "isis-metric-calculator":"calculation",
   "satellite-propagation-delay-calculator":"calculation",
   "satellite-doppler-shift-calculator":"calculation",
-  "dhcp-scope-capacity-calculator":"planning",
-  "snmp-polling-capacity-calculator":"planning",
-  "ipfix-storage-calculator":"planning",
   "qos-queue-bandwidth-allocator":"planning",
   "erlang-b-blocking-calculator":"calculation",
   "voip-delay-budget-calculator":"calculation",
-  "nyquist-symbol-rate-calculator":"calculation"
+  "nyquist-symbol-rate-calculator":"calculation",
+  "itu-e-model-mos-calculator":"calculation",
+  "rfc2697-srtcm-policer-calculator":"calculation",
+  "roce-pfc-headroom-calculator":"planning"
 });
 const intentLabels=Object.freeze({
   calculation:{en:"calculation",zh:"计算",es:"cálculo"},

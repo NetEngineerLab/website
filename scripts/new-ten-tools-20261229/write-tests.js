@@ -90,84 +90,101 @@ assert.equal(zero.ok, true);
 assert.equal(zero.values.shiftHz, 0);
 console.log("satellite-doppler-shift-calculator engine tests PASS");
 `,
-  "dhcp-scope-capacity-calculator": `"use strict";
-const assert = require("assert");
-const engine = require("../js/engine.js");
-function ipv4(text) {
-  return text.split(".").reduce((sum, part) => (sum << 8) + Number(part), 0) >>> 0;
-}
-const input = { startIp: "192.0.2.10", endIp: "192.0.2.209", excluded: 10, reserved: 5, allocated: 120, leaseHours: 24 };
-const result = engine.calculate(input);
-assert.equal(result.ok, true);
-const pool = ipv4("192.0.2.209") - ipv4("192.0.2.10") + 1;
-assert.equal(pool, 200);
-assert.equal(result.values.poolSize, pool);
-assert.equal(result.values.usable, 185);
-assert.equal(result.values.remaining, 65);
-assert.equal(result.values.utilizationPercent, 120 / 185 * 100);
-assert.equal(result.values.leaseSeconds, 86400);
-assert.equal(result.values.exceeds, false);
-const changed = engine.calculate({ ...input, allocated: 200 });
-assert.equal(changed.ok, true);
-assert.equal(changed.values.exceeds, true);
-assert.equal(engine.calculate({ ...input, startIp: "192.0.2.300" }).ok, false);
-assert.equal(engine.calculate({ ...input, endIp: "192.0.2.9" }).ok, false);
-assert.equal(engine.calculate({ ...input, excluded: 300 }).ok, false);
-assert.equal(engine.calculate({ ...input, leaseHours: 0 }).ok, false);
-assert.equal(engine.calculate({ ...input, startIp: "" }).ok, false);
-console.log("dhcp-scope-capacity-calculator engine tests PASS");
-`,
-  "snmp-polling-capacity-calculator": `"use strict";
+  "itu-e-model-mos-calculator": `"use strict";
 const assert = require("assert");
 const engine = require("../js/engine.js");
 function close(actual, expected, label) {
   assert.ok(Math.abs(actual - expected) <= Math.max(1, Math.abs(expected)) * 1e-9, label + " " + actual + " != " + expected);
 }
-const input = { devices: 200, oidsPerDevice: 25, pollIntervalSec: 60, requestBytes: 80, responseBytes: 120 };
+function idd(ta) {
+  if (ta <= 100) return 0;
+  const x = Math.log(ta / 100) / Math.log(2);
+  return 25 * (Math.pow(1 + Math.pow(x, 6), 1 / 6) - 3 * Math.pow(1 + Math.pow(x / 3, 6), 1 / 6) + 2);
+}
+function mos(r) {
+  if (r < 0) return 1;
+  if (r > 100) return 4.5;
+  return 1 + 0.035 * r + r * (r - 60) * (100 - r) * 7e-6;
+}
+const input = { oneWayDelayMs: 150, packetLossPercent: 0, burstRatio: 1, advantageFactor: 0, codec: "g711-plc" };
 const result = engine.calculate(input);
 assert.equal(result.ok, true);
-const operations = 200 * 25;
-const bytes = operations * (80 + 120);
-assert.equal(result.values.operations, operations);
-close(result.values.pollsPerSec, operations / 60, "rate");
-assert.equal(result.values.bytesPerCycle, bytes);
-close(result.values.bitsPerSec, bytes * 8 / 60, "bits");
-close(result.values.mbps, bytes * 8 / 60 / 1e6, "mbps");
-const changed = engine.calculate({ ...input, pollIntervalSec: 30 });
-assert.equal(changed.ok, true);
-assert.ok(changed.values.mbps > result.values.mbps);
-assert.equal(engine.calculate({ ...input, devices: 0 }).ok, false);
-assert.equal(engine.calculate({ ...input, pollIntervalSec: 0 }).ok, false);
-assert.equal(engine.calculate({ ...input, requestBytes: 0 }).ok, false);
-assert.equal(engine.calculate({ ...input, devices: 1.5 }).ok, false);
-console.log("snmp-polling-capacity-calculator engine tests PASS");
+const delay = idd(150);
+const r = 93.2 - delay;
+close(result.values.delayImpairment, delay, "idd");
+close(result.values.equipmentImpairment, 0, "ie");
+close(result.values.rFactor, r, "r");
+close(result.values.mos, mos(r), "mos");
+assert.equal(result.display.qualityGrade, "good");
+const short = engine.calculate({ ...input, oneWayDelayMs: 80 });
+assert.equal(short.ok, true);
+assert.equal(short.values.delayImpairment, 0);
+assert.equal(short.values.rFactor, 93.2);
+const lossy = engine.calculate({ ...input, packetLossPercent: 1, codec: "g729a" });
+assert.equal(lossy.ok, true);
+assert.ok(lossy.values.mos < result.values.mos);
+assert.equal(engine.calculate({ ...input, oneWayDelayMs: -1 }).ok, false);
+assert.equal(engine.calculate({ ...input, packetLossPercent: 21 }).ok, false);
+assert.equal(engine.calculate({ ...input, burstRatio: 0.5 }).ok, false);
+assert.equal(engine.calculate({ ...input, codec: "other" }).ok, false);
+assert.equal(engine.calculate({ ...input, oneWayDelayMs: "" }).ok, false);
+console.log("itu-e-model-mos-calculator engine tests PASS");
 `,
-  "ipfix-storage-calculator": `"use strict";
+  "rfc2697-srtcm-policer-calculator": `"use strict";
 const assert = require("assert");
 const engine = require("../js/engine.js");
 function close(actual, expected, label) {
   assert.ok(Math.abs(actual - expected) <= Math.max(1, Math.abs(expected)) * 1e-9, label + " " + actual + " != " + expected);
 }
-const input = { flowsPerSec: 2000, recordBytes: 64, retentionHours: 24, overheadPercent: 20 };
+const input = { cirMbps: 8, cbsBytes: 2000, ebsBytes: 2000, packetBytes: 1500, idleSeconds: 0 };
 const result = engine.calculate(input);
 assert.equal(result.ok, true);
-const records = 2000 * 24 * 3600;
-const raw = records * 64;
-const stored = raw * 1.2;
-assert.equal(records, 172800000);
-close(result.values.records, records, "records");
-close(result.values.rawBytes, raw, "raw");
-close(result.values.storedBytes, stored, "stored");
-close(result.values.storedGiB, stored / (1024 ** 3), "GiB");
-close(result.values.storedGB, stored / 1e9, "GB");
-const changed = engine.calculate({ ...input, retentionHours: 48 });
-assert.equal(changed.ok, true);
-close(changed.values.records, records * 2, "double");
-assert.equal(engine.calculate({ ...input, flowsPerSec: 0 }).ok, false);
-assert.equal(engine.calculate({ ...input, recordBytes: 0 }).ok, false);
-assert.equal(engine.calculate({ ...input, retentionHours: 0 }).ok, false);
-assert.equal(engine.calculate({ ...input, overheadPercent: -1 }).ok, false);
-console.log("ipfix-storage-calculator engine tests PASS");
+assert.equal(result.display.packetColor, "green");
+close(result.values.cirBytesPerSec, 8e6 / 8, "cir");
+assert.equal(result.values.tcAfter, 500);
+assert.equal(result.values.teAfter, 2000);
+close(result.values.cbsFillSeconds, 2000 / (8e6 / 8), "fill");
+const yellow = engine.calculate({ ...input, cbsBytes: 1000, packetBytes: 1500 });
+assert.equal(yellow.ok, true);
+assert.equal(yellow.display.packetColor, "yellow");
+assert.equal(yellow.values.tcAfter, 1000);
+assert.equal(yellow.values.teAfter, 500);
+const red = engine.calculate({ ...input, packetBytes: 4500 });
+assert.equal(red.ok, true);
+assert.equal(red.display.packetColor, "red");
+assert.equal(engine.calculate({ ...input, cirMbps: 0 }).ok, false);
+assert.equal(engine.calculate({ ...input, cbsBytes: 0 }).ok, false);
+assert.equal(engine.calculate({ ...input, packetBytes: 0 }).ok, false);
+assert.equal(engine.calculate({ ...input, idleSeconds: -1 }).ok, false);
+assert.equal(engine.calculate({ ...input, packetBytes: 1500.5 }).ok, false);
+console.log("rfc2697-srtcm-policer-calculator engine tests PASS");
+`,
+  "roce-pfc-headroom-calculator": `"use strict";
+const assert = require("assert");
+const engine = require("../js/engine.js");
+function close(actual, expected, label) {
+  assert.ok(Math.abs(actual - expected) <= Math.max(1, Math.abs(expected)) * 1e-9, label + " " + actual + " != " + expected);
+}
+function reference(lengthM, velocity, linkGbps, processingUs, mtu) {
+  const oneWay = lengthM / (299792458 * velocity);
+  const reaction = 2 * oneWay + processingUs * 1e-6;
+  const inflight = linkGbps * 1e9 * reaction / 8;
+  return { oneWayUs: oneWay * 1e6, reactionUs: reaction * 1e6, inflightBytes: inflight, headroomBytes: inflight + mtu, headroomKiB: (inflight + mtu) / 1024 };
+}
+const input = { cableLengthM: 100, velocityFactor: 0.67, linkGbps: 25, processingUs: 1, mtuBytes: 9000 };
+const result = engine.calculate(input);
+assert.equal(result.ok, true);
+const expected = reference(100, 0.67, 25, 1, 9000);
+for (const [key, value] of Object.entries(expected)) close(result.values[key], value, key);
+const faster = engine.calculate({ ...input, linkGbps: 100 });
+assert.equal(faster.ok, true);
+assert.ok(faster.values.headroomBytes > result.values.headroomBytes);
+assert.equal(engine.calculate({ ...input, cableLengthM: 0 }).ok, false);
+assert.equal(engine.calculate({ ...input, velocityFactor: 0.4 }).ok, false);
+assert.equal(engine.calculate({ ...input, linkGbps: 0 }).ok, false);
+assert.equal(engine.calculate({ ...input, processingUs: -1 }).ok, false);
+assert.equal(engine.calculate({ ...input, mtuBytes: 32 }).ok, false);
+console.log("roce-pfc-headroom-calculator engine tests PASS");
 `,
   "qos-queue-bandwidth-allocator": `"use strict";
 const assert = require("assert");

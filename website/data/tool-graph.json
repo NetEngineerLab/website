@@ -440,13 +440,6 @@
           "total": 2,
           "previous": "kubernetes-service-cidr-planner",
           "next": null
-        },
-        {
-          "workflowId": "dhcp-scope-and-subnet",
-          "step": 2,
-          "total": 2,
-          "previous": "dhcp-scope-capacity-calculator",
-          "next": null
         }
       ],
       "primaryWorkflow": "enterprise-lan-ip-planning",
@@ -503,13 +496,6 @@
           "total": 5,
           "previous": null,
           "next": "switch-uplink-oversubscription-calculator"
-        },
-        {
-          "workflowId": "ipfix-storage-and-export",
-          "step": 2,
-          "total": 2,
-          "previous": "ipfix-storage-calculator",
-          "next": null
         }
       ],
       "primaryWorkflow": "enterprise-lan-ip-planning",
@@ -1084,6 +1070,13 @@
           "step": 2,
           "total": 2,
           "previous": "qos-queue-bandwidth-allocator",
+          "next": null
+        },
+        {
+          "workflowId": "pfc-headroom-and-uplink",
+          "step": 2,
+          "total": 2,
+          "previous": "roce-pfc-headroom-calculator",
           "next": null
         }
       ],
@@ -2400,6 +2393,13 @@
           "step": 2,
           "total": 2,
           "previous": "stp-path-cost-calculator",
+          "next": null
+        },
+        {
+          "workflowId": "srtcm-policer-and-serialization",
+          "step": 2,
+          "total": 2,
+          "previous": "rfc2697-srtcm-policer-calculator",
           "next": null
         }
       ],
@@ -4453,13 +4453,6 @@
           "total": 2,
           "previous": null,
           "next": "ethernet-ber-test-time-calculator"
-        },
-        {
-          "workflowId": "snmp-poll-and-interface-counters",
-          "step": 2,
-          "total": 2,
-          "previous": "snmp-polling-capacity-calculator",
-          "next": null
         }
       ],
       "primaryWorkflow": "interface-counters-and-ber",
@@ -4760,153 +4753,6 @@
       "previous": null,
       "next": "wireless-link-budget-calculator"
     },
-    "dhcp-scope-capacity-calculator": {
-      "id": "dhcp-scope-capacity-calculator",
-      "routes": {
-        "en": "/tools/dhcp-scope-capacity-calculator/",
-        "zh-CN": "/tools/dhcp-scope-capacity-calculator/zh/",
-        "es": "/tools/dhcp-scope-capacity-calculator/es/",
-        "id": "/tools/dhcp-scope-capacity-calculator/id/",
-        "pt-BR": "/tools/dhcp-scope-capacity-calculator/pt-br/"
-      },
-      "translations": {
-        "en": {
-          "name": "DHCP Scope Capacity Calculator",
-          "description": "Count the addresses in a DHCP pool, subtract exclusions and reservations, and compare allocated leases with the usable pool."
-        },
-        "zh": {
-          "name": "DHCP 地址池容量计算器",
-          "description": "统计 DHCP 地址池里的地址，减去排除和保留，再把已分配租约和可用地址池比较。"
-        },
-        "es": {
-          "name": "Calculadora de capacidad de ámbito DHCP",
-          "description": "Cuente las direcciones de un grupo DHCP, reste exclusiones y reservas, y compare los arrendamientos con el grupo útil."
-        },
-        "id": {
-          "name": "Kalkulator kapasitas lingkup DHCP",
-          "description": "Hitung alamat dalam kolam DHCP, kurangi pengecualian dan reservasi, lalu bandingkan sewa dengan kolam terpakai."
-        },
-        "ptBR": {
-          "name": "Calculadora de capacidade de escopo DHCP",
-          "description": "Conte os endereços de um pool DHCP, subtraia exclusões e reservas e compare as concessões com o pool útil."
-        }
-      },
-      "related": [
-        "subnet-calculator",
-        "vlan-ip-capacity-planner",
-        "ipv6-nat-planner"
-      ],
-      "workflows": [
-        {
-          "workflowId": "dhcp-scope-and-subnet",
-          "step": 1,
-          "total": 2,
-          "previous": null,
-          "next": "subnet-calculator"
-        }
-      ],
-      "primaryWorkflow": "dhcp-scope-and-subnet",
-      "previous": null,
-      "next": "subnet-calculator"
-    },
-    "snmp-polling-capacity-calculator": {
-      "id": "snmp-polling-capacity-calculator",
-      "routes": {
-        "en": "/tools/snmp-polling-capacity-calculator/",
-        "zh-CN": "/tools/snmp-polling-capacity-calculator/zh/",
-        "es": "/tools/snmp-polling-capacity-calculator/es/",
-        "id": "/tools/snmp-polling-capacity-calculator/id/",
-        "pt-BR": "/tools/snmp-polling-capacity-calculator/pt-br/"
-      },
-      "translations": {
-        "en": {
-          "name": "SNMP Polling Capacity Calculator",
-          "description": "Turn device count, objects per device, poll interval and PDU sizes into poll rate and polling bandwidth."
-        },
-        "zh": {
-          "name": "SNMP 轮询容量计算器",
-          "description": "用设备数、每台对象数、轮询间隔和 PDU 大小算出轮询速率和轮询带宽。"
-        },
-        "es": {
-          "name": "Calculadora de capacidad de sondeo SNMP",
-          "description": "Pase el número de equipos, objetos por equipo, intervalo y tamaños de PDU a tasa de sondeo y ancho de banda."
-        },
-        "id": {
-          "name": "Kalkulator kapasitas polling SNMP",
-          "description": "Ubah jumlah perangkat, objek per perangkat, interval, dan ukuran PDU menjadi laju polling dan bandwidth."
-        },
-        "ptBR": {
-          "name": "Calculadora de capacidade de sondagem SNMP",
-          "description": "Transforme a quantidade de equipamentos, objetos por equipamento, intervalo e tamanhos de PDU em taxa de sondagem e banda."
-        }
-      },
-      "related": [
-        "interface-error-packet-loss-calculator",
-        "dns-ttl-propagation-calculator",
-        "bandwidth-calculator"
-      ],
-      "workflows": [
-        {
-          "workflowId": "snmp-poll-and-interface-counters",
-          "step": 1,
-          "total": 2,
-          "previous": null,
-          "next": "interface-error-packet-loss-calculator"
-        }
-      ],
-      "primaryWorkflow": "snmp-poll-and-interface-counters",
-      "previous": null,
-      "next": "interface-error-packet-loss-calculator"
-    },
-    "ipfix-storage-calculator": {
-      "id": "ipfix-storage-calculator",
-      "routes": {
-        "en": "/tools/ipfix-storage-calculator/",
-        "zh-CN": "/tools/ipfix-storage-calculator/zh/",
-        "es": "/tools/ipfix-storage-calculator/es/",
-        "id": "/tools/ipfix-storage-calculator/id/",
-        "pt-BR": "/tools/ipfix-storage-calculator/pt-br/"
-      },
-      "translations": {
-        "en": {
-          "name": "IPFIX Flow Storage Calculator",
-          "description": "Turn flow rate, record size, retention and storage overhead into retained records and disk volume."
-        },
-        "zh": {
-          "name": "IPFIX 流记录存储计算器",
-          "description": "用流速率、记录大小、保留期和存储开销算出保留记录数和磁盘容量。"
-        },
-        "es": {
-          "name": "Calculadora de almacenamiento de flujos IPFIX",
-          "description": "Pase la tasa de flujos, el tamaño de registro, la retención y el sobrecoste a registros retenidos y volumen de disco."
-        },
-        "id": {
-          "name": "Kalkulator penyimpanan aliran IPFIX",
-          "description": "Ubah laju aliran, ukuran rekaman, retensi, dan overhead menjadi jumlah rekaman dan volume disk."
-        },
-        "ptBR": {
-          "name": "Calculadora de armazenamento de fluxos IPFIX",
-          "description": "Transforme a taxa de fluxos, o tamanho do registro, a retenção e a sobrecarga em registros retidos e volume de disco."
-        }
-      },
-      "related": [
-        "bandwidth-calculator",
-        "dns-ttl-propagation-calculator",
-        "interface-error-packet-loss-calculator"
-      ],
-      "workflows": [
-        {
-          "workflowId": "ipfix-storage-and-export",
-          "step": 1,
-          "total": 2,
-          "previous": null,
-          "next": "bandwidth-calculator"
-        }
-      ],
-      "primaryWorkflow": "ipfix-storage-and-export",
-      "previous": null,
-      "next": "bandwidth-calculator"
-    },
     "qos-queue-bandwidth-allocator": {
       "id": "qos-queue-bandwidth-allocator",
       "routes": {
@@ -5048,6 +4894,13 @@
           "total": 2,
           "previous": null,
           "next": "fiber-latency-calculator"
+        },
+        {
+          "workflowId": "e-model-and-voip-delay",
+          "step": 2,
+          "total": 2,
+          "previous": "itu-e-model-mos-calculator",
+          "next": null
         }
       ],
       "primaryWorkflow": "voip-delay-and-fiber-latency",
@@ -5102,6 +4955,153 @@
       "primaryWorkflow": "nyquist-and-shannon-capacity",
       "previous": null,
       "next": "shannon-capacity-calculator"
+    },
+    "itu-e-model-mos-calculator": {
+      "id": "itu-e-model-mos-calculator",
+      "routes": {
+        "en": "/tools/itu-e-model-mos-calculator/",
+        "zh-CN": "/tools/itu-e-model-mos-calculator/zh/",
+        "es": "/tools/itu-e-model-mos-calculator/es/",
+        "id": "/tools/itu-e-model-mos-calculator/id/",
+        "pt-BR": "/tools/itu-e-model-mos-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "ITU-T E-model MOS Calculator",
+          "description": "Turn one-way delay, packet loss and codec impairment into an ITU-T G.107 R-factor and MOS."
+        },
+        "zh": {
+          "name": "ITU-T E 模型 MOS 计算器",
+          "description": "用单向时延、丢包和编解码损伤算出 ITU-T G.107 的 R 因子和 MOS。"
+        },
+        "es": {
+          "name": "Calculadora MOS del modelo E ITU-T",
+          "description": "Pase el retardo de ida, la pérdida y el deterioro del códec a factor R y MOS de ITU-T G.107."
+        },
+        "id": {
+          "name": "Kalkulator MOS model E ITU-T",
+          "description": "Ubah tunda satu arah, kehilangan paket, dan cacat codec menjadi faktor R dan MOS ITU-T G.107."
+        },
+        "ptBR": {
+          "name": "Calculadora MOS do modelo E ITU-T",
+          "description": "Transforme o atraso de ida, a perda e o prejuízo do codec em fator R e MOS da ITU-T G.107."
+        }
+      },
+      "related": [
+        "voip-delay-budget-calculator",
+        "fiber-latency-calculator",
+        "mm1-queue-delay-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "e-model-and-voip-delay",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "voip-delay-budget-calculator"
+        }
+      ],
+      "primaryWorkflow": "e-model-and-voip-delay",
+      "previous": null,
+      "next": "voip-delay-budget-calculator"
+    },
+    "rfc2697-srtcm-policer-calculator": {
+      "id": "rfc2697-srtcm-policer-calculator",
+      "routes": {
+        "en": "/tools/rfc2697-srtcm-policer-calculator/",
+        "zh-CN": "/tools/rfc2697-srtcm-policer-calculator/zh/",
+        "es": "/tools/rfc2697-srtcm-policer-calculator/es/",
+        "id": "/tools/rfc2697-srtcm-policer-calculator/id/",
+        "pt-BR": "/tools/rfc2697-srtcm-policer-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "RFC 2697 srTCM Policer Calculator",
+          "description": "Classify one packet as green, yellow or red from CIR, CBS, EBS, packet size and idle time."
+        },
+        "zh": {
+          "name": "RFC 2697 单速率三色标记计算器",
+          "description": "用 CIR、CBS、EBS、报文长度和空闲时间，把一个报文标成绿、黄或红。"
+        },
+        "es": {
+          "name": "Calculadora de marcador srTCM RFC 2697",
+          "description": "Clasifique un paquete como verde, amarillo o rojo a partir de CIR, CBS, EBS, tamaño y tiempo ocioso."
+        },
+        "id": {
+          "name": "Kalkulator penanda srTCM RFC 2697",
+          "description": "Klasifikasikan satu paket sebagai hijau, kuning, atau merah dari CIR, CBS, EBS, ukuran, dan waktu diam."
+        },
+        "ptBR": {
+          "name": "Calculadora de marcador srTCM RFC 2697",
+          "description": "Classifique um pacote como verde, amarelo ou vermelho a partir de CIR, CBS, EBS, tamanho e tempo ocioso."
+        }
+      },
+      "related": [
+        "ethernet-serialization-delay-calculator",
+        "qos-queue-bandwidth-allocator",
+        "bandwidth-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "srtcm-policer-and-serialization",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "ethernet-serialization-delay-calculator"
+        }
+      ],
+      "primaryWorkflow": "srtcm-policer-and-serialization",
+      "previous": null,
+      "next": "ethernet-serialization-delay-calculator"
+    },
+    "roce-pfc-headroom-calculator": {
+      "id": "roce-pfc-headroom-calculator",
+      "routes": {
+        "en": "/tools/roce-pfc-headroom-calculator/",
+        "zh-CN": "/tools/roce-pfc-headroom-calculator/zh/",
+        "es": "/tools/roce-pfc-headroom-calculator/es/",
+        "id": "/tools/roce-pfc-headroom-calculator/id/",
+        "pt-BR": "/tools/roce-pfc-headroom-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "RoCE PFC Headroom Calculator",
+          "description": "Turn cable length, link rate, processing delay and MTU into the lossless PFC headroom a RoCE port must reserve."
+        },
+        "zh": {
+          "name": "RoCE PFC 余量计算器",
+          "description": "用线缆长度、链路速率、处理时延和 MTU，算出 RoCE 端口为无损 PFC 需要预留的余量。"
+        },
+        "es": {
+          "name": "Calculadora de holgura PFC para RoCE",
+          "description": "Pase la longitud del cable, la tasa, el retardo de proceso y la MTU a la holgura PFC sin pérdida que debe reservar un puerto RoCE."
+        },
+        "id": {
+          "name": "Kalkulator headroom PFC RoCE",
+          "description": "Ubah panjang kabel, laju tautan, tunda proses, dan MTU menjadi headroom PFC lossless yang harus dicadangkan port RoCE."
+        },
+        "ptBR": {
+          "name": "Calculadora de folga PFC para RoCE",
+          "description": "Transforme o comprimento do cabo, a taxa, o atraso de processo e a MTU na folga PFC sem perda que uma porta RoCE deve reservar."
+        }
+      },
+      "related": [
+        "switch-uplink-oversubscription-calculator",
+        "ethernet-serialization-delay-calculator",
+        "copper-propagation-delay-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "pfc-headroom-and-uplink",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "switch-uplink-oversubscription-calculator"
+        }
+      ],
+      "primaryWorkflow": "pfc-headroom-and-uplink",
+      "previous": null,
+      "next": "switch-uplink-oversubscription-calculator"
     }
   },
   "workflows": {
@@ -8763,216 +8763,6 @@
         }
       ]
     },
-    "dhcp-scope-and-subnet": {
-      "id": "dhcp-scope-and-subnet",
-      "domain": "ip-networking",
-      "translations": {
-        "en": {
-          "name": "DHCP pool first, then the subnet that holds it",
-          "description": "Size the lease pool, then open the subnet calculator to confirm the prefix that contains those addresses."
-        },
-        "zh": {
-          "name": "先算 DHCP 地址池，再核对它所在的子网",
-          "description": "先估算租约地址池，再打开子网计算器，确认包含这些地址的前缀。"
-        },
-        "es": {
-          "name": "Primero el grupo DHCP y después la subred que lo contiene",
-          "description": "Dimensione el grupo de arrendamientos y abra la calculadora de subred para confirmar el prefijo que contiene esas direcciones."
-        },
-        "id": {
-          "name": "Kolam DHCP dulu, lalu subnet yang menampungnya",
-          "description": "Ukur kolam sewa, lalu buka kalkulator subnet untuk memastikan prefiks yang memuat alamat itu."
-        },
-        "ptBR": {
-          "name": "Primeiro o pool DHCP e depois a sub-rede que o contém",
-          "description": "Dimensione o pool de concessões e abra a calculadora de sub-rede para confirmar o prefixo que contém esses endereços."
-        }
-      },
-      "steps": [
-        {
-          "order": 1,
-          "toolId": "dhcp-scope-capacity-calculator",
-          "translations": {
-            "en": {
-              "action": "Count usable leases and remaining pool capacity"
-            },
-            "zh": {
-              "action": "统计可用租约和地址池剩余容量"
-            },
-            "es": {
-              "action": "Cuente los arrendamientos útiles y la capacidad restante"
-            },
-            "id": {
-              "action": "Hitung sewa terpakai dan sisa kapasitas kolam"
-            },
-            "ptBR": {
-              "action": "Conte as concessões úteis e a capacidade restante"
-            }
-          }
-        },
-        {
-          "order": 2,
-          "toolId": "subnet-calculator",
-          "translations": {
-            "en": {
-              "action": "Read network, broadcast and usable hosts for the prefix"
-            },
-            "zh": {
-              "action": "查看该前缀的网络地址、广播地址和可用主机"
-            },
-            "es": {
-              "action": "Lea red, difusión y hosts útiles del prefijo"
-            },
-            "id": {
-              "action": "Baca jaringan, siaran, dan host terpakai untuk prefiks itu"
-            },
-            "ptBR": {
-              "action": "Leia rede, broadcast e hosts úteis do prefixo"
-            }
-          }
-        }
-      ]
-    },
-    "snmp-poll-and-interface-counters": {
-      "id": "snmp-poll-and-interface-counters",
-      "domain": "operations",
-      "translations": {
-        "en": {
-          "name": "Polling load first, then interface counters",
-          "description": "Size the SNMP poll, then open the interface error calculator when the collected counters need a loss rate."
-        },
-        "zh": {
-          "name": "先算轮询负载，再看接口计数",
-          "description": "先估算 SNMP 轮询。采集到的计数需要算丢包率时，再打开接口错包计算器。"
-        },
-        "es": {
-          "name": "Primero la carga de sondeo y después los contadores de interfaz",
-          "description": "Dimensione el sondeo SNMP y abra la calculadora de errores cuando los contadores necesiten una tasa de pérdida."
-        },
-        "id": {
-          "name": "Beban polling dulu, lalu penghitung antarmuka",
-          "description": "Ukur polling SNMP, lalu buka kalkulator galat antarmuka ketika penghitung yang dikumpulkan perlu tingkat kehilangan."
-        },
-        "ptBR": {
-          "name": "Primeiro a carga de sondagem e depois os contadores da interface",
-          "description": "Dimensione a sondagem SNMP e abra a calculadora de erros quando os contadores precisarem de uma taxa de perda."
-        }
-      },
-      "steps": [
-        {
-          "order": 1,
-          "toolId": "snmp-polling-capacity-calculator",
-          "translations": {
-            "en": {
-              "action": "Read poll rate, bytes per cycle and polling bandwidth"
-            },
-            "zh": {
-              "action": "查看轮询速率、每周期字节和轮询带宽"
-            },
-            "es": {
-              "action": "Lea la tasa de sondeo, los bytes por ciclo y el ancho de banda"
-            },
-            "id": {
-              "action": "Baca laju polling, byte per siklus, dan bandwidth polling"
-            },
-            "ptBR": {
-              "action": "Leia a taxa de sondagem, os bytes por ciclo e a banda"
-            }
-          }
-        },
-        {
-          "order": 2,
-          "toolId": "interface-error-packet-loss-calculator",
-          "translations": {
-            "en": {
-              "action": "Turn interface packet counters into error and loss rates"
-            },
-            "zh": {
-              "action": "用接口数据包计数算出错包率和丢包率"
-            },
-            "es": {
-              "action": "Pase los contadores de paquetes a tasas de error y pérdida"
-            },
-            "id": {
-              "action": "Ubah penghitung paket antarmuka menjadi tingkat galat dan kehilangan"
-            },
-            "ptBR": {
-              "action": "Transforme os contadores de pacotes em taxas de erro e perda"
-            }
-          }
-        }
-      ]
-    },
-    "ipfix-storage-and-export": {
-      "id": "ipfix-storage-and-export",
-      "domain": "operations",
-      "translations": {
-        "en": {
-          "name": "Flow storage first, then the management poll that feeds operations",
-          "description": "Size retained IPFIX records, then open the bandwidth calculator when the export rate itself must fit a collector link."
-        },
-        "zh": {
-          "name": "先算流记录存储，再看运维采集",
-          "description": "先估算保留的 IPFIX 记录。导出速率本身要放进采集链路时，再打开带宽计算器。"
-        },
-        "es": {
-          "name": "Primero el almacén de flujos y después el sondeo de gestión",
-          "description": "Dimensione los registros IPFIX y abra la calculadora de ancho de banda cuando la tasa de exportación deba caber en el enlace del colector."
-        },
-        "id": {
-          "name": "Penyimpanan aliran dulu, lalu polling manajemen",
-          "description": "Ukur rekaman IPFIX, lalu buka kalkulator bandwidth ketika laju ekspor harus muat di tautan kolektor."
-        },
-        "ptBR": {
-          "name": "Primeiro o armazenamento de fluxos e depois a sondagem de gestão",
-          "description": "Dimensione os registros IPFIX e abra a calculadora de banda quando a taxa de exportação precisar caber no enlace do coletor."
-        }
-      },
-      "steps": [
-        {
-          "order": 1,
-          "toolId": "ipfix-storage-calculator",
-          "translations": {
-            "en": {
-              "action": "Read retained records and stored volume in GiB and GB"
-            },
-            "zh": {
-              "action": "查看保留记录数以及 GiB、GB 两种存储容量"
-            },
-            "es": {
-              "action": "Lea los registros retenidos y el volumen en GiB y GB"
-            },
-            "id": {
-              "action": "Baca rekaman yang disimpan dan volume dalam GiB dan GB"
-            },
-            "ptBR": {
-              "action": "Leia os registros retidos e o volume em GiB e GB"
-            }
-          }
-        },
-        {
-          "order": 2,
-          "toolId": "bandwidth-calculator",
-          "translations": {
-            "en": {
-              "action": "Turn a file size and a link rate into transfer time"
-            },
-            "zh": {
-              "action": "用文件大小和链路速率计算传输时间"
-            },
-            "es": {
-              "action": "Pase un tamaño de archivo y una tasa de enlace a tiempo de transferencia"
-            },
-            "id": {
-              "action": "Ubah ukuran berkas dan laju tautan menjadi waktu transfer"
-            },
-            "ptBR": {
-              "action": "Transforme um tamanho de arquivo e uma taxa de enlace em tempo de transferência"
-            }
-          }
-        }
-      ]
-    },
     "qos-queues-and-uplink": {
       "id": "qos-queues-and-uplink",
       "domain": "switching",
@@ -9248,6 +9038,216 @@
             },
             "ptBR": {
               "action": "Calcule o limite AWGN a partir da largura e da SNR"
+            }
+          }
+        }
+      ]
+    },
+    "e-model-and-voip-delay": {
+      "id": "e-model-and-voip-delay",
+      "domain": "ip-networking",
+      "translations": {
+        "en": {
+          "name": "E-model quality first, then the mouth-to-ear delay budget",
+          "description": "Read R and MOS, then open the VoIP delay budget when the question is whether the summed delay stays inside G.114."
+        },
+        "zh": {
+          "name": "先算 E 模型质量，再看口到耳时延预算",
+          "description": "先看 R 和 MOS。问题变成加总时延是否落在 G.114 内时，再打开 VoIP 时延预算。"
+        },
+        "es": {
+          "name": "Primero la calidad del modelo E y después el presupuesto boca-oído",
+          "description": "Lea R y MOS y abra el presupuesto de retardo VoIP cuando la pregunta sea si la suma cabe en G.114."
+        },
+        "id": {
+          "name": "Mutu model E dulu, lalu anggaran tunda mulut ke telinga",
+          "description": "Baca R dan MOS, lalu buka anggaran tunda VoIP ketika pertanyaannya apakah jumlah tunda masih di dalam G.114."
+        },
+        "ptBR": {
+          "name": "Primeiro a qualidade do modelo E e depois o orçamento boca-orelha",
+          "description": "Leia R e MOS e abra o orçamento de atraso VoIP quando a pergunta for se a soma cabe na G.114."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "itu-e-model-mos-calculator",
+          "translations": {
+            "en": {
+              "action": "Read delay impairment, R-factor and MOS"
+            },
+            "zh": {
+              "action": "查看时延损伤、R 因子和 MOS"
+            },
+            "es": {
+              "action": "Lea el deterioro de retardo, el factor R y el MOS"
+            },
+            "id": {
+              "action": "Baca cacat tunda, faktor R, dan MOS"
+            },
+            "ptBR": {
+              "action": "Leia o prejuízo de atraso, o fator R e o MOS"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "voip-delay-budget-calculator",
+          "translations": {
+            "en": {
+              "action": "Add codec, packetization, network and jitter-buffer delay"
+            },
+            "zh": {
+              "action": "加总编解码、打包、网络和抖动缓冲时延"
+            },
+            "es": {
+              "action": "Sume el retardo de códec, paquetización, red y búfer de jitter"
+            },
+            "id": {
+              "action": "Jumlahkan tunda codec, paketisasi, jaringan, dan buffer jitter"
+            },
+            "ptBR": {
+              "action": "Some o atraso de codec, empacotamento, rede e buffer de jitter"
+            }
+          }
+        }
+      ]
+    },
+    "srtcm-policer-and-serialization": {
+      "id": "srtcm-policer-and-serialization",
+      "domain": "switching",
+      "translations": {
+        "en": {
+          "name": "Policer color first, then serialization delay",
+          "description": "Classify the packet, then open the serialization calculator when the question is how long that packet occupies the link."
+        },
+        "zh": {
+          "name": "先看监管着色，再看串行化时延",
+          "description": "先给报文着色。问题变成这个报文占用链路多久时，再打开串行化时延计算器。"
+        },
+        "es": {
+          "name": "Primero el color del policer y después el retardo de serialización",
+          "description": "Clasifique el paquete y abra la calculadora de serialización cuando la pregunta sea cuánto ocupa el enlace."
+        },
+        "id": {
+          "name": "Warna policer dulu, lalu tunda serialisasi",
+          "description": "Warnai paket, lalu buka kalkulator serialisasi ketika pertanyaannya berapa lama paket itu memakai tautan."
+        },
+        "ptBR": {
+          "name": "Primeiro a cor do policer e depois o atraso de serialização",
+          "description": "Classifique o pacote e abra a calculadora de serialização quando a pergunta for quanto tempo ele ocupa o enlace."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "rfc2697-srtcm-policer-calculator",
+          "translations": {
+            "en": {
+              "action": "Read packet color and the tokens left in each bucket"
+            },
+            "zh": {
+              "action": "查看报文颜色和两个桶里剩下的令牌"
+            },
+            "es": {
+              "action": "Lea el color del paquete y los tokens que quedan en cada cubo"
+            },
+            "id": {
+              "action": "Baca warna paket dan token yang tersisa di setiap ember"
+            },
+            "ptBR": {
+              "action": "Leia a cor do pacote e os tokens que restam em cada balde"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "ethernet-serialization-delay-calculator",
+          "translations": {
+            "en": {
+              "action": "Turn packet size and link rate into serialization delay"
+            },
+            "zh": {
+              "action": "用报文长度和链路速率计算串行化时延"
+            },
+            "es": {
+              "action": "Pase el tamaño del paquete y la tasa del enlace a retardo de serialización"
+            },
+            "id": {
+              "action": "Ubah ukuran paket dan laju tautan menjadi tunda serialisasi"
+            },
+            "ptBR": {
+              "action": "Transforme o tamanho do pacote e a taxa do enlace em atraso de serialização"
+            }
+          }
+        }
+      ]
+    },
+    "pfc-headroom-and-uplink": {
+      "id": "pfc-headroom-and-uplink",
+      "domain": "switching",
+      "translations": {
+        "en": {
+          "name": "PFC headroom first, then uplink oversubscription",
+          "description": "Size the lossless pause buffer, then open the uplink calculator when the question is host-to-uplink oversubscription."
+        },
+        "zh": {
+          "name": "先算 PFC 余量，再看上联超售",
+          "description": "先估算无损暂停缓冲。问题变成主机到上联的超售时，再打开上联计算器。"
+        },
+        "es": {
+          "name": "Primero la holgura PFC y después la sobresuscripción del uplink",
+          "description": "Dimensione el búfer de pausa y abra la calculadora de uplink cuando la pregunta sea la sobresuscripción."
+        },
+        "id": {
+          "name": "Headroom PFC dulu, lalu oversubscription uplink",
+          "description": "Ukur buffer jeda lossless, lalu buka kalkulator uplink ketika pertanyaannya oversubscription host ke uplink."
+        },
+        "ptBR": {
+          "name": "Primeiro a folga PFC e depois a sobreassinatura do uplink",
+          "description": "Dimensione o buffer de pausa e abra a calculadora de uplink quando a pergunta for a sobreassinatura."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "roce-pfc-headroom-calculator",
+          "translations": {
+            "en": {
+              "action": "Read reaction time, in-flight bytes and PFC headroom"
+            },
+            "zh": {
+              "action": "查看反应时间、在途字节和 PFC 余量"
+            },
+            "es": {
+              "action": "Lea el tiempo de reacción, los bytes en vuelo y la holgura PFC"
+            },
+            "id": {
+              "action": "Baca waktu reaksi, byte dalam perjalanan, dan headroom PFC"
+            },
+            "ptBR": {
+              "action": "Leia o tempo de reação, os bytes em voo e a folga PFC"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "switch-uplink-oversubscription-calculator",
+          "translations": {
+            "en": {
+              "action": "Compare host-facing bandwidth with uplink bandwidth"
+            },
+            "zh": {
+              "action": "比较主机侧带宽和上联带宽"
+            },
+            "es": {
+              "action": "Compare el ancho hacia los hosts con el ancho del uplink"
+            },
+            "id": {
+              "action": "Bandingkan bandwidth ke host dengan bandwidth uplink"
+            },
+            "ptBR": {
+              "action": "Compare a banda para os hosts com a banda do uplink"
             }
           }
         }

@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-data-center-airflow-containment-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-40e9e0e63dde-1447690fbfdf";
+const CACHE = "nel-data-center-airflow-containment-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-d81bfa930719-a781df30f4f0";
 const CORE = [
   "./js/locale-es.js?v=20261108-t339-bw1",
   "./",
@@ -19,8 +19,8 @@ const CORE = [
   "../../assets/css/pilot-locale-toc.css?v=20261206toc",
   "../../assets/css/result-workspace.css?v=5258447fed29",
   "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
-  "../../assets/js/result-workspace.js?v=918e3c74f8e5",
-  "../../data/locales.js?v=7dbf60ecc89d",
+  "../../assets/js/result-workspace.js?v=f4434e103311",
+  "../../data/locales.js?v=994690100449",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",
