@@ -59,6 +59,16 @@ const calculationOutputs={
   ,"pathway-fill-calculator":["#out-fillPercent .num","—"]
   ,"copper-propagation-delay-calculator":["#out-delayNs .num","—"]
   ,"shannon-capacity-calculator":["#out-capacityMbps .num","—"]
+  ,"isis-metric-calculator":["#out-pathMetric .num","—"]
+  ,"satellite-propagation-delay-calculator":["#out-oneWayMs .num","—"]
+  ,"satellite-doppler-shift-calculator":["#out-shiftHz .num","—"]
+  ,"itu-e-model-mos-calculator":["#out-mos .num","—"]
+  ,"rfc2697-srtcm-policer-calculator":["#out-tcAfter .num","—"]
+  ,"roce-pfc-headroom-calculator":["#out-headroomBytes .num","—"]
+  ,"qos-queue-bandwidth-allocator":["#out-queue1Mbps .num","—"]
+  ,"erlang-b-blocking-calculator":["#out-blocking .num","—"]
+  ,"voip-delay-budget-calculator":["#out-mouthToEarMs .num","—"]
+  ,"nyquist-symbol-rate-calculator":["#out-maxBitRate .num","—"]
 };
 const contentContracts={
   "fiber-loss":{
