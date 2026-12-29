@@ -271,9 +271,10 @@ function render(key, page) {
   <span aria-current="page">${esc(page.h1)}</span>
 </nav>
 <!-- NEL_TOOL_RETURN_END -->
-<main id="calculator" class="tool-shell">
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">${esc(page.eyebrow)}</p><h1>${esc(page.h1)}</h1><p>${esc(page.lede)}</p></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid">
   <div class="tool-head">
-    <h1 class="tool-page-label">${esc(page.h1)}</h1>
+    <p aria-level="1" class="tool-page-label" role="heading">${esc(page.h1)}</p>
     <p class="tool-lede">${esc(page.lede)}</p>
     <p>${esc(page.eyebrow)}</p>
   </div>

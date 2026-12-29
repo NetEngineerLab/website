@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-raid-storage-capacity-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-70424208513d";
+"use strict";const CACHE = "nel-raid-storage-capacity-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-efe6c819398a";
 const CORE = [
   "./",
   "./index.html",

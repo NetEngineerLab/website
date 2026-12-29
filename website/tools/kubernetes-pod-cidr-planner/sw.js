@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-kubernetes-pod-cidr-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-cf07841e0d76";
+"use strict";const CACHE = "nel-kubernetes-pod-cidr-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-56228a2e1357";
 const CORE = [
   "./",
   "./index.html",
