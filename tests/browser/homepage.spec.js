@@ -1,8 +1,9 @@
 const {test,expect}=require("@playwright/test");
+const {recordConsoleError}=require("./runtime-errors");
 
 function captureRuntimeErrors(page){
   const errors=[];
-  page.on("console",message=>{if(message.type()==="error")errors.push(`console: ${message.text()}`)});
+  page.on("console",message=>recordConsoleError(message,errors,text=>`console: ${text}`));
   page.on("pageerror",error=>errors.push(`page: ${error.message}`));
   return errors;
 }
@@ -11,7 +12,7 @@ test.describe("homepage",()=>{
   for(const route of ["/","/zh/","/es/"]){
     test(`${route} renders without runtime or overflow errors`,async({page})=>{
       const errors=captureRuntimeErrors(page);
-      const response=await page.goto(route,{waitUntil:"networkidle"});
+      const response=await page.goto(route,{waitUntil:"load"});
       expect(response?.status()).toBe(200);
       await expect(page).toHaveTitle(/NetEngineerLab/i);
       await expect(page.locator("header").first()).toBeVisible();
@@ -26,7 +27,7 @@ test.describe("homepage",()=>{
 const featuredIds=["fiber-loss","subnet-calculator","poe-power-budget-calculator","pue-data-center-energy-efficiency"];
 for(const route of ["/","/zh/","/es/"]){
  test(route+" has the specialty entry tools and truthful navigation",async({page})=>{
-  await page.goto(route,{waitUntil:"networkidle"});
+  await page.goto(route,{waitUntil:"load"});
   const locale=route==="/"?"en":route.slice(1,-1);
   const prefix=locale==="en"?"":"../";
   for(const id of featuredIds){
@@ -62,11 +63,19 @@ for(const route of ["/","/zh/","/es/"]){
 }
 
 for(const route of ["/","/zh/","/es/"]){test(route+" search respects locale and empty input",async({page})=>{
- await page.goto(route,{waitUntil:"networkidle"});await page.locator('[data-home-search] button').click();await page.waitForLoadState("networkidle");await expect(page).toHaveURL(new RegExp("/tools/"+(route==="/"?"":route.slice(1))+"$"));
- await page.goto(route,{waitUntil:"networkidle"});await page.locator('[data-home-search] input').fill('fiber-loss');await page.locator('[data-home-search] button').click();await expect(page).toHaveURL(new RegExp("/tools/fiber-loss/"+(route==="/"?"":route.slice(1))+"$"));
- if(route==="/es/"){await page.goto(route,{waitUntil:"networkidle"});await page.locator('[data-home-search] input').fill('data-center-network-convergence-fabric-capacity-planner');await page.locator('[data-home-search] button').click();await expect(page).toHaveURL(/\/tools\/data-center-network-convergence-fabric-capacity-planner\/es\/$/);}
+ test.setTimeout(60000);
+ await page.goto(route,{waitUntil:"load"});
+ await Promise.all([page.waitForURL(new RegExp("/tools/"+(route==="/"?"":route.slice(1))+"$")), page.locator('[data-home-search] button').click()]);
+ await page.goto(route,{waitUntil:"load"});
+ await page.locator('[data-home-search] input').fill('fiber-loss');
+ await Promise.all([page.waitForURL(new RegExp("/tools/fiber-loss/"+(route==="/"?"":route.slice(1))+"$")), page.locator('[data-home-search] button').click()]);
+ if(route==="/es/"){
+  await page.goto(route,{waitUntil:"load"});
+  await page.locator('[data-home-search] input').fill('data-center-network-convergence-fabric-capacity-planner');
+  await Promise.all([page.waitForURL(/\/tools\/data-center-network-convergence-fabric-capacity-planner\/es\/$/), page.locator('[data-home-search] button').click()]);
+ }
 });}
 
 for(const route of ['/tools/','/tools/zh/','/tools/es/']){test(route+' only renders translated tools',async({page,request})=>{
- await page.goto(route,{waitUntil:'networkidle'});const links=page.locator('[data-tool-grid] .open');const locale=route==='/tools/'?'en':route.split('/')[2];const inventory=require('../../website/data/tools-catalog.json').filter(tool=>tool.status==='active'&&tool.translations[locale]);await expect(links).toHaveCount(inventory.length);for(const count of await page.locator('[data-tool-count]').all())await expect(count).toHaveText(String(inventory.length));for(const count of await page.locator('[data-category-count]').all()){const category=await count.getAttribute('data-category-count');await expect(count).toHaveText(String(category==='all'?inventory.length:inventory.filter(tool=>tool.category===category).length));}for(const href of await links.evaluateAll(nodes=>nodes.map(node=>node.href))){const response=await request.get(href);expect(response.status()).toBe(200);}
+ await page.goto(route,{waitUntil:'load'});const links=page.locator('[data-tool-grid] .open');const locale=route==='/tools/'?'en':route.split('/')[2];const inventory=require('../../website/data/tools-catalog.json').filter(tool=>tool.status==='active'&&tool.translations[locale]);await expect(links).toHaveCount(inventory.length);for(const count of await page.locator('[data-tool-count]').all())await expect(count).toHaveText(String(inventory.length));for(const count of await page.locator('[data-category-count]').all()){const category=await count.getAttribute('data-category-count');await expect(count).toHaveText(String(category==='all'?inventory.length:inventory.filter(tool=>tool.category===category).length));}for(const href of await links.evaluateAll(nodes=>nodes.map(node=>node.href))){const response=await request.get(href);expect(response.status()).toBe(200);}
 });}

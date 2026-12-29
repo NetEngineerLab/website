@@ -1,12 +1,12 @@
 "use strict";
-const CACHE = "nel-data-center-airflow-containment-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-fed56c4d5a63";
+const CACHE = "nel-data-center-airflow-containment-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-bf424e73b53d";
 const CORE = [
   "./js/locale-es.js?v=20261108-t339-bw1",
   "./",
   "./index.html",
   "./offline.html",
   "./manifest.webmanifest",
-  "./css/style.css?v=d046c155e204",
+  "./css/style.css?v=c423a19aa982",
   "./js/engine.js",
   "./js/app.js?v=3f194b9e65f7",
   "./js/pwa.js",

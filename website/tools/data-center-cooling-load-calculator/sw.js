@@ -1,11 +1,11 @@
 "use strict";
-const CACHE = "nel-data-center-cooling-load-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-bb2485e9dcf7";
+const CACHE = "nel-data-center-cooling-load-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-809e8a68f1db";
 const CORE = [
   "./",
   "./index.html",
   "./offline.html",
   "./manifest.webmanifest",
-  "./css/style.css?v=79b365fef5ec",
+  "./css/style.css?v=91feb1dffbf5",
   "./js/engine.js?v=20260920-v2",
   "./js/app.js?v=f86aa3edb97d",
   "./js/deep-workflow.js",

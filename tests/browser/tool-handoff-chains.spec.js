@@ -20,7 +20,7 @@ async function setSelect(page, id, value) {
 }
 
 async function openHandoff(page, locale, source, target, prepare) {
-  await page.goto(route(source, locale), { waitUntil: "domcontentloaded" });
+  await page.goto(route(source, locale), { waitUntil: "load" });
   await expect(page.locator(".nel-tool-handoff h2")).toHaveText(titles[locale]);
   const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
   expect(canonical).not.toContain("#");
@@ -33,7 +33,7 @@ async function openHandoff(page, locale, source, target, prepare) {
   const targetUrl = new URL(href, "http://127.0.0.1");
   expect(targetUrl.pathname).toBe(route(target, locale));
   expect(targetUrl.search).toBe("");
-  await page.goto(href, { waitUntil: "domcontentloaded" });
+  await page.goto(href, { waitUntil: "load" });
   const banner = page.locator(".nel-th-import");
   await expect(banner).toBeVisible();
   await expect(banner).toContainText(importedFrom[locale]);

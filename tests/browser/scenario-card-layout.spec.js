@@ -4,7 +4,7 @@ const PAGES=["fiber-loss","subnet-calculator","poe-power-budget-calculator"];
 for(const slug of PAGES)for(const folder of ["","zh/","es/"])for(const vp of [{width:1366,height:900},{width:390,height:844}]){
   test(`${slug} ${folder||"en/"} scenario cards do not overlap at ${vp.width}px`,async({page})=>{
     await page.setViewportSize(vp);
-    await page.goto(`/tools/${slug}/${folder}`,{waitUntil:"networkidle"});
+    await page.goto(`/tools/${slug}/${folder}`,{waitUntil:"load"});
     await page.locator("#scenarios").scrollIntoViewIfNeeded();
     const problems=await page.evaluate(()=>{
       const out=[];const cards=[...document.querySelectorAll(".nel-scenario-card")];

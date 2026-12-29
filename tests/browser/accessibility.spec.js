@@ -6,44 +6,49 @@ const root=path.resolve(__dirname,"../..");
 const sitemap=fs.readFileSync(path.join(root,"website","sitemap.xml"),"utf8");
 const routes=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>new URL(match[1]).pathname);
 
-test("all indexed pages expose a complete accessibility structure",async({page})=>{
-  test.setTimeout(180000);
-  for(const route of routes){
-    await page.goto(route,{waitUntil:"domcontentloaded"});
-    const issues=await page.evaluate(()=>{
-      const problems=[];
-      const ids=[...document.querySelectorAll("[id]")].map(node=>node.id).filter(Boolean);
-      const duplicateIds=[...new Set(ids.filter((id,index)=>ids.indexOf(id)!==index))];
-      if(duplicateIds.length)problems.push(`duplicate ids: ${duplicateIds.join(", ")}`);
-      if(!document.documentElement.lang)problems.push("html lang missing");
-      if(document.querySelectorAll("main").length!==1)problems.push(`main count ${document.querySelectorAll("main").length}`);
-      if(document.querySelectorAll("h1").length!==1)problems.push(`h1 count ${document.querySelectorAll("h1").length}`);
-      document.querySelectorAll("img").forEach((img,index)=>{
-        if(!img.hasAttribute("alt"))problems.push(`image ${index+1} alt missing`);
-      });
-      document.querySelectorAll("input,select,textarea").forEach(control=>{
-        if(control.type==="hidden"||control.hidden)return;
-        if(!control.labels?.length&&!control.getAttribute("aria-label")&&!control.getAttribute("aria-labelledby")){
-          problems.push(`unlabelled control ${control.id||control.name||control.tagName}`);
-        }
-      });
-      document.querySelectorAll("button,a[href]").forEach(control=>{
-        const name=(control.getAttribute("aria-label")||control.getAttribute("title")||control.textContent||"").trim();
-        const imageAlt=control.querySelector("img")?.alt?.trim()||"";
-        if(!name&&!imageAlt)problems.push(`unnamed ${control.tagName.toLowerCase()} ${control.className||""}`);
-      });
-      return problems;
+async function accessibilityIssues(page){
+  return page.evaluate(()=>{
+    const problems=[];
+    const ids=[...document.querySelectorAll("[id]")].map(node=>node.id).filter(Boolean);
+    const duplicateIds=[...new Set(ids.filter((id,index)=>ids.indexOf(id)!==index))];
+    if(duplicateIds.length)problems.push(`duplicate ids: ${duplicateIds.join(", ")}`);
+    if(!document.documentElement.lang)problems.push("html lang missing");
+    if(document.querySelectorAll("main").length!==1)problems.push(`main count ${document.querySelectorAll("main").length}`);
+    if(document.querySelectorAll("h1").length!==1)problems.push(`h1 count ${document.querySelectorAll("h1").length}`);
+    document.querySelectorAll("img").forEach((img,index)=>{
+      if(!img.hasAttribute("alt"))problems.push(`image ${index+1} alt missing`);
     });
+    document.querySelectorAll("input,select,textarea").forEach(control=>{
+      if(control.type==="hidden"||control.hidden)return;
+      if(!control.labels?.length&&!control.getAttribute("aria-label")&&!control.getAttribute("aria-labelledby")){
+        problems.push(`unlabelled control ${control.id||control.name||control.tagName}`);
+      }
+    });
+    document.querySelectorAll("button,a[href]").forEach(control=>{
+      const name=(control.getAttribute("aria-label")||control.getAttribute("title")||control.textContent||"").trim();
+      const imageAlt=control.querySelector("img")?.alt?.trim()||"";
+      if(!name&&!imageAlt)problems.push(`unnamed ${control.tagName.toLowerCase()} ${control.className||""}`);
+    });
+    return problems;
+  });
+}
+
+// One route per test so Playwright shards spread the sitemap walk across jobs.
+// A single worker walking every route cannot finish inside the CI shard budget.
+for(const route of routes){
+  test(`indexed page exposes a complete accessibility structure ${route}`,async({page})=>{
+    await page.goto(route,{waitUntil:"domcontentloaded"});
+    const issues=await accessibilityIssues(page);
     expect(issues,`${route}\n${issues.join("\n")}`).toEqual([]);
-  }
-});
+  });
+}
 
 test("Wi-Fi planner tabs expose valid relationships and keyboard navigation",async({page})=>{
   for(const route of [
     "/tools/wifi-coverage-capacity-planner/",
     "/tools/wifi-coverage-capacity-planner/zh/"
   ]){
-    await page.goto(route,{waitUntil:"networkidle"});
+    await page.goto(route,{waitUntil:"domcontentloaded"});
     const tabs=page.getByRole("tab");
     await expect(tabs).toHaveCount(4);
     await expect(tabs.nth(0)).toHaveAttribute("aria-selected","true");

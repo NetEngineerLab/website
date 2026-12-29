@@ -42,7 +42,7 @@ function route(slug, locale) {
 
 async function openTool(page, slug, locale) {
   await page.addInitScript(() => localStorage.setItem("nel_cookie_consent_v1", "false"));
-  await page.goto(route(slug, locale), { waitUntil: "domcontentloaded" });
+  await page.goto(route(slug, locale), { waitUntil: "load" });
   await expect(page.locator(".nel-result-workspace")).toBeVisible();
   await page.evaluate(() => {
     const active = document.activeElement;

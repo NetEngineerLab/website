@@ -44,7 +44,7 @@ test.describe("tool input chrome and localized results", () => {
       const route = locale === "en" ? `/tools/${tool.id}/` : `/tools/${tool.id}/${locale}/`;
       test(`${tool.id} ${locale} inputs have borders and labels`, async ({page}) => {
         test.skip(!pageExists(route), `${route} is not published`);
-        const response = await page.goto(route, {waitUntil: "domcontentloaded"});
+        const response = await page.goto(route, {waitUntil: "load"});
         expect(response?.status()).toBe(200);
         await page.locator("main").first().waitFor({state: "visible"});
         const problems = await page.evaluate(() => {
@@ -58,7 +58,7 @@ test.describe("tool input chrome and localized results", () => {
             if (style.display === "none" || style.visibility === "hidden") continue;
             const rect = el.getBoundingClientRect();
             if (rect.width < 2 || rect.height < 2) continue;
-            const wrap = el.closest(".input, .input-wrap");
+            const wrap = el.closest(".input, .input-wrap, .inp");
             const borderWidth = node => {
               const box = getComputedStyle(node);
               return ["Top", "Right", "Bottom", "Left"].reduce((sum, side) => sum + parseFloat(box[`border${side}Width`]) || 0, 0);

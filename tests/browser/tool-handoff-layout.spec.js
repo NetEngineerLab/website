@@ -56,7 +56,7 @@ test.describe("handoff layout", () => {
         await page.setViewportSize({ width, height: 900 });
         const problems = [];
         for (const slug of sources) {
-          await page.goto(route(slug, locale), { waitUntil: "domcontentloaded" });
+          await page.goto(route(slug, locale), { waitUntil: "load" });
           await expect(page.locator(".nel-tool-handoff h2")).toHaveText(titles[locale]);
           const text = await page.locator(".nel-tool-handoff").innerText();
           if (locale !== "en" && english.some((phrase) => text.includes(phrase))) {
@@ -69,8 +69,8 @@ test.describe("handoff layout", () => {
           const widthOk = Math.abs(box.card.w - expectedWidth) <= 2;
           const overflow = box.scroll > box.inner + 1;
           const linksInside = box.links.every((link) => link.x >= box.card.x - 1 && link.right <= box.card.right + 1);
-          const stacked = width !== 390 || (box.links.length === 2 && box.links[1].y >= box.links[0].y + box.links[0].h - 4);
-          const sideBySide = width !== 1280 || (box.links.length === 2 && box.links[1].x >= box.links[0].x + box.links[0].w - 8);
+          const stacked = width !== 390 || (box.links.length >= 2 && box.links.every((link, index) => index === 0 || link.y >= box.links[index - 1].y + box.links[index - 1].h - 4));
+          const sideBySide = width !== 1280 || (box.links.length >= 2 && box.links[1].x >= box.links[0].x + box.links[0].w - 8);
           if (!aligned || gap < 16 || gap > 28 || box.radius !== "16px" || !widthOk || overflow || !linksInside || !stacked || !sideBySide) {
             problems.push({ slug, aligned, gap, radius: box.radius, width: box.card.w, expectedWidth, overflow, linksInside, stacked, sideBySide, scroll: box.scroll, inner: box.inner, card: box.card, workspace: box.workspace });
           }
@@ -85,10 +85,10 @@ test.describe("handoff layout", () => {
     test.setTimeout(180000);
     await page.setViewportSize({ width: 390, height: 900 });
     for (const locale of locales) {
-      await page.goto(route("fiber-loss", locale), { waitUntil: "domcontentloaded" });
+      await page.goto(route("fiber-loss", locale), { waitUntil: "load" });
       await page.locator("#distance").fill("18.75");
       const href = await page.locator('.nel-th-link[data-nel-handoff-target="fiber-latency-calculator"]').getAttribute("href");
-      await page.goto(href, { waitUntil: "domcontentloaded" });
+      await page.goto(href, { waitUntil: "load" });
       await expect(page.locator(".nel-th-import")).toBeVisible();
       const box = await page.evaluate(() => {
         const card = document.querySelector(".nel-tool-handoff");

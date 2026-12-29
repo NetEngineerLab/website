@@ -1,11 +1,12 @@
 const {test,expect}=require("@playwright/test");
+const {recordConsoleError}=require("./runtime-errors");
 
 for(const locale of ["en","zh"]){
   test(`Switch uplink loss and recovery ${locale}`,async({page})=>{
     const errors=[];
-    page.on("console",message=>{if(message.type()==="error")errors.push(message.text())});
+    page.on("console",message=>recordConsoleError(message,errors));
     page.on("pageerror",error=>errors.push(error.message));
-    await page.goto(`/tools/switch-uplink-oversubscription-calculator/${locale==="zh"?"zh/":""}`,{waitUntil:"networkidle"});
+    await page.goto(`/tools/switch-uplink-oversubscription-calculator/${locale==="zh"?"zh/":""}`,{waitUntil:"load"});
     await page.locator("#uplinks").fill("1");
     await page.locator("#failedUplinks").fill("1");
     await expect(page.locator("#scenario")).toContainText(locale==="zh"?"无可用上联":"No available uplinks");

@@ -333,6 +333,7 @@ function render(key, page) {
 <!-- NEL_FOOTER_START --><!-- NEL_FOOTER_END -->
 <script src="${prefix}js/engine.js"></script>
 <script src="${prefix}js/app.js"></script>
+<script src="${prefix}js/pwa.js"></script>
 <script defer src="/assets/js/result-workspace.js"></script>
 <script src="/assets/js/cookie-consent.js"></script>
 </body>

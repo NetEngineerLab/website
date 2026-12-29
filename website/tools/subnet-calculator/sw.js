@@ -1,12 +1,12 @@
 "use strict";
-const CACHE = "nel-subnet-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-22ca8d49f0d0";
+const CACHE = "nel-subnet-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-3f851643f07c";
 const CORE = [
   "./index.html",
   "./",
   "./offline.html",
   "./manifest.webmanifest",
   "./data/ip-reference.js",
-  "./css/style.css?v=1c2507f8f263",
+  "./css/style.css?v=276dfb86ed3c",
   "./js/engine.js",
   "./js/app.js?v=647a8bc4c228",
   "./images/logo.svg",

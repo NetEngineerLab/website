@@ -34,7 +34,7 @@ test.describe("Memory planning batch", () => {
         await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
         await page.setViewportSize(viewport);
 
-        const vm = await page.goto(item.vm, { waitUntil: "domcontentloaded" });
+        const vm = await page.goto(item.vm, { waitUntil: "load" });
         expect(vm.status()).toBeLessThan(400);
         await ready(page, "#overcommitRatio");
         await expect(page.locator("#overcommitRatio")).toHaveText("1.25");
@@ -49,7 +49,7 @@ test.describe("Memory planning batch", () => {
         await expect(page.locator("#overcommitRatio")).toHaveText("0.75");
         await expect(page.locator("#statusBadge")).toHaveClass(/status-ok/);
 
-        const server = await page.goto(item.server, { waitUntil: "domcontentloaded" });
+        const server = await page.goto(item.server, { waitUntil: "load" });
         expect(server.status()).toBeLessThan(400);
         await ready(page, "#installed");
         await expect(page.locator("#installed")).toContainText("384");
@@ -62,7 +62,7 @@ test.describe("Memory planning batch", () => {
         await expect(page.locator("#freeSlots")).toHaveText("0");
         await expect(page.locator("#statusBadge")).toHaveClass(/status-ok/);
 
-        const util = await page.goto(item.util, { waitUntil: "domcontentloaded" });
+        const util = await page.goto(item.util, { waitUntil: "load" });
         expect(util.status()).toBeLessThan(400);
         await ready(page, "#clusterUtilization");
         await expect(page.locator("#clusterUtilization")).toHaveText("75.45%");
@@ -94,7 +94,7 @@ test.describe("Memory planning batch", () => {
           await expect(workspace.locator(".nel-rw-status")).toHaveText(item.locale === "zh" ? "链接已复制" : "Link copied");
           const shared = await page.evaluate(() => window.NELResultWorkspace.lastShareUrl);
           expect(shared).toContain("#nel=");
-          await page.goto(shared, { waitUntil: "domcontentloaded" });
+          await page.goto(shared, { waitUntil: "load" });
           await ready(page, "#clusterUtilization");
           await expect(page.locator("#node3Used")).toHaveValue("100");
           await workspace.getByRole("button", { name: labels[1], exact: true }).click();
