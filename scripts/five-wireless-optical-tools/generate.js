@@ -158,6 +158,9 @@ function patchPackage() {
   if (!doc.scripts.test.includes("test:five-wireless-optical-tools")) {
     doc.scripts.test = doc.scripts.test.replace("npm run test:five-tools-three-topics", "npm run test:five-tools-three-topics && npm run test:five-wireless-optical-tools");
   }
+  if (!doc.scripts["gate:release"].includes("test:five-wireless-optical-tools")) {
+    doc.scripts["gate:release"] = doc.scripts["gate:release"].replace("npm run test:five-tools-three-topics", "npm run test:five-tools-three-topics && npm run test:five-wireless-optical-tools");
+  }
   fs.writeFileSync(file, JSON.stringify(doc, null, 2) + "\n");
 }
 
