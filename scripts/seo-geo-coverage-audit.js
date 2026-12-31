@@ -117,7 +117,12 @@ const intentByTool=Object.freeze({
   "optical-dbm-mw-return-loss-calculator":"calculation",
   "rf-fresnel-zone-fspl-calculator":"calculation",
   "5g-nr-link-budget-coverage-calculator":"planning",
-  "5g-nr-throughput-calculator":"calculation"
+  "5g-nr-throughput-calculator":"calculation",
+  "optical-osnr-q-factor-ber-calculator":"calculation",
+  "fiber-macrobend-loss-radius-calculator":"calculation",
+  "microwave-rain-fade-availability-calculator":"planning",
+  "antenna-downtilt-coverage-calculator":"planning",
+  "5g-nr-arfcn-frequency-calculator":"calculation"
 });
 const intentLabels=Object.freeze({
   calculation:{en:"calculation",zh:"计算",es:"cálculo"},

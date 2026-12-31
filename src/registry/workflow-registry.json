@@ -5032,5 +5032,370 @@
         }
       }
     ]
+  },
+  {
+    "id": "nr-arfcn-and-throughput",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "wireless",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Place the NR carrier, then read the peak rate",
+        "description": "Convert ARFCN and GSCN, then estimate TS 38.306 throughput."
+      },
+      "zh": {
+        "name": "先落 NR 载波，再看峰值速率",
+        "description": "先换算 ARFCN 与 GSCN，再估算 TS 38.306 吞吐。"
+      },
+      "es": {
+        "name": "Sitúe la portadora NR y lea la tasa pico",
+        "description": "Convierta ARFCN y GSCN, luego estime el caudal TS 38.306."
+      },
+      "id": {
+        "name": "Tempatkan pembawa NR, lalu baca laju puncak",
+        "description": "Ubah ARFCN dan GSCN, lalu perkirakan throughput TS 38.306."
+      },
+      "ptBR": {
+        "name": "Posicione a portadora NR e leia a taxa de pico",
+        "description": "Converta ARFCN e GSCN e depois estime a vazão da TS 38.306."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "5g-nr-arfcn-frequency-calculator",
+        "translations": {
+          "en": {
+            "action": "Read F_REF, GSCN and the matching bands"
+          },
+          "zh": {
+            "action": "查看 F_REF、GSCN 和匹配频段"
+          },
+          "es": {
+            "action": "Lea F_REF, GSCN y las bandas coincidentes"
+          },
+          "id": {
+            "action": "Baca F_REF, GSCN, dan pita yang cocok"
+          },
+          "ptBR": {
+            "action": "Leia F_REF, GSCN e as faixas correspondentes"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "5g-nr-throughput-calculator",
+        "translations": {
+          "en": {
+            "action": "Estimate NPRB and peak NR throughput"
+          },
+          "zh": {
+            "action": "估算 NPRB 和 NR 峰值吞吐"
+          },
+          "es": {
+            "action": "Estime NPRB y el caudal pico NR"
+          },
+          "id": {
+            "action": "Perkirakan NPRB dan throughput puncak NR"
+          },
+          "ptBR": {
+            "action": "Estime NPRB e a vazão de pico NR"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "downtilt-and-nr-coverage",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "wireless",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Land the vertical beam, then the MAPL radius",
+        "description": "Check downtilt geometry, then invert the NR link budget."
+      },
+      "zh": {
+        "name": "先看主瓣落地，再看 MAPL 半径",
+        "description": "先核下倾几何，再反推 NR 链路预算。"
+      },
+      "es": {
+        "name": "Aterrice el haz vertical y después el radio MAPL",
+        "description": "Revise la geometría de inclinación y luego invierta el presupuesto NR."
+      },
+      "id": {
+        "name": "Jatuhkan berkas vertikal, lalu radius MAPL",
+        "description": "Periksa geometri downtilt, lalu balikkan anggaran tautan NR."
+      },
+      "ptBR": {
+        "name": "Pouse o feixe vertical e depois o raio MAPL",
+        "description": "Confira a geometria do downtilt e depois inverta o orçamento NR."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "antenna-downtilt-coverage-calculator",
+        "translations": {
+          "en": {
+            "action": "Read total tilt, landing distance and the -3 dB footprint"
+          },
+          "zh": {
+            "action": "查看总下倾、落地距离和 -3 dB 足迹"
+          },
+          "es": {
+            "action": "Lea la inclinación total, el aterrizaje y la huella de -3 dB"
+          },
+          "id": {
+            "action": "Baca kemiringan total, jarak jatuh, dan tapak -3 dB"
+          },
+          "ptBR": {
+            "action": "Leia o downtilt total, o pouso e a pegada de -3 dB"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "5g-nr-link-budget-coverage-calculator",
+        "translations": {
+          "en": {
+            "action": "Invert MAPL into a cell radius"
+          },
+          "zh": {
+            "action": "把 MAPL 反推成小区半径"
+          },
+          "es": {
+            "action": "Invierta el MAPL en un radio de celda"
+          },
+          "id": {
+            "action": "Balikkan MAPL menjadi radius sel"
+          },
+          "ptBR": {
+            "action": "Inverta o MAPL num raio de célula"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "rain-fade-and-fresnel",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "wireless",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Check rain fade, then Fresnel clearance",
+        "description": "Estimate rain availability, then check FSPL and first-Fresnel clearance."
+      },
+      "zh": {
+        "name": "先核雨衰，再核菲涅尔净空",
+        "description": "先估算雨衰可用度，再核 FSPL 和第一菲涅尔区净空。"
+      },
+      "es": {
+        "name": "Revise la lluvia y después la holgura de Fresnel",
+        "description": "Estime la disponibilidad por lluvia y revise FSPL y la holgura de la primera zona de Fresnel."
+      },
+      "id": {
+        "name": "Periksa redaman hujan, lalu kelonggaran Fresnel",
+        "description": "Perkirakan ketersediaan hujan, lalu periksa FSPL dan kelonggaran Fresnel pertama."
+      },
+      "ptBR": {
+        "name": "Confira a chuva e depois a folga de Fresnel",
+        "description": "Estime a disponibilidade por chuva e confira FSPL e a folga da primeira zona de Fresnel."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "microwave-rain-fade-availability-calculator",
+        "translations": {
+          "en": {
+            "action": "Read γ_R, A_0.01 and annual rain availability"
+          },
+          "zh": {
+            "action": "查看 γ_R、A_0.01 和年雨衰可用度"
+          },
+          "es": {
+            "action": "Lea γ_R, A_0.01 y la disponibilidad anual"
+          },
+          "id": {
+            "action": "Baca γ_R, A_0.01, dan ketersediaan hujan tahunan"
+          },
+          "ptBR": {
+            "action": "Leia γ_R, A_0.01 e a disponibilidade anual"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "rf-fresnel-zone-fspl-calculator",
+        "translations": {
+          "en": {
+            "action": "Check FSPL and Fresnel clearance on the hop"
+          },
+          "zh": {
+            "action": "核对该跳的 FSPL 和菲涅尔净空"
+          },
+          "es": {
+            "action": "Revise FSPL y la holgura de Fresnel del vano"
+          },
+          "id": {
+            "action": "Periksa FSPL dan kelonggaran Fresnel pada hop"
+          },
+          "ptBR": {
+            "action": "Confira FSPL e a folga de Fresnel do salto"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "macrobend-and-fiber-loss",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "optical",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Check the bend, then the fiber loss",
+        "description": "Estimate macrobend loss, then add fiber, splice and connector loss."
+      },
+      "zh": {
+        "name": "先核弯曲，再核光纤损耗",
+        "description": "先估算宏弯损耗，再计入光纤、熔接和连接器损耗。"
+      },
+      "es": {
+        "name": "Revise la curvatura y después la pérdida de fibra",
+        "description": "Estime la macrocurvatura y sume pérdida de fibra, empalme y conector."
+      },
+      "id": {
+        "name": "Periksa tekukan, lalu rugi serat",
+        "description": "Perkirakan rugi macrobend, lalu jumlahkan rugi serat, sambungan, dan konektor."
+      },
+      "ptBR": {
+        "name": "Confira a curvatura e depois a perda da fibra",
+        "description": "Estime a macrocurvatura e some perda de fibra, emenda e conector."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "fiber-macrobend-loss-radius-calculator",
+        "translations": {
+          "en": {
+            "action": "Read per-turn loss, total loss and minimum radius"
+          },
+          "zh": {
+            "action": "查看单圈损耗、总损耗和最小半径"
+          },
+          "es": {
+            "action": "Lea la pérdida por vuelta, la pérdida total y el radio mínimo"
+          },
+          "id": {
+            "action": "Baca rugi per lilitan, rugi total, dan radius minimum"
+          },
+          "ptBR": {
+            "action": "Leia a perda por volta, a perda total e o raio mínimo"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "fiber-loss",
+        "translations": {
+          "en": {
+            "action": "Add fiber, splice and connector losses"
+          },
+          "zh": {
+            "action": "计入光纤、熔接和连接器损耗"
+          },
+          "es": {
+            "action": "Sume pérdidas de fibra, empalme y conector"
+          },
+          "id": {
+            "action": "Jumlahkan rugi serat, sambungan, dan konektor"
+          },
+          "ptBR": {
+            "action": "Some perdas de fibra, emenda e conector"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "osnr-q-and-edfa",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "optical",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "Read Q and BER, then the EDFA OSNR",
+        "description": "Convert OSNR, Q and pre-FEC BER, then estimate EDFA ASE OSNR."
+      },
+      "zh": {
+        "name": "先看 Q 与误码，再看 EDFA 的 OSNR",
+        "description": "先换算 OSNR、Q 和 FEC 前误码，再估算 EDFA 放大自发辐射 ASE 的 OSNR。"
+      },
+      "es": {
+        "name": "Lea Q y BER, después el OSNR del EDFA",
+        "description": "Convierta OSNR, Q y BER pre-FEC, luego estime el OSNR de ASE del EDFA."
+      },
+      "id": {
+        "name": "Baca Q dan BER, lalu OSNR EDFA",
+        "description": "Ubah OSNR, Q, dan BER pra-FEC, lalu perkirakan OSNR ASE EDFA."
+      },
+      "ptBR": {
+        "name": "Leia Q e BER e depois o OSNR do EDFA",
+        "description": "Converta OSNR, Q e BER pré-FEC e depois estime o OSNR de ASE do EDFA."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "optical-osnr-q-factor-ber-calculator",
+        "translations": {
+          "en": {
+            "action": "Read Q, pre-FEC BER and OSNR margin"
+          },
+          "zh": {
+            "action": "查看 Q、FEC 前误码和 OSNR 余量"
+          },
+          "es": {
+            "action": "Lea Q, BER pre-FEC y margen de OSNR"
+          },
+          "id": {
+            "action": "Baca Q, BER pra-FEC, dan margin OSNR"
+          },
+          "ptBR": {
+            "action": "Leia Q, BER pré-FEC e margem de OSNR"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "edfa-ase-osnr-estimator",
+        "translations": {
+          "en": {
+            "action": "Estimate EDFA ASE and span OSNR"
+          },
+          "zh": {
+            "action": "估算 EDFA 的 ASE 和跨段 OSNR"
+          },
+          "es": {
+            "action": "Estime el ASE del EDFA y el OSNR del tramo"
+          },
+          "id": {
+            "action": "Perkirakan ASE EDFA dan OSNR span"
+          },
+          "ptBR": {
+            "action": "Estime o ASE do EDFA e o OSNR do trecho"
+          }
+        }
+      }
+    ]
   }
 ]

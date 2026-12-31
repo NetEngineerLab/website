@@ -11204,5 +11204,675 @@
         "https://www.itu.int/rec/T-REC-G.984.2/"
       ]
     }
+  },
+  {
+    "id": "5g-nr-arfcn-frequency-calculator",
+    "publishedAt": "2026-12-16",
+    "order": 109,
+    "status": "active",
+    "category": "wireless",
+    "icon": "AF",
+    "translations": {
+      "en": {
+        "name": "5G NR ARFCN Frequency Calculator",
+        "description": "Convert NR-ARFCN and carrier frequency with the 3GPP TS 38.104 global raster, then read nearest GSCN, SS_REF and matching bands.",
+        "tags": [
+          "NR-ARFCN",
+          "GSCN",
+          "TS 38.104",
+          "SS_REF"
+        ]
+      },
+      "zh": {
+        "name": "5G NR ARFCN 频点与 GSCN 计算器",
+        "description": "按 3GPP TS 38.104 全球频率栅格换算 NR-ARFCN（新空口绝对射频信道号）与载波频率，并给出最近 GSCN、SS_REF 和匹配频段。",
+        "tags": [
+          "NR-ARFCN",
+          "GSCN",
+          "TS 38.104",
+          "SS_REF"
+        ]
+      },
+      "es": {
+        "name": "Calculadora de ARFCN y frecuencia 5G NR",
+        "description": "Convierta NR-ARFCN y frecuencia con la trama global de 3GPP TS 38.104, y lea el GSCN, SS_REF y las bandas coincidentes.",
+        "tags": [
+          "NR-ARFCN",
+          "GSCN",
+          "TS 38.104",
+          "SS_REF"
+        ]
+      },
+      "id": {
+        "name": "Kalkulator ARFCN dan frekuensi 5G NR",
+        "description": "Ubah NR-ARFCN dan frekuensi dengan raster global 3GPP TS 38.104, lalu baca GSCN, SS_REF, dan pita yang cocok.",
+        "tags": [
+          "NR-ARFCN",
+          "GSCN",
+          "TS 38.104",
+          "SS_REF"
+        ]
+      },
+      "ptBR": {
+        "name": "Calculadora de ARFCN e frequência 5G NR",
+        "description": "Converta NR-ARFCN e frequência com a grade global da 3GPP TS 38.104 e leia o GSCN, SS_REF e as faixas correspondentes.",
+        "tags": [
+          "NR-ARFCN",
+          "GSCN",
+          "TS 38.104",
+          "SS_REF"
+        ]
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "domain": "wireless",
+    "capabilities": [
+      "calculate",
+      "plan"
+    ],
+    "maturity": "production",
+    "routes": {
+      "en": "/tools/5g-nr-arfcn-frequency-calculator/",
+      "zh-CN": "/tools/5g-nr-arfcn-frequency-calculator/zh/",
+      "es": "/tools/5g-nr-arfcn-frequency-calculator/es/",
+      "id": "/tools/5g-nr-arfcn-frequency-calculator/id/",
+      "pt-BR": "/tools/5g-nr-arfcn-frequency-calculator/pt-br/"
+    },
+    "relationships": {
+      "related": [
+        "5g-nr-throughput-calculator",
+        "5g-nr-link-budget-coverage-calculator",
+        "ran-fronthaul-bandwidth-calculator"
+      ]
+    },
+    "pageContent": {
+      "searchIntent": {
+        "en": "Convert NR-ARFCN and carrier frequency with the 3GPP TS 38.104 global raster, then read nearest GSCN, SS_REF and matching bands.",
+        "zh": "按 3GPP TS 38.104 全球频率栅格换算 NR-ARFCN（新空口绝对射频信道号）与载波频率，并给出最近 GSCN、SS_REF 和匹配频段。",
+        "es": "Convierta NR-ARFCN y frecuencia con la trama global de 3GPP TS 38.104, y lea el GSCN, SS_REF y las bandas coincidentes.",
+        "id": "Ubah NR-ARFCN dan frekuensi dengan raster global 3GPP TS 38.104, lalu baca GSCN, SS_REF, dan pita yang cocok.",
+        "ptBR": "Converta NR-ARFCN e frequência com a grade global da 3GPP TS 38.104 e leia o GSCN, SS_REF e as faixas correspondentes."
+      },
+      "reviewedAt": {
+        "en": "2026-12-16",
+        "zh": "2026-12-16",
+        "es": "2026-12-16",
+        "id": "2026-12-16",
+        "ptBR": "2026-12-16"
+      },
+      "longTailQuestions": {
+        "en": [
+          "Is this the per-band channel raster?",
+          "Why is n78 shown as 3500.01 MHz?",
+          "Can one frequency match two bands?",
+          "Does GSCN have to equal the carrier ARFCN?"
+        ],
+        "zh": [
+          "这是各频段的信道栅格吗？",
+          "为什么 n78 显示 3500.01 MHz？",
+          "一个频率能匹配两个频段吗？",
+          "GSCN 必须等于载波 ARFCN 吗？"
+        ],
+        "es": [
+          "¿Es la trama de canal de cada banda?",
+          "¿Por qué n78 sale como 3500,01 MHz?",
+          "¿Una frecuencia puede coincidir con dos bandas?",
+          "¿El GSCN debe igualar el ARFCN de la portadora?"
+        ],
+        "id": [
+          "Apakah ini raster kanal tiap pita?",
+          "Mengapa n78 tampil 3500,01 MHz?",
+          "Bisakah satu frekuensi cocok dengan dua pita?",
+          "Apakah GSCN harus sama dengan ARFCN pembawa?"
+        ],
+        "ptBR": [
+          "Isto é a grade de canal de cada faixa?",
+          "Por que n78 aparece como 3500,01 MHz?",
+          "Uma frequência pode coincidir com duas faixas?",
+          "O GSCN precisa ser igual ao ARFCN da portadora?"
+        ]
+      },
+      "sources": [
+        "https://www.3gpp.org/ftp/Specs/archive/38_series/38.104/",
+        "https://www.3gpp.org/ftp/Specs/archive/38_series/38.101-1/",
+        "https://www.3gpp.org/ftp/Specs/archive/38_series/38.101-2/"
+      ]
+    }
+  },
+  {
+    "id": "antenna-downtilt-coverage-calculator",
+    "publishedAt": "2026-12-16",
+    "order": 110,
+    "status": "active",
+    "category": "wireless",
+    "icon": "DT",
+    "translations": {
+      "en": {
+        "name": "Antenna Downtilt Coverage Calculator",
+        "description": "Turn antenna height, vertical HPBW and mechanical plus electrical downtilt into main-beam landing distance and the -3 dB footprint.",
+        "tags": [
+          "Downtilt",
+          "HPBW",
+          "Coverage",
+          "Footprint"
+        ]
+      },
+      "zh": {
+        "name": "基站天线下倾与覆盖距离计算器",
+        "description": "由天线挂高、垂直半功率波束宽度 HPBW、机械下倾和电子下倾，计算主瓣落地距离和 -3 dB 覆盖足迹。",
+        "tags": [
+          "下倾角",
+          "HPBW",
+          "覆盖距离",
+          "足迹"
+        ]
+      },
+      "es": {
+        "name": "Calculadora de inclinación y cobertura de antena",
+        "description": "Convierta altura, HPBW vertical e inclinación mecánica más eléctrica en la distancia de aterrizaje del haz y la huella de -3 dB.",
+        "tags": [
+          "Inclinación",
+          "HPBW",
+          "Cobertura",
+          "Huella"
+        ]
+      },
+      "id": {
+        "name": "Kalkulator downtilt dan jarak cakupan antena",
+        "description": "Ubah tinggi antena, HPBW vertikal, serta downtilt mekanis dan elektrik menjadi jarak jatuh berkas utama dan tapak -3 dB.",
+        "tags": [
+          "Downtilt",
+          "HPBW",
+          "Cakupan",
+          "Tapak"
+        ]
+      },
+      "ptBR": {
+        "name": "Calculadora de downtilt e distância de cobertura",
+        "description": "Converta altura, HPBW vertical e downtilt mecânico mais elétrico na distância de pouso do feixe e na pegada de -3 dB.",
+        "tags": [
+          "Downtilt",
+          "HPBW",
+          "Cobertura",
+          "Pegada"
+        ]
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "domain": "wireless",
+    "capabilities": [
+      "calculate",
+      "plan"
+    ],
+    "maturity": "production",
+    "routes": {
+      "en": "/tools/antenna-downtilt-coverage-calculator/",
+      "zh-CN": "/tools/antenna-downtilt-coverage-calculator/zh/",
+      "es": "/tools/antenna-downtilt-coverage-calculator/es/",
+      "id": "/tools/antenna-downtilt-coverage-calculator/id/",
+      "pt-BR": "/tools/antenna-downtilt-coverage-calculator/pt-br/"
+    },
+    "relationships": {
+      "related": [
+        "5g-nr-link-budget-coverage-calculator",
+        "wireless-link-budget-calculator",
+        "rf-fresnel-zone-fspl-calculator"
+      ]
+    },
+    "pageContent": {
+      "searchIntent": {
+        "en": "Turn antenna height, vertical HPBW and mechanical plus electrical downtilt into main-beam landing distance and the -3 dB footprint.",
+        "zh": "由天线挂高、垂直半功率波束宽度 HPBW、机械下倾和电子下倾，计算主瓣落地距离和 -3 dB 覆盖足迹。",
+        "es": "Convierta altura, HPBW vertical e inclinación mecánica más eléctrica en la distancia de aterrizaje del haz y la huella de -3 dB.",
+        "id": "Ubah tinggi antena, HPBW vertikal, serta downtilt mekanis dan elektrik menjadi jarak jatuh berkas utama dan tapak -3 dB.",
+        "ptBR": "Converta altura, HPBW vertical e downtilt mecânico mais elétrico na distância de pouso do feixe e na pegada de -3 dB."
+      },
+      "reviewedAt": {
+        "en": "2026-12-16",
+        "zh": "2026-12-16",
+        "es": "2026-12-16",
+        "id": "2026-12-16",
+        "ptBR": "2026-12-16"
+      },
+      "longTailQuestions": {
+        "en": [
+          "Does electrical tilt add to mechanical tilt?",
+          "Why can the outer edge be the horizon?",
+          "Is this a path-loss coverage radius?",
+          "What if I leave the target radius empty?"
+        ],
+        "zh": [
+          "电子下倾要和机械下倾相加吗？",
+          "为什么外侧边缘会是地平？",
+          "这是路径损耗覆盖半径吗？",
+          "目标半径留空会怎样？"
+        ],
+        "es": [
+          "¿La inclinación eléctrica se suma a la mecánica?",
+          "¿Por qué el borde exterior puede ser el horizonte?",
+          "¿Es un radio de cobertura por pérdida de trayecto?",
+          "¿Qué pasa si dejo vacío el radio objetivo?"
+        ],
+        "id": [
+          "Apakah downtilt elektrik ditambah ke mekanis?",
+          "Mengapa tepi luar bisa menjadi horizon?",
+          "Apakah ini radius cakupan rugi lintasan?",
+          "Bagaimana jika radius target dikosongkan?"
+        ],
+        "ptBR": [
+          "O downtilt elétrico soma ao mecânico?",
+          "Por que a borda externa pode ser o horizonte?",
+          "Isto é um raio de cobertura por perda de percurso?",
+          "E se eu deixar o raio alvo vazio?"
+        ]
+      },
+      "sources": [
+        "https://www.3gpp.org/ftp/Specs/archive/38_series/38.901/",
+        "https://www.itu.int/rec/R-REC-F.1336/",
+        "https://www.3gpp.org/ftp/Specs/archive/37_series/37.840/"
+      ]
+    }
+  },
+  {
+    "id": "microwave-rain-fade-availability-calculator",
+    "publishedAt": "2026-12-16",
+    "order": 111,
+    "status": "active",
+    "category": "wireless",
+    "icon": "RF",
+    "translations": {
+      "en": {
+        "name": "Microwave Rain Fade Availability Calculator",
+        "description": "Estimate ITU-R P.838 specific rain attenuation, P.530 path reduction, A_0.01 and annual rain availability for a 6–80 GHz hop.",
+        "tags": [
+          "P.838",
+          "P.530",
+          "Rain fade",
+          "Availability"
+        ]
+      },
+      "zh": {
+        "name": "微波链路雨衰与年可用度计算器",
+        "description": "按 ITU-R P.838 估算雨衰减率、按 P.530 估算路径缩短因子，给出 6–80 GHz 跳距的 A_0.01 和年雨衰可用度。",
+        "tags": [
+          "P.838",
+          "P.530",
+          "雨衰",
+          "可用度"
+        ]
+      },
+      "es": {
+        "name": "Calculadora de lluvia y disponibilidad de microondas",
+        "description": "Estime la atenuación específica ITU-R P.838, la reducción de trayecto P.530, A_0.01 y la disponibilidad anual por lluvia en un vano de 6–80 GHz.",
+        "tags": [
+          "P.838",
+          "P.530",
+          "Lluvia",
+          "Disponibilidad"
+        ]
+      },
+      "id": {
+        "name": "Kalkulator redaman hujan dan ketersediaan gelombang mikro",
+        "description": "Perkirakan redaman hujan spesifik ITU-R P.838, reduksi lintasan P.530, A_0.01, dan ketersediaan hujan tahunan untuk hop 6–80 GHz.",
+        "tags": [
+          "P.838",
+          "P.530",
+          "Redaman hujan",
+          "Ketersediaan"
+        ]
+      },
+      "ptBR": {
+        "name": "Calculadora de chuva e disponibilidade de micro-ondas",
+        "description": "Estime a atenuação específica ITU-R P.838, a redução de percurso P.530, A_0.01 e a disponibilidade anual por chuva num salto de 6–80 GHz.",
+        "tags": [
+          "P.838",
+          "P.530",
+          "Chuva",
+          "Disponibilidade"
+        ]
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "domain": "wireless",
+    "capabilities": [
+      "calculate",
+      "plan"
+    ],
+    "maturity": "production",
+    "routes": {
+      "en": "/tools/microwave-rain-fade-availability-calculator/",
+      "zh-CN": "/tools/microwave-rain-fade-availability-calculator/zh/",
+      "es": "/tools/microwave-rain-fade-availability-calculator/es/",
+      "id": "/tools/microwave-rain-fade-availability-calculator/id/",
+      "pt-BR": "/tools/microwave-rain-fade-availability-calculator/pt-br/"
+    },
+    "relationships": {
+      "related": [
+        "rf-fresnel-zone-fspl-calculator",
+        "wireless-link-budget-calculator",
+        "5g-nr-link-budget-coverage-calculator"
+      ]
+    },
+    "pageContent": {
+      "searchIntent": {
+        "en": "Estimate ITU-R P.838 specific rain attenuation, P.530 path reduction, A_0.01 and annual rain availability for a 6–80 GHz hop.",
+        "zh": "按 ITU-R P.838 估算雨衰减率、按 P.530 估算路径缩短因子，给出 6–80 GHz 跳距的 A_0.01 和年雨衰可用度。",
+        "es": "Estime la atenuación específica ITU-R P.838, la reducción de trayecto P.530, A_0.01 y la disponibilidad anual por lluvia en un vano de 6–80 GHz.",
+        "id": "Perkirakan redaman hujan spesifik ITU-R P.838, reduksi lintasan P.530, A_0.01, dan ketersediaan hujan tahunan untuk hop 6–80 GHz.",
+        "ptBR": "Estime a atenuação específica ITU-R P.838, a redução de percurso P.530, A_0.01 e a disponibilidade anual por chuva num salto de 6–80 GHz."
+      },
+      "reviewedAt": {
+        "en": "2026-12-16",
+        "zh": "2026-12-16",
+        "es": "2026-12-16",
+        "id": "2026-12-16",
+        "ptBR": "2026-12-16"
+      },
+      "longTailQuestions": {
+        "en": [
+          "Does this include multipath fade?",
+          "Why is vertical polarization different?",
+          "What does 99.99 percent mean?",
+          "Can I type a local R_0.01?"
+        ],
+        "zh": [
+          "这里包含多径衰落吗？",
+          "为什么垂直极化结果不同？",
+          "99.99% 是什么意思？",
+          "能否填本地 R_0.01？"
+        ],
+        "es": [
+          "¿Incluye desvanecimiento multitrayecto?",
+          "¿Por qué cambia la polarización vertical?",
+          "¿Qué significa 99,99 por ciento?",
+          "¿Puedo escribir un R_0.01 local?"
+        ],
+        "id": [
+          "Apakah ini mencakup fading multipath?",
+          "Mengapa polarisasi vertikal berbeda?",
+          "Apa arti 99,99 persen?",
+          "Bisakah saya mengisi R_0.01 lokal?"
+        ],
+        "ptBR": [
+          "Isto inclui desvanecimento multipercurso?",
+          "Por que a polarização vertical muda?",
+          "O que significa 99,99 por cento?",
+          "Posso informar um R_0.01 local?"
+        ]
+      },
+      "sources": [
+        "https://www.itu.int/rec/R-REC-P.838/",
+        "https://www.itu.int/rec/R-REC-P.530/",
+        "https://www.itu.int/rec/R-REC-P.837/"
+      ]
+    }
+  },
+  {
+    "id": "fiber-macrobend-loss-radius-calculator",
+    "publishedAt": "2026-12-16",
+    "order": 112,
+    "status": "active",
+    "category": "optical",
+    "icon": "MB",
+    "translations": {
+      "en": {
+        "name": "Fiber Macrobend Loss Calculator",
+        "description": "Estimate G.652.D or G.657 macrobend loss from bend radius, turns and wavelength, then compare remaining budget with the ITU minimum radius.",
+        "tags": [
+          "G.652.D",
+          "G.657",
+          "Macrobend",
+          "Bend radius"
+        ]
+      },
+      "zh": {
+        "name": "光纤宏弯损耗与最小弯曲半径计算器",
+        "description": "按弯曲半径、圈数和波长估算 G.652.D 或 G.657 宏弯损耗，再对照 ITU 最小半径核剩余预算。",
+        "tags": [
+          "G.652.D",
+          "G.657",
+          "宏弯",
+          "弯曲半径"
+        ]
+      },
+      "es": {
+        "name": "Calculadora de pérdida por macrocurvatura",
+        "description": "Estime la pérdida por macrocurvatura G.652.D o G.657 a partir del radio, las vueltas y la longitud de onda, y compare el margen con el radio mínimo UIT.",
+        "tags": [
+          "G.652.D",
+          "G.657",
+          "Macrocurvatura",
+          "Radio"
+        ]
+      },
+      "id": {
+        "name": "Kalkulator rugi macrobend dan radius tekuk",
+        "description": "Perkirakan rugi macrobend G.652.D atau G.657 dari radius, jumlah lilitan, dan panjang gelombang, lalu bandingkan sisa anggaran dengan radius minimum ITU.",
+        "tags": [
+          "G.652.D",
+          "G.657",
+          "Macrobend",
+          "Radius tekuk"
+        ]
+      },
+      "ptBR": {
+        "name": "Calculadora de perda por macrocurvatura",
+        "description": "Estime a perda por macrocurvatura G.652.D ou G.657 a partir do raio, das voltas e do comprimento de onda e compare a margem com o raio mínimo da UIT.",
+        "tags": [
+          "G.652.D",
+          "G.657",
+          "Macrocurvatura",
+          "Raio"
+        ]
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "domain": "optical",
+    "capabilities": [
+      "calculate",
+      "plan"
+    ],
+    "maturity": "production",
+    "routes": {
+      "en": "/tools/fiber-macrobend-loss-radius-calculator/",
+      "zh-CN": "/tools/fiber-macrobend-loss-radius-calculator/zh/",
+      "es": "/tools/fiber-macrobend-loss-radius-calculator/es/",
+      "id": "/tools/fiber-macrobend-loss-radius-calculator/id/",
+      "pt-BR": "/tools/fiber-macrobend-loss-radius-calculator/pt-br/"
+    },
+    "relationships": {
+      "related": [
+        "fiber-loss",
+        "optical-power-budget",
+        "otdr-event"
+      ]
+    },
+    "pageContent": {
+      "searchIntent": {
+        "en": "Estimate G.652.D or G.657 macrobend loss from bend radius, turns and wavelength, then compare remaining budget with the ITU minimum radius.",
+        "zh": "按弯曲半径、圈数和波长估算 G.652.D 或 G.657 宏弯损耗，再对照 ITU 最小半径核剩余预算。",
+        "es": "Estime la pérdida por macrocurvatura G.652.D o G.657 a partir del radio, las vueltas y la longitud de onda, y compare el margen con el radio mínimo UIT.",
+        "id": "Perkirakan rugi macrobend G.652.D atau G.657 dari radius, jumlah lilitan, dan panjang gelombang, lalu bandingkan sisa anggaran dengan radius minimum ITU.",
+        "ptBR": "Estime a perda por macrocurvatura G.652.D ou G.657 a partir do raio, das voltas e do comprimento de onda e compare a margem com o raio mínimo da UIT."
+      },
+      "reviewedAt": {
+        "en": "2026-12-16",
+        "zh": "2026-12-16",
+        "es": "2026-12-16",
+        "id": "2026-12-16",
+        "ptBR": "2026-12-16"
+      },
+      "longTailQuestions": {
+        "en": [
+          "Why does G.652.D fail at 10 mm?",
+          "Can I enter half a turn?",
+          "Why is 1625 nm worse than 1310 nm?",
+          "Does a Pass replace an OTDR shot?"
+        ],
+        "zh": [
+          "为什么 G.652.D 在 10 mm 会失败？",
+          "能否填半圈？",
+          "为什么 1625 nm 比 1310 nm 更差？",
+          "这里通过能否代替 OTDR？"
+        ],
+        "es": [
+          "¿Por qué G.652.D falla a 10 mm?",
+          "¿Puedo poner media vuelta?",
+          "¿Por qué 1625 nm es peor que 1310 nm?",
+          "¿Un aprobado sustituye un OTDR?"
+        ],
+        "id": [
+          "Mengapa G.652.D gagal pada 10 mm?",
+          "Bisakah saya mengisi setengah lilitan?",
+          "Mengapa 1625 nm lebih buruk dari 1310 nm?",
+          "Apakah Lulus mengganti OTDR?"
+        ],
+        "ptBR": [
+          "Por que G.652.D falha a 10 mm?",
+          "Posso informar meia volta?",
+          "Por que 1625 nm é pior que 1310 nm?",
+          "Um aprovado substitui um OTDR?"
+        ]
+      },
+      "sources": [
+        "https://www.itu.int/rec/T-REC-G.652/",
+        "https://www.itu.int/rec/T-REC-G.657/",
+        "https://www.itu.int/rec/T-REC-G.657.1/"
+      ]
+    }
+  },
+  {
+    "id": "optical-osnr-q-factor-ber-calculator",
+    "publishedAt": "2026-12-16",
+    "order": 113,
+    "status": "active",
+    "category": "optical",
+    "icon": "Q",
+    "translations": {
+      "en": {
+        "name": "Optical Q-Factor OSNR BER Calculator",
+        "description": "Convert measured OSNR, Q-factor and pre-FEC BER for NRZ and coherent formats, then compare the result with a no-FEC, HD-FEC or SD-FEC threshold.",
+        "tags": [
+          "OSNR",
+          "Q-factor",
+          "Pre-FEC BER",
+          "SD-FEC"
+        ]
+      },
+      "zh": {
+        "name": "光 Q 因子、OSNR 与 FEC 前误码计算器",
+        "description": "在 NRZ 与相干调制之间换算实测光信噪比 OSNR、Q 因子和 FEC 前误码，并对照无 FEC、硬判决 HD-FEC 或软判决 SD-FEC 门限。",
+        "tags": [
+          "OSNR",
+          "Q 因子",
+          "FEC 前误码",
+          "SD-FEC"
+        ]
+      },
+      "es": {
+        "name": "Calculadora de factor Q, OSNR y BER ópticos",
+        "description": "Convierta OSNR medido, factor Q y BER pre-FEC para NRZ y formatos coherentes, y compare con un umbral sin FEC, HD-FEC o SD-FEC.",
+        "tags": [
+          "OSNR",
+          "Factor Q",
+          "BER pre-FEC",
+          "SD-FEC"
+        ]
+      },
+      "id": {
+        "name": "Kalkulator faktor Q, OSNR, dan BER optik",
+        "description": "Ubah OSNR terukur, faktor Q, dan BER pra-FEC untuk NRZ dan format koheren, lalu bandingkan dengan ambang tanpa FEC, HD-FEC, atau SD-FEC.",
+        "tags": [
+          "OSNR",
+          "Faktor Q",
+          "BER pra-FEC",
+          "SD-FEC"
+        ]
+      },
+      "ptBR": {
+        "name": "Calculadora de fator Q, OSNR e BER ópticos",
+        "description": "Converta OSNR medido, fator Q e BER pré-FEC para NRZ e formatos coerentes e compare com um limiar sem FEC, HD-FEC ou SD-FEC.",
+        "tags": [
+          "OSNR",
+          "Fator Q",
+          "BER pré-FEC",
+          "SD-FEC"
+        ]
+      }
+    },
+    "schemaVersion": "2.1.0",
+    "domain": "optical",
+    "capabilities": [
+      "calculate",
+      "plan"
+    ],
+    "maturity": "production",
+    "routes": {
+      "en": "/tools/optical-osnr-q-factor-ber-calculator/",
+      "zh-CN": "/tools/optical-osnr-q-factor-ber-calculator/zh/",
+      "es": "/tools/optical-osnr-q-factor-ber-calculator/es/",
+      "id": "/tools/optical-osnr-q-factor-ber-calculator/id/",
+      "pt-BR": "/tools/optical-osnr-q-factor-ber-calculator/pt-br/"
+    },
+    "relationships": {
+      "related": [
+        "edfa-ase-osnr-estimator",
+        "dwdm-channel-capacity-planner",
+        "optical-power-budget"
+      ]
+    },
+    "pageContent": {
+      "searchIntent": {
+        "en": "Convert measured OSNR, Q-factor and pre-FEC BER for NRZ and coherent formats, then compare the result with a no-FEC, HD-FEC or SD-FEC threshold.",
+        "zh": "在 NRZ 与相干调制之间换算实测光信噪比 OSNR、Q 因子和 FEC 前误码，并对照无 FEC、硬判决 HD-FEC 或软判决 SD-FEC 门限。",
+        "es": "Convierta OSNR medido, factor Q y BER pre-FEC para NRZ y formatos coherentes, y compare con un umbral sin FEC, HD-FEC o SD-FEC.",
+        "id": "Ubah OSNR terukur, faktor Q, dan BER pra-FEC untuk NRZ dan format koheren, lalu bandingkan dengan ambang tanpa FEC, HD-FEC, atau SD-FEC.",
+        "ptBR": "Converta OSNR medido, fator Q e BER pré-FEC para NRZ e formatos coerentes e compare com um limiar sem FEC, HD-FEC ou SD-FEC."
+      },
+      "reviewedAt": {
+        "en": "2026-12-16",
+        "zh": "2026-12-16",
+        "es": "2026-12-16",
+        "id": "2026-12-16",
+        "ptBR": "2026-12-16"
+      },
+      "longTailQuestions": {
+        "en": [
+          "Is Q_dB the same as OSNR?",
+          "Why does 400G need more OSNR?",
+          "What BER should I use for SD-FEC?",
+          "Does a Pass replace a line-card BER test?"
+        ],
+        "zh": [
+          "Q_dB 就是 OSNR 吗？",
+          "为什么 400G 需要更高 OSNR？",
+          "SD-FEC 用哪个误码门限？",
+          "这里通过能否代替板卡误码测试？"
+        ],
+        "es": [
+          "¿Q_dB es lo mismo que OSNR?",
+          "¿Por qué 400G pide más OSNR?",
+          "¿Qué BER uso para SD-FEC?",
+          "¿Un aprobado sustituye una prueba de BER?"
+        ],
+        "id": [
+          "Apakah Q_dB sama dengan OSNR?",
+          "Mengapa 400G meminta OSNR lebih tinggi?",
+          "BER mana untuk SD-FEC?",
+          "Apakah Lulus mengganti uji BER kartu?"
+        ],
+        "ptBR": [
+          "Q_dB é o mesmo que OSNR?",
+          "Por que 400G pede mais OSNR?",
+          "Qual BER usar para SD-FEC?",
+          "Um aprovado substitui um teste de BER?"
+        ]
+      },
+      "sources": [
+        "https://www.itu.int/rec/T-REC-G.697/",
+        "https://www.itu.int/rec/T-REC-G.975.1/",
+        "https://www.itu.int/rec/T-REC-G.709/"
+      ]
+    }
   }
 ]
