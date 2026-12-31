@@ -107,7 +107,12 @@ const intentByTool=Object.freeze({
   "nyquist-symbol-rate-calculator":"calculation",
   "itu-e-model-mos-calculator":"calculation",
   "rfc2697-srtcm-policer-calculator":"calculation",
-  "roce-pfc-headroom-calculator":"planning"
+  "roce-pfc-headroom-calculator":"planning",
+  "ieee8023-pcs-lane-rate-calculator":"calculation",
+  "ieee8023-oma-power-calculator":"calculation",
+  "clos-leaf-spine-radix-calculator":"planning",
+  "tia568-copper-channel-loss-calculator":"validation",
+  "ieee8023-poe-class-power-calculator":"sizing"
 });
 const intentLabels=Object.freeze({
   calculation:{en:"calculation",zh:"计算",es:"cálculo"},

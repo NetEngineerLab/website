@@ -298,7 +298,12 @@
     "nyquist-symbol-rate-calculator": 1,
     "itu-e-model-mos-calculator": 1,
     "rfc2697-srtcm-policer-calculator": 1,
-    "roce-pfc-headroom-calculator": 1
+    "roce-pfc-headroom-calculator": 1,
+    "ieee8023-poe-class-power-calculator": 1,
+    "tia568-copper-channel-loss-calculator": 1,
+    "clos-leaf-spine-radix-calculator": 1,
+    "ieee8023-oma-power-calculator": 1,
+    "ieee8023-pcs-lane-rate-calculator": 1
   };
 
   // Every included calculator gets the phone field bar, numeric keypad hints,
