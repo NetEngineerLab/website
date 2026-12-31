@@ -131,6 +131,13 @@
           "total": 2,
           "previous": "ieee8023-pcs-lane-rate-calculator",
           "next": null
+        },
+        {
+          "workflowId": "optical-power-and-budget",
+          "step": 2,
+          "total": 2,
+          "previous": "optical-dbm-mw-return-loss-calculator",
+          "next": null
         }
       ],
       "primaryWorkflow": "optical-link-design",
@@ -186,6 +193,13 @@
           "step": 2,
           "total": 2,
           "previous": "pon-port-user-bandwidth-calculator",
+          "next": null
+        },
+        {
+          "workflowId": "pon-coexistence-and-splitter",
+          "step": 2,
+          "total": 2,
+          "previous": "pon-coexistence-wdm-budget-calculator",
           "next": null
         }
       ],
@@ -846,6 +860,20 @@
           "step": 2,
           "total": 2,
           "previous": "satellite-doppler-shift-calculator",
+          "next": null
+        },
+        {
+          "workflowId": "nr-coverage-and-link-budget",
+          "step": 2,
+          "total": 2,
+          "previous": "5g-nr-link-budget-coverage-calculator",
+          "next": null
+        },
+        {
+          "workflowId": "fresnel-clearance-and-link-budget",
+          "step": 2,
+          "total": 2,
+          "previous": "rf-fresnel-zone-fspl-calculator",
           "next": null
         }
       ],
@@ -4390,6 +4418,13 @@
           "total": 2,
           "previous": null,
           "next": "wireless-link-budget-calculator"
+        },
+        {
+          "workflowId": "nr-throughput-and-fronthaul",
+          "step": 2,
+          "total": 2,
+          "previous": "5g-nr-throughput-calculator",
+          "next": null
         }
       ],
       "primaryWorkflow": "ran-fronthaul-and-radio",
@@ -5382,6 +5417,251 @@
       "primaryWorkflow": "pcs-lane-and-budget",
       "previous": null,
       "next": "optical-power-budget"
+    },
+    "5g-nr-throughput-calculator": {
+      "id": "5g-nr-throughput-calculator",
+      "routes": {
+        "en": "/tools/5g-nr-throughput-calculator/",
+        "zh-CN": "/tools/5g-nr-throughput-calculator/zh/",
+        "es": "/tools/5g-nr-throughput-calculator/es/",
+        "id": "/tools/5g-nr-throughput-calculator/id/",
+        "pt-BR": "/tools/5g-nr-throughput-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "5G NR Peak Throughput Calculator",
+          "description": "Estimate 3GPP TS 38.306 peak downlink and uplink rates from bandwidth, SCS, MIMO layers, modulation and carrier aggregation."
+        },
+        "zh": {
+          "name": "5G NR 峰值吞吐计算器",
+          "description": "按带宽、子载波间隔 SCS、MIMO 层数、调制和载波聚合，估算 3GPP TS 38.306 的上下行峰值速率。"
+        },
+        "es": {
+          "name": "Calculadora de caudal pico 5G NR",
+          "description": "Estime las tasas pico de bajada y subida de 3GPP TS 38.306 a partir del ancho de banda, SCS, capas MIMO, modulación y agregación de portadoras."
+        },
+        "id": {
+          "name": "Kalkulator throughput puncak 5G NR",
+          "description": "Perkirakan laju puncak unduh dan unggah 3GPP TS 38.306 dari lebar pita, SCS, lapisan MIMO, modulasi, dan agregasi pembawa."
+        },
+        "ptBR": {
+          "name": "Calculadora de vazão de pico 5G NR",
+          "description": "Estime as taxas de pico de descida e subida da 3GPP TS 38.306 a partir da largura de banda, SCS, camadas MIMO, modulação e agregação de portadoras."
+        }
+      },
+      "related": [
+        "ran-fronthaul-bandwidth-calculator",
+        "shannon-capacity-calculator",
+        "wireless-link-budget-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "nr-throughput-and-fronthaul",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "ran-fronthaul-bandwidth-calculator"
+        }
+      ],
+      "primaryWorkflow": "nr-throughput-and-fronthaul",
+      "previous": null,
+      "next": "ran-fronthaul-bandwidth-calculator"
+    },
+    "5g-nr-link-budget-coverage-calculator": {
+      "id": "5g-nr-link-budget-coverage-calculator",
+      "routes": {
+        "en": "/tools/5g-nr-link-budget-coverage-calculator/",
+        "zh-CN": "/tools/5g-nr-link-budget-coverage-calculator/zh/",
+        "es": "/tools/5g-nr-link-budget-coverage-calculator/es/",
+        "id": "/tools/5g-nr-link-budget-coverage-calculator/id/",
+        "pt-BR": "/tools/5g-nr-link-budget-coverage-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "5G NR Link Budget Coverage Calculator",
+          "description": "Compute downlink and uplink MAPL, the limiting direction, and a 3GPP TR 38.901 cell radius for UMa, UMi or RMa."
+        },
+        "zh": {
+          "name": "5G NR 链路预算与覆盖半径计算器",
+          "description": "计算上下行最大允许路径损耗 MAPL、受限方向，以及 3GPP TR 38.901 下 UMa、UMi 或 RMa 的小区半径。"
+        },
+        "es": {
+          "name": "Calculadora de presupuesto y cobertura 5G NR",
+          "description": "Calcule el MAPL de bajada y subida, el sentido limitante y un radio de celda 3GPP TR 38.901 para UMa, UMi o RMa."
+        },
+        "id": {
+          "name": "Kalkulator anggaran tautan dan cakupan 5G NR",
+          "description": "Hitung MAPL unduh dan unggah, arah pembatas, dan radius sel 3GPP TR 38.901 untuk UMa, UMi, atau RMa."
+        },
+        "ptBR": {
+          "name": "Calculadora de orçamento e cobertura 5G NR",
+          "description": "Calcule o MAPL de descida e subida, o sentido limitante e um raio de célula 3GPP TR 38.901 para UMa, UMi ou RMa."
+        }
+      },
+      "related": [
+        "wireless-link-budget-calculator",
+        "5g-nr-throughput-calculator",
+        "rf-fresnel-zone-fspl-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "nr-coverage-and-link-budget",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "wireless-link-budget-calculator"
+        }
+      ],
+      "primaryWorkflow": "nr-coverage-and-link-budget",
+      "previous": null,
+      "next": "wireless-link-budget-calculator"
+    },
+    "rf-fresnel-zone-fspl-calculator": {
+      "id": "rf-fresnel-zone-fspl-calculator",
+      "routes": {
+        "en": "/tools/rf-fresnel-zone-fspl-calculator/",
+        "zh-CN": "/tools/rf-fresnel-zone-fspl-calculator/zh/",
+        "es": "/tools/rf-fresnel-zone-fspl-calculator/es/",
+        "id": "/tools/rf-fresnel-zone-fspl-calculator/id/",
+        "pt-BR": "/tools/rf-fresnel-zone-fspl-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "RF Fresnel Zone and FSPL Calculator",
+          "description": "Compute FSPL, first Fresnel radius, 60 percent clearance, Earth bulge and obstacle clearance for a radio hop."
+        },
+        "zh": {
+          "name": "射频菲涅尔区与自由空间损耗计算器",
+          "description": "计算一跳无线链路的自由空间损耗 FSPL、第一菲涅尔区半径、60% 净空、地球凸起和障碍物净空。"
+        },
+        "es": {
+          "name": "Calculadora de zona de Fresnel y FSPL",
+          "description": "Calcule FSPL, radio de la primera zona de Fresnel, holgura del 60 por ciento, abultamiento terrestre y holgura del obstáculo."
+        },
+        "id": {
+          "name": "Kalkulator zona Fresnel RF dan FSPL",
+          "description": "Hitung FSPL, radius Fresnel pertama, kelonggaran 60 persen, tonjolan Bumi, dan kelonggaran rintangan untuk satu hop radio."
+        },
+        "ptBR": {
+          "name": "Calculadora de zona de Fresnel e FSPL",
+          "description": "Calcule FSPL, raio da primeira zona de Fresnel, folga de 60 por cento, abaulamento da Terra e folga do obstáculo."
+        }
+      },
+      "related": [
+        "wireless-link-budget-calculator",
+        "5g-nr-link-budget-coverage-calculator",
+        "shannon-capacity-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "fresnel-clearance-and-link-budget",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "wireless-link-budget-calculator"
+        }
+      ],
+      "primaryWorkflow": "fresnel-clearance-and-link-budget",
+      "previous": null,
+      "next": "wireless-link-budget-calculator"
+    },
+    "optical-dbm-mw-return-loss-calculator": {
+      "id": "optical-dbm-mw-return-loss-calculator",
+      "routes": {
+        "en": "/tools/optical-dbm-mw-return-loss-calculator/",
+        "zh-CN": "/tools/optical-dbm-mw-return-loss-calculator/zh/",
+        "es": "/tools/optical-dbm-mw-return-loss-calculator/es/",
+        "id": "/tools/optical-dbm-mw-return-loss-calculator/id/",
+        "pt-BR": "/tools/optical-dbm-mw-return-loss-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "Optical Power Return Loss Calculator",
+          "description": "Convert dBm and mW, sum channel powers, check return loss against UPC or APC, and size a fixed optical attenuator."
+        },
+        "zh": {
+          "name": "光功率、回损与衰减器计算器",
+          "description": "完成 dBm 与 mW 互换、多通道功率线性相加，按 UPC 或 APC 核对回损，并估算固定光衰减器。"
+        },
+        "es": {
+          "name": "Calculadora de potencia óptica y pérdida de retorno",
+          "description": "Convierta dBm y mW, sume potencias de canal, revise la pérdida de retorno frente a UPC o APC y dimensione un atenuador fijo."
+        },
+        "id": {
+          "name": "Kalkulator daya optik dan rugi balik",
+          "description": "Ubah dBm dan mW, jumlahkan daya kanal, periksa rugi balik terhadap UPC atau APC, dan ukur atenuator optik tetap."
+        },
+        "ptBR": {
+          "name": "Calculadora de potência óptica e perda de retorno",
+          "description": "Converta dBm e mW, some potências de canal, confira a perda de retorno contra UPC ou APC e dimensione um atenuador óptico fixo."
+        }
+      },
+      "related": [
+        "optical-power-budget",
+        "onu-rx-power",
+        "pon-splitter-loss"
+      ],
+      "workflows": [
+        {
+          "workflowId": "optical-power-and-budget",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "optical-power-budget"
+        }
+      ],
+      "primaryWorkflow": "optical-power-and-budget",
+      "previous": null,
+      "next": "optical-power-budget"
+    },
+    "pon-coexistence-wdm-budget-calculator": {
+      "id": "pon-coexistence-wdm-budget-calculator",
+      "routes": {
+        "en": "/tools/pon-coexistence-wdm-budget-calculator/",
+        "zh-CN": "/tools/pon-coexistence-wdm-budget-calculator/zh/",
+        "es": "/tools/pon-coexistence-wdm-budget-calculator/es/",
+        "id": "/tools/pon-coexistence-wdm-budget-calculator/id/",
+        "pt-BR": "/tools/pon-coexistence-wdm-budget-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "GPON XGS-PON Coexistence Budget Calculator",
+          "description": "Add ODN and WDM1r or CEx loss on GPON and XGS-PON wavelengths, then compare remaining margin for a smooth migration."
+        },
+        "zh": {
+          "name": "GPON 与 XGS-PON 共存功率预算计算器",
+          "description": "把 GPON 与 XGS-PON 各波长上的 ODN 损耗和 WDM1r 或 CEx 插损加总，再比较剩余余量，判断能否平滑迁移。"
+        },
+        "es": {
+          "name": "Calculadora de presupuesto de coexistencia GPON y XGS-PON",
+          "description": "Sume la pérdida ODN y de WDM1r o CEx en las longitudes GPON y XGS-PON, y compare el margen restante para una migración suave."
+        },
+        "id": {
+          "name": "Kalkulator anggaran koeksistensi GPON dan XGS-PON",
+          "description": "Jumlahkan rugi ODN dan WDM1r atau CEx pada panjang gelombang GPON dan XGS-PON, lalu bandingkan sisa margin untuk migrasi yang mulus."
+        },
+        "ptBR": {
+          "name": "Calculadora de orçamento de coexistência GPON e XGS-PON",
+          "description": "Some a perda ODN e de WDM1r ou CEx nos comprimentos GPON e XGS-PON e compare a margem restante para uma migração suave."
+        }
+      },
+      "related": [
+        "pon-splitter-loss",
+        "ftth-cascade-splitter-topology-calculator",
+        "optical-power-budget"
+      ],
+      "workflows": [
+        {
+          "workflowId": "pon-coexistence-and-splitter",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "pon-splitter-loss"
+        }
+      ],
+      "primaryWorkflow": "pon-coexistence-and-splitter",
+      "previous": null,
+      "next": "pon-splitter-loss"
     }
   },
   "workflows": {
@@ -9878,6 +10158,356 @@
             },
             "ptBR": {
               "action": "Verifique o orçamento de potência óptica"
+            }
+          }
+        }
+      ]
+    },
+    "nr-throughput-and-fronthaul": {
+      "id": "nr-throughput-and-fronthaul",
+      "domain": "wireless",
+      "translations": {
+        "en": {
+          "name": "Read the NR peak, then the fronthaul rate",
+          "description": "Estimate the air-interface peak, then size the DU-RU fronthaul."
+        },
+        "zh": {
+          "name": "先看 NR 峰值，再看前传速率",
+          "description": "先估算空口峰值，再估算 DU-RU 前传带宽。"
+        },
+        "es": {
+          "name": "Lea el pico NR y después la tasa de fronthaul",
+          "description": "Estime el pico de la interfaz aire y dimensione el fronthaul DU-RU."
+        },
+        "id": {
+          "name": "Baca puncak NR, lalu laju fronthaul",
+          "description": "Perkirakan puncak antarmuka udara, lalu ukur fronthaul DU-RU."
+        },
+        "ptBR": {
+          "name": "Leia o pico NR e depois a taxa de fronthaul",
+          "description": "Estime o pico da interface aérea e dimensione o fronthaul DU-RU."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "5g-nr-throughput-calculator",
+          "translations": {
+            "en": {
+              "action": "Read NPRB, peak rate and net TDD throughput"
+            },
+            "zh": {
+              "action": "查看 NPRB、峰值速率和 TDD 净吞吐"
+            },
+            "es": {
+              "action": "Lea NPRB, la tasa pico y el caudal neto TDD"
+            },
+            "id": {
+              "action": "Baca NPRB, laju puncak, dan throughput bersih TDD"
+            },
+            "ptBR": {
+              "action": "Leia NPRB, a taxa de pico e a vazão líquida TDD"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "ran-fronthaul-bandwidth-calculator",
+          "translations": {
+            "en": {
+              "action": "Size the fronthaul from streams and I/Q bits"
+            },
+            "zh": {
+              "action": "按流数和 I/Q 位宽估算前传带宽"
+            },
+            "es": {
+              "action": "Dimensione el fronthaul con flujos y bits I/Q"
+            },
+            "id": {
+              "action": "Ukur fronthaul dari jumlah aliran dan bit I/Q"
+            },
+            "ptBR": {
+              "action": "Dimensione o fronthaul com fluxos e bits I/Q"
+            }
+          }
+        }
+      ]
+    },
+    "nr-coverage-and-link-budget": {
+      "id": "nr-coverage-and-link-budget",
+      "domain": "wireless",
+      "translations": {
+        "en": {
+          "name": "Size the NR cell, then a point-to-point hop",
+          "description": "Invert MAPL into a cell radius, then check a microwave or wireless hop."
+        },
+        "zh": {
+          "name": "先估算 NR 小区，再核算点对点跳距",
+          "description": "把 MAPL 反推成小区半径，再核对微波或无线跳距。"
+        },
+        "es": {
+          "name": "Dimensione la celda NR y después un vano punto a punto",
+          "description": "Invierta el MAPL en un radio de celda y revise un vano de microondas o radio."
+        },
+        "id": {
+          "name": "Ukur sel NR, lalu hop titik ke titik",
+          "description": "Balikkan MAPL menjadi radius sel, lalu periksa hop gelombang mikro atau nirkabel."
+        },
+        "ptBR": {
+          "name": "Dimensione a célula NR e depois um salto ponto a ponto",
+          "description": "Inverta o MAPL num raio de célula e confira um salto de micro-ondas ou rádio."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "5g-nr-link-budget-coverage-calculator",
+          "translations": {
+            "en": {
+              "action": "Read MAPL, the limiting direction and the cell radius"
+            },
+            "zh": {
+              "action": "查看 MAPL、受限方向和小区半径"
+            },
+            "es": {
+              "action": "Lea el MAPL, el sentido limitante y el radio"
+            },
+            "id": {
+              "action": "Baca MAPL, arah pembatas, dan radius sel"
+            },
+            "ptBR": {
+              "action": "Leia o MAPL, o sentido limitante e o raio"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "wireless-link-budget-calculator",
+          "translations": {
+            "en": {
+              "action": "Check EIRP, FSPL and fade margin on a hop"
+            },
+            "zh": {
+              "action": "核对一跳的 EIRP、FSPL 和衰落余量"
+            },
+            "es": {
+              "action": "Revise EIRP, FSPL y margen de desvanecimiento"
+            },
+            "id": {
+              "action": "Periksa EIRP, FSPL, dan margin fading pada satu hop"
+            },
+            "ptBR": {
+              "action": "Confira EIRP, FSPL e margem de desvanecimento"
+            }
+          }
+        }
+      ]
+    },
+    "fresnel-clearance-and-link-budget": {
+      "id": "fresnel-clearance-and-link-budget",
+      "domain": "wireless",
+      "translations": {
+        "en": {
+          "name": "Check Fresnel clearance, then the hop budget",
+          "description": "Clear the first Fresnel zone, then size EIRP and fade margin."
+        },
+        "zh": {
+          "name": "先核菲涅尔净空，再核跳距预算",
+          "description": "先保证第一菲涅尔区净空，再估算 EIRP 和衰落余量。"
+        },
+        "es": {
+          "name": "Revise la holgura de Fresnel y después el presupuesto del vano",
+          "description": "Libre la primera zona de Fresnel y dimensione EIRP y margen de desvanecimiento."
+        },
+        "id": {
+          "name": "Periksa kelonggaran Fresnel, lalu anggaran hop",
+          "description": "Bebaskan zona Fresnel pertama, lalu ukur EIRP dan margin fading."
+        },
+        "ptBR": {
+          "name": "Confira a folga de Fresnel e depois o orçamento do salto",
+          "description": "Libere a primeira zona de Fresnel e dimensione EIRP e margem de desvanecimento."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "rf-fresnel-zone-fspl-calculator",
+          "translations": {
+            "en": {
+              "action": "Read FSPL, Fresnel radius and clearance verdict"
+            },
+            "zh": {
+              "action": "查看 FSPL、菲涅尔半径和净空结论"
+            },
+            "es": {
+              "action": "Lea FSPL, el radio de Fresnel y el veredicto"
+            },
+            "id": {
+              "action": "Baca FSPL, radius Fresnel, dan putusan kelonggaran"
+            },
+            "ptBR": {
+              "action": "Leia FSPL, o raio de Fresnel e o veredito"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "wireless-link-budget-calculator",
+          "translations": {
+            "en": {
+              "action": "Turn FSPL into received level and fade margin"
+            },
+            "zh": {
+              "action": "把 FSPL 换成接收电平和衰落余量"
+            },
+            "es": {
+              "action": "Convierta FSPL en nivel recibido y margen"
+            },
+            "id": {
+              "action": "Ubah FSPL menjadi tingkat terima dan margin fading"
+            },
+            "ptBR": {
+              "action": "Converta FSPL em nível recebido e margem"
+            }
+          }
+        }
+      ]
+    },
+    "optical-power-and-budget": {
+      "id": "optical-power-and-budget",
+      "domain": "optical",
+      "translations": {
+        "en": {
+          "name": "Convert optical power, then the link budget",
+          "description": "Read dBm, return loss or a pad, then check the fiber budget."
+        },
+        "zh": {
+          "name": "先换算光功率，再核链路预算",
+          "description": "先看 dBm、回损或衰减器，再核光纤预算。"
+        },
+        "es": {
+          "name": "Convierta la potencia óptica y después el presupuesto",
+          "description": "Lea dBm, pérdida de retorno o un pad, y revise el presupuesto de fibra."
+        },
+        "id": {
+          "name": "Ubah daya optik, lalu anggaran tautan",
+          "description": "Baca dBm, rugi balik, atau pad, lalu periksa anggaran serat."
+        },
+        "ptBR": {
+          "name": "Converta a potência óptica e depois o orçamento",
+          "description": "Leia dBm, perda de retorno ou um pad e confira o orçamento da fibra."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "optical-dbm-mw-return-loss-calculator",
+          "translations": {
+            "en": {
+              "action": "Convert power, check return loss or size a pad"
+            },
+            "zh": {
+              "action": "换算功率、核对回损或估算衰减器"
+            },
+            "es": {
+              "action": "Convierta potencia, revise RL o dimensione un pad"
+            },
+            "id": {
+              "action": "Ubah daya, periksa rugi balik, atau ukur pad"
+            },
+            "ptBR": {
+              "action": "Converta potência, confira RL ou dimensione um pad"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "optical-power-budget",
+          "translations": {
+            "en": {
+              "action": "Check remaining optical budget on the link"
+            },
+            "zh": {
+              "action": "核对链路上的剩余光预算"
+            },
+            "es": {
+              "action": "Revise el presupuesto óptico restante"
+            },
+            "id": {
+              "action": "Periksa sisa anggaran optik pada tautan"
+            },
+            "ptBR": {
+              "action": "Confira o orçamento óptico restante no enlace"
+            }
+          }
+        }
+      ]
+    },
+    "pon-coexistence-and-splitter": {
+      "id": "pon-coexistence-and-splitter",
+      "domain": "pon",
+      "translations": {
+        "en": {
+          "name": "Check coexistence margin, then the splitter tree",
+          "description": "Keep GPON and XGS-PON inside budget, then size the ODN split."
+        },
+        "zh": {
+          "name": "先核共存余量，再核分光树",
+          "description": "先让 GPON 和 XGS-PON 都落在预算内，再估算 ODN 分光。"
+        },
+        "es": {
+          "name": "Revise el margen de coexistencia y después el árbol de split",
+          "description": "Mantenga GPON y XGS-PON dentro del presupuesto y dimensione el split ODN."
+        },
+        "id": {
+          "name": "Periksa margin koeksistensi, lalu pohon splitter",
+          "description": "Jaga GPON dan XGS-PON di dalam anggaran, lalu ukur split ODN."
+        },
+        "ptBR": {
+          "name": "Confira a margem de coexistência e depois a árvore de split",
+          "description": "Mantenha GPON e XGS-PON dentro do orçamento e dimensione o split ODN."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "pon-coexistence-wdm-budget-calculator",
+          "translations": {
+            "en": {
+              "action": "Read per-wavelength loss and remaining margin"
+            },
+            "zh": {
+              "action": "查看各波长损耗和剩余余量"
+            },
+            "es": {
+              "action": "Lea la pérdida por longitud y el margen restante"
+            },
+            "id": {
+              "action": "Baca rugi tiap panjang gelombang dan sisa margin"
+            },
+            "ptBR": {
+              "action": "Leia a perda por comprimento e a margem restante"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "pon-splitter-loss",
+          "translations": {
+            "en": {
+              "action": "Add splitter loss for the chosen split ratio"
+            },
+            "zh": {
+              "action": "按所选分光比计入分光损耗"
+            },
+            "es": {
+              "action": "Sume la pérdida del splitter para el split elegido"
+            },
+            "id": {
+              "action": "Tambahkan rugi splitter untuk rasio split yang dipilih"
+            },
+            "ptBR": {
+              "action": "Some a perda do splitter para a razão escolhida"
             }
           }
         }
