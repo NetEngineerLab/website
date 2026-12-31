@@ -441,6 +441,12 @@ body:has(> main.policy) {
 }
 body:has(> main.policy) > main.policy { flex: 1 0 auto; }
 
+/* Collapse unfilled Google AdSense slots (official AdSense recommendation) */
+ins.adsbygoogle[data-ad-status="unfilled"],
+.google-auto-placed:has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none !important;
+}
+
 /* locale-menu.css */
 .language-menu{position:relative;display:inline-flex;align-items:center}
 .language-trigger{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:9px 11px;border:1px solid #cad8e8;border-radius:11px;background:#fff;color:#26415f;font-weight:800;white-space:nowrap}

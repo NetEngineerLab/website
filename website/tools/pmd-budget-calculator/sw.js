@@ -1,6 +1,6 @@
 "use strict";
 // t316: tool-isolated exact-version fallback; online documents/styles/scripts always refresh.
-const CACHE = "nel-pmd-budget-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-33a83e890c00-47afd638515e";
+const CACHE = "nel-pmd-budget-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-0fbac8b7c85a-0fb344b3fea4";
 const CORE = [
   "./",
   "./index.html",
@@ -48,7 +48,7 @@ const CORE = [
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",
-  "../../assets/css/site-shell.css?v=f427e2f1607b",
+  "../../assets/css/site-shell.css?v=cfe5034132d8",
   "../../assets/css/tool-design-system.css?v=fbfd8fc05bdc",
   "../../assets/css/tool-workflow.css?v=8c74b394ef2c",
   "../../assets/css/fb-v3.css?v=b1f693e941a5",
