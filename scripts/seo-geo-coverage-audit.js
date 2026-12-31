@@ -112,7 +112,12 @@ const intentByTool=Object.freeze({
   "ieee8023-oma-power-calculator":"calculation",
   "clos-leaf-spine-radix-calculator":"planning",
   "tia568-copper-channel-loss-calculator":"validation",
-  "ieee8023-poe-class-power-calculator":"sizing"
+  "ieee8023-poe-class-power-calculator":"sizing",
+  "pon-coexistence-wdm-budget-calculator":"planning",
+  "optical-dbm-mw-return-loss-calculator":"calculation",
+  "rf-fresnel-zone-fspl-calculator":"calculation",
+  "5g-nr-link-budget-coverage-calculator":"planning",
+  "5g-nr-throughput-calculator":"calculation"
 });
 const intentLabels=Object.freeze({
   calculation:{en:"calculation",zh:"计算",es:"cálculo"},

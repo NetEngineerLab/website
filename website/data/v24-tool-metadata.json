@@ -1260,6 +1260,66 @@
       ],
       "inputContext": [],
       "outputContext": []
+    },
+    "5g-nr-throughput-calculator": {
+      "id": "5g-nr-throughput-calculator",
+      "toolLevel": "planner",
+      "supportedJobs": [],
+      "nextTools": [
+        "ran-fronthaul-bandwidth-calculator",
+        "shannon-capacity-calculator",
+        "wireless-link-budget-calculator"
+      ],
+      "inputContext": [],
+      "outputContext": []
+    },
+    "5g-nr-link-budget-coverage-calculator": {
+      "id": "5g-nr-link-budget-coverage-calculator",
+      "toolLevel": "planner",
+      "supportedJobs": [],
+      "nextTools": [
+        "wireless-link-budget-calculator",
+        "5g-nr-throughput-calculator",
+        "rf-fresnel-zone-fspl-calculator"
+      ],
+      "inputContext": [],
+      "outputContext": []
+    },
+    "rf-fresnel-zone-fspl-calculator": {
+      "id": "rf-fresnel-zone-fspl-calculator",
+      "toolLevel": "planner",
+      "supportedJobs": [],
+      "nextTools": [
+        "wireless-link-budget-calculator",
+        "5g-nr-link-budget-coverage-calculator",
+        "shannon-capacity-calculator"
+      ],
+      "inputContext": [],
+      "outputContext": []
+    },
+    "optical-dbm-mw-return-loss-calculator": {
+      "id": "optical-dbm-mw-return-loss-calculator",
+      "toolLevel": "planner",
+      "supportedJobs": [],
+      "nextTools": [
+        "optical-power-budget",
+        "onu-rx-power",
+        "pon-splitter-loss"
+      ],
+      "inputContext": [],
+      "outputContext": []
+    },
+    "pon-coexistence-wdm-budget-calculator": {
+      "id": "pon-coexistence-wdm-budget-calculator",
+      "toolLevel": "planner",
+      "supportedJobs": [],
+      "nextTools": [
+        "pon-splitter-loss",
+        "ftth-cascade-splitter-topology-calculator",
+        "optical-power-budget"
+      ],
+      "inputContext": [],
+      "outputContext": []
     }
   }
 }

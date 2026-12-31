@@ -303,7 +303,12 @@
     "tia568-copper-channel-loss-calculator": 1,
     "clos-leaf-spine-radix-calculator": 1,
     "ieee8023-oma-power-calculator": 1,
-    "ieee8023-pcs-lane-rate-calculator": 1
+    "ieee8023-pcs-lane-rate-calculator": 1,
+    "5g-nr-throughput-calculator": 1,
+    "5g-nr-link-budget-coverage-calculator": 1,
+    "rf-fresnel-zone-fspl-calculator": 1,
+    "optical-dbm-mw-return-loss-calculator": 1,
+    "pon-coexistence-wdm-budget-calculator": 1
   };
 
   // Every included calculator gets the phone field bar, numeric keypad hints,
