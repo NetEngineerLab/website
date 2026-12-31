@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-ran-fronthaul-bandwidth-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-c635500fc7c8-d22d609f61bc";
+const CACHE = "nel-ran-fronthaul-bandwidth-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-2d89999eb3a9-ef5eb2f9e5cc";
 const CORE = [
   "./",
   "./index.html",
@@ -16,11 +16,11 @@ const CORE = [
   "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
   "../../assets/images/logo.svg",
   "./js/engine.js?v=d90b92fb0552",
-  "../../assets/js/result-workspace.js?v=65d21eed34c6",
+  "../../assets/js/result-workspace.js?v=d7b05364ad62",
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
-  "../../data/locales.js?v=6a2b91cfc635",
+  "../../data/locales.js?v=7f5107a5cf29",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",
