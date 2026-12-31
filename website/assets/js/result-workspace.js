@@ -288,7 +288,17 @@
     "interface-error-packet-loss-calculator": 1,
     "otn-link-capacity-planner": 1,
     "yang-path-explorer": 1,
-    "olt-pon-port-capacity-planner": 1
+    "olt-pon-port-capacity-planner": 1,
+    "isis-metric-calculator": 1,
+    "satellite-propagation-delay-calculator": 1,
+    "satellite-doppler-shift-calculator": 1,
+    "qos-queue-bandwidth-allocator": 1,
+    "erlang-b-blocking-calculator": 1,
+    "voip-delay-budget-calculator": 1,
+    "nyquist-symbol-rate-calculator": 1,
+    "itu-e-model-mos-calculator": 1,
+    "rfc2697-srtcm-policer-calculator": 1,
+    "roce-pfc-headroom-calculator": 1
   };
 
   // Every included calculator gets the phone field bar, numeric keypad hints,

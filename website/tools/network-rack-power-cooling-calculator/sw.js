@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-network-rack-power-cooling-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-709fa222e5a8";
+const CACHE = "nel-network-rack-power-cooling-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-d81bfa930719-ab14c2e23c2e";
 const CORE = [
   "./index.html",
   "./",
@@ -25,8 +25,8 @@ const CORE = [
   "../../assets/js/tool-handoff.js?v=c0aded89eb68",
   "../../assets/css/result-workspace.css?v=5258447fed29",
   "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
-  "../../assets/js/result-workspace.js?v=b9ed3f413098",
-  "../../data/locales.js?v=fe8713cf751a",
+  "../../assets/js/result-workspace.js?v=f4434e103311",
+  "../../data/locales.js?v=994690100449",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",

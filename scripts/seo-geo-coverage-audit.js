@@ -97,7 +97,17 @@ const intentByTool=Object.freeze({
   "interface-error-packet-loss-calculator":"calculation",
   "otn-link-capacity-planner":"planning",
   "yang-path-explorer":"planning",
-  "olt-pon-port-capacity-planner":"planning"
+  "olt-pon-port-capacity-planner":"planning",
+  "isis-metric-calculator":"calculation",
+  "satellite-propagation-delay-calculator":"calculation",
+  "satellite-doppler-shift-calculator":"calculation",
+  "qos-queue-bandwidth-allocator":"planning",
+  "erlang-b-blocking-calculator":"calculation",
+  "voip-delay-budget-calculator":"calculation",
+  "nyquist-symbol-rate-calculator":"calculation",
+  "itu-e-model-mos-calculator":"calculation",
+  "rfc2697-srtcm-policer-calculator":"calculation",
+  "roce-pfc-headroom-calculator":"planning"
 });
 const intentLabels=Object.freeze({
   calculation:{en:"calculation",zh:"计算",es:"cálculo"},
