@@ -97,7 +97,27 @@ const intentByTool=Object.freeze({
   "interface-error-packet-loss-calculator":"calculation",
   "otn-link-capacity-planner":"planning",
   "yang-path-explorer":"planning",
-  "olt-pon-port-capacity-planner":"planning"
+  "olt-pon-port-capacity-planner":"planning",
+  "isis-metric-calculator":"calculation",
+  "satellite-propagation-delay-calculator":"calculation",
+  "satellite-doppler-shift-calculator":"calculation",
+  "qos-queue-bandwidth-allocator":"planning",
+  "erlang-b-blocking-calculator":"calculation",
+  "voip-delay-budget-calculator":"calculation",
+  "nyquist-symbol-rate-calculator":"calculation",
+  "itu-e-model-mos-calculator":"calculation",
+  "rfc2697-srtcm-policer-calculator":"calculation",
+  "roce-pfc-headroom-calculator":"planning",
+  "ieee8023-pcs-lane-rate-calculator":"calculation",
+  "ieee8023-oma-power-calculator":"calculation",
+  "clos-leaf-spine-radix-calculator":"planning",
+  "tia568-copper-channel-loss-calculator":"validation",
+  "ieee8023-poe-class-power-calculator":"sizing",
+  "pon-coexistence-wdm-budget-calculator":"planning",
+  "optical-dbm-mw-return-loss-calculator":"calculation",
+  "rf-fresnel-zone-fspl-calculator":"calculation",
+  "5g-nr-link-budget-coverage-calculator":"planning",
+  "5g-nr-throughput-calculator":"calculation"
 });
 const intentLabels=Object.freeze({
   calculation:{en:"calculation",zh:"计算",es:"cálculo"},

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr" data-nel-locale="zh" data-nel-route="tools/satellite-doppler-shift-calculator/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-base" content="../">
+<title>卫星多普勒频移：Δf = f × vr / c | NetEngineerLab</title>
+<meta name="description" content="用载波频率和径向速度算出多普勒频移和接收频率。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" href="/assets/icons/favicon.svg?v=1.9.5-06" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="../css/style.css?v=3e625a824a21">
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<meta name="theme-color" content="#176ff2">
+<meta property="og:url" content="https://netengineerlab.com/tools/satellite-doppler-shift-calculator/zh/">
+<meta property="og:title" content="卫星多普勒频移：Δf = f × vr / c | NetEngineerLab">
+<meta property="og:description" content="用载波频率和径向速度算出多普勒频移和接收频率。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="卫星多普勒频移：Δf = f × vr / c | NetEngineerLab">
+<meta name="twitter:description" content="用载波频率和径向速度算出多普勒频移和接收频率。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"工具中心","item":"https://netengineerlab.com/tools/zh/"},{"@type":"ListItem","position":3,"name":"卫星多普勒频移计算器","item":"https://netengineerlab.com/tools/satellite-doppler-shift-calculator/zh/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"卫星多普勒频移计算器","url":"https://netengineerlab.com/tools/satellite-doppler-shift-calculator/zh/","description":"用载波频率和径向速度算出多普勒频移和接收频率。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../../../assets/css/result-workspace.css?v=5258447fed29">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"卫星多普勒频移：Δf = f × vr / c | NetEngineerLab","url":"https://netengineerlab.com/tools/satellite-doppler-shift-calculator/zh/","description":"用载波频率和径向速度算出多普勒频移和接收频率。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="tools/satellite-doppler-shift-calculator/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/satellite-doppler-shift-calculator/zh/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/satellite-doppler-shift-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/satellite-doppler-shift-calculator/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/satellite-doppler-shift-calculator/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/satellite-doppler-shift-calculator/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/satellite-doppler-shift-calculator/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/satellite-doppler-shift-calculator/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2000 MHz 的例子为什么大约 50 kHz？","acceptedAnswer":{"@type":"Answer","text":"7.5 / 299792.458 × 2000 MHz 大约是 50.035 kHz。"}},{"@type":"Question","name":"载波更高，频移会更大吗？","acceptedAnswer":{"@type":"Answer","text":"会。Δf 与载波成正比。ppm 仍是 vr / c。"}},{"@type":"Question","name":"GEO 多普勒是 0 吗？","acceptedAnswer":{"@type":"Answer","text":"接近 0。静止卫星相对固定终端几乎没有径向速度。"}},{"@type":"Question","name":"这能代替链路预算吗？","acceptedAnswer":{"@type":"Answer","text":"不能。多普勒是频率偏移。功率、衰落余量和噪声仍看无线链路预算。"}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../../data/locales.js?v=f45b35c21da2"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-zh.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1" data-nel-offline-worker="1">
+<a class="skip" href="#calculator">跳到计算器</a>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../zh/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../../zh/">首页</a>
+      <a href="../../zh/" aria-current="page">工具中心</a>
+      <a href="../../../zh/guides/">工程指南</a>
+      <a href="../../../zh/topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/satellite-doppler-shift-calculator/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/tools/satellite-doppler-shift-calculator/zh/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/tools/satellite-doppler-shift-calculator/es/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/tools/satellite-doppler-shift-calculator/id/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/tools/satellite-doppler-shift-calculator/pt-br/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">开始计算</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Breadcrumb">
+  <a href="../../../zh/">首页</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../zh/">工具</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">卫星多普勒频移计算器</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">卫星多普勒</p><p class="hero-title">卫星多普勒频移计算器</p><p>用载波频率和径向速度算出多普勒频移和接收频率。</p><div class="hero-tags"><span>多普勒</span><span>LEO</span><span>载波</span></div></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid" data-engine="NEL_SatDoppler" data-primary="shiftHz" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../zh/">首页</a> <span aria-hidden="true">/</span> <a href="../../zh/">工具中心</a> <span aria-hidden="true">/</span> <span aria-current="page">卫星多普勒频移计算器</span></nav>
+<h1 class="tool-page-label">卫星多普勒频移计算器</h1>
+<p class="tool-lede">用载波频率和径向速度算出多普勒频移和接收频率。</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel">
+<h2 class="panel-h">输入</h2>
+<p class="hint">结果随当前输入变化。非法输入会说明原因，并清掉上一组数字。</p>
+<div class="fields"><div class="field f"><label for="carrierMHz">载波频率</label><div class="inp input-wrap"><input id="carrierMHz" data-field="carrierMHz" data-example="12000" type="text" inputmode="decimal" value="2000" step="0.001"><span>MHz</span></div></div><div class="field f"><label for="radialSpeedKmS">径向速度</label><div class="inp input-wrap"><input id="radialSpeedKmS" data-field="radialSpeedKmS" data-example="0.1" type="text" inputmode="decimal" value="7.5" step="0.001"><span>km/s</span></div></div><div class="field f"><label for="sense">相对运动</label><div class="inp input-wrap sel"><select id="sense" data-example="receding" data-field="sense"><option value="approaching" selected>靠近</option><option value="receding">远离</option></select></div></div></div>
+<p id="validation" class="validation" role="alert"></p>
+<div class="input-actions"><button id="calculateBtn" class="btn btn-primary" type="button">计算</button><button id="exampleBtn" class="btn btn-ghost" type="button">载入示例</button><button id="resetBtn" class="btn btn-ghost" type="button">重置</button></div>
+<div class="formula-card"><h3>公式</h3><code>频移 Δf = f × vr / c。靠近时接收频率升高 Δf。远离时降低 Δf。c = 299792458 m/s。</code><p>这是规划估算，不是现网主机、波分系统或仪表的实测值。</p></div>
+</section>
+<section class="result-panel card nel-tool-result readout" id="result" aria-live="polite">
+<h2 class="ro-h">结果</h2>
+<p id="statusLine" class="hint"></p>
+<div class="metric-grid"><article class="metric"><span class="lbl" id="lbl-shiftHz">多普勒频移大小</span><span class="val" id="out-shiftHz" data-out="shiftHz"><span class="num">—</span><span class="unit">Hz</span></span></article><article class="metric"><span class="lbl" id="lbl-signedHz">带符号频移</span><span class="val" id="out-signedHz" data-out="signedHz"><span class="num">—</span><span class="unit">Hz</span></span></article><article class="metric"><span class="lbl" id="lbl-rxHz">接收频率</span><span class="val" id="out-rxHz" data-out="rxHz"><span class="num">—</span><span class="unit">Hz</span></span></article><article class="metric"><span class="lbl" id="lbl-shiftPpm">频移</span><span class="val" id="out-shiftPpm" data-out="shiftPpm"><span class="num">—</span><span class="unit">ppm</span></span></article></div>
+<div class="result-actions ro-acts"><button id="copyBtn" type="button">复制结果</button><button id="csvBtn" type="button">导出 CSV</button></div>
+</section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="本页导航"><h4>本页导航</h4><a href="#about-scope">关于与适用范围</a><a href="#methodology">计算方法</a><a href="#faq">问答</a><a href="#references">参考</a><a href="#nel-tool-graph">工程工作流</a></nav>
+<div class="prose">
+<details class="fb-fold blk" id="about-scope" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">关于与适用范围</span></summary><div class="fb-fold-body"><p>2000 MHz 载波、径向速度 7.5 km/s 时，Δf = 2000e6 × 7500 / 299792458 ≈ 50034.6 Hz。GEO 径向速度接近 0，多普勒也接近 0。这是一阶无线电多普勒公式。这些速度下相对论修正可以忽略。</p><p>这是规划估算，不是现网主机、波分系统或仪表的实测值。</p><p class="about-meta">内容复核：2026-12-16</p></div></details>
+<details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">计算方法</span></summary><div class="fb-fold-body"><p class="eq">频移 Δf = f × vr / c。靠近时接收频率升高 Δf。远离时降低 Δf。c = 299792458 m/s。</p><p>径向速度填正数，再选靠近或远离。靠近时带符号频移为正。ppm 是 Δf / f × 1,000,000，等于 vr / c × 1,000,000，与载波无关。</p></div></details>
+<div class="blk faq" id="faq"><h2>问答</h2><h3>2000 MHz 的例子为什么大约 50 kHz？</h3><p>7.5 / 299792.458 × 2000 MHz 大约是 50.035 kHz。</p><h3>载波更高，频移会更大吗？</h3><p>会。Δf 与载波成正比。ppm 仍是 vr / c。</p><h3>GEO 多普勒是 0 吗？</h3><p>接近 0。静止卫星相对固定终端几乎没有径向速度。</p><h3>这能代替链路预算吗？</h3><p>不能。多普勒是频率偏移。功率、衰落余量和噪声仍看无线链路预算。</p></div>
+<section class="blk" id="references"><h2>参考</h2><ul class="rel"><li><a href="https://www.itu.int/rec/R-REC-S.1528">www.itu.int/rec/R-REC-S.1528</a></li><li><a href="https://www.itu.int/rec/R-REC-P.618">www.itu.int/rec/R-REC-P.618</a></li></ul></section>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="satellite-doppler-shift-calculator" data-primary-workflow="satellite-doppler-and-link-budget">
+<div class="section-heading"><div><p class="eyebrow">工程工作流</p><h2 id="nel-tool-graph-title">继续下一步工程任务</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">当前流程</span><strong>先算多普勒偏移，再看无线链路预算</strong><p>先看载波频移。问题变成功率和衰落余量时，再打开无线链路预算。</p></div><div class="nel-workflow-step"><strong>步骤 1 / 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="步骤 1 / 2" aria-label="步骤 1 / 2"><span style="width:50%"></span></div></div></div><div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">上一步</span><strong>流程起点</strong></div><a class="nel-tool-graph-card" href="/tools/wireless-link-budget-calculator/zh/"><span class="nel-tool-graph-label">下一步</span><strong>无线链路预算计算器</strong><span class="nel-tool-graph-description">计算无线链路EIRP、自由空间损耗、接收电平、衰落余量和菲涅尔区净空。</span></a></div>
+<h3 class="nel-tool-graph-subtitle">相关工具</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/wireless-link-budget-calculator/zh/"><strong>无线链路预算计算器</strong><span class="nel-tool-graph-description">计算无线链路EIRP、自由空间损耗、接收电平、衰落余量和菲涅尔区净空。</span></a><a class="nel-tool-graph-card" href="/tools/shannon-capacity-calculator/zh/"><strong>香农 AWGN 信道容量计算器</strong><span class="nel-tool-graph-description">用带宽和信噪比计算 AWGN 信道容量上界 C = B log2(1+S/N)。</span></a><a class="nel-tool-graph-card" href="/tools/fiber-latency-calculator/zh/"><strong>光纤时延计算器</strong><span class="nel-tool-graph-description">根据距离、群折射率、设备时延和串行化时延计算光纤单向时延与往返 RTT。</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../../zh/about/">关于</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私政策</a><a href="../../../zh/terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script type="application/json" id="nel-copy">{"calculate":"计算","example":"载入示例","reset":"重置","copy":"复制结果","csv":"导出 CSV","invalid":"请检查超出范围的输入。上一组结果已清除。","ready":"结果已按当前输入更新。","status":{},"errors":{"empty":"请填写数值。","invalid-number":"请填写有限的十进制数。","non-finite":"数值必须是有限数。","overflow":"计算溢出。请减小输入。","bad-unit":"请选择支持的单位。","carrier-range":"载波要大于 0，并且不超过 100000 MHz。","speed-range":"径向速度从 0 起，不超过 20 km/s。","bad-sense":"请选择靠近或远离。"}}</script>
+<script src="../js/engine.js?v=7dc179798111"></script>
+<script src="../js/app.js?v=41d8f2ad7e42"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="../../../assets/js/result-workspace.js?v=e9a678ae0e82"></script>
+</body>
+</html>
