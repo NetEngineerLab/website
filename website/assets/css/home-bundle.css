@@ -3,6 +3,7 @@
 
 /* design-tokens.css */
 :root {
+  color-scheme: light;
   --nel-color-primary: #0b6ff2;
   --nel-color-primary-dark: #083d73;
   --nel-color-page: #f5f9fe;
@@ -29,6 +30,17 @@
   --nel-radius-card: 18px;
   --nel-shadow-card: 0 18px 48px rgba(8, 47, 89, 0.10);
   --nel-focus-ring: 0 0 0 3px rgba(11, 111, 242, 0.3);
+}
+
+/* Pair the formula heading with the light card so a generic h3 color
+   cannot repaint it against this background. */
+html body .formula-card{
+  background-color:#f8faff;
+  color:#13233e;
+  --formula-card-heading:#13233e;
+}
+html body .formula-card h3{
+  color:var(--formula-card-heading);
 }
 
 /* site.css */
@@ -428,6 +440,12 @@ body:has(> main.policy) {
   flex-direction: column;
 }
 body:has(> main.policy) > main.policy { flex: 1 0 auto; }
+
+/* Collapse unfilled Google AdSense slots (official AdSense recommendation) */
+ins.adsbygoogle[data-ad-status="unfilled"],
+.google-auto-placed:has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none !important;
+}
 
 /* locale-menu.css */
 .language-menu{position:relative;display:inline-flex;align-items:center}
