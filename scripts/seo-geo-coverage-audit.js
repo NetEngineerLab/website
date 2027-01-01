@@ -127,7 +127,12 @@ const intentByTool=Object.freeze({
   "cloud-nat-port-capacity-calculator":"planning",
   "snmp-polling-capacity-calculator":"planning",
   "dhcp-scope-capacity-calculator":"planning",
-  "wan-failover-capacity-planner":"planning"
+  "wan-failover-capacity-planner":"planning",
+  "server-storage-iops-planner":"planning",
+  "mimo-throughput-estimator":"calculation",
+  "netflow-ipfix-storage-calculator":"planning",
+  "syslog-eps-storage-calculator":"planning",
+  "lacp-member-failure-planner":"planning"
 });
 const intentLabels=Object.freeze({
   calculation:{en:"calculation",zh:"计算",es:"cálculo"},

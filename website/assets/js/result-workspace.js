@@ -318,7 +318,12 @@
     "cloud-nat-port-capacity-calculator": 1,
     "snmp-polling-capacity-calculator": 1,
     "dhcp-scope-capacity-calculator": 1,
-    "wan-failover-capacity-planner": 1
+    "wan-failover-capacity-planner": 1,
+    "server-storage-iops-planner": 1,
+    "mimo-throughput-estimator": 1,
+    "netflow-ipfix-storage-calculator": 1,
+    "syslog-eps-storage-calculator": 1,
+    "lacp-member-failure-planner": 1
   };
 
   // Every included calculator gets the phone field bar, numeric keypad hints,

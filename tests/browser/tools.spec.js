@@ -120,6 +120,11 @@ const calculationOutputs={
   ,"snmp-polling-capacity-calculator":["#out-totalOids .num","—"]
   ,"dhcp-scope-capacity-calculator":["#out-poolSize .num","—"]
   ,"wan-failover-capacity-planner":["#out-failoverAllPercent .num","—"]
+  ,"server-storage-iops-planner":["#out-effectiveIops .num","—"]
+  ,"mimo-throughput-estimator":["#out-netMbps .num","—"]
+  ,"netflow-ipfix-storage-calculator":["#out-retentionGB .num","—"]
+  ,"syslog-eps-storage-calculator":["#out-retentionGB .num","—"]
+  ,"lacp-member-failure-planner":["#out-survivingGbps .num","—"]
 };
 const contentContracts={
   "fiber-loss":{

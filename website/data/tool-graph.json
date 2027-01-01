@@ -524,6 +524,20 @@
           "total": 5,
           "previous": null,
           "next": "switch-uplink-oversubscription-calculator"
+        },
+        {
+          "workflowId": "netflow-storage-and-link-rate",
+          "step": 2,
+          "total": 2,
+          "previous": "netflow-ipfix-storage-calculator",
+          "next": null
+        },
+        {
+          "workflowId": "syslog-storage-and-link-rate",
+          "step": 2,
+          "total": 2,
+          "previous": "syslog-eps-storage-calculator",
+          "next": null
         }
       ],
       "primaryWorkflow": "enterprise-lan-ip-planning",
@@ -1147,6 +1161,13 @@
           "step": 2,
           "total": 2,
           "previous": "roce-pfc-headroom-calculator",
+          "next": null
+        },
+        {
+          "workflowId": "lacp-failure-and-uplink-oversubscription",
+          "step": 2,
+          "total": 2,
+          "previous": "lacp-member-failure-planner",
           "next": null
         }
       ],
@@ -3180,6 +3201,13 @@
           "total": 2,
           "previous": "nyquist-symbol-rate-calculator",
           "next": null
+        },
+        {
+          "workflowId": "mimo-estimate-and-shannon-bound",
+          "step": 2,
+          "total": 2,
+          "previous": "mimo-throughput-estimator",
+          "next": null
         }
       ],
       "primaryWorkflow": "line-rate-and-capacity",
@@ -3283,6 +3311,13 @@
           "step": 2,
           "total": 2,
           "previous": "server-hardware-planner",
+          "next": null
+        },
+        {
+          "workflowId": "storage-iops-and-raid-capacity",
+          "step": 2,
+          "total": 2,
+          "previous": "server-storage-iops-planner",
           "next": null
         }
       ],
@@ -6222,6 +6257,251 @@
       "primaryWorkflow": "wan-failover-and-capacity-forecast",
       "previous": null,
       "next": "network-capacity-forecast-planner"
+    },
+    "server-storage-iops-planner": {
+      "id": "server-storage-iops-planner",
+      "routes": {
+        "en": "/tools/server-storage-iops-planner/",
+        "zh-CN": "/tools/server-storage-iops-planner/zh/",
+        "es": "/tools/server-storage-iops-planner/es/",
+        "id": "/tools/server-storage-iops-planner/id/",
+        "pt-BR": "/tools/server-storage-iops-planner/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "Server Storage IOPS and Throughput Planner",
+          "description": "Turn drive count and per-drive random IOPS into raw array IOPS, usable IOPS after the RAID write penalty, and estimated throughput."
+        },
+        "zh": {
+          "name": "服务器存储 IOPS 与吞吐规划计算器",
+          "description": "用硬盘数量和单盘随机 IOPS 算出阵列原始 IOPS、计入 RAID 写惩罚后的可用 IOPS，以及估算吞吐。"
+        },
+        "es": {
+          "name": "Planificador de IOPS y rendimiento de almacenamiento",
+          "description": "Pase el número de discos y los IOPS aleatorios por disco a IOPS brutos, IOPS útiles tras la penalización RAID y un rendimiento estimado."
+        },
+        "id": {
+          "name": "Perencana IOPS dan throughput penyimpanan server",
+          "description": "Ubah jumlah drive dan IOPS acak per drive menjadi IOPS array mentah, IOPS terpakai setelah penalti tulis RAID, dan perkiraan throughput."
+        },
+        "ptBR": {
+          "name": "Planejador de IOPS e vazão de armazenamento",
+          "description": "Transforme a quantidade de discos e os IOPS aleatórios por disco em IOPS brutos, IOPS úteis após a penalidade RAID e uma vazão estimada."
+        }
+      },
+      "related": [
+        "raid-storage-capacity-calculator",
+        "server-hardware-planner",
+        "server-nic-port-bandwidth-planner"
+      ],
+      "workflows": [
+        {
+          "workflowId": "storage-iops-and-raid-capacity",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "raid-storage-capacity-calculator"
+        }
+      ],
+      "primaryWorkflow": "storage-iops-and-raid-capacity",
+      "previous": null,
+      "next": "raid-storage-capacity-calculator"
+    },
+    "mimo-throughput-estimator": {
+      "id": "mimo-throughput-estimator",
+      "routes": {
+        "en": "/tools/mimo-throughput-estimator/",
+        "zh-CN": "/tools/mimo-throughput-estimator/zh/",
+        "es": "/tools/mimo-throughput-estimator/es/",
+        "id": "/tools/mimo-throughput-estimator/id/",
+        "pt-BR": "/tools/mimo-throughput-estimator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "MIMO Throughput Estimator",
+          "description": "Estimate a MIMO PHY bit rate from bandwidth, modulation, code rate, spatial streams and a planning efficiency factor. This is not the Shannon limit."
+        },
+        "zh": {
+          "name": "MIMO 吞吐估算计算器",
+          "description": "用带宽、调制、码率、空间流和规划效率因子估算 MIMO 物理层比特率。这不是香农极限。"
+        },
+        "es": {
+          "name": "Estimador de rendimiento MIMO",
+          "description": "Estime la tasa PHY MIMO a partir del ancho, la modulación, la tasa de código, los flujos y un factor de eficiencia. No es el límite de Shannon."
+        },
+        "id": {
+          "name": "Estimator throughput MIMO",
+          "description": "Perkirakan laju bit PHY MIMO dari lebar pita, modulasi, laju kode, aliran spasial, dan faktor efisiensi. Ini bukan batas Shannon."
+        },
+        "ptBR": {
+          "name": "Estimador de vazão MIMO",
+          "description": "Estime a taxa PHY MIMO a partir da largura, da modulação, da taxa de código, dos fluxos e de um fator de eficiência. Não é o limite de Shannon."
+        }
+      },
+      "related": [
+        "shannon-capacity-calculator",
+        "wifi-coverage-capacity-planner",
+        "ran-fronthaul-bandwidth-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "mimo-estimate-and-shannon-bound",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "shannon-capacity-calculator"
+        }
+      ],
+      "primaryWorkflow": "mimo-estimate-and-shannon-bound",
+      "previous": null,
+      "next": "shannon-capacity-calculator"
+    },
+    "netflow-ipfix-storage-calculator": {
+      "id": "netflow-ipfix-storage-calculator",
+      "routes": {
+        "en": "/tools/netflow-ipfix-storage-calculator/",
+        "zh-CN": "/tools/netflow-ipfix-storage-calculator/zh/",
+        "es": "/tools/netflow-ipfix-storage-calculator/es/",
+        "id": "/tools/netflow-ipfix-storage-calculator/id/",
+        "pt-BR": "/tools/netflow-ipfix-storage-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "NetFlow and IPFIX Storage Calculator",
+          "description": "Turn exported flows per second and bytes per record into collector bandwidth, daily storage and retention volume."
+        },
+        "zh": {
+          "name": "NetFlow 与 IPFIX 存储计算器",
+          "description": "用每秒导出流数和每条记录字节数，算出采集带宽、每日存储和保留容量。"
+        },
+        "es": {
+          "name": "Calculadora de almacenamiento NetFlow e IPFIX",
+          "description": "Pase los flujos exportados por segundo y los bytes por registro a ancho del colector, almacenamiento diario y volumen de retención."
+        },
+        "id": {
+          "name": "Kalkulator penyimpanan NetFlow dan IPFIX",
+          "description": "Ubah aliran terekspor per detik dan byte per rekaman menjadi bandwidth kolektor, penyimpanan harian, dan volume retensi."
+        },
+        "ptBR": {
+          "name": "Calculadora de armazenamento NetFlow e IPFIX",
+          "description": "Transforme os fluxos exportados por segundo e os bytes por registro em banda do coletor, armazenamento diário e volume de retenção."
+        }
+      },
+      "related": [
+        "bandwidth-calculator",
+        "network-capacity-forecast-planner",
+        "yang-path-explorer"
+      ],
+      "workflows": [
+        {
+          "workflowId": "netflow-storage-and-link-rate",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "bandwidth-calculator"
+        }
+      ],
+      "primaryWorkflow": "netflow-storage-and-link-rate",
+      "previous": null,
+      "next": "bandwidth-calculator"
+    },
+    "syslog-eps-storage-calculator": {
+      "id": "syslog-eps-storage-calculator",
+      "routes": {
+        "en": "/tools/syslog-eps-storage-calculator/",
+        "zh-CN": "/tools/syslog-eps-storage-calculator/zh/",
+        "es": "/tools/syslog-eps-storage-calculator/es/",
+        "id": "/tools/syslog-eps-storage-calculator/id/",
+        "pt-BR": "/tools/syslog-eps-storage-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "Syslog EPS and Log Retention Calculator",
+          "description": "Turn device count, events per second and message size into cluster EPS, ingest bandwidth, daily log volume and retention storage."
+        },
+        "zh": {
+          "name": "Syslog EPS 与日志保留计算器",
+          "description": "用设备数量、每秒事件数和消息大小，算出集群 EPS、采集带宽、每日日志量和保留存储。"
+        },
+        "es": {
+          "name": "Calculadora de EPS syslog y retención de registros",
+          "description": "Pase el número de equipos, los eventos por segundo y el tamaño del mensaje a EPS del conjunto, ancho de ingesta, volumen diario y retención."
+        },
+        "id": {
+          "name": "Kalkulator EPS syslog dan retensi log",
+          "description": "Ubah jumlah perangkat, peristiwa per detik, dan ukuran pesan menjadi EPS klaster, bandwidth ingest, volume log harian, dan penyimpanan retensi."
+        },
+        "ptBR": {
+          "name": "Calculadora de EPS syslog e retenção de logs",
+          "description": "Transforme a quantidade de equipamentos, os eventos por segundo e o tamanho da mensagem em EPS do conjunto, banda de ingestão, volume diário e retenção."
+        }
+      },
+      "related": [
+        "bandwidth-calculator",
+        "network-capacity-forecast-planner",
+        "interface-error-packet-loss-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "syslog-storage-and-link-rate",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "bandwidth-calculator"
+        }
+      ],
+      "primaryWorkflow": "syslog-storage-and-link-rate",
+      "previous": null,
+      "next": "bandwidth-calculator"
+    },
+    "lacp-member-failure-planner": {
+      "id": "lacp-member-failure-planner",
+      "routes": {
+        "en": "/tools/lacp-member-failure-planner/",
+        "zh-CN": "/tools/lacp-member-failure-planner/zh/",
+        "es": "/tools/lacp-member-failure-planner/es/",
+        "id": "/tools/lacp-member-failure-planner/id/",
+        "pt-BR": "/tools/lacp-member-failure-planner/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "LACP Member Failure Planner",
+          "description": "Compare LAG capacity before and after member failures, then check utilization against a planning threshold. Hash imbalance can reduce real balance."
+        },
+        "zh": {
+          "name": "LACP 成员故障规划计算器",
+          "description": "比较成员故障前后的聚合容量，再按规划阈值核对利用率。哈希不均会降低实际均衡。"
+        },
+        "es": {
+          "name": "Planificador de fallo de miembros LACP",
+          "description": "Compare la capacidad del LAG antes y después de fallos de miembros, y contraste la utilización con un umbral. El desequilibrio de hash puede reducir el balance real."
+        },
+        "id": {
+          "name": "Perencana kegagalan anggota LACP",
+          "description": "Bandingkan kapasitas LAG sebelum dan sesudah kegagalan anggota, lalu periksa utilisasi terhadap ambang perencanaan. Ketidakseimbangan hash dapat mengurangi keseimbangan nyata."
+        },
+        "ptBR": {
+          "name": "Planejador de falha de membros LACP",
+          "description": "Compare a capacidade do LAG antes e depois de falhas de membros, e confira a utilização contra um limiar. O desequilíbrio de hash pode reduzir o balanceamento real."
+        }
+      },
+      "related": [
+        "switch-uplink-oversubscription-calculator",
+        "bandwidth-calculator",
+        "ethernet-line-coding-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "lacp-failure-and-uplink-oversubscription",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "switch-uplink-oversubscription-calculator"
+        }
+      ],
+      "primaryWorkflow": "lacp-failure-and-uplink-oversubscription",
+      "previous": null,
+      "next": "switch-uplink-oversubscription-calculator"
     }
   },
   "workflows": {
@@ -11768,6 +12048,356 @@
             },
             "ptBR": {
               "action": "Preveja o crescimento da demanda WAN"
+            }
+          }
+        }
+      ]
+    },
+    "storage-iops-and-raid-capacity": {
+      "id": "storage-iops-and-raid-capacity",
+      "domain": "power-datacenter",
+      "translations": {
+        "en": {
+          "name": "Random IOPS first, then RAID usable capacity",
+          "description": "Read usable IOPS and throughput, then open the RAID capacity calculator when the question is terabytes rather than IOPS."
+        },
+        "zh": {
+          "name": "先看随机 IOPS，再看 RAID 可用容量",
+          "description": "先看可用 IOPS 和吞吐。问题变成太字节而不是 IOPS 时，再打开 RAID 容量计算器。"
+        },
+        "es": {
+          "name": "Primero los IOPS aleatorios y después la capacidad RAID",
+          "description": "Lea los IOPS útiles y el rendimiento, y abra la calculadora de capacidad RAID cuando la pregunta sea de terabytes."
+        },
+        "id": {
+          "name": "IOPS acak dulu, lalu kapasitas RAID yang dapat dipakai",
+          "description": "Baca IOPS terpakai dan throughput, lalu buka kalkulator kapasitas RAID ketika pertanyaannya adalah terabyte."
+        },
+        "ptBR": {
+          "name": "Primeiro os IOPS aleatórios e depois a capacidade RAID",
+          "description": "Leia os IOPS úteis e a vazão, e abra a calculadora de capacidade RAID quando a pergunta for de terabytes."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "server-storage-iops-planner",
+          "translations": {
+            "en": {
+              "action": "Read raw IOPS, usable IOPS after the write penalty, and estimated throughput"
+            },
+            "zh": {
+              "action": "查看原始 IOPS、计入写惩罚后的可用 IOPS 和估算吞吐"
+            },
+            "es": {
+              "action": "Lea los IOPS brutos, los IOPS útiles tras la penalización y el rendimiento estimado"
+            },
+            "id": {
+              "action": "Baca IOPS mentah, IOPS terpakai setelah penalti tulis, dan perkiraan throughput"
+            },
+            "ptBR": {
+              "action": "Leia os IOPS brutos, os IOPS úteis após a penalidade e a vazão estimada"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "raid-storage-capacity-calculator",
+          "translations": {
+            "en": {
+              "action": "Size RAID usable capacity, hot spares and rebuild risk"
+            },
+            "zh": {
+              "action": "计算 RAID 可用容量、热备和重建风险"
+            },
+            "es": {
+              "action": "Dimensione la capacidad útil RAID, los repuestos y el riesgo de reconstrucción"
+            },
+            "id": {
+              "action": "Hitung kapasitas RAID yang dapat dipakai, hot spare, dan risiko rebuild"
+            },
+            "ptBR": {
+              "action": "Dimensione a capacidade útil de RAID, hot spares e o risco de reconstrução"
+            }
+          }
+        }
+      ]
+    },
+    "mimo-estimate-and-shannon-bound": {
+      "id": "mimo-estimate-and-shannon-bound",
+      "domain": "wireless",
+      "translations": {
+        "en": {
+          "name": "MIMO planning estimate first, then the Shannon bound",
+          "description": "Read the PHY and net throughput, then open the Shannon calculator when the question is the AWGN capacity bound from bandwidth and SNR."
+        },
+        "zh": {
+          "name": "先做 MIMO 规划估算，再看香农上界",
+          "description": "先看物理层和净吞吐。问题变成由带宽和信噪比得到的 AWGN 容量上界时，再打开香农计算器。"
+        },
+        "es": {
+          "name": "Primero la estimación MIMO y después la cota de Shannon",
+          "description": "Lea la PHY y el rendimiento neto, y abra Shannon cuando la pregunta sea la cota AWGN a partir del ancho y la SNR."
+        },
+        "id": {
+          "name": "Perkiraan MIMO dulu, lalu batas Shannon",
+          "description": "Baca PHY dan throughput bersih, lalu buka kalkulator Shannon ketika pertanyaannya adalah batas AWGN dari lebar pita dan SNR."
+        },
+        "ptBR": {
+          "name": "Primeiro a estimativa MIMO e depois o limite de Shannon",
+          "description": "Leia a PHY e a vazão líquida, e abra Shannon quando a pergunta for o limite AWGN a partir da largura e da SNR."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "mimo-throughput-estimator",
+          "translations": {
+            "en": {
+              "action": "Read raw PHY rate, net throughput, per-stream rate and spectral efficiency"
+            },
+            "zh": {
+              "action": "查看原始物理层速率、净吞吐、每流速率和频谱效率"
+            },
+            "es": {
+              "action": "Lea la tasa PHY, el rendimiento neto, la tasa por flujo y la eficiencia espectral"
+            },
+            "id": {
+              "action": "Baca laju PHY mentah, throughput bersih, laju per aliran, dan efisiensi spektrum"
+            },
+            "ptBR": {
+              "action": "Leia a taxa PHY, a vazão líquida, a taxa por fluxo e a eficiência espectral"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "shannon-capacity-calculator",
+          "translations": {
+            "en": {
+              "action": "Calculate the AWGN Shannon capacity bound from bandwidth and SNR"
+            },
+            "zh": {
+              "action": "用带宽和信噪比计算 AWGN 香农容量上界"
+            },
+            "es": {
+              "action": "Calcule la cota de Shannon AWGN a partir del ancho y la SNR"
+            },
+            "id": {
+              "action": "Hitung batas kapasitas Shannon AWGN dari lebar pita dan SNR"
+            },
+            "ptBR": {
+              "action": "Calcule o limite de Shannon AWGN a partir da largura e da SNR"
+            }
+          }
+        }
+      ]
+    },
+    "netflow-storage-and-link-rate": {
+      "id": "netflow-storage-and-link-rate",
+      "domain": "operations",
+      "translations": {
+        "en": {
+          "name": "Flow storage first, then the link that carries the export",
+          "description": "Read collector bandwidth and retention volume, then open the bandwidth calculator when the question is transfer time for that volume."
+        },
+        "zh": {
+          "name": "先算流记录存储，再看承载导出的链路",
+          "description": "先看采集带宽和保留容量。问题变成这些数据要传多久时，再打开带宽计算器。"
+        },
+        "es": {
+          "name": "Primero el almacenamiento de flujos y después el enlace que lleva la exportación",
+          "description": "Lea el ancho del colector y el volumen de retención, y abra la calculadora de ancho cuando la pregunta sea el tiempo de transferencia."
+        },
+        "id": {
+          "name": "Penyimpanan aliran dulu, lalu tautan yang membawa ekspor",
+          "description": "Baca bandwidth kolektor dan volume retensi, lalu buka kalkulator bandwidth ketika pertanyaannya adalah waktu transfer volume itu."
+        },
+        "ptBR": {
+          "name": "Primeiro o armazenamento de fluxos e depois o enlace que leva a exportação",
+          "description": "Leia a banda do coletor e o volume de retenção, e abra a calculadora de banda quando a pergunta for o tempo de transferência desse volume."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "netflow-ipfix-storage-calculator",
+          "translations": {
+            "en": {
+              "action": "Read collector bandwidth, daily storage and retention volume"
+            },
+            "zh": {
+              "action": "查看采集带宽、每日存储和保留容量"
+            },
+            "es": {
+              "action": "Lea el ancho del colector, el almacenamiento diario y el volumen de retención"
+            },
+            "id": {
+              "action": "Baca bandwidth kolektor, penyimpanan harian, dan volume retensi"
+            },
+            "ptBR": {
+              "action": "Leia a banda do coletor, o armazenamento diário e o volume de retenção"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "bandwidth-calculator",
+          "translations": {
+            "en": {
+              "action": "Turn a data volume and a link rate into transfer time"
+            },
+            "zh": {
+              "action": "用数据量和链路速率计算传输时间"
+            },
+            "es": {
+              "action": "Pase un volumen y una tasa de enlace a tiempo de transferencia"
+            },
+            "id": {
+              "action": "Ubah volume data dan laju tautan menjadi waktu transfer"
+            },
+            "ptBR": {
+              "action": "Transforme um volume e uma taxa de enlace em tempo de transferência"
+            }
+          }
+        }
+      ]
+    },
+    "syslog-storage-and-link-rate": {
+      "id": "syslog-storage-and-link-rate",
+      "domain": "ip-networking",
+      "translations": {
+        "en": {
+          "name": "Syslog volume first, then the link that carries the logs",
+          "description": "Read cluster EPS, ingest bandwidth and retention volume, then open the bandwidth calculator when the question is transfer time."
+        },
+        "zh": {
+          "name": "先算 syslog 容量，再看承载日志的链路",
+          "description": "先看集群 EPS、采集带宽和保留容量。问题变成传输时间时，再打开带宽计算器。"
+        },
+        "es": {
+          "name": "Primero el volumen syslog y después el enlace que lleva los registros",
+          "description": "Lea el EPS del conjunto, el ancho de ingesta y el volumen de retención, y abra la calculadora de ancho cuando la pregunta sea el tiempo de transferencia."
+        },
+        "id": {
+          "name": "Volume syslog dulu, lalu tautan yang membawa log",
+          "description": "Baca EPS klaster, bandwidth ingest, dan volume retensi, lalu buka kalkulator bandwidth ketika pertanyaannya adalah waktu transfer."
+        },
+        "ptBR": {
+          "name": "Primeiro o volume syslog e depois o enlace que leva os logs",
+          "description": "Leia o EPS do conjunto, a banda de ingestão e o volume de retenção, e abra a calculadora de banda quando a pergunta for o tempo de transferência."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "syslog-eps-storage-calculator",
+          "translations": {
+            "en": {
+              "action": "Read cluster EPS, ingest bandwidth, daily volume and retention storage"
+            },
+            "zh": {
+              "action": "查看集群 EPS、采集带宽、每日日志量和保留存储"
+            },
+            "es": {
+              "action": "Lea el EPS del conjunto, el ancho de ingesta, el volumen diario y la retención"
+            },
+            "id": {
+              "action": "Baca EPS klaster, bandwidth ingest, volume harian, dan penyimpanan retensi"
+            },
+            "ptBR": {
+              "action": "Leia o EPS do conjunto, a banda de ingestão, o volume diário e a retenção"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "bandwidth-calculator",
+          "translations": {
+            "en": {
+              "action": "Turn a data volume and a link rate into transfer time"
+            },
+            "zh": {
+              "action": "用数据量和链路速率计算传输时间"
+            },
+            "es": {
+              "action": "Pase un volumen y una tasa de enlace a tiempo de transferencia"
+            },
+            "id": {
+              "action": "Ubah volume data dan laju tautan menjadi waktu transfer"
+            },
+            "ptBR": {
+              "action": "Transforme um volume e uma taxa de enlace em tempo de transferência"
+            }
+          }
+        }
+      ]
+    },
+    "lacp-failure-and-uplink-oversubscription": {
+      "id": "lacp-failure-and-uplink-oversubscription",
+      "domain": "ip-networking",
+      "translations": {
+        "en": {
+          "name": "LAG member loss first, then access-port oversubscription",
+          "description": "Read surviving LAG capacity and post-failure utilization, then open the switch uplink calculator when the question is access ports versus uplink capacity."
+        },
+        "zh": {
+          "name": "先看聚合成员丢失，再看接入端口超售",
+          "description": "先看幸存聚合容量和故障后利用率。问题变成接入端口相对上联容量时，再打开交换机上联计算器。"
+        },
+        "es": {
+          "name": "Primero la pérdida de un miembro del LAG y después la sobresuscripción de acceso",
+          "description": "Lea la capacidad superviviente y la utilización tras el fallo, y abra la calculadora de uplink cuando la pregunta sea puertos de acceso frente a capacidad de uplink."
+        },
+        "id": {
+          "name": "Kehilangan anggota LAG dulu, lalu oversubscription port akses",
+          "description": "Baca kapasitas LAG tersisa dan utilisasi setelah gagal, lalu buka kalkulator uplink ketika pertanyaannya adalah port akses dibanding kapasitas uplink."
+        },
+        "ptBR": {
+          "name": "Primeiro a perda de um membro do LAG e depois a sobressubscrição de acesso",
+          "description": "Leia a capacidade sobrevivente e a utilização após a falha, e abra a calculadora de uplink quando a pergunta for portas de acesso versus capacidade de uplink."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "lacp-member-failure-planner",
+          "translations": {
+            "en": {
+              "action": "Read nominal capacity, surviving capacity, utilization and pass, warning or fail"
+            },
+            "zh": {
+              "action": "查看标称容量、幸存容量、利用率，以及通过、警告或失败"
+            },
+            "es": {
+              "action": "Lea la capacidad nominal, la superviviente, la utilización y el resultado de pasa, aviso o falla"
+            },
+            "id": {
+              "action": "Baca kapasitas nominal, kapasitas tersisa, utilisasi, dan hasil lulus, peringatan, atau gagal"
+            },
+            "ptBR": {
+              "action": "Leia a capacidade nominal, a sobrevivente, a utilização e o resultado de passa, aviso ou falha"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "switch-uplink-oversubscription-calculator",
+          "translations": {
+            "en": {
+              "action": "Size switch uplinks from access ports, utilization and redundancy"
+            },
+            "zh": {
+              "action": "按接入端口、利用率和冗余规划交换机上联"
+            },
+            "es": {
+              "action": "Dimensione los uplinks del switch según puertos de acceso, utilización y redundancia"
+            },
+            "id": {
+              "action": "Hitung uplink switch dari port akses, utilisasi, dan redundansi"
+            },
+            "ptBR": {
+              "action": "Dimensione os uplinks do switch a partir das portas de acesso, da utilização e da redundância"
             }
           }
         }
