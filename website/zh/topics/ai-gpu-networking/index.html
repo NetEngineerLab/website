@@ -39,8 +39,8 @@
 <script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"网卡合计线速能直接当作 All-Reduce 的单步时间吗？","acceptedAnswer":{"@type":"Answer","text":"不能。网卡计算器只用数量和线速，不问模型规模。环形 All-Reduce 的时间，是梯度缓冲区的 2(N−1)/N 除以每卡有效带宽，再加上 2(N−1) 乘以你填入的每步时延。"}},{"@type":"Question","name":"这里的叶脊超分比是什么？","acceptedAnswer":{"@type":"Answer","text":"主机网卡需求除以叶上联容量。两边都用你填入的速率。N-1 去掉的是每台叶上的一条上联，不拿掉整台叶，也不拿掉一台脊。"}},{"@type":"Question","name":"GPU 变多，每卡发送的流量会翻倍吗？","acceptedAnswer":{"@type":"Answer","text":"只会略增。环因子在 4 卡是 1.5，8 卡是 1.75，128 卡是 1.98。N 变大时它趋近 2。时延项则随 N 线性增加。"}}]}</script>
 <link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
-<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../../data/locales.js?v=0c0f475a4fb2"></script>
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../../data/locales.js?v=56d81f1326ce"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>

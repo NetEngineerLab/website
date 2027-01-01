@@ -13,7 +13,7 @@ async function labelOf(page,id){return (await page.locator(`label[for="${id}"]`)
 for(const folder of ["","zh/","es/"]){
   const loc=folder||"en/";
   test(`CD-1/CD-2 chromatic dispersion length window and required compensation ${loc}`,async({page})=>{
-    await page.goto(`/tools/chromatic-dispersion-calculator/${folder}`,{waitUntil:"networkidle"});
+    await page.goto(`/tools/chromatic-dispersion-calculator/${folder}`,{waitUntil:"load"});
     await expect(page.locator("#maxLength")).toHaveText("91.63 km");
     await page.selectOption("#mode","manual");
     await fill(page,"manualD",17);await fill(page,"lengthKm",80);await fill(page,"compensation",2000);await fill(page,"tolerance",400);
@@ -29,7 +29,7 @@ for(const folder of ["","zh/","es/"]){
   });
 
   test(`ETH-1/ETH-2 line rate stays editable and syncs the preset ${loc}`,async({page})=>{
-    await page.goto(`/tools/ethernet-serialization-delay-calculator/${folder}`,{waitUntil:"networkidle"});
+    await page.goto(`/tools/ethernet-serialization-delay-calculator/${folder}`,{waitUntil:"load"});
     await page.selectOption("#ratePreset","1");
     await expect(page.locator("#rateGbps")).toHaveValue("1");
     expect(await page.locator("#rateGbps").evaluate(n=>n.readOnly)).toBe(false);
@@ -41,14 +41,14 @@ for(const folder of ["","zh/","es/"]){
   });
 
   test(`PMD-1 components-exceed note ${loc}`,async({page})=>{
-    await page.goto(`/tools/pmd-budget-calculator/${folder}`,{waitUntil:"networkidle"});
+    await page.goto(`/tools/pmd-budget-calculator/${folder}`,{waitUntil:"load"});
     await fill(page,"componentCount",2);await fill(page,"componentPmd",8);
     await expect(page.locator("#maxLength")).toHaveText(NOTES["pmd-components-exceed"][folder]);
     await expect(page.locator("#maxLength")).not.toHaveText("0 km");
   });
 
   test(`AR-1 sub-MB buffer and ALL-2 named validation ${loc}`,async({page})=>{
-    await page.goto(`/tools/all-reduce-traffic-estimator/${folder}`,{waitUntil:"networkidle"});
+    await page.goto(`/tools/all-reduce-traffic-estimator/${folder}`,{waitUntil:"load"});
     // The engine supports sub-MB arithmetic; the original native UI has min/step=.001.
     expect(await page.evaluate(()=>window.NELAllReduceEngine.calculate({ranks:8,paramsBillion:1e-7,bytesPerParam:2,linkGbps:400,efficiencyPct:100,latencyUs:0}).display.bufferSize)).toBe("200 B");
     await fill(page,"paramsBillion","0.0000001");
@@ -65,7 +65,7 @@ for(const folder of ["","zh/","es/"]){
 
   for(const [slug,field] of [["ethernet-serialization-delay-calculator","frameBytes"],["stp-path-cost-calculator","pathA"],["pmd-budget-calculator","symbolRate"]]){
     test(`ALL-2 ${slug} validation names the field ${loc}`,async({page})=>{
-      await page.goto(`/tools/${slug}/${folder}`,{waitUntil:"networkidle"});
+      await page.goto(`/tools/${slug}/${folder}`,{waitUntil:"load"});
       await fill(page,field,"");
       await expect(page.locator("#validationMessage")).toContainText(await labelOf(page,field));
       await expect(page.locator(`#${field}`)).toHaveAttribute("aria-invalid","true");
@@ -75,12 +75,12 @@ for(const folder of ["","zh/","es/"]){
   test(`ALL-1 references carry versions ${loc}`,async({page})=>{
     const expected={"chromatic-dispersion-calculator":["G.652 (08/2024)","G.691 (03/2006)"],"pmd-budget-calculator":["G.650.2 (08/2015)","61282-3"],"ethernet-serialization-delay-calculator":["802.3-2022","RFC 2544","1999"],"stp-path-cost-calculator":["17-3","802.1t-2001","8-5"],"all-reduce-traffic-estimator":["PERFORMANCE.md"]};
     for(const [slug,needles] of Object.entries(expected)){
-      await page.goto(`/tools/${slug}/${folder}`,{waitUntil:"domcontentloaded"});
+      await page.goto(`/tools/${slug}/${folder}`,{waitUntil:"load"});
       const refs=await page.locator("#references-title").locator("xpath=ancestor::section[1]").innerText();
       for(const n of needles)expect(refs).toContain(n);
     }
     // CD clauses were verified in the PR21-22 audit; the 802.3-2022 clause numbers are still unverified.
-    await page.goto(`/tools/ethernet-serialization-delay-calculator/${folder}`,{waitUntil:"domcontentloaded"});
+    await page.goto(`/tools/ethernet-serialization-delay-calculator/${folder}`,{waitUntil:"load"});
     expect(await page.locator("#references-title").locator("xpath=ancestor::section[1]").innerText()).toMatch(UNVERIFIED);
   });
 }

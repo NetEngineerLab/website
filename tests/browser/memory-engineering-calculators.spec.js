@@ -44,7 +44,7 @@ test.describe("Memory engineering calculators", () => {
       test(`${item.locale} ${viewport.width} bandwidth, latency and capacity`, async ({ page }) => {
         await page.setViewportSize(viewport);
 
-        const bandwidth = await page.goto(item.bandwidth, { waitUntil: "domcontentloaded" });
+        const bandwidth = await page.goto(item.bandwidth, { waitUntil: "load" });
         expect(bandwidth.status()).toBeLessThan(400);
         await ready(page, "#headline");
         await expect(page.locator("#headline")).toContainText("89.60");
@@ -61,7 +61,7 @@ test.describe("Memory engineering calculators", () => {
         const pairLines = await page.locator("#headline .unit-pair").first().evaluate((node) => node.getClientRects().length);
         expect(pairLines).toBe(1);
 
-        const latency = await page.goto(item.latency, { waitUntil: "domcontentloaded" });
+        const latency = await page.goto(item.latency, { waitUntil: "load" });
         expect(latency.status()).toBeLessThan(400);
         await ready(page, "#casNs");
         await expect(page.locator("#casNs")).toContainText("14.29");
@@ -74,7 +74,7 @@ test.describe("Memory engineering calculators", () => {
         expect(latencyBorder.wrapBorder).toBeGreaterThanOrEqual(1);
         expect(latencyBorder.inputBorder).toBeLessThan(0.5);
 
-        const capacity = await page.goto(item.capacity, { waitUntil: "domcontentloaded" });
+        const capacity = await page.goto(item.capacity, { waitUntil: "load" });
         expect(capacity.status()).toBeLessThan(400);
         await ready(page, "#totalCapacity");
         await expect(page.locator("#totalCapacity")).toContainText("32");
@@ -99,7 +99,7 @@ test.describe("Memory engineering calculators", () => {
 
   test("channel handoff keeps the eight-channel plan", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/tools/ram-capacity-calculator/", { waitUntil: "domcontentloaded" });
+    await page.goto("/tools/ram-capacity-calculator/", { waitUntil: "load" });
     await ready(page, "#totalCapacity");
     await page.selectOption("#channels", "8");
     await page.locator('a.nel-th-link[href*="memory-bandwidth-calculator"]').click();

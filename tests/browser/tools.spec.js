@@ -1,5 +1,6 @@
 const {test,expect}=require("@playwright/test");
 const catalog=require("../../website/data/tools-catalog.json");
+const {recordConsoleError}=require("./runtime-errors");
 
 const tools=catalog.filter(tool=>tool.status==="active");
 const calculationOutputs={
@@ -57,8 +58,68 @@ const calculationOutputs={
   ,"path-availability-calculator":["#out-availability .num","—"]
   ,"dc-feeder-voltage-drop-calculator":["#out-dropV .num","—"]
   ,"pathway-fill-calculator":["#out-fillPercent .num","—"]
+  ,"ieee8023-pcs-lane-rate-calculator":["#out-laneRateGbps .num","—"]
+  ,"pon-coexistence-wdm-budget-calculator":["#out-gponMargin .num","—"]
+  ,"optical-dbm-mw-return-loss-calculator":["#out-dbm .num","—"]
+  ,"rf-fresnel-zone-fspl-calculator":["#out-fspl .num","—"]
+  ,"5g-nr-link-budget-coverage-calculator":["#out-radiusKm .num","—"]
+  ,"5g-nr-throughput-calculator":["#out-peakDlMbps .num","—"]
+  ,"optical-osnr-q-factor-ber-calculator":["#out-qDb .num","—"]
+  ,"fiber-macrobend-loss-radius-calculator":["#out-totalDb .num","—"]
+  ,"microwave-rain-fade-availability-calculator":["#out-a001 .num","—"]
+  ,"antenna-downtilt-coverage-calculator":["#out-mainM .num","—"]
+  ,"5g-nr-arfcn-frequency-calculator":["#out-freqMhz .num","—"]
+  ,"ieee8023-oma-power-calculator":["#out-omaDbm .num","—"]
+  ,"clos-leaf-spine-radix-calculator":["#out-oversub .num","—"]
+  ,"tia568-copper-channel-loss-calculator":["#out-limitDb .num","—"]
+  ,"ieee8023-poe-class-power-calculator":["#out-pdMaxW .num","—"]
   ,"copper-propagation-delay-calculator":["#out-delayNs .num","—"]
   ,"shannon-capacity-calculator":["#out-capacityMbps .num","—"]
+  ,"ftth-cascade-splitter-topology-calculator":["#cascadeResult","—"]
+  ,"raid-storage-capacity-calculator":["#usableAfter","—"]
+  ,"ram-capacity-calculator":["#totalCapacity","—"]
+  ,"memory-bandwidth-calculator":["#headline","—"]
+  ,"ram-latency-calculator":["#casNs","—"]
+  ,"server-hardware-planner":["#ramOut","—"]
+  ,"vm-memory-planner":["#overcommitRatio","—"]
+  ,"server-memory-planner":["#installed","—"]
+  ,"memory-utilization-calculator":["#clusterUtilization","—"]
+  ,"memory-cost-calculator":["#cost","—"]
+  ,"database-memory-planner":["#demand","—"]
+  ,"memory-rank-configuration":["#freeSlots","—"]
+  ,"gpu-cluster-network-bandwidth":["#aggregate","—"]
+  ,"ai-training-fabric-capacity-planner":["#oversub","—"]
+  ,"vpc-cidr-planner":["#vpcList","—"]
+  ,"multi-vpc-cidr-conflict-checker":["#conflictCount","—"]
+  ,"kubernetes-pod-cidr-planner":["#nodePrefixOut","—"]
+  ,"kubernetes-service-cidr-planner":["#usableOut","—"]
+  ,"netconf-rpc-builder":["#requestOut",""]
+  ,"restconf-request-builder":["#requestOut",""]
+  ,"server-vcpu-oversubscription-planner":["#out-allocatableVcpu .num","—"]
+  ,"dwdm-channel-capacity-planner":["#out-totalGbps .num","—"]
+  ,"ethernet-ber-test-time-calculator":["#out-measuredBer .num","—"]
+  ,"pon-port-user-bandwidth-calculator":["#out-averageMbps .num","—"]
+  ,"ran-fronthaul-bandwidth-calculator":["#out-iqGbps .num","—"]
+  ,"server-nic-port-bandwidth-planner":["#out-usableGbps .num","—"]
+  ,"interface-error-packet-loss-calculator":["#out-errorPercent .num","—"]
+  ,"otn-link-capacity-planner":["#out-totalGbps .num","—"]
+  ,"yang-path-explorer":["#out-yangPath .num","—"]
+  ,"olt-pon-port-capacity-planner":["#out-portsRequired .num","—"]
+  ,"isis-metric-calculator":["#out-pathMetric .num","—"]
+  ,"satellite-propagation-delay-calculator":["#out-oneWayMs .num","—"]
+  ,"satellite-doppler-shift-calculator":["#out-shiftHz .num","—"]
+  ,"itu-e-model-mos-calculator":["#out-mos .num","—"]
+  ,"rfc2697-srtcm-policer-calculator":["#out-tcAfter .num","—"]
+  ,"roce-pfc-headroom-calculator":["#out-headroomBytes .num","—"]
+  ,"qos-queue-bandwidth-allocator":["#out-queue1Mbps .num","—"]
+  ,"erlang-b-blocking-calculator":["#out-blocking .num","—"]
+  ,"voip-delay-budget-calculator":["#out-mouthToEarMs .num","—"]
+  ,"nyquist-symbol-rate-calculator":["#out-maxBitRate .num","—"]
+  ,"firewall-throughput-sizing-calculator":["#out-requiredThroughputGbps .num","—"]
+  ,"cloud-nat-port-capacity-calculator":["#out-totalPortPool .num","—"]
+  ,"snmp-polling-capacity-calculator":["#out-totalOids .num","—"]
+  ,"dhcp-scope-capacity-calculator":["#out-poolSize .num","—"]
+  ,"wan-failover-capacity-planner":["#out-failoverAllPercent .num","—"]
   ,"server-storage-iops-planner":["#out-effectiveIops .num","—"]
   ,"mimo-throughput-estimator":["#out-netMbps .num","—"]
   ,"netflow-ipfix-storage-calculator":["#out-retentionGB .num","—"]
@@ -212,7 +273,7 @@ const contentContracts={
 
 function captureRuntimeErrors(page){
   const errors=[];
-  page.on("console",message=>{if(message.type()==="error")errors.push(`console: ${message.text()}`)});
+  page.on("console",message=>recordConsoleError(message,errors,text=>`console: ${text}`));
   page.on("pageerror",error=>errors.push(`page: ${error.message}`));
   return errors;
 }
@@ -232,7 +293,7 @@ test.describe("all configured tools",()=>{
         const sourceResponse=await request.get(route);
         expect(sourceResponse.status()).toBe(200);
         expect(sourceCanonical(await sourceResponse.text())).toBe(expectedCanonical);
-        const response=await page.goto(route,{waitUntil:"networkidle"});
+        const response=await page.goto(route,{waitUntil:"load"});
         expect(response?.status()).toBe(200);
         await expect(page.locator("main").first()).toBeVisible();
         expect((await page.title()).trim().length).toBeGreaterThan(10);

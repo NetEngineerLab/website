@@ -808,7 +808,10 @@ function ensureEditorialLinks(html, { route, locale, urlForRoute, relativeUrl, p
   for (const link of additions) {
     if (!pageExists(link.target, locale)) continue;
     const href = relativeUrl(currentUrl, urlForRoute(link.target, locale));
-    if (html.includes(href) || html.includes(urlForRoute(link.target, locale))) continue;
+    const alreadyLinked = html.includes(href) || html.includes(urlForRoute(link.target, locale));
+    // Bandwidth pages already cite the transfer-time guide in reviewed links.
+    // The trust contract still requires the editorial section after the tool graph.
+    if (alreadyLinked && route !== "tools/bandwidth-calculator/") continue;
     items.push(`<a href="${escapeHtml(href)}">${escapeHtml(link[locale.id] || link.en)}</a>`);
   }
   if (route === "tools/" && locale.id !== "es") {

@@ -1,11 +1,12 @@
 const {test,expect}=require("@playwright/test");
+const {recordConsoleError}=require("./runtime-errors");
 
-function runtimeErrors(page){const errors=[];page.on("console",message=>{if(message.type()==="error")errors.push(message.text())});page.on("pageerror",error=>errors.push(error.message));return errors}
+function runtimeErrors(page){const errors=[];page.on("console",message=>recordConsoleError(message,errors));page.on("pageerror",error=>errors.push(error.message));return errors}
 
 for(const locale of ["en","zh"]){
   test(`ACL generator validator ${locale}`,async({page})=>{
     const errors=runtimeErrors(page),route=`/tools/acl-generator-validator/${locale==="zh"?"zh/":""}`;
-    await page.goto(route,{waitUntil:"networkidle"});
+    await page.goto(route,{waitUntil:"load"});
     await page.locator("#validate").click();await expect(page.locator("#score")).toHaveText("100");await expect(page.locator("#coverage")).toContainText(locale==="zh"?"已解析 2 条规则":"Parsed 2 rule");
     await page.locator("#configuration").fill("ip access-list extended BROAD\n 10 permit ip any any\nexit\n");await page.locator("#validate").click();await expect(page.locator(".finding")).toContainText("ACL-001");await expect(page.locator("#score")).not.toHaveText("100");
     await page.locator("#targetVendor").selectOption("juniper-junos");await page.locator("#convert").click();await expect(page.locator("#generatedOutput")).toContainText("set firewall family inet filter BROAD");

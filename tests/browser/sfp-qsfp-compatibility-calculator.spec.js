@@ -1,11 +1,12 @@
 const {test,expect}=require("@playwright/test");
+const {recordConsoleError}=require("./runtime-errors");
 
 for(const locale of ["en","zh"]){
   test(`SFP QSFP directional optical budget ${locale}`,async({page})=>{
     const errors=[];
-    page.on("console",message=>{if(message.type()==="error")errors.push(message.text())});
+    page.on("console",message=>recordConsoleError(message,errors));
     page.on("pageerror",error=>errors.push(error.message));
-    await page.goto(`/tools/sfp-qsfp-compatibility-calculator/${locale==="zh"?"zh/":""}`,{waitUntil:"networkidle"});
+    await page.goto(`/tools/sfp-qsfp-compatibility-calculator/${locale==="zh"?"zh/":""}`,{waitUntil:"load"});
     await expect(page.locator("#status")).toHaveText(locale==="zh"?"通过":"Compatible");
 
     await page.locator("#distance").fill("0");

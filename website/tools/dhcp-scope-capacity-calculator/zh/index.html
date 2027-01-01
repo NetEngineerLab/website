@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr" data-nel-locale="zh" data-nel-route="tools/dhcp-scope-capacity-calculator/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-base" content="../">
+<title>DHCP 地址池容量：可用池、利用率与租约续租 | NetEngineerLab</title>
+<meta name="description" content="按 IPv4 前缀、保留地址、峰值客户端、租期和利用率阈值，算出 DHCP 地址池大小和状态。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" href="/assets/icons/favicon.svg?v=1.9.5-06" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="../css/style.css?v=3e625a824a21">
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<meta name="theme-color" content="#176ff2">
+<meta property="og:url" content="https://netengineerlab.com/tools/dhcp-scope-capacity-calculator/zh/">
+<meta property="og:title" content="DHCP 地址池容量：可用池、利用率与租约续租 | NetEngineerLab">
+<meta property="og:description" content="按 IPv4 前缀、保留地址、峰值客户端、租期和利用率阈值，算出 DHCP 地址池大小和状态。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DHCP 地址池容量：可用池、利用率与租约续租 | NetEngineerLab">
+<meta name="twitter:description" content="按 IPv4 前缀、保留地址、峰值客户端、租期和利用率阈值，算出 DHCP 地址池大小和状态。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"工具中心","item":"https://netengineerlab.com/tools/zh/"},{"@type":"ListItem","position":3,"name":"DHCP 地址池容量计算器","item":"https://netengineerlab.com/tools/dhcp-scope-capacity-calculator/zh/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DHCP 地址池容量计算器","url":"https://netengineerlab.com/tools/dhcp-scope-capacity-calculator/zh/","description":"按 IPv4 前缀、保留地址、峰值客户端、租期和利用率阈值，算出 DHCP 地址池大小和状态。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../../../assets/css/result-workspace.css?v=5258447fed29">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"DHCP 地址池容量：可用池、利用率与租约续租 | NetEngineerLab","url":"https://netengineerlab.com/tools/dhcp-scope-capacity-calculator/zh/","description":"按 IPv4 前缀、保留地址、峰值客户端、租期和利用率阈值，算出 DHCP 地址池大小和状态。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="tools/dhcp-scope-capacity-calculator/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/dhcp-scope-capacity-calculator/zh/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/dhcp-scope-capacity-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/dhcp-scope-capacity-calculator/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/dhcp-scope-capacity-calculator/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/dhcp-scope-capacity-calculator/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/dhcp-scope-capacity-calculator/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/dhcp-scope-capacity-calculator/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么可用地址是 254？","acceptedAnswer":{"@type":"Answer","text":"2^(32−24) − 2 = 254。网络地址和广播地址被排除。"}},{"@type":"Question","name":"为什么地址池是 244？","acceptedAnswer":{"@type":"Answer","text":"254 − 10 个保留地址 = 244 个动态地址。"}},{"@type":"Question","name":"为什么每小时续租 45 次？","acceptedAnswer":{"@type":"Answer","text":"T1 是 8 小时租期的一半，所以 180 个客户端在 8 小时内续租两次：180 × 2 ÷ 8 = 45。"}},{"@type":"Question","name":"警告是否表示客户端拿不到租约？","acceptedAnswer":{"@type":"Answer","text":"不是。警告表示利用率超过你设的阈值。失败表示峰值超过地址池。"}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../../data/locales.js?v=56d81f1326ce"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-zh.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1" data-nel-offline-worker="1">
+<a class="skip" href="#calculator">跳到计算器</a>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../zh/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../../zh/">首页</a>
+      <a href="../../zh/" aria-current="page">工具中心</a>
+      <a href="../../../zh/guides/">工程指南</a>
+      <a href="../../../zh/topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/dhcp-scope-capacity-calculator/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/tools/dhcp-scope-capacity-calculator/zh/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/tools/dhcp-scope-capacity-calculator/es/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/tools/dhcp-scope-capacity-calculator/id/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/tools/dhcp-scope-capacity-calculator/pt-br/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">开始计算</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Breadcrumb">
+  <a href="../../../zh/">首页</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../zh/">工具</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">DHCP 地址池容量计算器</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">DHCP 地址池</p><p class="hero-title">DHCP 地址池容量计算器</p><p>按 IPv4 前缀、保留地址、峰值客户端、租期和利用率阈值，算出 DHCP 地址池大小和状态。</p><div class="hero-tags"><span>DHCP</span><span>地址池</span><span>租约</span></div></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid" data-engine="NEL_DhcpScope" data-primary="poolSize" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../zh/">首页</a> <span aria-hidden="true">/</span> <a href="../../zh/">工具中心</a> <span aria-hidden="true">/</span> <span aria-current="page">DHCP 地址池容量计算器</span></nav>
+<h1 class="tool-page-label">DHCP 地址池容量计算器</h1>
+<p class="tool-lede">按 IPv4 前缀、保留地址、峰值客户端、租期和利用率阈值，算出 DHCP 地址池大小和状态。</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel">
+<h2 class="panel-h">输入</h2>
+<p class="hint">结果随当前输入变化。非法输入会说明原因，并清掉上一组数字。</p>
+<div class="fields"><div class="field f"><label for="prefixPreset">IPv4 前缀预设</label><div class="inp input-wrap sel"><select id="prefixPreset" data-example="24" data-fills="{&quot;20&quot;:&quot;20&quot;,&quot;21&quot;:&quot;21&quot;,&quot;22&quot;:&quot;22&quot;,&quot;23&quot;:&quot;23&quot;,&quot;24&quot;:&quot;24&quot;}" data-fill-target="prefixLength"><option value="24" selected>/24</option><option value="23">/23</option><option value="22">/22</option><option value="21">/21</option><option value="20">/20</option><option value="custom">自定义前缀</option></select></div></div><div class="field f"><label for="prefixLength">IPv4 子网前缀长度</label><div class="inp input-wrap"><input id="prefixLength" data-field="prefixLength" data-example="24" type="text" inputmode="decimal" value="24"><span>前缀</span></div></div><div class="field f"><label for="reservedCount">保留或静态地址数</label><div class="inp input-wrap"><input id="reservedCount" data-field="reservedCount" data-example="10" type="text" inputmode="decimal" value="10"><span>个</span></div></div><div class="field f"><label for="peakClients">峰值并发 DHCP 客户端</label><div class="inp input-wrap"><input id="peakClients" data-field="peakClients" data-example="180" type="text" inputmode="decimal" value="180"><span>台</span></div></div><div class="field f"><label for="leaseHours">租期</label><div class="inp input-wrap"><input id="leaseHours" data-field="leaseHours" data-example="8" type="text" inputmode="decimal" value="8" step="0.1"><span>小时</span></div></div><div class="field f"><label for="thresholdPercent">目标利用率阈值</label><div class="inp input-wrap"><input id="thresholdPercent" data-field="thresholdPercent" data-example="80" type="text" inputmode="decimal" value="80" step="0.1"><span>%</span></div></div></div>
+<p id="validation" class="validation" role="alert"></p>
+<div class="input-actions"><button id="calculateBtn" class="btn btn-primary" type="button">计算</button><button id="exampleBtn" class="btn btn-ghost" type="button">载入示例</button><button id="resetBtn" class="btn btn-ghost" type="button">重置</button></div>
+<div class="formula-card"><h3>公式</h3><code>可用主机地址 = 2^(32 − 前缀) − 2。动态池 = 可用主机地址 − 保留地址。利用率 = 峰值客户端 ÷ 地址池。每小时续租 = 峰值客户端 × 2 ÷ 租期小时，假定 T1 在租期的 50%。</code><p>这是规划估算，不是现网主机、波分系统或仪表的实测值。</p></div>
+</section>
+<section class="result-panel card nel-tool-result readout" id="result" aria-live="polite">
+<h2 class="ro-h">结果</h2>
+<p id="statusLine" class="hint"></p>
+<div class="metric-grid"><article class="metric"><span class="lbl" id="lbl-usableHosts">可用主机地址数</span><span class="val" id="out-usableHosts" data-out="usableHosts"><span class="num">—</span><span class="unit">个</span></span></article><article class="metric"><span class="lbl" id="lbl-poolSize">动态 DHCP 地址池大小</span><span class="val" id="out-poolSize" data-out="poolSize"><span class="num">—</span><span class="unit">个</span></span></article><article class="metric"><span class="lbl" id="lbl-utilizationPercent">峰值地址池利用率</span><span class="val" id="out-utilizationPercent" data-out="utilizationPercent"><span class="num">—</span><span class="unit">%</span></span></article><article class="metric"><span class="lbl" id="lbl-remainingFree">剩余空闲地址</span><span class="val" id="out-remainingFree" data-out="remainingFree"><span class="num">—</span><span class="unit">个</span></span></article><article class="metric"><span class="lbl" id="lbl-renewalsPerHour">估算每小时租约续租次数</span><span class="val" id="out-renewalsPerHour" data-out="renewalsPerHour"><span class="num">—</span><span class="unit">次/小时</span></span></article><article class="metric"><span class="lbl" id="lbl-scopeStatus">对照利用率阈值</span><span class="val" id="out-scopeStatus" data-out="scopeStatus"><span class="num">—</span></span></article></div>
+<div class="result-actions ro-acts"><button id="copyBtn" type="button">复制结果</button><button id="csvBtn" type="button">导出 CSV</button></div>
+</section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="本页导航"><h4>本页导航</h4><a href="#about-scope">关于与适用范围</a><a href="#methodology">计算方法</a><a href="#faq">问答</a><a href="#references">参考</a><a href="#nel-tool-graph">工程工作流</a></nav>
+<div class="prose">
+<details class="fb-fold blk" id="about-scope" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">关于与适用范围</span></summary><div class="fb-fold-body"><p>/24 有 254 个可用主机地址。保留 10 个后，动态池是 244。峰值 180 个客户端占用 73.7705%，剩余 64 个空闲地址。租期 8 小时、T1 在 50% 时，每小时续租 45 次。对照 80% 阈值，默认例子是通过。本页不连接 DHCP 服务器。</p><p>这是规划估算，不是现网主机、波分系统或仪表的实测值。</p><p class="about-meta">内容复核：2026-12-16</p></div></details>
+<details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">计算方法</span></summary><div class="fb-fold-body"><p class="eq">可用主机地址 = 2^(32 − 前缀) − 2。动态池 = 可用主机地址 − 保留地址。利用率 = 峰值客户端 ÷ 地址池。每小时续租 = 峰值客户端 × 2 ÷ 租期小时，假定 T1 在租期的 50%。</p><p>前缀预设会填入 20 到 24，你也可以填写 8 到 30 的其他前缀。网络地址和广播地址用减 2 排除。保留地址包括网关、基础设施和你计入的排除地址。警告表示利用率超过阈值，但地址池仍能放下峰值。失败表示峰值超过地址池。续租假定每个已租客户端都在 T1 续租。</p></div></details>
+<div class="blk faq" id="faq"><h2>问答</h2><h3>为什么可用地址是 254？</h3><p>2^(32−24) − 2 = 254。网络地址和广播地址被排除。</p><h3>为什么地址池是 244？</h3><p>254 − 10 个保留地址 = 244 个动态地址。</p><h3>为什么每小时续租 45 次？</h3><p>T1 是 8 小时租期的一半，所以 180 个客户端在 8 小时内续租两次：180 × 2 ÷ 8 = 45。</p><h3>警告是否表示客户端拿不到租约？</h3><p>不是。警告表示利用率超过你设的阈值。失败表示峰值超过地址池。</p></div>
+<section class="blk" id="references"><h2>参考</h2><ul class="rel"><li><a href="https://www.rfc-editor.org/rfc/rfc2131">www.rfc-editor.org/rfc/rfc2131</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc2132">www.rfc-editor.org/rfc/rfc2132</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1918">www.rfc-editor.org/rfc/rfc1918</a></li></ul></section>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="dhcp-scope-capacity-calculator" data-primary-workflow="dhcp-scope-and-vlan-capacity">
+<div class="section-heading"><div><p class="eyebrow">工程工作流</p><h2 id="nel-tool-graph-title">继续下一步工程任务</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">当前流程</span><strong>先估算 DHCP 地址池，再核对 VLAN 地址规划</strong><p>先算出动态地址池和续租次数，再打开 VLAN 与 IP 容量规划器。</p></div><div class="nel-workflow-step"><strong>步骤 1 / 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="步骤 1 / 2" aria-label="步骤 1 / 2"><span style="width:50%"></span></div></div></div><div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">上一步</span><strong>流程起点</strong></div><a class="nel-tool-graph-card" href="/tools/vlan-ip-capacity-planner/zh/"><span class="nel-tool-graph-label">下一步</span><strong>VLAN与IP子网容量规划器</strong><span class="nel-tool-graph-description">规划VLAN数量、IPv4前缀、地址容量与扩容余量。</span></a></div>
+<h3 class="nel-tool-graph-subtitle">相关工具</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/vlan-ip-capacity-planner/zh/"><strong>VLAN与IP子网容量规划器</strong><span class="nel-tool-graph-description">规划VLAN数量、IPv4前缀、地址容量与扩容余量。</span></a><a class="nel-tool-graph-card" href="/tools/subnet-calculator/zh/"><strong>IP子网计算器</strong><span class="nel-tool-graph-description">计算IPv4、IPv6、CIDR、掩码、广播地址、主机容量，并支持VLSM地址规划。</span></a><a class="nel-tool-graph-card" href="/tools/dns-ttl-propagation-calculator/zh/"><strong>DNS TTL与传播时间计算器</strong><span class="nel-tool-graph-description">估算DNS缓存到期、传播窗口与TTL变更时间表。</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../../zh/about/">关于</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私政策</a><a href="../../../zh/terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script type="application/json" id="nel-copy">{"calculate":"计算","example":"载入示例","reset":"重置","copy":"复制结果","csv":"导出 CSV","invalid":"请检查超出范围的输入。上一组结果已清除。","ready":"结果已按当前输入更新。","status":{"pass":"通过","warning":"警告","fail":"失败"},"errors":{"empty":"请填写数值。","invalid-number":"请填写有限的十进制数。","non-finite":"数值必须是有限数。","overflow":"计算溢出。请减小输入。","bad-unit":"请选择支持的单位。","prefix-range":"前缀长度请填 8 到 30 的整数。","reserved-range":"保留地址必须是 0 到可用主机数之间的整数。","pool-empty":"保留地址已经占满，没有动态 DHCP 地址池。","client-range":"峰值客户端请填 0 到 10000000 的整数。","lease-range":"租期要大于 0，并且不超过 8760 小时。","threshold-range":"阈值要大于 0，并且不超过 100%。"}}</script>
+<script src="../js/engine.js?v=190acc181624"></script>
+<script src="../js/app.js?v=41d8f2ad7e42"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="../../../assets/js/result-workspace.js?v=3da0b5541fbf"></script>
+</body>
+</html>

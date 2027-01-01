@@ -89,9 +89,9 @@ test.describe("result workspace layout", () => {
         await page.setViewportSize({ width, height: 900 });
         const problems = [];
         for (const slug of tools) {
-          await page.goto(route(slug, locale), { waitUntil: "domcontentloaded" });
+          await page.goto(route(slug, locale), { waitUntil: "load" });
           await page.evaluate((tool) => localStorage.removeItem("nel:scenarios:v1:" + tool), slug);
-          await page.reload({ waitUntil: "domcontentloaded" });
+          await page.reload({ waitUntil: "load" });
           await expect(page.locator(".nel-result-workspace")).toBeVisible();
           const empty = await metrics(page);
           const edge = Math.abs(empty.card.x - empty.workspace.x) > 1.5 || Math.abs(empty.card.w - empty.workspace.w) > 1.5;

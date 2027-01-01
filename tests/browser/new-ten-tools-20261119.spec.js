@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const { recordConsoleError } = require("./runtime-errors");
 const fs = require("fs");
 const path = require("path");
 
@@ -80,16 +81,15 @@ async function pageHealth(page) {
   });
 }
 
-test.describe.configure({ mode: "serial" });
-
-test("ten new tools, three languages, desktop and mobile", async ({ page }) => {
-  test.setTimeout(45 * 60 * 1000);
+for (const tool of tools) {
+  test(`${tool} calculates in three languages on desktop and mobile`, async ({ page }) => {
+  test.setTimeout(180000);
   const { shotDir, resultFile, project } = evidencePaths();
   const results = [];
   const consoleErrors = [];
   const failedResources = [];
   page.on("console", (message) => {
-    if (message.type() === "error") consoleErrors.push(message.text());
+    recordConsoleError(message, consoleErrors);
   });
   page.on("requestfailed", (request) => {
     failedResources.push({ url: request.url(), error: request.failure()?.errorText || "failed" });
@@ -98,14 +98,13 @@ test("ten new tools, three languages, desktop and mobile", async ({ page }) => {
     if (response.status() >= 400) failedResources.push({ url: response.url(), status: response.status() });
   });
 
-  for (const tool of tools) {
     for (const locale of locales) {
       for (const viewport of viewports) {
         consoleErrors.length = 0;
         failedResources.length = 0;
         await page.setViewportSize({ width: viewport.width, height: viewport.height });
         const url = `/tools/${tool}/${locale.prefix}`;
-        const response = await page.goto(url, { waitUntil: "domcontentloaded" });
+        const response = await page.goto(url, { waitUntil: "load" });
         const value = await primaryNumber(page);
         await expect(value).not.toHaveText("—", { timeout: 10000 });
         const initial = (await value.innerText()).trim();
@@ -128,7 +127,7 @@ test("ten new tools, three languages, desktop and mobile", async ({ page }) => {
         await page.getByRole("button", { name: /Load example|载入示例|Cargar ejemplo/ }).click();
         await expect(value).not.toHaveText("—");
         const downloadPromise = page.waitForEvent("download");
-        await page.getByRole("button", { name: /Export CSV|导出 CSV|Exportar CSV/ }).click();
+        await page.locator("#csvBtn").click();
         const download = await downloadPromise;
         const downloadPath = path.join(shotDir, `${tool}-${locale.id}-${viewport.name}.csv`);
         await download.saveAs(downloadPath);
@@ -161,20 +160,24 @@ test("ten new tools, three languages, desktop and mobile", async ({ page }) => {
         expect(health.tocDisplay, url + " toc").not.toBe("none");
         expect(health.valueColor.replace(/\s/g, "")).toBe("rgb(232,89,12)");
         expect(Number(health.valueWeight)).toBeLessThan(600);
-        fs.writeFileSync(resultFile, JSON.stringify({ results }, null, 2));
+        fs.writeFileSync(resultFile.replace(/\.json$/, `-${tool}.json`), JSON.stringify({ results }, null, 2));
       }
     }
-  }
+  });
+}
 
+test("ten new tools stay registered on the homepage, directory and sitemap", async ({ page }) => {
+  const catalog = require("../../website/data/tools-catalog.json");
+  const activeCount = String(catalog.filter((tool) => tool.status === "active").length);
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/tools/itu-dwdm-grid-calculator/");
+  await page.goto("/tools/itu-dwdm-grid-calculator/", { waitUntil: "load" });
   await page.getByRole("button", { name: "Language: English" }).click();
   await page.getByRole("menuitem", { name: /简体中文/ }).click();
   await expect(page).toHaveURL(/\/zh\/$/);
   await expect(page.locator("h1")).toContainText("ITU");
-  const home = await page.goto("/");
+  const home = await page.goto("/", { waitUntil: "load" });
   const homeHtml = await page.content();
-  const directory = await page.goto("/tools/");
+  const directory = await page.goto("/tools/", { waitUntil: "load" });
   const directoryHtml = await page.content();
   const sitemapResponse = await page.goto("/sitemap.xml");
   const sitemap = await sitemapResponse.text();
@@ -189,8 +192,7 @@ test("ten new tools, three languages, desktop and mobile", async ({ page }) => {
       return { url: loc, present: sitemap.includes(loc) };
     }))
   };
-  fs.writeFileSync(resultFile, JSON.stringify({ results, registration }, null, 2));
-  expect(registration.homeToolCount).toBe("57");
+  expect(registration.homeToolCount).toBe(activeCount);
   expect(registration.homeOptical).toBe("9");
   expect(registration.directoryLinks).toEqual(tools);
   expect(registration.sitemap.every((item) => item.present)).toBe(true);

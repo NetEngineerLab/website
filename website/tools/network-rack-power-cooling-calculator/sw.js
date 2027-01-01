@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-network-rack-power-cooling-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-b921beedf8b5-fc51ddf6a16a";
+const CACHE = "nel-network-rack-power-cooling-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-7f6cfb5cc320-8f94c05b74c4";
 const CORE = [
   "./index.html",
   "./",
@@ -25,12 +25,12 @@ const CORE = [
   "../../assets/js/tool-handoff.js?v=c0aded89eb68",
   "../../assets/css/result-workspace.css?v=5258447fed29",
   "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
-  "../../assets/js/result-workspace.js?v=27d46cada297",
-  "../../data/locales.js?v=0c0f475a4fb2",
+  "../../assets/js/result-workspace.js?v=3da0b5541fbf",
+  "../../data/locales.js?v=56d81f1326ce",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",
-  "../../assets/css/site-shell.css?v=f427e2f1607b",
+  "../../assets/css/site-shell.css?v=cfe5034132d8",
   "../../assets/css/tool-design-system.css?v=fbfd8fc05bdc",
   "../../assets/css/tool-workflow.css?v=8c74b394ef2c",
   "../../assets/css/fb-v3.css?v=b1f693e941a5",

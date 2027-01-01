@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr" data-nel-locale="pt-BR" data-nel-route="tools/nyquist-symbol-rate-calculator/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-base" content="../">
+<title>Taxa de símbolos de Nyquist: limite sem ruído 2B log2(M) | NetEngineerLab</title>
+<meta name="description" content="Transforme a largura do canal e o tamanho da constelação nos limites de Nyquist sem ruído de símbolos e de bits.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" href="/assets/icons/favicon.svg?v=1.9.5-06" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="../css/style.css?v=3e625a824a21">
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<meta name="theme-color" content="#176ff2">
+<meta property="og:url" content="https://netengineerlab.com/tools/nyquist-symbol-rate-calculator/pt-br/">
+<meta property="og:title" content="Taxa de símbolos de Nyquist: limite sem ruído 2B log2(M) | NetEngineerLab">
+<meta property="og:description" content="Transforme a largura do canal e o tamanho da constelação nos limites de Nyquist sem ruído de símbolos e de bits.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Taxa de símbolos de Nyquist: limite sem ruído 2B log2(M) | NetEngineerLab">
+<meta name="twitter:description" content="Transforme a largura do canal e o tamanho da constelação nos limites de Nyquist sem ruído de símbolos e de bits.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Ferramentas","item":"https://netengineerlab.com/tools/pt-br/"},{"@type":"ListItem","position":3,"name":"Calculadora de taxa de símbolos de Nyquist","item":"https://netengineerlab.com/tools/nyquist-symbol-rate-calculator/pt-br/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de taxa de símbolos de Nyquist","url":"https://netengineerlab.com/tools/nyquist-symbol-rate-calculator/pt-br/","description":"Transforme a largura do canal e o tamanho da constelação nos limites de Nyquist sem ruído de símbolos e de bits.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../../../assets/css/result-workspace.css?v=5258447fed29">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Taxa de símbolos de Nyquist: limite sem ruído 2B log2(M) | NetEngineerLab","url":"https://netengineerlab.com/tools/nyquist-symbol-rate-calculator/pt-br/","description":"Transforme a largura do canal e o tamanho da constelação nos limites de Nyquist sem ruído de símbolos e de bits.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="tools/nyquist-symbol-rate-calculator/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/nyquist-symbol-rate-calculator/pt-br/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/nyquist-symbol-rate-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/nyquist-symbol-rate-calculator/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/nyquist-symbol-rate-calculator/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/nyquist-symbol-rate-calculator/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/nyquist-symbol-rate-calculator/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/nyquist-symbol-rate-calculator/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Por que o limite de 1 MHz e 16 níveis é 8 Mbit/s?","acceptedAnswer":{"@type":"Answer","text":"2 × 1e6 baud × 4 bits por símbolo são 8e6 bit/s."}},{"@type":"Question","name":"Por que M deve ser potência de dois?","acceptedAnswer":{"@type":"Answer","text":"Esta página mapeia M níveis para log2(M) bits. Se não for potência de dois, esse mapa não dá um inteiro."}},{"@type":"Question","name":"Isto é a capacidade de Shannon?","acceptedAnswer":{"@type":"Answer","text":"Não. Shannon inclui a SNR. Nyquist aqui é o teto sem ruído 2B log2(M)."}},{"@type":"Question","name":"Um modem real alcança esta taxa?","acceptedAnswer":{"@type":"Answer","text":"Em geral não. O formato de pulso, a codificação e o ruído deixam a carga útil abaixo."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../../data/locales.js?v=56d81f1326ce"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+<script defer src="../../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-pt-br.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1" data-nel-offline-worker="1">
+<a class="skip" href="#calculator">Ir para a calculadora</a>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../pt-br/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../../pt-br/">Início</a>
+      <a href="../../pt-br/" aria-current="page">Ferramentas</a>
+      <a href="../../../pt-br/guides/">Guias</a>
+      <a href="../../../pt-br/topics/">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/nyquist-symbol-rate-calculator/" lang="en" hreflang="en"><span>English</span><small>Inglês</small></a><a class="language-option" role="menuitem" href="/tools/nyquist-symbol-rate-calculator/zh/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinês simplificado</small></a><a class="language-option" role="menuitem" href="/tools/nyquist-symbol-rate-calculator/es/" lang="es" hreflang="es"><span>Español</span><small>Espanhol</small></a><a class="language-option" role="menuitem" href="/tools/nyquist-symbol-rate-calculator/id/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonésio</small></a><a class="language-option" role="menuitem" href="/tools/nyquist-symbol-rate-calculator/pt-br/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">Começar a calcular</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Breadcrumb">
+  <a href="../../../pt-br/">Início</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../pt-br/">Ferramentas</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Calculadora de taxa de símbolos de Nyquist</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">SINALIZAÇÃO DE NYQUIST</p><p class="hero-title">Calculadora de taxa de símbolos de Nyquist</p><p>Transforme a largura do canal e o tamanho da constelação nos limites de Nyquist sem ruído de símbolos e de bits.</p><div class="hero-tags"><span>Nyquist</span><span>Baud</span><span>Sem ruído</span></div></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid" data-engine="NEL_Nyquist" data-primary="maxBitRate" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../pt-br/">Início</a> <span aria-hidden="true">/</span> <a href="../../pt-br/">Ferramentas</a> <span aria-hidden="true">/</span> <span aria-current="page">Calculadora de taxa de símbolos de Nyquist</span></nav>
+<h1 class="tool-page-label">Calculadora de taxa de símbolos de Nyquist</h1>
+<p class="tool-lede">Transforme a largura do canal e o tamanho da constelação nos limites de Nyquist sem ruído de símbolos e de bits.</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel">
+<h2 class="panel-h">Entradas</h2>
+<p class="hint">O resultado segue as entradas. Uma entrada inválida explica o motivo e apaga o número anterior.</p>
+<div class="fields"><div class="field f"><label for="bandwidthHz">Largura do canal</label><div class="inp input-wrap"><input id="bandwidthHz" data-field="bandwidthHz" data-example="20000000" type="text" inputmode="decimal" value="1000000" step="1"><span>Hz</span></div></div><div class="field f"><label for="levels">Níveis de sinalização M</label><div class="inp input-wrap"><input id="levels" data-field="levels" data-example="256" type="text" inputmode="decimal" value="16"><span>níveis</span></div></div></div>
+<p id="validation" class="validation" role="alert"></p>
+<div class="input-actions"><button id="calculateBtn" class="btn btn-primary" type="button">Calcular</button><button id="exampleBtn" class="btn btn-ghost" type="button">Carregar exemplo</button><button id="resetBtn" class="btn btn-ghost" type="button">Redefinir</button></div>
+<div class="formula-card"><h3>Fórmula</h3><code>Taxa máxima de símbolos = 2B. Bits por símbolo = log2(M). Taxa máxima de bits = 2B × log2(M). Limite binário = 2B. M deve ser potência de dois.</code><p>Isto é uma estimativa de planejamento, não uma medição do equipamento, do sistema ou do instrumento.</p></div>
+</section>
+<section class="result-panel card nel-tool-result readout" id="result" aria-live="polite">
+<h2 class="ro-h">Resultado</h2>
+<p id="statusLine" class="hint"></p>
+<div class="metric-grid"><article class="metric"><span class="lbl" id="lbl-bitsPerSymbol">Bits por símbolo</span><span class="val" id="out-bitsPerSymbol" data-out="bitsPerSymbol"><span class="num">—</span><span class="unit">bit</span></span></article><article class="metric"><span class="lbl" id="lbl-maxBaud">Taxa máxima de símbolos</span><span class="val" id="out-maxBaud" data-out="maxBaud"><span class="num">—</span><span class="unit">baud</span></span></article><article class="metric"><span class="lbl" id="lbl-maxBitRate">Taxa máxima de bits</span><span class="val" id="out-maxBitRate" data-out="maxBitRate"><span class="num">—</span><span class="unit">bit/s</span></span></article><article class="metric"><span class="lbl" id="lbl-binaryLimit">Limite binário de Nyquist</span><span class="val" id="out-binaryLimit" data-out="binaryLimit"><span class="num">—</span><span class="unit">bit/s</span></span></article></div>
+<div class="result-actions ro-acts"><button id="copyBtn" type="button">Copiar resultado</button><button id="csvBtn" type="button">Exportar CSV</button></div>
+</section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="Nesta página"><h4>Nesta página</h4><a href="#about-scope">Sobre e aplicabilidade</a><a href="#methodology">Como é calculado</a><a href="#faq">Perguntas frequentes</a><a href="#references">Referências</a><a href="#nel-tool-graph">Fluxo de engenharia</a></nav>
+<div class="prose">
+<details class="fb-fold blk" id="about-scope" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">Sobre e aplicabilidade</span></summary><div class="fb-fold-body"><p>O teorema de Nyquist sem ruído diz que um canal de largura B leva no máximo 2B símbolos por segundo. Um canal de 1 MHz com 16 níveis tem log2(16) = 4 bits por símbolo e um limite de 8 Mbit/s. Shannon é o limite com ruído e é outra calculadora.</p><p>Isto é uma estimativa de planejamento, não uma medição do equipamento, do sistema ou do instrumento.</p><p class="about-meta">Content reviewed: 2026-12-16</p></div></details>
+<details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">Como é calculado</span></summary><div class="fb-fold-body"><p class="eq">Taxa máxima de símbolos = 2B. Bits por símbolo = log2(M). Taxa máxima de bits = 2B × log2(M). Limite binário = 2B. M deve ser potência de dois.</p><p>Informe a largura em hertz e M como potência de dois, como 2, 4, 16 ou 256. O limite binário 2B é o caso M = 2. Modems reais ficam abaixo deste teto sem ruído por causa do formato de pulso, da codificação e do ruído.</p></div></details>
+<div class="blk faq" id="faq"><h2>Perguntas frequentes</h2><h3>Por que o limite de 1 MHz e 16 níveis é 8 Mbit/s?</h3><p>2 × 1e6 baud × 4 bits por símbolo são 8e6 bit/s.</p><h3>Por que M deve ser potência de dois?</h3><p>Esta página mapeia M níveis para log2(M) bits. Se não for potência de dois, esse mapa não dá um inteiro.</p><h3>Isto é a capacidade de Shannon?</h3><p>Não. Shannon inclui a SNR. Nyquist aqui é o teto sem ruído 2B log2(M).</p><h3>Um modem real alcança esta taxa?</h3><p>Em geral não. O formato de pulso, a codificação e o ruído deixam a carga útil abaixo.</p></div>
+<section class="blk" id="references"><h2>Referências</h2><ul class="rel"><li><a href="https://www.itu.int/rec/T-REC-V.34">www.itu.int/rec/T-REC-V.34</a></li><li><a href="https://www.itu.int/rec/R-REC-SM.328">www.itu.int/rec/R-REC-SM.328</a></li></ul></section>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="nyquist-symbol-rate-calculator" data-primary-workflow="nyquist-and-shannon-capacity">
+<div class="section-heading"><div><p class="eyebrow">FLUXO DE ENGENHARIA</p><h2 id="nel-tool-graph-title">Continuar o fluxo de engenharia</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Fluxo atual</span><strong>Primeiro o teto de Nyquist sem ruído e depois o limite de Shannon com ruído</strong><p>Leia os limites sem ruído e abra a calculadora de Shannon quando a SNR fixar um limite com ruído mais baixo.</p></div><div class="nel-workflow-step"><strong>Etapa 1 de 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Etapa 1 de 2" aria-label="Etapa 1 de 2"><span style="width:50%"></span></div></div></div>
+<div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">Anterior</span><strong>Início do fluxo</strong></div><a class="nel-tool-graph-card" href="/tools/shannon-capacity-calculator/pt-br/"><span class="nel-tool-graph-label">Próxima</span><strong>Calculadora de capacidade AWGN de Shannon</strong><span class="nel-tool-graph-description">Calcule o limite de capacidade do canal AWGN C = B log2(1+S/N) a partir da largura de banda e da SNR.</span></a></div>
+<h3 class="nel-tool-graph-subtitle">Ferramentas relacionadas</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/shannon-capacity-calculator/pt-br/"><strong>Calculadora de capacidade AWGN de Shannon</strong><span class="nel-tool-graph-description">Calcule o limite de capacidade do canal AWGN C = B log2(1+S/N) a partir da largura de banda e da SNR.</span></a><a class="nel-tool-graph-card" href="/tools/ethernet-line-coding-calculator/pt-br/"><strong>Calculadora de overhead de codificação de linha Ethernet</strong><span class="nel-tool-graph-description">Expanda a taxa de bits útil pelas razões publicadas de 8b/10b, 64b/66b e RS-FEC.</span></a><a class="nel-tool-graph-card" href="/tools/wireless-link-budget-calculator/pt-br/"><strong>Calculadora de orçamento de enlace sem fio</strong><span class="nel-tool-graph-description">Calcule EIRP, perda no espaço livre, sinal recebido, margem de desvanecimento e folga da zona de Fresnel.</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../../pt-br/about/">Sobre</a><a href="../../../pt-br/contact/">Contato</a><a href="../../../pt-br/privacy/">Privacidade</a><a href="../../../pt-br/terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script type="application/json" id="nel-copy">{"calculate":"Calcular","example":"Carregar exemplo","reset":"Redefinir","copy":"Copiar resultado","csv":"Exportar CSV","invalid":"Verifique o limite indicado. O resultado anterior foi apagado.","ready":"Resultado atualizado com as entradas atuais.","status":{},"errors":{"empty":"Informe um valor.","invalid-number":"Informe um decimal finito.","non-finite":"O valor deve ser finito.","overflow":"O cálculo estourou. Use uma entrada menor.","bad-unit":"Escolha uma unidade suportada.","bandwidth-range":"A largura deve ser maior que 0 e no máximo 1e12 Hz.","level-range":"Informe de 2 a 4096 níveis.","level-power":"A quantidade de níveis deve ser potência de dois."}}</script>
+<script src="../js/engine.js?v=1ca429a76675"></script>
+<script src="../js/app.js?v=41d8f2ad7e42"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="../../../assets/js/result-workspace.js?v=3da0b5541fbf"></script>
+</body>
+</html>
