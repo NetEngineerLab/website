@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-rfc2697-srtcm-policer-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-4f6b15fc70bc-24efe07865b1";
+const CACHE = "nel-rfc2697-srtcm-policer-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb464fb7ea7e-b5ae9c18fdcc";
 const CORE = [
   "./",
   "./index.html",
@@ -20,7 +20,7 @@ const CORE = [
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
-  "../../data/locales.js?v=183984517b93",
+  "../../data/locales.js?v=ba71cac14fac",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",

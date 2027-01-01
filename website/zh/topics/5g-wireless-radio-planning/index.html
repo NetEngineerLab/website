@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr" data-nel-locale="zh" data-nel-route="topics/5g-wireless-radio-planning/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5G NR 无线规划｜TS 38.306 峰值、MAPL | NetEngineerLab</title>
+<meta name="description" content="先读 3GPP TS 38.306 峰值速率和 TR 38.901 的 MAPL 与小区半径，再核算 eCPRI 前传并核对射频链路预算。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="5G NR 无线规划｜TS 38.306 峰值、MAPL | NetEngineerLab">
+<meta property="og:description" content="先读 3GPP TS 38.306 峰值速率和 TR 38.901 的 MAPL 与小区半径，再核算 eCPRI 前传并核对射频链路预算。">
+<meta property="og:url" content="https://netengineerlab.com/zh/topics/5g-wireless-radio-planning/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77">
+<meta name="twitter:title" content="5G NR 无线规划｜TS 38.306 峰值、MAPL | NetEngineerLab">
+<meta name="twitter:description" content="先读 3GPP TS 38.306 峰值速率和 TR 38.901 的 MAPL 与小区半径，再核算 eCPRI 前传并核对射频链路预算。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"专题","item":"https://netengineerlab.com/zh/topics/"},{"@type":"ListItem","position":3,"name":"5G NR 无线接入与小区规划","item":"https://netengineerlab.com/zh/topics/5g-wireless-radio-planning/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"5G NR 无线规划｜TS 38.306 峰值、MAPL | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/5g-wireless-radio-planning/","description":"先读 3GPP TS 38.306 峰值速率和 TR 38.901 的 MAPL 与小区半径，再核算 eCPRI 前传并核对射频链路预算。","inLanguage":"zh-CN","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/5g-nr-throughput-calculator/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/5g-nr-link-budget-coverage-calculator/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/ran-fronthaul-bandwidth-calculator/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/wireless-link-budget-calculator/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/zh/topics/wifi-coverage-capacity/"},{"@type":"WebPage","url":"https://netengineerlab.com/zh/topics/microwave-point-to-point-links/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"5G NR 无线规划｜TS 38.306 峰值、MAPL | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/5g-wireless-radio-planning/","description":"先读 3GPP TS 38.306 峰值速率和 TR 38.901 的 MAPL 与小区半径，再核算 eCPRI 前传并核对射频链路预算。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="topics/5g-wireless-radio-planning/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/zh/topics/5g-wireless-radio-planning/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/5g-wireless-radio-planning/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/5g-wireless-radio-planning/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/5g-wireless-radio-planning/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/5g-wireless-radio-planning/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/5g-wireless-radio-planning/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/5g-wireless-radio-planning/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"TS 38.306 峰值速率能否证明小区半径？","acceptedAnswer":{"@type":"Answer","text":"不能。峰值吞吐是载波运算结果。MAPL 和 TR 38.901 半径是另一项覆盖核对。"}},{"@type":"Question","name":"小区半径能否直接当前传带宽？","acceptedAnswer":{"@type":"Answer","text":"不能。前传带宽由采样率、I/Q 位宽、流数和编码算出，再和接口速率比较。"}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../../data/locales.js?v=ba71cac14fac"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../../guides/">工程指南</a>
+      <a href="../" aria-current="page">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/5g-wireless-radio-planning/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/topics/5g-wireless-radio-planning/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/es/topics/5g-wireless-radio-planning/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/id/topics/5g-wireless-radio-planning/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/5g-wireless-radio-planning/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">专题</a><span aria-hidden="true">›</span><span aria-current="page">5G NR 无线接入与小区规划</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">5G NR</p>
+  <h1>5G NR 无线接入与小区规划</h1>
+  <p class="guide-lead">先看 3GPP TS 38.306 峰值速率，再看 TR 38.901 的最大允许路径损耗（MAPL）和小区半径。前传带宽和点对点射频预算是另外两项核对。Wi-Fi 的 AP 数量留在 Wi-Fi 专题。</p>
+  <div class="guide-meta"><span>峰值速率</span><span>MAPL</span><span>前传</span><span>链路预算</span></div>
+</section>
+<section class="topic-tools" aria-label="相关工具"><div><span class="eyebrow">相关工具</span><strong>5G NR 峰值吞吐计算器</strong><p>按带宽、子载波间隔 SCS、MIMO 层数、调制和载波聚合，估算 3GPP TS 38.306 的上下行峰值速率。</p></div><a href="../../../tools/5g-nr-throughput-calculator/zh/">打开工具 →</a></section>
+<section class="topic-tools" aria-label="相关工具"><div><span class="eyebrow">相关工具</span><strong>5G NR 链路预算与覆盖半径计算器</strong><p>计算上下行最大允许路径损耗 MAPL、受限方向，以及 3GPP TR 38.901 下 UMa、UMi 或 RMa 的小区半径。</p></div><a href="../../../tools/5g-nr-link-budget-coverage-calculator/zh/">打开工具 →</a></section>
+<section class="topic-tools" aria-label="相关工具"><div><span class="eyebrow">相关工具</span><strong>RAN 前传带宽计算器</strong><p>按采样率、I/Q 位宽、天线或流数、控制字开销和线路编码，算 BBU/DU 与 RRU/RU 之间的前传带宽，再和现有接口速率比较。</p></div><a href="../../../tools/ran-fronthaul-bandwidth-calculator/zh/">打开工具 →</a></section>
+<section class="topic-tools" aria-label="相关工具"><div><span class="eyebrow">相关工具</span><strong>无线链路预算计算器</strong><p>计算无线链路EIRP、自由空间损耗、接收电平、衰落余量和菲涅尔区净空。</p></div><a href="../../../tools/wireless-link-budget-calculator/zh/">打开工具 →</a></section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="start">从这里开始</h2>
+  <p>要估算载波峰值，在 <a href="../../../tools/5g-nr-throughput-calculator/zh/">5G NR 峰值吞吐计算器</a> 里填入带宽、子载波间隔（SCS）、MIMO 层数和调制。再在 <a href="../../../tools/5g-nr-link-budget-coverage-calculator/zh/">5G NR 链路预算与覆盖半径计算器</a> 里选择 UMa、UMi 或 RMa，读出 MAPL、受限方向和小区半径。BBU/DU 到 RRU/RU 的前传用 <a href="../../../tools/ran-fronthaul-bandwidth-calculator/zh/">RAN 前传带宽计算器</a>。微波或其他射频跳距仍用 <a href="../../../tools/wireless-link-budget-calculator/zh/">无线链路预算计算器</a>。</p>
+  <h2 id="checks">要核对什么</h2>
+  <p>TS 38.306 峰值吞吐是你填入的带宽、SCS、层数、调制和载波聚合的运算结果。TR 38.901 的 MAPL 和小区半径取决于你选的 UMa、UMi 或 RMa。前传带宽由采样率、I/Q 位宽、流数、控制字开销和线路编码算出，再和接口速率比较。峰值通过不能证明覆盖，小区半径也不能代替前传核算。</p>
+  <h2 id="sequence">核对顺序</h2>
+  <ol><li>写下载波带宽、SCS、层数和传播模型。</li><li>按 TS 38.306 读取上下行峰值速率。</li><li>读取 MAPL、受限方向和 TR 38.901 小区半径。</li><li>按接口速率核算 eCPRI 或 CPRI 前传。</li><li>路径上若还有独立射频跳距，再核对 EIRP、FSPL 和衰落余量。</li></ol>
+  <h2 id="tasks">按任务选择</h2>
+  <ul><li><strong>读取峰值速率</strong> 用 <a href="../../../tools/5g-nr-throughput-calculator/zh/">5G NR 峰值吞吐计算器</a> 看 TS 38.306 上下行峰值。</li><li><strong>读取 MAPL 和小区半径</strong> 用 <a href="../../../tools/5g-nr-link-budget-coverage-calculator/zh/">5G NR 链路预算与覆盖半径计算器</a> 选择 UMa、UMi 或 RMa。</li><li><strong>核算前传</strong> 用 <a href="../../../tools/ran-fronthaul-bandwidth-calculator/zh/">RAN 前传带宽计算器</a> 核算 BBU/DU 到 RRU/RU。</li><li><strong>核对独立射频跳距</strong> 用 <a href="../../../tools/wireless-link-budget-calculator/zh/">无线链路预算计算器</a> 看 EIRP、FSPL 和衰落余量。</li></ul>
+  <h2 id="calculators">打开计算器</h2>
+  <div class="guide-related-grid"><a href="../../../tools/5g-nr-throughput-calculator/zh/"><strong>5G NR 峰值吞吐计算器</strong><br>按带宽、子载波间隔 SCS、MIMO 层数、调制和载波聚合，估算 3GPP TS 38.306 的上下行峰值速率。</a><a href="../../../tools/5g-nr-link-budget-coverage-calculator/zh/"><strong>5G NR 链路预算与覆盖半径计算器</strong><br>计算上下行最大允许路径损耗 MAPL、受限方向，以及 3GPP TR 38.901 下 UMa、UMi 或 RMa 的小区半径。</a><a href="../../../tools/ran-fronthaul-bandwidth-calculator/zh/"><strong>RAN 前传带宽计算器</strong><br>按采样率、I/Q 位宽、天线或流数、控制字开销和线路编码，算 BBU/DU 与 RRU/RU 之间的前传带宽，再和现有接口速率比较。</a><a href="../../../tools/wireless-link-budget-calculator/zh/"><strong>无线链路预算计算器</strong><br>计算无线链路EIRP、自由空间损耗、接收电平、衰落余量和菲涅尔区净空。</a></div>
+  <h2 id="sources">依据</h2>
+  <p>下面的文件说明这些量怎么定义。打开链接，对照你填进计算器的数。</p>
+  <ul><li><a href="https://www.3gpp.org/dynareport/38306.htm">3GPP TS 38.306</a>. NR 终端峰值速率模型。</li><li><a href="https://www.3gpp.org/dynareport/38901.htm">3GPP TR 38.901</a>. 用于 MAPL 和小区半径的 UMa、UMi、RMa 路径损耗模型。</li><li><a href="https://www.cpri.info/spec.html">CPRI / eCPRI</a>. 前传带宽算出之后用来对照的接口速率。</li></ul>
+  <h2 id="boundary">边界</h2>
+  <p>Wi-Fi 的 AP 数量留在 <a href="../wifi-coverage-capacity/">Wi-Fi 覆盖与容量</a>。微波菲涅尔净空和路径可用度留在 <a href="../microwave-point-to-point-links/">微波点对点链路</a>。本专题核算 5G NR 峰值速率、小区半径、前传和配套射频预算。</p>
+  <h2 id="faq">常见问题</h2>
+  <details><summary>TS 38.306 峰值速率能否证明小区半径？</summary><p>不能。峰值吞吐是载波运算结果。MAPL 和 TR 38.901 半径是另一项覆盖核对。</p></details><details><summary>小区半径能否直接当前传带宽？</summary><p>不能。前传带宽由采样率、I/Q 位宽、流数和编码算出，再和接口速率比较。</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="topic-5g-wireless-radio-planning" aria-label="已复核的工程关联"><h2>已复核的工程关联</h2><ul><li><a href="../../../tools/5g-nr-throughput-calculator/zh/">先读 TS 38.306 峰值再看半径</a></li><li><a href="../../../tools/5g-nr-link-budget-coverage-calculator/zh/">读取 MAPL 和 TR 38.901 小区半径</a></li><li><a href="../../../tools/ran-fronthaul-bandwidth-calculator/zh/">无线方案之后再核算 eCPRI 前传</a></li><li><a href="../../../tools/wireless-link-budget-calculator/zh/">同一站点再核独立射频跳距</a></li><li><a href="../../guides/wireless-link-budget-fade-margin/">留意 17.3 dB 衰落余量旁边的警告</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article>
+<aside class="guide-toc" aria-label="本页内容">
+  <strong>本页内容</strong>
+  <a href="#main">概览</a>
+  <a href="#start">从这里开始</a>
+  <a href="#checks">要核对什么</a>
+  <a href="#sequence">核对顺序</a>
+  <a href="#tasks">按任务选择</a>
+  <a href="#calculators">打开计算器</a>
+  <a href="#sources">依据</a>
+  <a href="#boundary">边界</a>
+  <a href="#faq">常见问题</a>
+</aside>
+</div>
+<section class="content-section"><h2>相关页面</h2><ul>
+<li><a href="../wifi-coverage-capacity/"><strong>Wi-Fi 覆盖与容量</strong></a></li><li><a href="../microwave-point-to-point-links/"><strong>微波与点对点无线回传</strong></a></li>
+</ul></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>
