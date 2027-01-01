@@ -630,6 +630,13 @@
           "total": 12,
           "previous": "subnet-calculator",
           "next": "vlan-ip-capacity-planner"
+        },
+        {
+          "workflowId": "cloud-nat-ports-and-ipv6",
+          "step": 2,
+          "total": 2,
+          "previous": "cloud-nat-port-capacity-calculator",
+          "next": null
         }
       ],
       "primaryWorkflow": "enterprise-lan-ip-planning",
@@ -1057,6 +1064,13 @@
           "total": 12,
           "previous": "ipv6-nat-planner",
           "next": "mtu-calculator"
+        },
+        {
+          "workflowId": "dhcp-scope-and-vlan-capacity",
+          "step": 2,
+          "total": 2,
+          "previous": "dhcp-scope-capacity-calculator",
+          "next": null
         }
       ],
       "primaryWorkflow": "enterprise-lan-ip-planning",
@@ -2194,6 +2208,20 @@
           "total": 3,
           "previous": null,
           "next": "network-risk-hidden-hazard-assessment-generator"
+        },
+        {
+          "workflowId": "snmp-polling-and-capacity-forecast",
+          "step": 2,
+          "total": 2,
+          "previous": "snmp-polling-capacity-calculator",
+          "next": null
+        },
+        {
+          "workflowId": "wan-failover-and-capacity-forecast",
+          "step": 2,
+          "total": 2,
+          "previous": "wan-failover-capacity-planner",
+          "next": null
         }
       ],
       "primaryWorkflow": "enterprise-lan-ip-planning",
@@ -2463,6 +2491,13 @@
           "step": 2,
           "total": 2,
           "previous": "rfc2697-srtcm-policer-calculator",
+          "next": null
+        },
+        {
+          "workflowId": "firewall-throughput-and-packet-rate",
+          "step": 2,
+          "total": 2,
+          "previous": "firewall-throughput-sizing-calculator",
           "next": null
         }
       ],
@@ -5942,6 +5977,251 @@
       "primaryWorkflow": "osnr-q-and-edfa",
       "previous": null,
       "next": "edfa-ase-osnr-estimator"
+    },
+    "firewall-throughput-sizing-calculator": {
+      "id": "firewall-throughput-sizing-calculator",
+      "routes": {
+        "en": "/tools/firewall-throughput-sizing-calculator/",
+        "zh-CN": "/tools/firewall-throughput-sizing-calculator/zh/",
+        "es": "/tools/firewall-throughput-sizing-calculator/es/",
+        "id": "/tools/firewall-throughput-sizing-calculator/id/",
+        "pt-BR": "/tools/firewall-throughput-sizing-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "Firewall Throughput and Session Sizing Calculator",
+          "description": "Turn peak bandwidth, average frame size, sessions, new connections per second and a headroom factor into the firewall capacity those figures require."
+        },
+        "zh": {
+          "name": "防火墙吞吐与会话规模计算器",
+          "description": "按峰值带宽、平均帧长、并发会话、每秒新建连接和余量系数，算出防火墙需要具备的容量。"
+        },
+        "es": {
+          "name": "Calculadora de rendimiento y sesiones de cortafuegos",
+          "description": "Pase el ancho de banda pico, el tamaño medio de trama, las sesiones, las conexiones nuevas por segundo y un margen a la capacidad que pide el cortafuegos."
+        },
+        "id": {
+          "name": "Kalkulator throughput dan sesi firewall",
+          "description": "Ubah bandwidth puncak, ukuran bingkai rata-rata, sesi, koneksi baru per detik, dan faktor cadangan menjadi kapasitas firewall yang dibutuhkan."
+        },
+        "ptBR": {
+          "name": "Calculadora de vazão e sessões de firewall",
+          "description": "Transforme a banda de pico, o tamanho médio do quadro, as sessões, as conexões novas por segundo e uma folga na capacidade que o firewall precisa."
+        }
+      },
+      "related": [
+        "ethernet-serialization-delay-calculator",
+        "bandwidth-calculator",
+        "switch-uplink-oversubscription-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "firewall-throughput-and-packet-rate",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "ethernet-serialization-delay-calculator"
+        }
+      ],
+      "primaryWorkflow": "firewall-throughput-and-packet-rate",
+      "previous": null,
+      "next": "ethernet-serialization-delay-calculator"
+    },
+    "cloud-nat-port-capacity-calculator": {
+      "id": "cloud-nat-port-capacity-calculator",
+      "routes": {
+        "en": "/tools/cloud-nat-port-capacity-calculator/",
+        "zh-CN": "/tools/cloud-nat-port-capacity-calculator/zh/",
+        "es": "/tools/cloud-nat-port-capacity-calculator/es/",
+        "id": "/tools/cloud-nat-port-capacity-calculator/id/",
+        "pt-BR": "/tools/cloud-nat-port-capacity-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "Cloud NAT Port Capacity Calculator",
+          "description": "Count the SNAT port pool from NAT addresses and ports per address, then see how many backend instances the chosen allocation supports."
+        },
+        "zh": {
+          "name": "云 NAT 端口容量计算器",
+          "description": "按 NAT 地址数和每地址可用端口算出 SNAT 端口池，再看选定的每实例分配能支撑多少后端实例。"
+        },
+        "es": {
+          "name": "Calculadora de capacidad de puertos NAT en la nube",
+          "description": "Cuente el pool de puertos SNAT a partir de las direcciones NAT y los puertos por dirección, y vea cuántas instancias admite la asignación elegida."
+        },
+        "id": {
+          "name": "Kalkulator kapasitas port NAT awan",
+          "description": "Hitung kolam port SNAT dari alamat NAT dan port per alamat, lalu lihat berapa instans backend yang didukung alokasi yang dipilih."
+        },
+        "ptBR": {
+          "name": "Calculadora de capacidade de portas NAT na nuvem",
+          "description": "Conte o pool de portas SNAT a partir dos endereços NAT e das portas por endereço, e veja quantas instâncias a alocação escolhida sustenta."
+        }
+      },
+      "related": [
+        "ipv6-nat-planner",
+        "vpc-cidr-planner",
+        "bandwidth-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "cloud-nat-ports-and-ipv6",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "ipv6-nat-planner"
+        }
+      ],
+      "primaryWorkflow": "cloud-nat-ports-and-ipv6",
+      "previous": null,
+      "next": "ipv6-nat-planner"
+    },
+    "snmp-polling-capacity-calculator": {
+      "id": "snmp-polling-capacity-calculator",
+      "routes": {
+        "en": "/tools/snmp-polling-capacity-calculator/",
+        "zh-CN": "/tools/snmp-polling-capacity-calculator/zh/",
+        "es": "/tools/snmp-polling-capacity-calculator/es/",
+        "id": "/tools/snmp-polling-capacity-calculator/id/",
+        "pt-BR": "/tools/snmp-polling-capacity-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "SNMP Polling Capacity Calculator",
+          "description": "Turn device count, items, OIDs, polling interval and bytes per OID into polling rate, bandwidth and daily SNMP volume."
+        },
+        "zh": {
+          "name": "SNMP 轮询容量计算器",
+          "description": "按设备数、每设备项目、每项目 OID、轮询间隔和每 OID 字节数，算出轮询速率、带宽和每日 SNMP 流量。"
+        },
+        "es": {
+          "name": "Calculadora de capacidad de sondeo SNMP",
+          "description": "Pase el número de equipos, elementos, OID, intervalo y bytes por OID a tasa de sondeo, ancho de banda y volumen diario."
+        },
+        "id": {
+          "name": "Kalkulator kapasitas polling SNMP",
+          "description": "Ubah jumlah perangkat, item, OID, interval polling, dan byte per OID menjadi laju polling, bandwidth, dan volume SNMP harian."
+        },
+        "ptBR": {
+          "name": "Calculadora de capacidade de polling SNMP",
+          "description": "Transforme a quantidade de equipamentos, itens, OIDs, intervalo e bytes por OID em taxa de polling, banda e volume diário."
+        }
+      },
+      "related": [
+        "network-capacity-forecast-planner",
+        "dns-ttl-propagation-calculator",
+        "yang-path-explorer"
+      ],
+      "workflows": [
+        {
+          "workflowId": "snmp-polling-and-capacity-forecast",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "network-capacity-forecast-planner"
+        }
+      ],
+      "primaryWorkflow": "snmp-polling-and-capacity-forecast",
+      "previous": null,
+      "next": "network-capacity-forecast-planner"
+    },
+    "dhcp-scope-capacity-calculator": {
+      "id": "dhcp-scope-capacity-calculator",
+      "routes": {
+        "en": "/tools/dhcp-scope-capacity-calculator/",
+        "zh-CN": "/tools/dhcp-scope-capacity-calculator/zh/",
+        "es": "/tools/dhcp-scope-capacity-calculator/es/",
+        "id": "/tools/dhcp-scope-capacity-calculator/id/",
+        "pt-BR": "/tools/dhcp-scope-capacity-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "DHCP Scope Capacity Calculator",
+          "description": "Turn an IPv4 prefix, reserved addresses, peak clients, lease time and a utilization threshold into DHCP pool size and status."
+        },
+        "zh": {
+          "name": "DHCP 地址池容量计算器",
+          "description": "按 IPv4 前缀、保留地址、峰值客户端、租期和利用率阈值，算出 DHCP 地址池大小和状态。"
+        },
+        "es": {
+          "name": "Calculadora de capacidad de ámbito DHCP",
+          "description": "Pase un prefijo IPv4, direcciones reservadas, clientes pico, tiempo de concesión y un umbral a tamaño de pool y estado DHCP."
+        },
+        "id": {
+          "name": "Kalkulator kapasitas lingkup DHCP",
+          "description": "Ubah prefiks IPv4, alamat cadangan, klien puncak, masa sewa, dan ambang utilisasi menjadi ukuran kolam dan status DHCP."
+        },
+        "ptBR": {
+          "name": "Calculadora de capacidade de escopo DHCP",
+          "description": "Transforme um prefixo IPv4, endereços reservados, clientes de pico, tempo de concessão e um limiar em tamanho de pool e estado DHCP."
+        }
+      },
+      "related": [
+        "vlan-ip-capacity-planner",
+        "subnet-calculator",
+        "dns-ttl-propagation-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "dhcp-scope-and-vlan-capacity",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "vlan-ip-capacity-planner"
+        }
+      ],
+      "primaryWorkflow": "dhcp-scope-and-vlan-capacity",
+      "previous": null,
+      "next": "vlan-ip-capacity-planner"
+    },
+    "wan-failover-capacity-planner": {
+      "id": "wan-failover-capacity-planner",
+      "routes": {
+        "en": "/tools/wan-failover-capacity-planner/",
+        "zh-CN": "/tools/wan-failover-capacity-planner/zh/",
+        "es": "/tools/wan-failover-capacity-planner/es/",
+        "id": "/tools/wan-failover-capacity-planner/id/",
+        "pt-BR": "/tools/wan-failover-capacity-planner/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "WAN Failover Capacity Planner",
+          "description": "Compare primary and backup WAN bandwidth with critical and bulk demand, and see whether failover keeps all traffic or only critical traffic inside the utilization cap."
+        },
+        "zh": {
+          "name": "广域网故障切换容量规划器",
+          "description": "把主备广域网带宽与关键、尽力而为流量对照，看切换后是全部流量还是仅关键流量仍在利用率上限内。"
+        },
+        "es": {
+          "name": "Planificador de capacidad de conmutación WAN",
+          "description": "Compare el ancho de banda WAN principal y de respaldo con la demanda crítica y de mejor esfuerzo, y vea si la conmutación mantiene todo el tráfico o solo el crítico dentro del tope."
+        },
+        "id": {
+          "name": "Perencana kapasitas failover WAN",
+          "description": "Bandingkan bandwidth WAN utama dan cadangan dengan kebutuhan kritis dan best-effort, lalu lihat apakah failover menjaga semua trafik atau hanya trafik kritis di dalam batas utilisasi."
+        },
+        "ptBR": {
+          "name": "Planejador de capacidade de failover WAN",
+          "description": "Compare a banda WAN principal e de backup com a demanda crítica e de melhor esforço, e veja se o failover mantém todo o tráfego ou só o crítico dentro do teto."
+        }
+      },
+      "related": [
+        "network-capacity-forecast-planner",
+        "path-availability-calculator",
+        "switch-uplink-oversubscription-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "wan-failover-and-capacity-forecast",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "network-capacity-forecast-planner"
+        }
+      ],
+      "primaryWorkflow": "wan-failover-and-capacity-forecast",
+      "previous": null,
+      "next": "network-capacity-forecast-planner"
     }
   },
   "workflows": {
@@ -11138,6 +11418,356 @@
             },
             "ptBR": {
               "action": "Estime o ASE do EDFA e o OSNR do trecho"
+            }
+          }
+        }
+      ]
+    },
+    "firewall-throughput-and-packet-rate": {
+      "id": "firewall-throughput-and-packet-rate",
+      "domain": "ip-networking",
+      "translations": {
+        "en": {
+          "name": "Size the firewall, then read the packet rate on the wire",
+          "description": "Turn peak traffic and sessions into required firewall capacity, then open the Ethernet serialization calculator for frame timing."
+        },
+        "zh": {
+          "name": "先估算防火墙容量，再看线路上的包速率",
+          "description": "先把峰值流量和会话换成防火墙所需容量，再打开以太网串行化计算器看帧时序。"
+        },
+        "es": {
+          "name": "Dimensione el cortafuegos y después lea la tasa de paquetes en el cable",
+          "description": "Pase el tráfico pico y las sesiones a la capacidad del cortafuegos y abra la calculadora de serialización Ethernet."
+        },
+        "id": {
+          "name": "Ukur firewall, lalu baca laju paket di kabel",
+          "description": "Ubah trafik puncak dan sesi menjadi kapasitas firewall, lalu buka kalkulator serialisasi Ethernet."
+        },
+        "ptBR": {
+          "name": "Dimensione o firewall e depois leia a taxa de pacotes no fio",
+          "description": "Transforme o tráfego de pico e as sessões na capacidade do firewall e abra a calculadora de serialização Ethernet."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "firewall-throughput-sizing-calculator",
+          "translations": {
+            "en": {
+              "action": "Read required throughput, packet rate, sessions and CPS"
+            },
+            "zh": {
+              "action": "查看所需吞吐、包速率、会话和每秒新建连接"
+            },
+            "es": {
+              "action": "Lea el rendimiento, la tasa de paquetes, las sesiones y las CPS"
+            },
+            "id": {
+              "action": "Baca throughput, laju paket, sesi, dan CPS yang diperlukan"
+            },
+            "ptBR": {
+              "action": "Leia a vazão, a taxa de pacotes, as sessões e as CPS necessárias"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "ethernet-serialization-delay-calculator",
+          "translations": {
+            "en": {
+              "action": "Turn a frame size and a line rate into serialization delay and frames per second"
+            },
+            "zh": {
+              "action": "用帧长和线路速率计算串行化时延和每秒帧数"
+            },
+            "es": {
+              "action": "Pase un tamaño de trama y una tasa a retardo de serialización y tramas por segundo"
+            },
+            "id": {
+              "action": "Ubah ukuran bingkai dan laju saluran menjadi tunda serialisasi dan bingkai per detik"
+            },
+            "ptBR": {
+              "action": "Transforme um tamanho de quadro e uma taxa em atraso de serialização e quadros por segundo"
+            }
+          }
+        }
+      ]
+    },
+    "cloud-nat-ports-and-ipv6": {
+      "id": "cloud-nat-ports-and-ipv6",
+      "domain": "ip-networking",
+      "translations": {
+        "en": {
+          "name": "Count the SNAT ports, then plan the IPv6 NAT layout",
+          "description": "Size the cloud NAT port pool, then open the IPv6 NAT planner for prefix and translation layout."
+        },
+        "zh": {
+          "name": "先数 SNAT 端口，再规划 IPv6 NAT",
+          "description": "先估算云 NAT 端口池，再打开 IPv6 NAT 规划器看前缀和转换布局。"
+        },
+        "es": {
+          "name": "Cuente los puertos SNAT y después planifique el NAT IPv6",
+          "description": "Dimensione el pool de puertos NAT y abra el planificador NAT IPv6."
+        },
+        "id": {
+          "name": "Hitung port SNAT, lalu rencanakan NAT IPv6",
+          "description": "Ukur kolam port NAT awan, lalu buka perencana NAT IPv6."
+        },
+        "ptBR": {
+          "name": "Conte as portas SNAT e depois planeje o NAT IPv6",
+          "description": "Dimensione o pool de portas NAT e abra o planejador de NAT IPv6."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "cloud-nat-port-capacity-calculator",
+          "translations": {
+            "en": {
+              "action": "Read the port pool, allocation and SNAT exhaustion status"
+            },
+            "zh": {
+              "action": "查看端口池、分配和 SNAT 耗尽状态"
+            },
+            "es": {
+              "action": "Lea el pool, la asignación y el estado de agotamiento SNAT"
+            },
+            "id": {
+              "action": "Baca kolam port, alokasi, dan status kehabisan SNAT"
+            },
+            "ptBR": {
+              "action": "Leia o pool, a alocação e o estado de esgotamento SNAT"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "ipv6-nat-planner",
+          "translations": {
+            "en": {
+              "action": "Plan IPv6 NAT prefixes and translation layout"
+            },
+            "zh": {
+              "action": "规划 IPv6 NAT 前缀和转换布局"
+            },
+            "es": {
+              "action": "Planifique los prefijos NAT IPv6 y el diseño de traducción"
+            },
+            "id": {
+              "action": "Rencanakan prefiks NAT IPv6 dan tata letak translasi"
+            },
+            "ptBR": {
+              "action": "Planeje os prefixos de NAT IPv6 e o desenho da tradução"
+            }
+          }
+        }
+      ]
+    },
+    "snmp-polling-and-capacity-forecast": {
+      "id": "snmp-polling-and-capacity-forecast",
+      "domain": "operations",
+      "translations": {
+        "en": {
+          "name": "Size the SNMP poll, then forecast collector capacity",
+          "description": "Count OIDs, rate and daily volume, then open the network capacity forecast planner."
+        },
+        "zh": {
+          "name": "先估算 SNMP 轮询，再预测采集容量",
+          "description": "先算出 OID、速率和日流量，再打开网络容量预测规划器。"
+        },
+        "es": {
+          "name": "Dimensione el sondeo SNMP y después prevea la capacidad del colector",
+          "description": "Cuente OID, tasa y volumen diario, y abra el planificador de previsión de capacidad."
+        },
+        "id": {
+          "name": "Ukur polling SNMP, lalu perkirakan kapasitas kolektor",
+          "description": "Hitung OID, laju, dan volume harian, lalu buka perencana perkiraan kapasitas jaringan."
+        },
+        "ptBR": {
+          "name": "Dimensione o polling SNMP e depois preveja a capacidade do coletor",
+          "description": "Conte OIDs, taxa e volume diário, e abra o planejador de previsão de capacidade."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "snmp-polling-capacity-calculator",
+          "translations": {
+            "en": {
+              "action": "Read OIDs per cycle, polling rate, bandwidth and daily volume"
+            },
+            "zh": {
+              "action": "查看每周期 OID、轮询速率、带宽和日流量"
+            },
+            "es": {
+              "action": "Lea OID por ciclo, tasa, ancho de banda y volumen diario"
+            },
+            "id": {
+              "action": "Baca OID per siklus, laju polling, bandwidth, dan volume harian"
+            },
+            "ptBR": {
+              "action": "Leia OIDs por ciclo, taxa, banda e volume diário"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "network-capacity-forecast-planner",
+          "translations": {
+            "en": {
+              "action": "Forecast growth of the monitored network"
+            },
+            "zh": {
+              "action": "预测被监控网络的增长"
+            },
+            "es": {
+              "action": "Prevea el crecimiento de la red monitorizada"
+            },
+            "id": {
+              "action": "Perkirakan pertumbuhan jaringan yang dipantau"
+            },
+            "ptBR": {
+              "action": "Preveja o crescimento da rede monitorada"
+            }
+          }
+        }
+      ]
+    },
+    "dhcp-scope-and-vlan-capacity": {
+      "id": "dhcp-scope-and-vlan-capacity",
+      "domain": "ip-networking",
+      "translations": {
+        "en": {
+          "name": "Size the DHCP pool, then check the VLAN address plan",
+          "description": "Count the dynamic pool and lease renewals, then open the VLAN and IP capacity planner."
+        },
+        "zh": {
+          "name": "先估算 DHCP 地址池，再核对 VLAN 地址规划",
+          "description": "先算出动态地址池和续租次数，再打开 VLAN 与 IP 容量规划器。"
+        },
+        "es": {
+          "name": "Dimensione el pool DHCP y después revise el plan de direcciones VLAN",
+          "description": "Cuente el pool dinámico y las renovaciones, y abra el planificador de capacidad VLAN e IP."
+        },
+        "id": {
+          "name": "Ukur kolam DHCP, lalu periksa rencana alamat VLAN",
+          "description": "Hitung kolam dinamis dan pembaruan sewa, lalu buka perencana kapasitas VLAN dan IP."
+        },
+        "ptBR": {
+          "name": "Dimensione o pool DHCP e depois confira o plano de endereços VLAN",
+          "description": "Conte o pool dinâmico e as renovações, e abra o planejador de capacidade VLAN e IP."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "dhcp-scope-capacity-calculator",
+          "translations": {
+            "en": {
+              "action": "Read pool size, utilization, renewals and threshold status"
+            },
+            "zh": {
+              "action": "查看地址池大小、利用率、续租和阈值状态"
+            },
+            "es": {
+              "action": "Lea el tamaño del pool, la utilización, las renovaciones y el estado"
+            },
+            "id": {
+              "action": "Baca ukuran kolam, utilisasi, pembaruan, dan status ambang"
+            },
+            "ptBR": {
+              "action": "Leia o tamanho do pool, a utilização, as renovações e o estado"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "vlan-ip-capacity-planner",
+          "translations": {
+            "en": {
+              "action": "Check VLAN host capacity, reserved addresses and growth"
+            },
+            "zh": {
+              "action": "核对 VLAN 主机容量、保留地址和增长"
+            },
+            "es": {
+              "action": "Revise la capacidad de hosts VLAN, las reservas y el crecimiento"
+            },
+            "id": {
+              "action": "Periksa kapasitas host VLAN, alamat cadangan, dan pertumbuhan"
+            },
+            "ptBR": {
+              "action": "Confira a capacidade de hosts VLAN, as reservas e o crescimento"
+            }
+          }
+        }
+      ]
+    },
+    "wan-failover-and-capacity-forecast": {
+      "id": "wan-failover-and-capacity-forecast",
+      "domain": "transport",
+      "translations": {
+        "en": {
+          "name": "Check WAN failover capacity, then forecast growth",
+          "description": "See whether the backup holds all traffic or only critical traffic, then open the network capacity forecast planner."
+        },
+        "zh": {
+          "name": "先核对广域网切换容量，再预测增长",
+          "description": "先看备份链路能保住全部流量还是仅关键流量，再打开网络容量预测规划器。"
+        },
+        "es": {
+          "name": "Revise la capacidad de conmutación WAN y después prevea el crecimiento",
+          "description": "Vea si el respaldo sostiene todo el tráfico o solo el crítico, y abra el planificador de previsión de capacidad."
+        },
+        "id": {
+          "name": "Periksa kapasitas failover WAN, lalu perkirakan pertumbuhan",
+          "description": "Lihat apakah cadangan menahan semua trafik atau hanya trafik kritis, lalu buka perencana perkiraan kapasitas."
+        },
+        "ptBR": {
+          "name": "Confira a capacidade de failover WAN e depois preveja o crescimento",
+          "description": "Veja se o backup sustenta todo o tráfego ou só o crítico, e abra o planejador de previsão de capacidade."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "wan-failover-capacity-planner",
+          "translations": {
+            "en": {
+              "action": "Read failover utilization, headroom and survival status"
+            },
+            "zh": {
+              "action": "查看切换利用率、余量和能否保住"
+            },
+            "es": {
+              "action": "Lea la utilización, el margen y el estado de supervivencia"
+            },
+            "id": {
+              "action": "Baca utilisasi failover, sisa, dan status kelangsungan"
+            },
+            "ptBR": {
+              "action": "Leia a utilização, a folga e o estado de sobrevivência"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "network-capacity-forecast-planner",
+          "translations": {
+            "en": {
+              "action": "Forecast growth of the WAN demand"
+            },
+            "zh": {
+              "action": "预测广域网需求的增长"
+            },
+            "es": {
+              "action": "Prevea el crecimiento de la demanda WAN"
+            },
+            "id": {
+              "action": "Perkirakan pertumbuhan kebutuhan WAN"
+            },
+            "ptBR": {
+              "action": "Preveja o crescimento da demanda WAN"
             }
           }
         }

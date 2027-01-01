@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-nel-locale="en" data-nel-route="tools/firewall-throughput-sizing-calculator/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-base" content="./">
+<title>Firewall Throughput Sizing: Headroom, Packet Rate, Sessions, CPS | NetEngineerLab</title>
+<meta name="description" content="Turn peak bandwidth, average frame size, sessions, new connections per second and a headroom factor into the firewall capacity those figures require.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" href="/assets/icons/favicon.svg?v=1.9.5-06" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="css/style.css?v=3e625a824a21">
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<meta name="theme-color" content="#176ff2">
+<meta property="og:url" content="https://netengineerlab.com/tools/firewall-throughput-sizing-calculator/">
+<meta property="og:title" content="Firewall Throughput Sizing: Headroom, Packet Rate, Sessions, CPS | NetEngineerLab">
+<meta property="og:description" content="Turn peak bandwidth, average frame size, sessions, new connections per second and a headroom factor into the firewall capacity those figures require.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Firewall Throughput Sizing: Headroom, Packet Rate, Sessions, CPS | NetEngineerLab">
+<meta name="twitter:description" content="Turn peak bandwidth, average frame size, sessions, new connections per second and a headroom factor into the firewall capacity those figures require.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://netengineerlab.com/tools/"},{"@type":"ListItem","position":3,"name":"Firewall Throughput and Session Sizing Calculator","item":"https://netengineerlab.com/tools/firewall-throughput-sizing-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Firewall Throughput and Session Sizing Calculator","url":"https://netengineerlab.com/tools/firewall-throughput-sizing-calculator/","description":"Turn peak bandwidth, average frame size, sessions, new connections per second and a headroom factor into the firewall capacity those figures require.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../../assets/css/result-workspace.css?v=5258447fed29">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Firewall Throughput Sizing: Headroom, Packet Rate, Sessions, CPS | NetEngineerLab","url":"https://netengineerlab.com/tools/firewall-throughput-sizing-calculator/","description":"Turn peak bandwidth, average frame size, sessions, new connections per second and a headroom factor into the firewall capacity those figures require.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="en">
+<meta name="nel-route" content="tools/firewall-throughput-sizing-calculator/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/firewall-throughput-sizing-calculator/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/firewall-throughput-sizing-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/firewall-throughput-sizing-calculator/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/firewall-throughput-sizing-calculator/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/firewall-throughput-sizing-calculator/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/firewall-throughput-sizing-calculator/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/firewall-throughput-sizing-calculator/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why add 20 bytes?","acceptedAnswer":{"@type":"Answer","text":"The packet rate uses Ethernet on the wire: frame bytes plus 7 B preamble, 1 B SFD and 12 B inter-frame gap."}},{"@type":"Question","name":"Why is the required throughput 13 Gbps?","acceptedAnswer":{"@type":"Answer","text":"10 Gbps × 1.30 = 13 Gbps. The 30% is the headroom you typed."}},{"@type":"Question","name":"Does IMIX 350 B come from a vendor?","acceptedAnswer":{"@type":"Answer","text":"No. 350 B is a planning preset for a mixed frame size. You can type another average."}},{"@type":"Question","name":"Can I copy a datasheet throughput from this page?","acceptedAnswer":{"@type":"Answer","text":"No. Datasheet ratings depend on packet mix and on which security features are enabled."}}]}</script>
+<link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../data/locales.js?v=5981af980b8b"></script>
+<script defer src="../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
+<link rel="stylesheet" href="../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1" data-nel-offline-worker="1">
+<a class="skip" href="#calculator">Skip to calculator</a>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Network Engineering Intelligence Platform</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../" aria-current="page">Tools</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../../topics/">Topics</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">English</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/firewall-throughput-sizing-calculator/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>English</small></a><a class="language-option" role="menuitem" href="/tools/firewall-throughput-sizing-calculator/zh/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinese</small></a><a class="language-option" role="menuitem" href="/tools/firewall-throughput-sizing-calculator/es/" lang="es" hreflang="es"><span>Español</span><small>Spanish</small></a><a class="language-option" role="menuitem" href="/tools/firewall-throughput-sizing-calculator/id/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesian</small></a><a class="language-option" role="menuitem" href="/tools/firewall-throughput-sizing-calculator/pt-br/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Brazilian Portuguese</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">Start calculating</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Breadcrumb">
+  <a href="../../">Home</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../">Tools</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Firewall Throughput and Session Sizing Calculator</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">FIREWALL SIZING</p><p class="hero-title">Firewall Throughput and Session Sizing Calculator</p><p>Turn peak bandwidth, average frame size, sessions, new connections per second and a headroom factor into the firewall capacity those figures require.</p><div class="hero-tags"><span>Firewall</span><span>Throughput</span><span>Sessions</span></div></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid" data-engine="NEL_FirewallSizing" data-primary="requiredThroughputGbps" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> <a href="../">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">Firewall Throughput and Session Sizing Calculator</span></nav>
+<h1 class="tool-page-label">Firewall Throughput and Session Sizing Calculator</h1>
+<p class="tool-lede">Turn peak bandwidth, average frame size, sessions, new connections per second and a headroom factor into the firewall capacity those figures require.</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel">
+<h2 class="panel-h">Inputs</h2>
+<p class="hint">The result follows the inputs. An invalid input explains why and clears the previous numbers.</p>
+<div class="fields"><div class="field f"><label for="peakTrafficGbps">Peak traffic bandwidth</label><div class="inp input-wrap"><input id="peakTrafficGbps" data-field="peakTrafficGbps" data-example="10" type="text" inputmode="decimal" value="10" step="0.001"><span>Gbps</span></div></div><div class="field f"><label for="packetPreset">Average frame-size preset</label><div class="inp input-wrap sel"><select id="packetPreset" data-example="imix" data-fills="{&quot;512&quot;:&quot;512&quot;,&quot;1500&quot;:&quot;1500&quot;,&quot;imix&quot;:&quot;350&quot;}" data-fill-target="avgPacketSizeBytes"><option value="imix" selected>IMIX, 350 B</option><option value="512">512 B</option><option value="1500">1500 B</option><option value="custom">Custom frame size</option></select></div></div><div class="field f"><label for="avgPacketSizeBytes">Average Ethernet frame size</label><div class="inp input-wrap"><input id="avgPacketSizeBytes" data-field="avgPacketSizeBytes" data-example="350" type="text" inputmode="decimal" value="350"><span>bytes</span></div></div><div class="field f"><label for="concurrentSessions">Concurrent sessions</label><div class="inp input-wrap"><input id="concurrentSessions" data-field="concurrentSessions" data-example="500000" type="text" inputmode="decimal" value="500000"><span>sessions</span></div></div><div class="field f"><label for="newCps">New connections per second</label><div class="inp input-wrap"><input id="newCps" data-field="newCps" data-example="50000" type="text" inputmode="decimal" value="50000"><span>CPS</span></div></div><div class="field f"><label for="headroomPercent">Inspection and growth headroom</label><div class="inp input-wrap"><input id="headroomPercent" data-field="headroomPercent" data-example="30" type="text" inputmode="decimal" value="30" step="0.1"><span>%</span></div></div></div>
+<p id="validation" class="validation" role="alert"></p>
+<div class="input-actions"><button id="calculateBtn" class="btn btn-primary" type="button">Calculate</button><button id="exampleBtn" class="btn btn-ghost" type="button">Load example</button><button id="resetBtn" class="btn btn-ghost" type="button">Reset</button></div>
+<div class="formula-card"><h3>Formula</h3><code>Required throughput = peak Gbps × (1 + headroom). Packet rate = peak bit/s ÷ ((frame bytes + 20) × 8). Required sessions and CPS use the same headroom factor.</code><p>This is a planning estimate. It is not a measurement from the live host, line system, or test set.</p></div>
+</section>
+<section class="result-panel card nel-tool-result readout" id="result" aria-live="polite">
+<h2 class="ro-h">Result</h2>
+<p id="statusLine" class="hint"></p>
+<div class="metric-grid"><article class="metric"><span class="lbl" id="lbl-requiredThroughputGbps">Required throughput with headroom</span><span class="val" id="out-requiredThroughputGbps" data-out="requiredThroughputGbps"><span class="num">—</span><span class="unit">Gbps</span></span></article><article class="metric"><span class="lbl" id="lbl-packetRateMpps">Estimated packet rate at the peak</span><span class="val" id="out-packetRateMpps" data-out="packetRateMpps"><span class="num">—</span><span class="unit">Mpps</span></span></article><article class="metric"><span class="lbl" id="lbl-packetRateKpps">Estimated packet rate at the peak</span><span class="val" id="out-packetRateKpps" data-out="packetRateKpps"><span class="num">—</span><span class="unit">kpps</span></span></article><article class="metric"><span class="lbl" id="lbl-requiredPacketRateMpps">Packet rate with headroom</span><span class="val" id="out-requiredPacketRateMpps" data-out="requiredPacketRateMpps"><span class="num">—</span><span class="unit">Mpps</span></span></article><article class="metric"><span class="lbl" id="lbl-requiredSessions">Required concurrent sessions with headroom</span><span class="val" id="out-requiredSessions" data-out="requiredSessions"><span class="num">—</span><span class="unit">sessions</span></span></article><article class="metric"><span class="lbl" id="lbl-requiredCps">Required CPS with headroom</span><span class="val" id="out-requiredCps" data-out="requiredCps"><span class="num">—</span><span class="unit">CPS</span></span></article></div>
+<div class="result-actions ro-acts"><button id="copyBtn" type="button">Copy result</button><button id="csvBtn" type="button">Export CSV</button></div>
+</section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="On this page"><h4>On this page</h4><a href="#about-scope">About and applicability</a><a href="#methodology">How it is calculated</a><a href="#faq">FAQ</a><a href="#references">References</a><a href="#nel-tool-graph">Engineering workflow</a></nav>
+<div class="prose">
+<details class="fb-fold blk" id="about-scope" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">About and applicability</span></summary><div class="fb-fold-body"><p>A 10 Gbps peak with 350-byte IMIX frames, 500,000 sessions, 50,000 new connections per second and 30% headroom needs 13 Gbps. The estimated packet rate is 3.3784 Mpps, and 4.3919 Mpps after headroom. Sessions become 650,000 and CPS becomes 65,000. Datasheet ratings depend on the packet mix and on which inspection features are enabled.</p><p>This is a planning estimate. It is not a measurement from the live host, line system, or test set.</p><p class="about-meta">Content reviewed: 2026-12-16</p></div></details>
+<details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">How it is calculated</span></summary><div class="fb-fold-body"><p class="eq">Required throughput = peak Gbps × (1 + headroom). Packet rate = peak bit/s ÷ ((frame bytes + 20) × 8). Required sessions and CPS use the same headroom factor.</p><p>The average packet size is the Ethernet frame size you plan with, such as IMIX 350 B, 512 B or 1500 B. Twenty bytes of Layer-1 overhead are added: 7 B preamble, 1 B start-of-frame delimiter and 12 B inter-frame gap. Headroom covers inspection cost and growth; it is a planning factor you type, not a vendor rating. This page does not invent a firewall model or a datasheet number.</p></div></details>
+<div class="blk faq" id="faq"><h2>FAQ</h2><h3>Why add 20 bytes?</h3><p>The packet rate uses Ethernet on the wire: frame bytes plus 7 B preamble, 1 B SFD and 12 B inter-frame gap.</p><h3>Why is the required throughput 13 Gbps?</h3><p>10 Gbps × 1.30 = 13 Gbps. The 30% is the headroom you typed.</p><h3>Does IMIX 350 B come from a vendor?</h3><p>No. 350 B is a planning preset for a mixed frame size. You can type another average.</p><h3>Can I copy a datasheet throughput from this page?</h3><p>No. Datasheet ratings depend on packet mix and on which security features are enabled.</p></div>
+<section class="blk" id="references"><h2>References</h2><ul class="rel"><li><a href="https://standards.ieee.org/ieee/802.3/10422/">standards.ieee.org/ieee/802.3/10422/</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc2544">www.rfc-editor.org/rfc/rfc2544</a></li><li><a href="https://www.ietf.org/rfc/rfc3511.txt">www.ietf.org/rfc/rfc3511.txt</a></li></ul></section>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="firewall-throughput-sizing-calculator" data-primary-workflow="firewall-throughput-and-packet-rate">
+<div class="section-heading"><div><p class="eyebrow">ENGINEERING WORKFLOW</p><h2 id="nel-tool-graph-title">Continue the engineering workflow</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Current workflow</span><strong>Size the firewall, then read the packet rate on the wire</strong><p>Turn peak traffic and sessions into required firewall capacity, then open the Ethernet serialization calculator for frame timing.</p></div><div class="nel-workflow-step"><strong>Step 1 of 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Step 1 of 2" aria-label="Step 1 of 2"><span style="width:50%"></span></div></div></div><div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">Previous</span><strong>Workflow start</strong></div><a class="nel-tool-graph-card" href="/tools/ethernet-serialization-delay-calculator/"><span class="nel-tool-graph-label">Next</span><strong>Ethernet Serialization Delay Calculator</strong><span class="nel-tool-graph-description">Calculate per-hop and multi-hop serialization delay, wire time, maximum frame rate and L2 efficiency for an Ethernet link.</span></a></div>
+<h3 class="nel-tool-graph-subtitle">Related tools</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/ethernet-serialization-delay-calculator/"><strong>Ethernet Serialization Delay Calculator</strong><span class="nel-tool-graph-description">Calculate per-hop and multi-hop serialization delay, wire time, maximum frame rate and L2 efficiency for an Ethernet link.</span></a><a class="nel-tool-graph-card" href="/tools/bandwidth-calculator/"><strong>Bandwidth &amp; Transfer Time Calculator</strong><span class="nel-tool-graph-description">Calculate file transfer time, required link rate, concurrent-user capacity and sustained-rate data volume.</span></a><a class="nel-tool-graph-card" href="/tools/switch-uplink-oversubscription-calculator/"><strong>Switch Uplink Bandwidth &amp; Oversubscription Calculator</strong><span class="nel-tool-graph-description">Size switch uplinks from access ports, utilization, concurrency and redundancy.</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Professional online tools for telecom and network engineers.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Footer navigation">
+      <a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script type="application/json" id="nel-copy">{"calculate":"Calculate","example":"Load example","reset":"Reset","copy":"Copy result","csv":"Export CSV","invalid":"Check the highlighted limit. The previous result has been cleared.","ready":"Result updated from the current inputs.","status":{},"errors":{"empty":"Enter a value.","invalid-number":"Enter a finite decimal number.","non-finite":"The value must be finite.","overflow":"The calculation overflowed. Use a smaller input.","bad-unit":"Choose a supported unit.","peak-range":"Peak bandwidth must be greater than 0 and at most 10000 Gbps.","packet-range":"Enter a whole Ethernet frame size from 64 to 9216 bytes.","session-range":"Enter a whole number of concurrent sessions from 0 to 1000000000000.","cps-range":"Enter a whole number of new connections per second from 0 to 1000000000.","headroom-range":"Headroom must be from 0 to 200%."}}</script>
+<script src="js/engine.js?v=67bc2cd90416"></script>
+<script src="js/app.js?v=41d8f2ad7e42"></script>
+<script src="js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="../../assets/js/result-workspace.js?v=20d8fc8f776d"></script>
+</body>
+</html>

@@ -21,7 +21,8 @@ const pilots = new Set(["bandwidth-calculator", "subnet-calculator", "fiber-late
   "qos-queue-bandwidth-allocator","erlang-b-blocking-calculator","voip-delay-budget-calculator","nyquist-symbol-rate-calculator",
   "5g-nr-throughput-calculator","5g-nr-arfcn-frequency-calculator","5g-nr-link-budget-coverage-calculator","antenna-downtilt-coverage-calculator",
   "fiber-macrobend-loss-radius-calculator","microwave-rain-fade-availability-calculator","optical-dbm-mw-return-loss-calculator","optical-osnr-q-factor-ber-calculator",
-  "pon-coexistence-wdm-budget-calculator","rf-fresnel-zone-fspl-calculator"]);
+  "pon-coexistence-wdm-budget-calculator","rf-fresnel-zone-fspl-calculator",
+  "firewall-throughput-sizing-calculator","cloud-nat-port-capacity-calculator","snmp-polling-capacity-calculator","dhcp-scope-capacity-calculator","wan-failover-capacity-planner"]);
 const locales = new Set(["id", "pt-br"]);
 
 assert.ok(fs.existsSync(path.join(drafts, "id", "index.html")), "Indonesian home draft must stay outside website/");
@@ -56,7 +57,7 @@ for (const file of walk(site)) {
   assert.ok(allowedShell.has(shell) || pilots.has(tool) || topicShell || caseShell || guideShell, `unpublished locale file is still in the publish directory: ${path.relative(root, file)}`);
   published.push(path.relative(root, file));
 }
-assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 431);
+assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 441);
 
 const sitemap = fs.readFileSync(path.join(site, "sitemap.xml"), "utf8");
 for (const url of [

@@ -122,7 +122,12 @@ const intentByTool=Object.freeze({
   "fiber-macrobend-loss-radius-calculator":"calculation",
   "microwave-rain-fade-availability-calculator":"planning",
   "antenna-downtilt-coverage-calculator":"planning",
-  "5g-nr-arfcn-frequency-calculator":"calculation"
+  "5g-nr-arfcn-frequency-calculator":"calculation",
+  "firewall-throughput-sizing-calculator":"sizing",
+  "cloud-nat-port-capacity-calculator":"planning",
+  "snmp-polling-capacity-calculator":"planning",
+  "dhcp-scope-capacity-calculator":"planning",
+  "wan-failover-capacity-planner":"planning"
 });
 const intentLabels=Object.freeze({
   calculation:{en:"calculation",zh:"计算",es:"cálculo"},

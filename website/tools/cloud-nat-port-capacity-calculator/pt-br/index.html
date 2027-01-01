@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr" data-nel-locale="pt-BR" data-nel-route="tools/cloud-nat-port-capacity-calculator/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-base" content="../">
+<title>Capacidade de portas NAT: pool, alocação e esgotamento SNAT | NetEngineerLab</title>
+<meta name="description" content="Conte o pool de portas SNAT a partir dos endereços NAT e das portas por endereço, e veja quantas instâncias a alocação escolhida sustenta.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" href="/assets/icons/favicon.svg?v=1.9.5-06" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="../css/style.css?v=3e625a824a21">
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<meta name="theme-color" content="#176ff2">
+<meta property="og:url" content="https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/pt-br/">
+<meta property="og:title" content="Capacidade de portas NAT: pool, alocação e esgotamento SNAT | NetEngineerLab">
+<meta property="og:description" content="Conte o pool de portas SNAT a partir dos endereços NAT e das portas por endereço, e veja quantas instâncias a alocação escolhida sustenta.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Capacidade de portas NAT: pool, alocação e esgotamento SNAT | NetEngineerLab">
+<meta name="twitter:description" content="Conte o pool de portas SNAT a partir dos endereços NAT e das portas por endereço, e veja quantas instâncias a alocação escolhida sustenta.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Ferramentas","item":"https://netengineerlab.com/tools/pt-br/"},{"@type":"ListItem","position":3,"name":"Calculadora de capacidade de portas NAT na nuvem","item":"https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/pt-br/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de capacidade de portas NAT na nuvem","url":"https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/pt-br/","description":"Conte o pool de portas SNAT a partir dos endereços NAT e das portas por endereço, e veja quantas instâncias a alocação escolhida sustenta.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../../../assets/css/result-workspace.css?v=5258447fed29">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Capacidade de portas NAT: pool, alocação e esgotamento SNAT | NetEngineerLab","url":"https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/pt-br/","description":"Conte o pool de portas SNAT a partir dos endereços NAT e das portas por endereço, e veja quantas instâncias a alocação escolhida sustenta.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="tools/cloud-nat-port-capacity-calculator/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/pt-br/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Por que o pool é 129.024?","acceptedAnswer":{"@type":"Answer","text":"2 × 64.512 = 129.024. 64.512 é a contagem útil padrão e pode ser alterada."}},{"@type":"Question","name":"Por que 504 instâncias?","acceptedAnswer":{"@type":"Answer","text":"129.024 ÷ 256 = 504 exatos, então o piso não descarta uma fração."}},{"@type":"Question","name":"Por que 200 instâncias pedem só 1 IP NAT?","acceptedAnswer":{"@type":"Answer","text":"51.200 portas cabem nas 64.512 de um endereço. O segundo é capacidade de reserva neste exemplo."}},{"@type":"Question","name":"Um aprovado significa que as portas sempre se reutilizam?","acceptedAnswer":{"@type":"Answer","text":"Não. A reutilização depende da 5-tupla de destino e das regras NAT do provedor."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../../data/locales.js?v=5981af980b8b"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+<script defer src="../../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-pt-br.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1" data-nel-offline-worker="1">
+<a class="skip" href="#calculator">Ir para a calculadora</a>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../pt-br/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../../pt-br/">Início</a>
+      <a href="../../pt-br/" aria-current="page">Ferramentas</a>
+      <a href="../../../pt-br/guides/">Guias</a>
+      <a href="../../../pt-br/topics/">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/cloud-nat-port-capacity-calculator/" lang="en" hreflang="en"><span>English</span><small>Inglês</small></a><a class="language-option" role="menuitem" href="/tools/cloud-nat-port-capacity-calculator/zh/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinês simplificado</small></a><a class="language-option" role="menuitem" href="/tools/cloud-nat-port-capacity-calculator/es/" lang="es" hreflang="es"><span>Español</span><small>Espanhol</small></a><a class="language-option" role="menuitem" href="/tools/cloud-nat-port-capacity-calculator/id/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonésio</small></a><a class="language-option" role="menuitem" href="/tools/cloud-nat-port-capacity-calculator/pt-br/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">Começar a calcular</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Breadcrumb">
+  <a href="../../../pt-br/">Início</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../pt-br/">Ferramentas</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Calculadora de capacidade de portas NAT na nuvem</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">NAT NA NUVEM</p><p class="hero-title">Calculadora de capacidade de portas NAT na nuvem</p><p>Conte o pool de portas SNAT a partir dos endereços NAT e das portas por endereço, e veja quantas instâncias a alocação escolhida sustenta.</p><div class="hero-tags"><span>NAT</span><span>SNAT</span><span>Portas</span></div></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid" data-engine="NEL_CloudNatPorts" data-primary="totalPortPool" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../pt-br/">Início</a> <span aria-hidden="true">/</span> <a href="../../pt-br/">Ferramentas</a> <span aria-hidden="true">/</span> <span aria-current="page">Calculadora de capacidade de portas NAT na nuvem</span></nav>
+<h1 class="tool-page-label">Calculadora de capacidade de portas NAT na nuvem</h1>
+<p class="tool-lede">Conte o pool de portas SNAT a partir dos endereços NAT e das portas por endereço, e veja quantas instâncias a alocação escolhida sustenta.</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel">
+<h2 class="panel-h">Entradas</h2>
+<p class="hint">O resultado segue as entradas. Uma entrada inválida explica o motivo e apaga o número anterior.</p>
+<div class="fields"><div class="field f"><label for="natIpCount">Endereços IP NAT</label><div class="inp input-wrap"><input id="natIpCount" data-field="natIpCount" data-example="2" type="text" inputmode="decimal" value="2"><span>IPs</span></div></div><div class="field f"><label for="portsPerNatIp">Portas efêmeras úteis por IP NAT</label><div class="inp input-wrap"><input id="portsPerNatIp" data-field="portsPerNatIp" data-example="64512" type="text" inputmode="decimal" value="64512"><span>portas</span></div></div><div class="field f"><label for="portPreset">Predefinição de portas por instância</label><div class="inp input-wrap sel"><select id="portPreset" data-example="256" data-fills="{&quot;64&quot;:&quot;64&quot;,&quot;128&quot;:&quot;128&quot;,&quot;256&quot;:&quot;256&quot;,&quot;512&quot;:&quot;512&quot;,&quot;1024&quot;:&quot;1024&quot;}" data-fill-target="portsPerInstance"><option value="64">64 portas</option><option value="128">128 portas</option><option value="256" selected>256 portas</option><option value="512">512 portas</option><option value="1024">1024 portas</option><option value="custom">Alocação personalizada</option></select></div></div><div class="field f"><label for="portsPerInstance">Portas alocadas por instância</label><div class="inp input-wrap"><input id="portsPerInstance" data-field="portsPerInstance" data-example="256" type="text" inputmode="decimal" value="256"><span>portas</span></div></div><div class="field f"><label for="backendInstances">Instâncias de backend</label><div class="inp input-wrap"><input id="backendInstances" data-field="backendInstances" data-example="200" type="text" inputmode="decimal" value="200"><span>instâncias</span></div></div><div class="field f"><label for="peakConcurrentPerInstance">Pico de conexões de saída simultâneas por instância ao mesmo destino</label><div class="inp input-wrap"><input id="peakConcurrentPerInstance" data-field="peakConcurrentPerInstance" data-example="128" type="text" inputmode="decimal" value="128"><span>conexões</span></div></div></div>
+<p id="validation" class="validation" role="alert"></p>
+<div class="input-actions"><button id="calculateBtn" class="btn btn-primary" type="button">Calcular</button><button id="exampleBtn" class="btn btn-ghost" type="button">Carregar exemplo</button><button id="resetBtn" class="btn btn-ghost" type="button">Redefinir</button></div>
+<div class="formula-card"><h3>Fórmula</h3><code>Pool = IPs NAT × portas úteis por IP. Máximo de instâncias = piso(pool ÷ portas por instância). Portas alocadas = instâncias × portas por instância. IPs NAT mínimos = portas alocadas ÷ portas por IP, arredondando para cima.</code><p>Isto é uma estimativa de planejamento, não uma medição do equipamento, do sistema ou do instrumento.</p></div>
+</section>
+<section class="result-panel card nel-tool-result readout" id="result" aria-live="polite">
+<h2 class="ro-h">Resultado</h2>
+<p id="statusLine" class="hint"></p>
+<div class="metric-grid"><article class="metric"><span class="lbl" id="lbl-totalPortPool">Pool total de portas NAT</span><span class="val" id="out-totalPortPool" data-out="totalPortPool"><span class="num">—</span><span class="unit">portas</span></span></article><article class="metric"><span class="lbl" id="lbl-maxSupportedInstances">Máximo de instâncias nesta alocação</span><span class="val" id="out-maxSupportedInstances" data-out="maxSupportedInstances"><span class="num">—</span><span class="unit">instâncias</span></span></article><article class="metric"><span class="lbl" id="lbl-totalAllocatedPorts">Total de portas alocadas</span><span class="val" id="out-totalAllocatedPorts" data-out="totalAllocatedPorts"><span class="num">—</span><span class="unit">portas</span></span></article><article class="metric"><span class="lbl" id="lbl-allocationUtilizationPercent">Utilização da alocação</span><span class="val" id="out-allocationUtilizationPercent" data-out="allocationUtilizationPercent"><span class="num">—</span><span class="unit">%</span></span></article><article class="metric"><span class="lbl" id="lbl-minNatIpsRequired">IPs NAT mínimos necessários</span><span class="val" id="out-minNatIpsRequired" data-out="minNatIpsRequired"><span class="num">—</span><span class="unit">IPs</span></span></article><article class="metric"><span class="lbl" id="lbl-exhaustionStatus">Estado de esgotamento de portas SNAT</span><span class="val" id="out-exhaustionStatus" data-out="exhaustionStatus"><span class="num">—</span></span></article></div>
+<div class="result-actions ro-acts"><button id="copyBtn" type="button">Copiar resultado</button><button id="csvBtn" type="button">Exportar CSV</button></div>
+</section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="Nesta página"><h4>Nesta página</h4><a href="#about-scope">Sobre e aplicabilidade</a><a href="#methodology">Como é calculado</a><a href="#faq">Perguntas frequentes</a><a href="#references">Referências</a><a href="#nel-tool-graph">Fluxo de engenharia</a></nav>
+<div class="prose">
+<details class="fb-fold blk" id="about-scope" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">Sobre e aplicabilidade</span></summary><div class="fb-fold-body"><p>Dois endereços NAT com 64.512 portas úteis cada um dão um pool de 129.024. Com 256 portas por instância cabem 504 instâncias. Duzentas instâncias alocam 51.200 portas, 39,6825% do pool, e pedem pelo menos 1 endereço NAT. Um pico de 128 conexões simultâneas cabe nas 256 portas, então o exemplo padrão é aprovado. A reutilização depende da 5-tupla de destino e das regras NAT do provedor.</p><p>Isto é uma estimativa de planejamento, não uma medição do equipamento, do sistema ou do instrumento.</p><p class="about-meta">Content reviewed: 2026-12-16</p></div></details>
+<details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">Como é calculado</span></summary><div class="fb-fold-body"><p class="eq">Pool = IPs NAT × portas úteis por IP. Máximo de instâncias = piso(pool ÷ portas por instância). Portas alocadas = instâncias × portas por instância. IPs NAT mínimos = portas alocadas ÷ portas por IP, arredondando para cima.</p><p>64.512 é um padrão de planejamento para portas efêmeras úteis, não uma cota medida. Você pode informar a cota documentada da plataforma. Portas alocadas contam mesmo ociosas. Falha significa que a alocação ultrapassa o pool, ou que o pico para um destino ultrapassa as portas de uma instância, ou que o pico do conjunto ultrapassa o pool. Alerta significa alocação ou pico acima de 80%. Esta página não modela um produto NAT específico.</p></div></details>
+<div class="blk faq" id="faq"><h2>Perguntas frequentes</h2><h3>Por que o pool é 129.024?</h3><p>2 × 64.512 = 129.024. 64.512 é a contagem útil padrão e pode ser alterada.</p><h3>Por que 504 instâncias?</h3><p>129.024 ÷ 256 = 504 exatos, então o piso não descarta uma fração.</p><h3>Por que 200 instâncias pedem só 1 IP NAT?</h3><p>51.200 portas cabem nas 64.512 de um endereço. O segundo é capacidade de reserva neste exemplo.</p><h3>Um aprovado significa que as portas sempre se reutilizam?</h3><p>Não. A reutilização depende da 5-tupla de destino e das regras NAT do provedor.</p></div>
+<section class="blk" id="references"><h2>Referências</h2><ul class="rel"><li><a href="https://www.rfc-editor.org/rfc/rfc3022">www.rfc-editor.org/rfc/rfc3022</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4787">www.rfc-editor.org/rfc/rfc4787</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6888">www.rfc-editor.org/rfc/rfc6888</a></li></ul></section>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="cloud-nat-port-capacity-calculator" data-primary-workflow="cloud-nat-ports-and-ipv6">
+<div class="section-heading"><div><p class="eyebrow">FLUXO DE ENGENHARIA</p><h2 id="nel-tool-graph-title">Continuar o fluxo de engenharia</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Fluxo atual</span><strong>Conte as portas SNAT e depois planeje o NAT IPv6</strong><p>Dimensione o pool de portas NAT e abra o planejador de NAT IPv6.</p></div><div class="nel-workflow-step"><strong>Etapa 1 de 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Etapa 1 de 2" aria-label="Etapa 1 de 2"><span style="width:50%"></span></div></div></div>
+<div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">Anterior</span><strong>Início do fluxo</strong></div><a class="nel-tool-graph-card" href="/tools/ipv6-nat-planner/pt-br/"><span class="nel-tool-graph-label">Próxima</span><strong>Calculadora de planejamento IPv6 e NAT</strong><span class="nel-tool-graph-description">Planeje prefixos IPv6, a capacidade NAT44, blocos de portas CGNAT determinísticos e o endereçamento NAT64 e DNS64.</span></a></div>
+<h3 class="nel-tool-graph-subtitle">Ferramentas relacionadas</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/ipv6-nat-planner/pt-br/"><strong>Calculadora de planejamento IPv6 e NAT</strong><span class="nel-tool-graph-description">Planeje prefixos IPv6, a capacidade NAT44, blocos de portas CGNAT determinísticos e o endereçamento NAT64 e DNS64.</span></a><a class="nel-tool-graph-card" href="/tools/vpc-cidr-planner/pt-br/"><strong>Planejador de CIDR de VPC</strong><span class="nel-tool-graph-description">Corte blocos IPv4 iguais de um prefixo pai. A quantidade de blocos é uma potência de dois da diferença de comprimento. Os endereços utilizáveis dos comprimentos 0 a 30 subtraem 2. IPv6 e a sumarização de rotas ficam nas próprias páginas.</span></a><a class="nel-tool-graph-card" href="/tools/bandwidth-calculator/pt-br/"><strong>Calculadora de largura de banda e tempo de transferência</strong><span class="nel-tool-graph-description">Calcule o tempo de transferência do arquivo, taxa de ligação necessária, capacidade de usuário concorrente e volume de dados da taxa sustentada.</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../../pt-br/about/">Sobre</a><a href="../../../pt-br/contact/">Contato</a><a href="../../../pt-br/privacy/">Privacidade</a><a href="../../../pt-br/terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script type="application/json" id="nel-copy">{"calculate":"Calcular","example":"Carregar exemplo","reset":"Redefinir","copy":"Copiar resultado","csv":"Exportar CSV","invalid":"Verifique o limite indicado. O resultado anterior foi apagado.","ready":"Resultado atualizado com as entradas atuais.","status":{"pass":"Aprovado","warning":"Alerta","fail":"Falha"},"errors":{"empty":"Informe um valor.","invalid-number":"Informe um decimal finito.","non-finite":"O valor deve ser finito.","overflow":"O cálculo estourou. Use uma entrada menor.","bad-unit":"Escolha uma unidade suportada.","nat-ip-range":"Informe de 1 a 1024 endereços IP NAT.","ports-ip-range":"Informe de 1 a 65535 portas úteis por IP NAT.","ports-instance-range":"Informe de 1 a 65535 portas alocadas por instância.","ports-instance-over-ip":"As portas por instância não podem ultrapassar as portas úteis de um IP NAT.","instance-range":"Informe de 0 a 10000000 instâncias.","peak-range":"Informe de 0 a 65535 conexões simultâneas de pico por instância."}}</script>
+<script src="../js/engine.js?v=20b7cef57aad"></script>
+<script src="../js/app.js?v=41d8f2ad7e42"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="../../../assets/js/result-workspace.js?v=20d8fc8f776d"></script>
+</body>
+</html>

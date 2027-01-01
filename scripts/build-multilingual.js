@@ -122,7 +122,8 @@ const fieldOpsTools=new Set([
  "itu-e-model-mos-calculator","rfc2697-srtcm-policer-calculator","roce-pfc-headroom-calculator",
  "ieee8023-poe-class-power-calculator","tia568-copper-channel-loss-calculator","clos-leaf-spine-radix-calculator","ieee8023-oma-power-calculator","ieee8023-pcs-lane-rate-calculator",
  "5g-nr-throughput-calculator","5g-nr-link-budget-coverage-calculator","rf-fresnel-zone-fspl-calculator","optical-dbm-mw-return-loss-calculator","pon-coexistence-wdm-budget-calculator",
- "5g-nr-arfcn-frequency-calculator","antenna-downtilt-coverage-calculator","microwave-rain-fade-availability-calculator","fiber-macrobend-loss-radius-calculator","optical-osnr-q-factor-ber-calculator"
+ "5g-nr-arfcn-frequency-calculator","antenna-downtilt-coverage-calculator","microwave-rain-fade-availability-calculator","fiber-macrobend-loss-radius-calculator","optical-osnr-q-factor-ber-calculator",
+ "firewall-throughput-sizing-calculator","cloud-nat-port-capacity-calculator","snmp-polling-capacity-calculator","dhcp-scope-capacity-calculator","wan-failover-capacity-planner"
 ]);
 const assetVersionCache=new Map();
 function isRootDirectoryRoute(route){return rootDirectoryRoutes.has(route)}

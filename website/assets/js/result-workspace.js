@@ -313,7 +313,12 @@
     "antenna-downtilt-coverage-calculator": 1,
     "microwave-rain-fade-availability-calculator": 1,
     "fiber-macrobend-loss-radius-calculator": 1,
-    "optical-osnr-q-factor-ber-calculator": 1
+    "optical-osnr-q-factor-ber-calculator": 1,
+    "firewall-throughput-sizing-calculator": 1,
+    "cloud-nat-port-capacity-calculator": 1,
+    "snmp-polling-capacity-calculator": 1,
+    "dhcp-scope-capacity-calculator": 1,
+    "wan-failover-capacity-planner": 1
   };
 
   // Every included calculator gets the phone field bar, numeric keypad hints,

@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-dc-plant-efficiency-load-sharing-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb464fb7ea7e-607c4045aa7b";
+const CACHE = "nel-dc-plant-efficiency-load-sharing-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-653865740fb7-d3e83e9e5173";
 const CORE = [
   "./",
   "./index.html",
@@ -18,8 +18,8 @@ const CORE = [
   "../../assets/css/pilot-locale-toc.css?v=20261206toc",
   "../../assets/css/result-workspace.css?v=5258447fed29",
   "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
-  "../../assets/js/result-workspace.js?v=8d1b4cdf7451",
-  "../../data/locales.js?v=ba71cac14fac",
+  "../../assets/js/result-workspace.js?v=20d8fc8f776d",
+  "../../data/locales.js?v=5981af980b8b",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",

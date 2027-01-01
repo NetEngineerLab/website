@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-nel-locale="id" data-nel-route="tools/cloud-nat-port-capacity-calculator/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-base" content="../">
+<title>Kapasitas port NAT awan: kolam, alokasi, dan kehabisan SNAT | NetEngineerLab</title>
+<meta name="description" content="Hitung kolam port SNAT dari alamat NAT dan port per alamat, lalu lihat berapa instans backend yang didukung alokasi yang dipilih.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" href="/assets/icons/favicon.svg?v=1.9.5-06" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="../css/style.css?v=3e625a824a21">
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<meta name="theme-color" content="#176ff2">
+<meta property="og:url" content="https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/id/">
+<meta property="og:title" content="Kapasitas port NAT awan: kolam, alokasi, dan kehabisan SNAT | NetEngineerLab">
+<meta property="og:description" content="Hitung kolam port SNAT dari alamat NAT dan port per alamat, lalu lihat berapa instans backend yang didukung alokasi yang dipilih.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kapasitas port NAT awan: kolam, alokasi, dan kehabisan SNAT | NetEngineerLab">
+<meta name="twitter:description" content="Hitung kolam port SNAT dari alamat NAT dan port per alamat, lalu lihat berapa instans backend yang didukung alokasi yang dipilih.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Alat","item":"https://netengineerlab.com/tools/id/"},{"@type":"ListItem","position":3,"name":"Kalkulator kapasitas port NAT awan","item":"https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/id/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kalkulator kapasitas port NAT awan","url":"https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/id/","description":"Hitung kolam port SNAT dari alamat NAT dan port per alamat, lalu lihat berapa instans backend yang didukung alokasi yang dipilih.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"id","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../../../assets/css/result-workspace.css?v=5258447fed29">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Kapasitas port NAT awan: kolam, alokasi, dan kehabisan SNAT | NetEngineerLab","url":"https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/id/","description":"Hitung kolam port SNAT dari alamat NAT dan port per alamat, lalu lihat berapa instans backend yang didukung alokasi yang dipilih.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="tools/cloud-nat-port-capacity-calculator/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/id/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mengapa kolam 129.024?","acceptedAnswer":{"@type":"Answer","text":"2 × 64.512 = 129.024. 64.512 adalah jumlah port terpakai bawaan dan dapat diubah."}},{"@type":"Question","name":"Mengapa 504 instans?","acceptedAnswer":{"@type":"Answer","text":"129.024 ÷ 256 = 504 tepat, jadi pembulatan ke bawah tidak membuang pecahan."}},{"@type":"Question","name":"Mengapa 200 instans hanya perlu 1 IP NAT?","acceptedAnswer":{"@type":"Answer","text":"51.200 port teralokasi muat di 64.512 port satu alamat. Alamat kedua adalah cadangan pada contoh ini."}},{"@type":"Question","name":"Apakah lulus berarti port selalu dapat dipakai ulang?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Pemakaian ulang bergantung pada 5-tuple tujuan dan aturan NAT penyedia awan."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../../data/locales.js?v=5981af980b8b"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+<script defer src="../../../assets/js/id-launch-runtime.js?v=15e82e115f7b"></script>
+<link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="../manifest-id.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1" data-nel-offline-worker="1">
+<a class="skip" href="#calculator">Lewati ke kalkulator</a>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../../id/">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../../id/">Beranda</a>
+      <a href="../../id/" aria-current="page">Alat</a>
+      <a href="../../../id/guides/">Panduan</a>
+      <a href="../../../id/topics/">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/cloud-nat-port-capacity-calculator/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/tools/cloud-nat-port-capacity-calculator/zh/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/tools/cloud-nat-port-capacity-calculator/es/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/tools/cloud-nat-port-capacity-calculator/id/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/tools/cloud-nat-port-capacity-calculator/pt-br/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">Mulai menghitung</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Breadcrumb">
+  <a href="../../../id/">Beranda</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../../id/">Alat</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Kalkulator kapasitas port NAT awan</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">NAT AWAN</p><p class="hero-title">Kalkulator kapasitas port NAT awan</p><p>Hitung kolam port SNAT dari alamat NAT dan port per alamat, lalu lihat berapa instans backend yang didukung alokasi yang dipilih.</p><div class="hero-tags"><span>NAT</span><span>SNAT</span><span>Port</span></div></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid" data-engine="NEL_CloudNatPorts" data-primary="totalPortPool" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../id/">Beranda</a> <span aria-hidden="true">/</span> <a href="../../id/">Alat</a> <span aria-hidden="true">/</span> <span aria-current="page">Kalkulator kapasitas port NAT awan</span></nav>
+<h1 class="tool-page-label">Kalkulator kapasitas port NAT awan</h1>
+<p class="tool-lede">Hitung kolam port SNAT dari alamat NAT dan port per alamat, lalu lihat berapa instans backend yang didukung alokasi yang dipilih.</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel">
+<h2 class="panel-h">Masukan</h2>
+<p class="hint">Hasil mengikuti masukan. Masukan yang tidak sah menjelaskan penyebabnya dan menghapus angka sebelumnya.</p>
+<div class="fields"><div class="field f"><label for="natIpCount">Alamat IP NAT</label><div class="inp input-wrap"><input id="natIpCount" data-field="natIpCount" data-example="2" type="text" inputmode="decimal" value="2"><span>IP</span></div></div><div class="field f"><label for="portsPerNatIp">Port ephemeral terpakai per IP NAT</label><div class="inp input-wrap"><input id="portsPerNatIp" data-field="portsPerNatIp" data-example="64512" type="text" inputmode="decimal" value="64512"><span>port</span></div></div><div class="field f"><label for="portPreset">Preset port per instans</label><div class="inp input-wrap sel"><select id="portPreset" data-example="256" data-fills="{&quot;64&quot;:&quot;64&quot;,&quot;128&quot;:&quot;128&quot;,&quot;256&quot;:&quot;256&quot;,&quot;512&quot;:&quot;512&quot;,&quot;1024&quot;:&quot;1024&quot;}" data-fill-target="portsPerInstance"><option value="64">64 port</option><option value="128">128 port</option><option value="256" selected>256 port</option><option value="512">512 port</option><option value="1024">1024 port</option><option value="custom">Alokasi kustom</option></select></div></div><div class="field f"><label for="portsPerInstance">Port yang dialokasikan per instans</label><div class="inp input-wrap"><input id="portsPerInstance" data-field="portsPerInstance" data-example="256" type="text" inputmode="decimal" value="256"><span>port</span></div></div><div class="field f"><label for="backendInstances">Instans backend</label><div class="inp input-wrap"><input id="backendInstances" data-field="backendInstances" data-example="200" type="text" inputmode="decimal" value="200"><span>instans</span></div></div><div class="field f"><label for="peakConcurrentPerInstance">Puncak koneksi keluar bersamaan per instans ke tujuan yang sama</label><div class="inp input-wrap"><input id="peakConcurrentPerInstance" data-field="peakConcurrentPerInstance" data-example="128" type="text" inputmode="decimal" value="128"><span>koneksi</span></div></div></div>
+<p id="validation" class="validation" role="alert"></p>
+<div class="input-actions"><button id="calculateBtn" class="btn btn-primary" type="button">Hitung</button><button id="exampleBtn" class="btn btn-ghost" type="button">Muat contoh</button><button id="resetBtn" class="btn btn-ghost" type="button">Atur ulang</button></div>
+<div class="formula-card"><h3>Rumus</h3><code>Kolam port = IP NAT × port terpakai per IP. Instans maksimum = floor(kolam ÷ port per instans). Port teralokasi = instans × port per instans. IP NAT minimum = port teralokasi ÷ port per IP, dibulatkan ke atas.</code><p>Ini perkiraan perencanaan, bukan pengukuran dari perangkat, sistem, atau alat uji yang sedang berjalan.</p></div>
+</section>
+<section class="result-panel card nel-tool-result readout" id="result" aria-live="polite">
+<h2 class="ro-h">Hasil</h2>
+<p id="statusLine" class="hint"></p>
+<div class="metric-grid"><article class="metric"><span class="lbl" id="lbl-totalPortPool">Total kolam port NAT</span><span class="val" id="out-totalPortPool" data-out="totalPortPool"><span class="num">—</span><span class="unit">port</span></span></article><article class="metric"><span class="lbl" id="lbl-maxSupportedInstances">Instans maksimum pada alokasi ini</span><span class="val" id="out-maxSupportedInstances" data-out="maxSupportedInstances"><span class="num">—</span><span class="unit">instans</span></span></article><article class="metric"><span class="lbl" id="lbl-totalAllocatedPorts">Total port teralokasi</span><span class="val" id="out-totalAllocatedPorts" data-out="totalAllocatedPorts"><span class="num">—</span><span class="unit">port</span></span></article><article class="metric"><span class="lbl" id="lbl-allocationUtilizationPercent">Utilisasi alokasi</span><span class="val" id="out-allocationUtilizationPercent" data-out="allocationUtilizationPercent"><span class="num">—</span><span class="unit">%</span></span></article><article class="metric"><span class="lbl" id="lbl-minNatIpsRequired">IP NAT minimum yang diperlukan</span><span class="val" id="out-minNatIpsRequired" data-out="minNatIpsRequired"><span class="num">—</span><span class="unit">IP</span></span></article><article class="metric"><span class="lbl" id="lbl-exhaustionStatus">Status kehabisan port SNAT</span><span class="val" id="out-exhaustionStatus" data-out="exhaustionStatus"><span class="num">—</span></span></article></div>
+<div class="result-actions ro-acts"><button id="copyBtn" type="button">Salin hasil</button><button id="csvBtn" type="button">Ekspor CSV</button></div>
+</section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="Di halaman ini"><h4>Di halaman ini</h4><a href="#about-scope">Tentang dan penerapan</a><a href="#methodology">Cara perhitungannya</a><a href="#faq">Tanya jawab</a><a href="#references">Referensi</a><a href="#nel-tool-graph">Alur kerja rekayasa</a></nav>
+<div class="prose">
+<details class="fb-fold blk" id="about-scope" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">Tentang dan penerapan</span></summary><div class="fb-fold-body"><p>Dua alamat NAT dengan 64.512 port terpakai masing-masing memberi kolam 129.024. Pada 256 port per instans, kolam itu menampung 504 instans. Dua ratus instans mengalokasikan 51.200 port, 39,6825% kolam, dan membutuhkan paling sedikit 1 alamat NAT. Puncak 128 koneksi bersamaan masih di dalam 256 port, jadi contoh bawaan lulus. Pemakaian ulang port bergantung pada 5-tuple tujuan dan aturan NAT penyedia awan.</p><p>Ini perkiraan perencanaan, bukan pengukuran dari perangkat, sistem, atau alat uji yang sedang berjalan.</p><p class="about-meta">Content reviewed: 2026-12-16</p></div></details>
+<details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">Cara perhitungannya</span></summary><div class="fb-fold-body"><p class="eq">Kolam port = IP NAT × port terpakai per IP. Instans maksimum = floor(kolam ÷ port per instans). Port teralokasi = instans × port per instans. IP NAT minimum = port teralokasi ÷ port per IP, dibulatkan ke atas.</p><p>64.512 adalah bawaan perencanaan untuk port ephemeral terpakai, bukan kuota awan yang diukur. Anda dapat mengetik kuota yang didokumentasikan platform. Port teralokasi tetap terhitung meski menganggur. Gagal berarti alokasi melebihi kolam, atau puncak ke satu tujuan melebihi port satu instans, atau puncak klaster melebihi kolam. Peringatan berarti alokasi atau puncak di atas 80%. Halaman ini tidak memodelkan produk NAT awan tertentu.</p></div></details>
+<div class="blk faq" id="faq"><h2>Tanya jawab</h2><h3>Mengapa kolam 129.024?</h3><p>2 × 64.512 = 129.024. 64.512 adalah jumlah port terpakai bawaan dan dapat diubah.</p><h3>Mengapa 504 instans?</h3><p>129.024 ÷ 256 = 504 tepat, jadi pembulatan ke bawah tidak membuang pecahan.</p><h3>Mengapa 200 instans hanya perlu 1 IP NAT?</h3><p>51.200 port teralokasi muat di 64.512 port satu alamat. Alamat kedua adalah cadangan pada contoh ini.</p><h3>Apakah lulus berarti port selalu dapat dipakai ulang?</h3><p>Tidak. Pemakaian ulang bergantung pada 5-tuple tujuan dan aturan NAT penyedia awan.</p></div>
+<section class="blk" id="references"><h2>Referensi</h2><ul class="rel"><li><a href="https://www.rfc-editor.org/rfc/rfc3022">www.rfc-editor.org/rfc/rfc3022</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4787">www.rfc-editor.org/rfc/rfc4787</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6888">www.rfc-editor.org/rfc/rfc6888</a></li></ul></section>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="cloud-nat-port-capacity-calculator" data-primary-workflow="cloud-nat-ports-and-ipv6">
+<div class="section-heading"><div><p class="eyebrow">ALUR KERJA REKAYASA</p><h2 id="nel-tool-graph-title">Lanjutkan alur rekayasa</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Alur saat ini</span><strong>Hitung port SNAT, lalu rencanakan NAT IPv6</strong><p>Ukur kolam port NAT awan, lalu buka perencana NAT IPv6.</p></div><div class="nel-workflow-step"><strong>Langkah 1 dari 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Langkah 1 dari 2" aria-label="Langkah 1 dari 2"><span style="width:50%"></span></div></div></div>
+<div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">Sebelumnya</span><strong>Awal alur</strong></div><a class="nel-tool-graph-card" href="/tools/ipv6-nat-planner/id/"><span class="nel-tool-graph-label">Berikutnya</span><strong>Kalkulator perencanaan IPv6 dan NAT</strong><span class="nel-tool-graph-description">Rencanakan prefiks IPv6, kapasitas NAT44, blok port CGNAT deterministik, serta pengalamatan NAT64 dan DNS64.</span></a></div>
+<h3 class="nel-tool-graph-subtitle">Alat terkait</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/ipv6-nat-planner/id/"><strong>Kalkulator perencanaan IPv6 dan NAT</strong><span class="nel-tool-graph-description">Rencanakan prefiks IPv6, kapasitas NAT44, blok port CGNAT deterministik, serta pengalamatan NAT64 dan DNS64.</span></a><a class="nel-tool-graph-card" href="/tools/vpc-cidr-planner/id/"><strong>Perencana CIDR VPC</strong><span class="nel-tool-graph-description">Potong blok IPv4 yang sama dari prefiks induk. Jumlah blok adalah pangkat dua dari selisih panjang prefiks. Alamat yang dapat dipakai untuk panjang 0 sampai 30 dikurangi 2. IPv6 dan ringkasan rute tetap di halamannya sendiri.</span></a><a class="nel-tool-graph-card" href="/tools/bandwidth-calculator/id/"><strong>Kalkulator bandwidth dan waktu transfer</strong><span class="nel-tool-graph-description">Hitung waktu transfer berkas, laju tautan yang dibutuhkan, kapasitas pengguna bersamaan, dan volume data.</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../../id/about/">Tentang</a><a href="../../../id/contact/">Kontak</a><a href="../../../id/privacy/">Privasi</a><a href="../../../id/terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script type="application/json" id="nel-copy">{"calculate":"Hitung","example":"Muat contoh","reset":"Atur ulang","copy":"Salin hasil","csv":"Ekspor CSV","invalid":"Periksa batas yang ditandai. Hasil sebelumnya telah dihapus.","ready":"Hasil diperbarui dari masukan saat ini.","status":{"pass":"Lulus","warning":"Peringatan","fail":"Gagal"},"errors":{"empty":"Isi sebuah nilai.","invalid-number":"Isi bilangan desimal yang finit.","non-finite":"Nilai harus finit.","overflow":"Perhitungan meluap. Gunakan masukan yang lebih kecil.","bad-unit":"Pilih satuan yang didukung.","nat-ip-range":"Isi 1 sampai 1024 alamat IP NAT.","ports-ip-range":"Isi 1 sampai 65535 port terpakai per IP NAT.","ports-instance-range":"Isi 1 sampai 65535 port teralokasi per instans.","ports-instance-over-ip":"Port per instans tidak boleh melebihi port terpakai pada satu IP NAT.","instance-range":"Isi 0 sampai 10000000 instans backend.","peak-range":"Isi 0 sampai 65535 koneksi bersamaan puncak per instans."}}</script>
+<script src="../js/engine.js?v=20b7cef57aad"></script>
+<script src="../js/app.js?v=41d8f2ad7e42"></script>
+<script src="../js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="../../../assets/js/result-workspace.js?v=20d8fc8f776d"></script>
+</body>
+</html>

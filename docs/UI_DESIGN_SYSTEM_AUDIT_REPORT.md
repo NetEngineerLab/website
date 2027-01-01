@@ -1,9 +1,9 @@
 # NetEngineerLab UI Design System Audit Report
 
 - Standard: NETENGINEERLAB_WEB_UI_DESIGN_SYSTEM_V1.1
-- Public pages checked: 888
-- Tool detail pages checked: 584
-- Tool source CSS checked: 120
+- Public pages checked: 913
+- Tool detail pages checked: 609
+- Tool source CSS checked: 125
 - Errors: 0
 - Warnings: 0
 - Result: **PASS**
