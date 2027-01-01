@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr" data-nel-locale="zh" data-nel-route="topics/storage-iops-raid-performance/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAID 写惩罚、存储 IOPS 与日志保留容量 | NetEngineerLab</title>
+<meta name="description" content="先把 RAID 写惩罚计入随机 IOPS，再核对可用 RAID 容量，以及 NetFlow 或 syslog 保留存储。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="RAID 写惩罚、存储 IOPS 与日志保留容量 | NetEngineerLab">
+<meta property="og:description" content="先把 RAID 写惩罚计入随机 IOPS，再核对可用 RAID 容量，以及 NetFlow 或 syslog 保留存储。">
+<meta property="og:url" content="https://netengineerlab.com/zh/topics/storage-iops-raid-performance/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77">
+<meta name="twitter:title" content="RAID 写惩罚、存储 IOPS 与日志保留容量 | NetEngineerLab">
+<meta name="twitter:description" content="先把 RAID 写惩罚计入随机 IOPS，再核对可用 RAID 容量，以及 NetFlow 或 syslog 保留存储。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"专题","item":"https://netengineerlab.com/zh/topics/"},{"@type":"ListItem","position":3,"name":"RAID 写惩罚、存储 IOPS 与日志/NetFlow 保留容量","item":"https://netengineerlab.com/zh/topics/storage-iops-raid-performance/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"RAID 写惩罚、存储 IOPS 与日志保留容量 | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/storage-iops-raid-performance/","description":"先把 RAID 写惩罚计入随机 IOPS，再核对可用 RAID 容量，以及 NetFlow 或 syslog 保留存储。","inLanguage":"zh-CN","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/server-storage-iops-planner/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/raid-storage-capacity-calculator/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/netflow-ipfix-storage-calculator/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/syslog-eps-storage-calculator/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/zh/topics/server-storage-compute-sizing/"},{"@type":"WebPage","url":"https://netengineerlab.com/zh/topics/network-monitoring-observability/"},{"@type":"WebPage","url":"https://netengineerlab.com/zh/guides/raid-write-penalty-storage-iops-guide/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"RAID 写惩罚、存储 IOPS 与日志保留容量 | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/storage-iops-raid-performance/","description":"先把 RAID 写惩罚计入随机 IOPS，再核对可用 RAID 容量，以及 NetFlow 或 syslog 保留存储。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="topics/storage-iops-raid-performance/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/zh/topics/storage-iops-raid-performance/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/storage-iops-raid-performance/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/storage-iops-raid-performance/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/storage-iops-raid-performance/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/storage-iops-raid-performance/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/storage-iops-raid-performance/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/storage-iops-raid-performance/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"原始 IOPS 相加能否证明 RAID 组满足应用？","acceptedAnswer":{"@type":"Answer","text":"不能。有效 IOPS 要用原始合计除以读比例加上写比例乘 RAID 写惩罚。"}},{"@type":"Question","name":"IOPS 结果能否直接当作 NetFlow 或 syslog 保留容量？","acceptedAnswer":{"@type":"Answer","text":"不能。保留存储随每秒事件或流数、记录大小和保留天数增长。"}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../../data/locales.js?v=82812e30c666"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../../guides/">工程指南</a>
+      <a href="../" aria-current="page">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/storage-iops-raid-performance/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/topics/storage-iops-raid-performance/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/es/topics/storage-iops-raid-performance/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/id/topics/storage-iops-raid-performance/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/storage-iops-raid-performance/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">专题</a><span aria-hidden="true">›</span><span aria-current="page">RAID 写惩罚、存储 IOPS 与日志/NetFlow 保留容量</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">存储</p>
+  <h1>RAID 写惩罚、存储 IOPS 与日志/NetFlow 保留容量</h1>
+  <p class="guide-lead">先看 RAID 写惩罚和有效 IOPS。可用 RAID 容量是另一项核对。NetFlow 和 syslog 保留量随每秒事件数和保留天数增长。</p>
+  <div class="guide-meta"><span>写惩罚</span><span>IOPS</span><span>RAID 容量</span><span>保留</span></div>
+</section>
+<section class="topic-tools" aria-label="相关工具"><div><span class="eyebrow">相关工具</span><strong>服务器存储 IOPS 与吞吐规划计算器</strong><p>用硬盘数量和单盘随机 IOPS 算出阵列原始 IOPS、计入 RAID 写惩罚后的可用 IOPS，以及估算吞吐。</p></div><a href="../../../tools/server-storage-iops-planner/zh/">打开工具 →</a></section>
+<section class="topic-tools" aria-label="相关工具"><div><span class="eyebrow">相关工具</span><strong>RAID 存储容量计算器</strong><p>计算 RAID 0/1/5/6/10/50/60 的可用容量、热备、文件系统预留和重建 URE 风险，或按摄像机码率与保留天数反推硬盘数量。</p></div><a href="../../../tools/raid-storage-capacity-calculator/zh/">打开工具 →</a></section>
+<section class="topic-tools" aria-label="相关工具"><div><span class="eyebrow">相关工具</span><strong>NetFlow 与 IPFIX 存储计算器</strong><p>用每秒导出流数和每条记录字节数，算出采集带宽、每日存储和保留容量。</p></div><a href="../../../tools/netflow-ipfix-storage-calculator/zh/">打开工具 →</a></section>
+<section class="topic-tools" aria-label="相关工具"><div><span class="eyebrow">相关工具</span><strong>Syslog EPS 与日志保留计算器</strong><p>用设备数量、每秒事件数和消息大小，算出集群 EPS、采集带宽、每日日志量和保留存储。</p></div><a href="../../../tools/syslog-eps-storage-calculator/zh/">打开工具 →</a></section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="start">从这里开始</h2>
+  <p>在 <a href="../../../tools/server-storage-iops-planner/zh/">服务器存储 IOPS 与吞吐规划器</a> 里填入盘数、单盘 IOPS、读比例和 RAID 惩罚。用 <a href="../../../tools/raid-storage-capacity-calculator/zh/">RAID 存储容量计算器</a> 核对可用太字节。流量保留用 <a href="../../../tools/netflow-ipfix-storage-calculator/zh/">NetFlow 与 IPFIX 存储计算器</a>，日志保留用 <a href="../../../tools/syslog-eps-storage-calculator/zh/">Syslog EPS 与日志保留计算器</a>。RAID 10 演算见 <a href="../../guides/raid-write-penalty-storage-iops-guide/">RAID 写惩罚与存储 IOPS</a>。</p>
+  <h2 id="checks">要核对什么</h2>
+  <p>有效 IOPS 由原始盘 IOPS、读写比和 RAID 写惩罚算出。RAID 容量是镜像或校验之后的可用空间。NetFlow 存储随每秒流数、记录大小和保留天数增长。Syslog 存储随每秒事件数、消息大小和保留天数增长。IOPS 通过不能证明保留磁盘足够大。</p>
+  <h2 id="sequence">核对顺序</h2>
+  <ol><li>写下盘数、单盘 IOPS、读比例和 RAID 级别。</li><li>读取写惩罚之后的有效 IOPS。</li><li>核对同一组磁盘的可用 RAID 容量。</li><li>核算 NetFlow 或 IPFIX 保留存储。</li><li>按同一保留窗口核算 syslog 保留存储。</li></ol>
+  <h2 id="tasks">按任务选择</h2>
+  <ul><li><strong>读取有效 IOPS</strong> 用 <a href="../../../tools/server-storage-iops-planner/zh/">服务器存储 IOPS 与吞吐规划器</a> 看写惩罚和读写比。</li><li><strong>核对 RAID 容量</strong> 用 <a href="../../../tools/raid-storage-capacity-calculator/zh/">RAID 存储容量计算器</a> 看可用空间。</li><li><strong>核算流量保留</strong> 用 <a href="../../../tools/netflow-ipfix-storage-calculator/zh/">NetFlow 与 IPFIX 存储计算器</a> 看采集磁盘。</li><li><strong>核算日志保留</strong> 用 <a href="../../../tools/syslog-eps-storage-calculator/zh/">Syslog EPS 与日志保留计算器</a> 看每秒事件数。</li></ul>
+  <h2 id="calculators">打开计算器</h2>
+  <div class="guide-related-grid"><a href="../../../tools/server-storage-iops-planner/zh/"><strong>服务器存储 IOPS 与吞吐规划计算器</strong><br>用硬盘数量和单盘随机 IOPS 算出阵列原始 IOPS、计入 RAID 写惩罚后的可用 IOPS，以及估算吞吐。</a><a href="../../../tools/raid-storage-capacity-calculator/zh/"><strong>RAID 存储容量计算器</strong><br>计算 RAID 0/1/5/6/10/50/60 的可用容量、热备、文件系统预留和重建 URE 风险，或按摄像机码率与保留天数反推硬盘数量。</a><a href="../../../tools/netflow-ipfix-storage-calculator/zh/"><strong>NetFlow 与 IPFIX 存储计算器</strong><br>用每秒导出流数和每条记录字节数，算出采集带宽、每日存储和保留容量。</a><a href="../../../tools/syslog-eps-storage-calculator/zh/"><strong>Syslog EPS 与日志保留计算器</strong><br>用设备数量、每秒事件数和消息大小，算出集群 EPS、采集带宽、每日日志量和保留存储。</a></div>
+  <h2 id="sources">依据</h2>
+  <p>下面的文件说明这些量怎么定义。打开链接，对照你填进计算器的数。</p>
+  <ul><li><a href="https://www.snia.org/">SNIA</a>. 比较 IOPS 和吞吐时使用的存储性能术语。</li><li><a href="https://www.rfc-editor.org/rfc/rfc7011">RFC 7011</a>. 核算流量保留时使用的 IPFIX 报文导出。</li></ul>
+  <h2 id="boundary">边界</h2>
+  <p>主机 vCPU、网卡和 RAID 容量规划留在 <a href="../server-storage-compute-sizing/">服务器计算与 RAID 容量</a>。采集轮询负荷留在 <a href="../network-monitoring-observability/">网络监控与可观测性</a>。本专题核算写惩罚后的 IOPS、可用 RAID 空间和保留磁盘。</p>
+  <h2 id="faq">常见问题</h2>
+  <details><summary>原始 IOPS 相加能否证明 RAID 组满足应用？</summary><p>不能。有效 IOPS 要用原始合计除以读比例加上写比例乘 RAID 写惩罚。</p></details><details><summary>IOPS 结果能否直接当作 NetFlow 或 syslog 保留容量？</summary><p>不能。保留存储随每秒事件或流数、记录大小和保留天数增长。</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="topic-storage-iops-raid-performance" aria-label="相关工程工具与指南"><h2 id="related">相关工程工具与指南</h2><ul><li><a href="../../../tools/server-storage-iops-planner/zh/">把 RAID 写惩罚计入随机 IOPS</a></li><li><a href="../../../tools/raid-storage-capacity-calculator/zh/">IOPS 组合之后再核可用 RAID 空间</a></li><li><a href="../../../tools/netflow-ipfix-storage-calculator/zh/">按每秒记录数核算流量保留磁盘</a></li><li><a href="../../../tools/syslog-eps-storage-calculator/zh/">按每秒事件数核算 syslog 保留</a></li><li><a href="../../guides/raid-write-penalty-storage-iops-guide/">按默认 RAID 10 算例核对有效 IOPS</a></li><li><a href="../../guides/server-vcpu-and-nic-ports/">主机 CPU 和网卡端口仍单独核对</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article>
+<aside class="guide-toc" aria-label="本页">
+  <strong>本页</strong>
+  <a href="#main">概览</a>
+  <a href="#start">从这里开始</a>
+  <a href="#checks">要核对什么</a>
+  <a href="#sequence">核对顺序</a>
+  <a href="#tasks">按任务选择</a>
+  <a href="#calculators">打开计算器</a>
+  <a href="#sources">依据</a>
+  <a href="#boundary">边界</a>
+  <a href="#faq">常见问题</a>
+</aside>
+</div>
+<section class="content-section"><h2>相关页面</h2><ul>
+<li><a href="../server-storage-compute-sizing/"><strong>服务器算力、网卡带宽与 RAID 存储</strong></a></li><li><a href="../network-monitoring-observability/"><strong>网络监控与可观测性</strong></a></li>
+</ul></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

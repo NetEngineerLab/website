@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>射频菲涅尔区净空与自由空间损耗计算公式：60% 标准（附在线计算器） | NetEngineerLab</title><meta name="description" content="默认 5 GHz、10 km、天线 30 m、中点障碍 10 m，自由空间损耗 126.42 dB，第一菲涅尔半径 12.25 m，净空 18.53 m，判定通过。附公式与在线计算器。"><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://netengineerlab.com/zh/guides/rf-fresnel-zone-clearance-fspl-guide/">
+<meta property="og:title" content="射频菲涅尔区净空与自由空间损耗计算公式：60% 标准（附在线计算器） | NetEngineerLab">
+<meta property="og:description" content="默认 5 GHz、10 km、天线 30 m、中点障碍 10 m，自由空间损耗 126.42 dB，第一菲涅尔半径 12.25 m，净空 18.53 m，判定通过。附公式与在线计算器。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="射频菲涅尔区净空与自由空间损耗计算公式：60% 标准（附在线计算器） | NetEngineerLab">
+<meta name="twitter:description" content="默认 5 GHz、10 km、天线 30 m、中点障碍 10 m，自由空间损耗 126.42 dB，第一菲涅尔半径 12.25 m，净空 18.53 m，判定通过。附公式与在线计算器。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/zh/guides/rf-fresnel-zone-clearance-fspl-guide/#article","headline":"射频菲涅尔净空和自由空间损耗怎么算","description":"默认 5 GHz、10 km、天线 30 m、中点障碍 10 m，自由空间损耗 126.42 dB，第一菲涅尔半径 12.25 m，净空 18.53 m，判定通过。附公式与在线计算器。","url":"https://netengineerlab.com/zh/guides/rf-fresnel-zone-clearance-fspl-guide/","inLanguage":"zh-CN","datePublished":"2027-01-01","dateModified":"2027-01-01","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/zh/guides/rf-fresnel-zone-clearance-fspl-guide/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"默认 5 GHz、10 km 跳距的自由空间损耗和净空是多少？","acceptedAnswer":{"@type":"Answer","text":"打开后默认是天线 30 m、障碍在 5 km 处高 10 m、K = 1.333。FSPL 为 126.42 dB，F1 为 12.25 m，净空 18.53 m，判定通过。"}},{"@type":"Question","name":"为什么通过线取第一菲涅尔区的 60%？","acceptedAnswer":{"@type":"Answer","text":"路径仍高于障碍、但净空低于 0.6 F1 时，计算器给出警告。默认跳距上 12.25 m 的 60% 是 7.35 m，18.53 m 高于这条线。"}},{"@type":"Question","name":"K = 4/3 怎样改写默认净空？","acceptedAnswer":{"@type":"Answer","text":"地球凸起 = (5 × 5) / (12.75 × 1.333) = 1.47 m。视距高度 28.53 m，10 m 障碍后还剩 18.53 m。"}},{"@type":"Question","name":"菲涅尔净空通过能否证明衰落余量？","acceptedAnswer":{"@type":"Answer","text":"不能。净空核对的是几何关系。衰落余量还要 EIRP、FSPL、接收电平和衰落预留。"}}],"@id":"https://netengineerlab.com/zh/guides/rf-fresnel-zone-clearance-fspl-guide/#faq"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"射频菲涅尔净空和自由空间损耗怎么算","item":"https://netengineerlab.com/zh/guides/rf-fresnel-zone-clearance-fspl-guide/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"射频菲涅尔区净空与自由空间损耗计算公式：60% 标准（附在线计算器） | NetEngineerLab","url":"https://netengineerlab.com/zh/guides/rf-fresnel-zone-clearance-fspl-guide/","description":"默认 5 GHz、10 km、天线 30 m、中点障碍 10 m，自由空间损耗 126.42 dB，第一菲涅尔半径 12.25 m，净空 18.53 m，判定通过。附公式与在线计算器。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="guides/rf-fresnel-zone-clearance-fspl-guide/">
+<meta name="nel-available-locales" content="en,zh">
+<link rel="canonical" href="https://netengineerlab.com/zh/guides/rf-fresnel-zone-clearance-fspl-guide/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/rf-fresnel-zone-clearance-fspl-guide/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/rf-fresnel-zone-clearance-fspl-guide/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/rf-fresnel-zone-clearance-fspl-guide/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=82812e30c666"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../" aria-current="page">工程指南</a>
+      <a href="../../topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/rf-fresnel-zone-clearance-fspl-guide/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/guides/rf-fresnel-zone-clearance-fspl-guide/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">指南</a><span aria-hidden="true">›</span><span aria-current="page">射频菲涅尔净空和自由空间损耗怎么算</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">微波</p><h1>射频菲涅尔净空和自由空间损耗怎么算</h1><p class="guide-lead">微波跳距要同时核对自由空间路径损耗（FSPL）和第一菲涅尔区净空。计算器默认加载 5 GHz、10 km、收发高度 30 m、障碍在 5 km 处高 10 m、K = 1.333。默认结果是 FSPL 126.42 dB，中点和障碍处第一区半径都是 12.25 m，60% 净空 7.35 m，地球凸起 1.47 m，视距高度 28.53 m，净空 18.53 m，判定通过。</p><div class="guide-meta"><span>FSPL 126.42 dB</span><span>F1 12.25 m</span><span>净空 18.53 m</span><span>通过</span></div></section><div class="guide-tool-link"><strong>射频菲涅尔区与自由空间损耗计算器</strong><p>默认加载 5 GHz、10 km、天线 30 m / 30 m、障碍 5 km 处高 10 m、K = 1.333。</p><a href="../../../tools/rf-fresnel-zone-fspl-calculator/zh/">菲涅尔区与自由空间损耗在线计算器</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="formula">核心计算公式</h2>
+<p>计算器使用公里/吉赫形式的自由空间损耗、17.32 第一区近似、障碍处半径的 60%，以及按所填 K 因子计算的地球凸起。</p>
+<div class="guide-formula"><p>FSPL dB = 20 log10(D km) + 20 log10(f MHz) + 32.44</p></div>
+<div class="guide-formula"><p>F1 m = 17.32 × sqrt(d1 × d2 / (f GHz × D km))</p></div>
+<div class="guide-formula"><p>60% 净空 = 0.6 × 障碍处 F1</p></div>
+<div class="guide-formula"><p>地球凸起 m = (d1 × d2) / (12.75 × K)</p></div>
+<div class="guide-formula"><p>视距高度 = 发端高度 + (收端高度 − 发端高度) × (d1 / D) − 凸起；净空 = 视距高度 − 障碍高度</p></div>
+<h2 id="case">10 km 默认算例</h2>
+<p>打开后的默认输入是 5 GHz、10 km、30 m 和 30 m、障碍在 5 km 处高 10 m、K = 1.333。</p>
+<div class="guide-formula"><p>FSPL = 20 log10(10) + 20 log10(5000) + 32.44 = 126.42 dB</p></div>
+<div class="guide-formula"><p>中点 F1 = 障碍处 F1 = 17.32 × sqrt(5 × 5 / (5 × 10)) = 12.25 m</p></div>
+<div class="guide-formula"><p>60% 净空 = 0.6 × 12.25 = 7.35 m</p></div>
+<div class="guide-formula"><p>凸起 = (5 × 5) / (12.75 × 1.333) = 1.47 m</p></div>
+<div class="guide-formula"><p>视距高度 = 30 − 1.47 = 28.53 m；净空 = 28.53 − 10 = 18.53 m</p></div>
+<p>只把障碍高度改成 20 m 时，净空变成 8.53 m，仍高于 7.35 m，判定仍是通过。20 m 是改过输入后的结果。</p>
+<h2 id="results">计算结果汇总</h2>
+<table><thead><tr><th>项目</th><th>默认结果</th></tr></thead><tbody>
+<tr><td>自由空间损耗</td><td>126.42 dB</td></tr>
+<tr><td>中点 / 障碍处 F1</td><td>12.25 m / 12.25 m</td></tr>
+<tr><td>60% 净空</td><td>7.35 m</td></tr>
+<tr><td>地球凸起</td><td>1.47 m</td></tr>
+<tr><td>视距高度 / 净空</td><td>28.53 m / 18.53 m</td></tr>
+<tr><td>余量 / 净空百分比</td><td>11.18 m / 151.3%</td></tr>
+<tr><td>判定</td><td>通过</td></tr>
+</tbody></table>
+<h2 id="status">状态、告警与风险解读</h2>
+<p>通过表示净空不低于障碍处第一区半径的 60%。警告表示路径仍高于障碍，但净空低于这条 60% 线。失败表示障碍切断几何视距，净空为负。</p>
+<p>净空通过不能证明衰落余量。雨衰、多径和天线对准仍要在链路预算和可用度计算器里核对。</p>
+<h2 id="standards">工程标准与常用门限</h2>
+<p>ITU-R P.526 说明绕射和菲涅尔净空。ITU-R P.530 说明地面视距设计，包括地球半径因子 K。计算器默认 K = 1.333，对应常用的 4/3 地球模型。</p>
+<p>60% 是计算器用来区分通过和警告的门限。有的运维单位在 0.6 F1 之外再加固定米数，那一项不在这台计算器里。</p>
+<h2 id="boundary">边界条件与多场景对比</h2>
+<p>同一条 10 km 路径改到 18 GHz 后，FSPL 变成 137.55 dB，F1 变成 6.45 m。天线和障碍高度没改，净空仍是 18.53 m。频率改变的是损耗和菲涅尔半径，不是几何视距高度。</p>
+<p>这里的 FSPL 只是自由空间损耗。它不是衰落余量，也不是光纤光功率预算。</p>
+<h2 id="faq">常见问题</h2><details><summary>默认 5 GHz、10 km 跳距的自由空间损耗和净空是多少？</summary><p>打开后默认是天线 30 m、障碍在 5 km 处高 10 m、K = 1.333。FSPL 为 126.42 dB，F1 为 12.25 m，净空 18.53 m，判定通过。</p></details><details><summary>为什么通过线取第一菲涅尔区的 60%？</summary><p>路径仍高于障碍、但净空低于 0.6 F1 时，计算器给出警告。默认跳距上 12.25 m 的 60% 是 7.35 m，18.53 m 高于这条线。</p></details><details><summary>K = 4/3 怎样改写默认净空？</summary><p>地球凸起 = (5 × 5) / (12.75 × 1.333) = 1.47 m。视距高度 28.53 m，10 m 障碍后还剩 18.53 m。</p></details><details><summary>菲涅尔净空通过能否证明衰落余量？</summary><p>不能。净空核对的是几何关系。衰落余量还要 EIRP、FSPL、接收电平和衰落预留。</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-rf-fresnel-zone-clearance-fspl-guide" aria-label="相关工程工具与指南"><h2 id="related">相关工程工具与指南</h2><ul><li><a href="../../../tools/rf-fresnel-zone-fspl-calculator/zh/">复算自由空间损耗和 60% 菲涅尔净空</a></li><li><a href="../../../tools/wireless-link-budget-calculator/zh/">净空核对后再看衰落余量</a></li><li><a href="../wireless-link-budget-fade-margin/">衰落余量是另一项跳距核对</a></li><li><a href="../5g-nr-throughput-calculation-guide/">NR 峰值速率不能代替路径净空</a></li><li><a href="../../topics/microwave-point-to-point-links/">微波点对点链路专题</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="本页"><strong>本页</strong><ul><li><a href="#formula">核心计算公式</a></li><li><a href="#case">10 km 默认算例</a></li><li><a href="#results">计算结果汇总</a></li><li><a href="#status">状态、告警与风险解读</a></li><li><a href="#standards">工程标准与常用门限</a></li><li><a href="#boundary">边界条件与多场景对比</a></li><li><a href="#faq">常见问题</a></li><li><a href="#related">相关工程工具与指南</a></li></ul></aside></div><p class="hub-return">属于<a href="../../topics/microwave-point-to-point-links/">微波点对点链路</a>专题。</p></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>GPON and XGS-PON Coexistence Budget: WDM1r Margin Formula | NetEngineerLab</title><meta name="description" content="Default C+, N2, WDM1r, 10 km and 1:32 prints GPON margin 5.4 dB and XGS-PON margin 3.7 dB. Class budgets, insertion loss and the live calculator."><link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/css/site.css"><link rel="stylesheet" href="../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="en_US"><meta property="og:url" content="https://netengineerlab.com/guides/gpon-xgs-pon-coexistence-power-budget/">
+<meta property="og:title" content="GPON and XGS-PON Coexistence Budget: WDM1r Margin Formula | NetEngineerLab">
+<meta property="og:description" content="Default C+, N2, WDM1r, 10 km and 1:32 prints GPON margin 5.4 dB and XGS-PON margin 3.7 dB. Class budgets, insertion loss and the live calculator.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GPON and XGS-PON Coexistence Budget: WDM1r Margin Formula | NetEngineerLab">
+<meta name="twitter:description" content="Default C+, N2, WDM1r, 10 km and 1:32 prints GPON margin 5.4 dB and XGS-PON margin 3.7 dB. Class budgets, insertion loss and the live calculator.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/guides/gpon-xgs-pon-coexistence-power-budget/#article","headline":"How to check a GPON and XGS-PON coexistence budget","description":"Default C+, N2, WDM1r, 10 km and 1:32 prints GPON margin 5.4 dB and XGS-PON margin 3.7 dB. Class budgets, insertion loss and the live calculator.","url":"https://netengineerlab.com/guides/gpon-xgs-pon-coexistence-power-budget/","inLanguage":"en","datePublished":"2027-01-01","dateModified":"2027-01-01","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/guides/gpon-xgs-pon-coexistence-power-budget/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What margin does the default C+ / N2 WDM1r plant print?","acceptedAnswer":{"@type":"Answer","text":"Opened defaults are 10 km, 1:32, 6 splices, 4 connectors and 3 dB safety. GPON margin is 5.4 dB and XGS-PON margin is 3.7 dB. The verdict is pass."}},{"@type":"Question","name":"How much insertion loss does WDM1r add compared with CEx?","acceptedAnswer":{"@type":"Answer","text":"Blank IL fields use 0.8 dB GPON and 1.0 dB XGS-PON for WDM1r, and 1.2 dB on both systems for CEx. On the default plant, CEx lowers the margins to 5 dB and 3.5 dB."}},{"@type":"Question","name":"Does a 1:32 pass still pass at 1:64?","acceptedAnswer":{"@type":"Answer","text":"Not on the default C+ / N2 plant. Changing only the split to 1:64 prints GPON margin 1.9 dB and XGS-PON margin 0.2 dB, which is a warn."}},{"@type":"Question","name":"Can a passing coexistence budget replace an ONU receive check?","acceptedAnswer":{"@type":"Answer","text":"No. The budget is a design loss against the class maximum. ONU receive power is a field reading against sensitivity."}}],"@id":"https://netengineerlab.com/guides/gpon-xgs-pon-coexistence-power-budget/#faq"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"How to check a GPON and XGS-PON coexistence budget","item":"https://netengineerlab.com/guides/gpon-xgs-pon-coexistence-power-budget/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=cfe5034132d8">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"GPON and XGS-PON Coexistence Budget: WDM1r Margin Formula | NetEngineerLab","url":"https://netengineerlab.com/guides/gpon-xgs-pon-coexistence-power-budget/","description":"Default C+, N2, WDM1r, 10 km and 1:32 prints GPON margin 5.4 dB and XGS-PON margin 3.7 dB. Class budgets, insertion loss and the live calculator.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="en">
+<meta name="nel-route" content="guides/gpon-xgs-pon-coexistence-power-budget/">
+<meta name="nel-available-locales" content="en,zh">
+<link rel="canonical" href="https://netengineerlab.com/guides/gpon-xgs-pon-coexistence-power-budget/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/gpon-xgs-pon-coexistence-power-budget/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/gpon-xgs-pon-coexistence-power-budget/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/gpon-xgs-pon-coexistence-power-budget/">
+<link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../data/locales.js?v=82812e30c666"></script>
+<script defer src="../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Network Engineering Intelligence Platform</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../" aria-current="page">Guides</a>
+      <a href="../../topics/">Topics</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">English</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/gpon-xgs-pon-coexistence-power-budget/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>English</small></a><a class="language-option" role="menuitem" href="/zh/guides/gpon-xgs-pon-coexistence-power-budget/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinese</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">›</span><a href="../">Guides</a><span aria-hidden="true">›</span><span aria-current="page">How to check a GPON and XGS-PON coexistence budget</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">FTTH</p><h1>How to check a GPON and XGS-PON coexistence budget</h1><p class="guide-lead">Gigabit PON (GPON) and 10-Gigabit Symmetric PON (XGS-PON) share one optical distribution network (ODN) through a coexistence element. The calculator opens on GPON C+, XGS-PON N2, WDM1r, 10 km, 1:32 split, 6 splices, 4 connectors and 3 dB safety. That default prints GPON worst loss 26.6 dB, margin 5.4 dB, XGS-PON worst loss 27.3 dB, margin 3.7 dB, and a pass.</p><div class="guide-meta"><span>WDM1r</span><span>GPON margin 5.4 dB</span><span>XGS margin 3.7 dB</span><span>1:32</span></div></section><div class="guide-tool-link"><strong>PON Coexistence WDM Budget Calculator</strong><p>Default load is C+, N2, WDM1r, 10 km, 1:32, 6 splices at 0.1 dB, 4 connectors at 0.3 dB and 3 dB safety. Blank IL fields use 0.8 dB GPON and 1.0 dB XGS-PON.</p><a href="../../tools/pon-coexistence-wdm-budget-calculator/">Open the coexistence budget calculator</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="formula">Core formula</h2>
+<p>Each wavelength path adds fiber loss, splitter loss, splices, connectors, coexistence insertion loss and safety margin. Margin is the class maximum budget minus the worse of the two wavelengths in that system.</p>
+<div class="guide-formula"><p>Path loss = km × α(λ) + split + splices × splice dB + connectors × connector dB + IL + safety</p></div>
+<div class="guide-formula"><p>Margin = class max budget − max(downstream path, upstream path)</p></div>
+<p>WDM1r default insertion loss is 0.8 dB on GPON and 1.0 dB on XGS-PON. CEx uses 1.2 dB on both. Fiber coefficients in the calculator are 0.40 dB/km at 1270 nm, 0.35 at 1310 nm, 0.25 at 1490 nm and 0.22 at 1577 nm. A 1:32 split is 17.5 dB.</p>
+<h2 id="case">Worked 10 km example</h2>
+<p>Opened defaults: C+, N2, WDM1r, 10 km, 1:32, 6 × 0.1 dB splices, 4 × 0.3 dB connectors, 3 dB safety.</p>
+<div class="guide-formula"><p>Splice total = 0.6 dB; connector total = 1.2 dB; split = 17.5 dB</p></div>
+<div class="guide-formula"><p>GPON 1490 nm = 2.5 + 17.5 + 0.6 + 1.2 + 0.8 + 3 = 25.6 dB</p></div>
+<div class="guide-formula"><p>GPON 1310 nm = 3.5 + 17.5 + 0.6 + 1.2 + 0.8 + 3 = 26.6 dB</p></div>
+<div class="guide-formula"><p>XGS-PON 1577 nm = 2.2 + 17.5 + 0.6 + 1.2 + 1.0 + 3 = 25.5 dB</p></div>
+<div class="guide-formula"><p>XGS-PON 1270 nm = 4.0 + 17.5 + 0.6 + 1.2 + 1.0 + 3 = 27.3 dB</p></div>
+<div class="guide-formula"><p>GPON margin = 32 − 26.6 = 5.4 dB; XGS-PON margin = 31 − 27.3 = 3.7 dB</p></div>
+<p>CEx on the same plant raises GPON IL to 1.2 dB and XGS-PON IL to 1.2 dB. That changed row prints GPON margin 5 dB and XGS-PON margin 3.5 dB.</p>
+<h2 id="results">Result summary</h2>
+<table><thead><tr><th>Item</th><th>Default result</th></tr></thead><tbody>
+<tr><td>GPON 1490 / 1310 nm</td><td>25.6 dB / 26.6 dB</td></tr>
+<tr><td>XGS-PON 1577 / 1270 nm</td><td>25.5 dB / 27.3 dB</td></tr>
+<tr><td>GPON C+ budget / margin</td><td>32 dB / 5.4 dB</td></tr>
+<tr><td>XGS-PON N2 budget / margin</td><td>31 dB / 3.7 dB</td></tr>
+<tr><td>Bottleneck</td><td>xgs</td></tr>
+<tr><td>Verdict</td><td>pass</td></tr>
+</tbody></table>
+<h2 id="status">Status, warning and risk</h2>
+<p>The default verdict is pass because both margins are at least 3 dB. Margin below 0 dB is fail. Margin below 3 dB, or a worst-path loss below the class minimum, is warn.</p>
+<p>Changing the split to 1:64 keeps the other defaults and prints GPON margin 1.9 dB and XGS-PON margin 0.2 dB, with a warn. That 1:64 row is a changed input.</p>
+<h2 id="standards">Standards and thresholds</h2>
+<p>ITU-T G.984.2 lists GPON B+ 28 dB, C+ 32 dB and C++ 35 dB. ITU-T G.9807.1 lists XGS-PON N1 29 dB, N2 31 dB, E1 33 dB and E2 35 dB. ITU-T G.9805 describes the coexistence element.</p>
+<p>The 3 dB warn line is the calculator threshold, not a substitute for the operator residual-margin rule. Connector and splice values are planning defaults.</p>
+<h2 id="boundary">Boundary comparison</h2>
+<p>B+ with N1 on the default 10 km 1:32 WDM1r plant prints GPON margin 1.4 dB and XGS-PON margin 1.7 dB, both warn. C+ with E1 prints GPON margin 5.4 dB and XGS-PON margin 5.7 dB, pass.</p>
+<p>This budget does not replace an OTDR trace, an ONU receive reading or a PON port bandwidth count.</p>
+<h2 id="faq">Frequently asked questions</h2><details><summary>What margin does the default C+ / N2 WDM1r plant print?</summary><p>Opened defaults are 10 km, 1:32, 6 splices, 4 connectors and 3 dB safety. GPON margin is 5.4 dB and XGS-PON margin is 3.7 dB. The verdict is pass.</p></details><details><summary>How much insertion loss does WDM1r add compared with CEx?</summary><p>Blank IL fields use 0.8 dB GPON and 1.0 dB XGS-PON for WDM1r, and 1.2 dB on both systems for CEx. On the default plant, CEx lowers the margins to 5 dB and 3.5 dB.</p></details><details><summary>Does a 1:32 pass still pass at 1:64?</summary><p>Not on the default C+ / N2 plant. Changing only the split to 1:64 prints GPON margin 1.9 dB and XGS-PON margin 0.2 dB, which is a warn.</p></details><details><summary>Can a passing coexistence budget replace an ONU receive check?</summary><p>No. The budget is a design loss against the class maximum. ONU receive power is a field reading against sensitivity.</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-gpon-xgs-pon-coexistence-power-budget" aria-label="Related engineering tools and guides"><h2 id="related">Related engineering tools and guides</h2><ul><li><a href="../../tools/pon-coexistence-wdm-budget-calculator/">Recheck WDM1r margin on both wavelength sets</a></li><li><a href="../../tools/pon-splitter-loss/">Read splitter insertion loss before the class budget</a></li><li><a href="../pon-splitter-loss-guide/">Keep cascade splitter loss in the same ODN</a></li><li><a href="../onu-rx-power-troubleshooting/">A passing budget is not an ONU receive reading</a></li><li><a href="../../topics/ftth-xgs-pon-upgrade/">FTTH XGS-PON upgrade topic</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#formula">Core formula</a></li><li><a href="#case">Worked 10 km example</a></li><li><a href="#results">Result summary</a></li><li><a href="#status">Status, warning and risk</a></li><li><a href="#standards">Standards and thresholds</a></li><li><a href="#boundary">Boundary comparison</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related engineering tools and guides</a></li></ul></aside></div><p class="hub-return">Part of the <a href="../../topics/ftth-xgs-pon-upgrade/">FTTH XGS-PON upgrade</a> topic.</p></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Professional online tools for telecom and network engineers.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Footer navigation">
+      <a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>
