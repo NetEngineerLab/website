@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-telecom-solar-battery-sizing-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-8d1faf44570d";
+const CACHE = "nel-telecom-solar-battery-sizing-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-9d3ea72f0913";
 const CORE = [
   "./",
   "./index.html",
@@ -17,7 +17,7 @@ const CORE = [
   "./js/engine.js?v=0a575bec2bc5",
   "./js/deep-workflow.js?v=20261107-solar-bw3",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
-  "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
+  "../../assets/js/pt-br-launch-runtime.js?v=f8b937584068",
   "../../assets/css/pilot-locale-toc.css?v=20261206toc",
   "../../assets/css/result-workspace.css?v=5258447fed29",
   "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",

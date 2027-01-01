@@ -17,9 +17,9 @@ module.exports = {
   seo: L(
     "5G NR ARFCN Frequency Calculator | NetEngineerLab",
     "5G NR ARFCN 频点与 GSCN 计算器 | NetEngineerLab",
-    "Calculadora de ARFCN 5G NR | NetEngineerLab",
+    "Calculadora de ARFCN y frecuencia 5G NR | NetEngineerLab",
     "Kalkulator ARFCN 5G NR | NetEngineerLab",
-    "Calculadora de ARFCN 5G NR | NetEngineerLab"
+    "Calculadora de ARFCN e frequência 5G NR | NetEngineerLab"
   ),
   description: L(
     "Convert NR-ARFCN and carrier frequency with the 3GPP TS 38.104 global raster, then read nearest GSCN, SS_REF and matching bands.",

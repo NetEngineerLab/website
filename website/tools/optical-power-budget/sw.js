@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-optical-power-budget-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-f2c33f28d004";
+const CACHE = "nel-optical-power-budget-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-677ba614f2df";
 const CORE = [
   "./index.html",
   "./",
@@ -27,7 +27,7 @@ const CORE = [
   "./js/app-v3.js?v=20261107-opb-bw4",
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
-  "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
+  "../../assets/js/pt-br-launch-runtime.js?v=f8b937584068",
   "../../assets/css/result-workspace.css?v=5258447fed29",
   "../../assets/js/result-workspace.js?v=9dca2ad7db2c",
   "../../assets/css/tool-handoff.css?v=21234a1e7e7d",
