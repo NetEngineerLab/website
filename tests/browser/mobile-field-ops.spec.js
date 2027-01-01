@@ -1,14 +1,15 @@
 const { test, expect } = require("@playwright/test");
 
 const tools = [
-  ["pon-splitter-loss", "#distance", "18.5"],
+  // Sticky KPIs show the first two results. Edit a control that changes those values.
+  ["pon-splitter-loss", "#preset", "1x32"],
   ["onu-rx-power", "#measuredRx", "-23.5"],
   ["stp-path-cost-calculator", "#pathA", "1000, 1000"],
   ["poe-power-budget-calculator", "#deviceCount", "12"],
   ["dns-ttl-propagation-calculator", "#oldTtl", "7200"],
   ["fiber-latency-calculator", "#distance", "42"],
   ["fiber-loss", "#distance", "16"],
-  ["pon-distance", "#plannedDistance", "9.5"],
+  ["pon-distance", "#margin", "4.5"],
   ["optical-power-budget", "#distance", "14"],
   ["ups-capacity-battery-runtime-calculator", "#loadKW", "85"]
 ];
@@ -42,7 +43,7 @@ function route(slug, locale) {
 
 async function openTool(page, slug, locale) {
   await page.addInitScript(() => localStorage.setItem("nel_cookie_consent_v1", "false"));
-  await page.goto(route(slug, locale), { waitUntil: "domcontentloaded" });
+  await page.goto(route(slug, locale), { waitUntil: "load" });
   await expect(page.locator(".nel-result-workspace")).toBeVisible();
   await page.evaluate(() => {
     const active = document.activeElement;
@@ -121,9 +122,13 @@ test.describe("mobile field ops", () => {
         await expect(bar.getByRole("button", { name: copyShort[locale], exact: true })).toBeVisible();
         const before = (await page.locator(".nel-field-ops-kpis").innerText()).trim();
         expect(before).not.toBe("");
-        await page.locator(input).fill(value);
-        await page.locator(input).dispatchEvent("change");
-        await page.locator(input).blur();
+        const control = page.locator(input);
+        if (await control.evaluate((el) => el.tagName === "SELECT")) await control.selectOption(value);
+        else {
+          await control.fill(value);
+          await control.dispatchEvent("change");
+          await control.blur();
+        }
         await expect.poll(async () => (await page.locator(".nel-field-ops-kpis").innerText()).trim(), { timeout: 5000 }).not.toBe(before);
         await bar.getByRole("button", { name: resultsLabel[locale], exact: true }).click();
         await expect(page.locator(".nel-field-ops")).toBeHidden();

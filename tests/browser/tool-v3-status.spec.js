@@ -6,14 +6,14 @@ for(const slug of ['poe-voltage-drop-calculator','wireless-link-budget-calculato
  test(`${slug} ${locale}: domain status classes use production status tokens and recover from invalid`,async({page})=>{
   const suffix=locale==='en'?'':locale+'/';
   const dismissCookie=async()=>{const reject=page.locator('.nel-cookie-reject');if(await reject.isVisible())await reject.click();};
-  await page.goto('/tools/optical-power-budget/'+suffix,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
+  await page.goto('/tools/optical-power-budget/'+suffix,{waitUntil:'load'});await page.evaluate(()=>document.fonts.ready);
   await dismissCookie();
   const reference={};
   for(const [state,value,canonical]of [['pass',3,'st-pass'],['warning',4,'st-marginal'],['fail',40,'st-fail']]){
    await page.locator('#engineeringMargin').fill(String(value));await expect(page.locator('#healthBadge')).toHaveClass(new RegExp('\\b'+canonical+'\\b'));
    reference[state]=await profile(page.locator('#healthBadge'));
   }
-  await page.goto('/tools/'+slug+'/'+suffix,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
+  await page.goto('/tools/'+slug+'/'+suffix,{waitUntil:'load'});await page.evaluate(()=>document.fonts.ready);
   await dismissCookie();
   const badge=page.locator('#status');
   const fill=async(id,value)=>{const input=page.locator('#'+id);if(await input.evaluate(node=>node.tagName==='SELECT'))await input.selectOption(String(value));else await input.fill(String(value));};

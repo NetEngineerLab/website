@@ -18,7 +18,7 @@ test.describe("Three network tools", () => {
       test(`${item.folder || "en"} ${viewport.width} service CIDR, NETCONF, and RESTCONF`, async ({ page }) => {
         await page.setViewportSize(viewport);
 
-        const cidr = await page.goto("/tools/kubernetes-service-cidr-planner/" + item.folder, { waitUntil: "domcontentloaded" });
+        const cidr = await page.goto("/tools/kubernetes-service-cidr-planner/" + item.folder, { waitUntil: "load" });
         expect(cidr.status()).toBeLessThan(400);
         await expect(page.locator("#usableOut")).toContainText("254");
         await expect(page.locator("#staticOut")).toContainText("10.96.0.1");
@@ -31,20 +31,20 @@ test.describe("Three network tools", () => {
         await expect(page.locator("#slotsOut")).toContainText("13");
         await expect(page.locator("#dynamicOut")).toContainText("0");
 
-        const netconf = await page.goto("/tools/netconf-rpc-builder/" + item.folder, { waitUntil: "domcontentloaded" });
+        const netconf = await page.goto("/tools/netconf-rpc-builder/" + item.folder, { waitUntil: "load" });
         expect(netconf.status()).toBeLessThan(400);
         await expect(page.locator("#requestOut")).toContainText("<get-config>");
         await expect(page.locator("#requestOut")).toContainText('message-id="101"');
         await expect(page.locator("#requestOut")).toContainText("<running/>");
         await expect(page.locator("#requestOut")).toContainText("urn:ietf:params:xml:ns:netconf:base:1.0");
 
-        const restconf = await page.goto("/tools/restconf-request-builder/" + item.folder, { waitUntil: "domcontentloaded" });
+        const restconf = await page.goto("/tools/restconf-request-builder/" + item.folder, { waitUntil: "load" });
         expect(restconf.status()).toBeLessThan(400);
         await expect(page.locator("#requestOut")).toContainText("GET /restconf/data/example-jukebox:jukebox HTTP/1.1");
         await expect(page.locator("#requestOut")).toContainText("Host: example.com");
         await expect(page.locator("#requestOut")).toContainText("Accept: application/yang-data+json");
 
-        const directory = await page.goto(item.dir, { waitUntil: "domcontentloaded" });
+        const directory = await page.goto(item.dir, { waitUntil: "load" });
         expect(directory.status()).toBeLessThan(400);
         for (const slug of ["kubernetes-service-cidr-planner", "netconf-rpc-builder", "restconf-request-builder"]) {
           const link = page.locator(`a.open[href*="${slug}"]`).first();

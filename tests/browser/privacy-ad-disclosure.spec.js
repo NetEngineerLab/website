@@ -2,7 +2,7 @@ const {test,expect}=require("@playwright/test");
 // AdSense readiness: advertising disclosure on the privacy pages, en/zh/es.
 for(const path of ["/privacy/","/zh/privacy/","/es/privacy/"]){
   test(`${path} has the advertising disclosure and keeps GA4/local data text`,async({page})=>{
-    await page.goto(path,{waitUntil:"domcontentloaded"});
+    await page.goto(path,{waitUntil:"load"});
     const s=page.locator("#advertising + p");
     await expect(page.locator("#advertising")).toBeVisible();
     await expect(page.locator('main a[href="https://adssettings.google.com"]')).toHaveCount(1);

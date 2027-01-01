@@ -81,7 +81,7 @@ test.describe("Five network planners", () => {
       test(`${locale.id} ${viewport.width} calculates and lists the five tools`, async ({ page }) => {
         await page.setViewportSize(viewport);
         for (const tool of tools) {
-          const response = await page.goto(`/tools/${tool.slug}/${locale.suffix}`, { waitUntil: "domcontentloaded" });
+          const response = await page.goto(`/tools/${tool.slug}/${locale.suffix}`, { waitUntil: "load" });
           expect(response.status()).toBeLessThan(400);
           await page.waitForFunction((selector) => {
             const node = document.querySelector(selector);
@@ -95,7 +95,7 @@ test.describe("Five network planners", () => {
           }));
           expect(overflow.scroll).toBeLessThanOrEqual(overflow.inner + 1);
         }
-        const directory = await page.goto(locale.dir, { waitUntil: "domcontentloaded" });
+        const directory = await page.goto(locale.dir, { waitUntil: "load" });
         expect(directory.status()).toBeLessThan(400);
         for (const tool of tools) {
           const card = page.locator("article.tool-card", { hasText: tool.names[locale.id] });

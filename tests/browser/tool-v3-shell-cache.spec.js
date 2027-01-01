@@ -4,7 +4,7 @@ const site=path.resolve(__dirname,'../../website');
 
 test('shared header native controls retain the same typography tokens as the production shell',async({page})=>{
  for(const slug of ['optical-power-budget','poe-voltage-drop-calculator','wireless-link-budget-calculator'])for(const locale of ['en','zh','es']){
-  await page.goto('/tools/'+slug+'/'+(locale==='en'?'':locale+'/'),{waitUntil:'networkidle'});
+  await page.goto('/tools/'+slug+'/'+(locale==='en'?'':locale+'/'),{waitUntil:'load'});
   await page.evaluate(()=>document.fonts.ready);
   for(const width of [390,960,1280]){
    await page.setViewportSize({width,height:900});
@@ -25,7 +25,7 @@ test('shared header native controls retain the same typography tokens as the pro
 
 for(const slug of ['poe-voltage-drop-calculator','wireless-link-budget-calculator'])for(const locale of ['en','zh','es']){
  test(`${slug}/${locale} has one visible breadcrumb and a centered responsive workbench`,async({page})=>{
-  await page.goto('/tools/'+slug+'/'+(locale==='en'?'':locale+'/'),{waitUntil:'networkidle'});
+  await page.goto('/tools/'+slug+'/'+(locale==='en'?'':locale+'/'),{waitUntil:'load'});
   for(const width of [2250,1440,1280,1101,1100,961,960,900,801,769,768,390,375,320]){
    await page.setViewportSize({width,height:900});
    await expect(page.locator('.tool-head .crumbs')).toHaveCount(1);
@@ -70,7 +70,7 @@ test('a real worker upgrade rejects another tool cache and keeps exact-version a
  test.setTimeout(90000);
  const server=await fixtureServer(),context=await browser.newContext({serviceWorkers:'allow',viewport:{width:1280,height:900}});
  try{
-  const page=await context.newPage();await page.goto(server.origin+'/404.html');
+  const page=await context.newPage();await page.goto(server.origin+'/404.html',{waitUntil:'load'});
   const poison='/* deliberately stale foreign tool fixture */ body { color: rgb(111, 1, 1); }';
   await page.evaluate(async({origin,poison})=>{const cache=await caches.open('nel-fiber-loss-browser-legacy');await cache.put(origin+'/assets/css/fb-v3-prod.css?v=legacy',new Response(poison,{headers:{'Content-Type':'text/css'}}));},{origin:server.origin,poison});
   await page.goto(server.origin+'/tools/poe-voltage-drop-calculator/zh/',{waitUntil:'load'});

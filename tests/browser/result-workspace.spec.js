@@ -40,7 +40,7 @@ test.describe("share, compare, and engineering report", () => {
       await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
-      await page.goto(route(slug, locale), { waitUntil: "networkidle" });
+      await page.goto(route(slug, locale), { waitUntil: "load" });
       await ready(page, slug);
       const workspace = page.locator(".nel-result-workspace");
       for (const label of labels[locale]) await expect(workspace.getByRole("button", { name: label, exact: true })).toBeVisible();
@@ -60,7 +60,7 @@ test.describe("share, compare, and engineering report", () => {
       expect(sharedUrl.pathname).toBe(new URL(page.url()).pathname);
       expect(sharedUrl.search).toBe(new URL(page.url()).search);
 
-      await page.goto(shared, { waitUntil: "networkidle" });
+      await page.goto(shared, { waitUntil: "load" });
       await ready(page, slug);
       await expect(page.locator(input)).toHaveValue(value);
       await expect.poll(async () => (await page.locator(result).innerText()).trim(), { timeout: 5000 }).not.toBe("");

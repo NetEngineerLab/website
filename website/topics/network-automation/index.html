@@ -39,8 +39,8 @@
 <script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does either page open a session?","acceptedAnswer":{"@type":"Answer","text":"No. The NETCONF page writes the rpc element and leaves the XML on the page. The RESTCONF page writes the HTTP request and does not send it. Host is only a header line."}},{"@type":"Question","name":"Can delete-config target the running datastore?","acceptedAnswer":{"@type":"Answer","text":"No. This page accepts candidate or startup for delete-config. RFC 6241 does not use delete-config on the running configuration."}},{"@type":"Question","name":"Why is the RESTCONF root /restconf?","acceptedAnswer":{"@type":"Answer","text":"RFC 8040 uses /restconf in its examples. Change the field when the server you have in mind uses another root. This page does not discover a root."}}]}</script>
 <link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
-<link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../data/locales.js?v=7789cba6302b"></script>
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../data/locales.js?v=5981af980b8b"></script>
 <script defer src="../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -102,7 +102,7 @@
   <div class="guide-related-grid">
     <a href="../../tools/netconf-rpc-builder/"><strong>NETCONF RPC Builder</strong><br>One rpc element, the base namespace, and the datastore rules from RFC 6241.</a>
     <a href="../../tools/restconf-request-builder/"><strong>RESTCONF Request Builder</strong><br>One HTTP/1.1 request, the example root /restconf, and the yang-data media types from RFC 8040.</a>
-  <a href="../../../tools/yang-path-explorer/"><strong>YANG path explorer</strong><br>Use this to arrange a module and nodes into a YANG path and a RESTCONF data path. It does not write the rpc or the HTTP request.</a></div>
+  <a href="../../tools/yang-path-explorer/"><strong>YANG path explorer</strong><br>Use this to arrange a module and nodes into a YANG path and a RESTCONF data path. It does not write the rpc or the HTTP request.</a></div>
   <h2 id="boundary">Engineering boundary</h2>
   <p>Both pages write text in the browser. There is no host field that opens a NETCONF session, and the RESTCONF Host line is not a connection. The preset XML and the jukebox path are RFC examples. delete-config cannot target running. A fragment must be well-formed XML. The page does not validate YANG, and it does not discover a RESTCONF root.</p>
   <h2 id="faq">FAQ</h2>

@@ -1,4 +1,5 @@
 const {test,expect}=require("@playwright/test");
+const {recordConsoleError}=require("./runtime-errors");
 
 const cases=[
   ["chromatic-dispersion-calculator","#residualCd","1396.8 ps/nm","#maxLength","91.63 km"],
@@ -32,7 +33,7 @@ async function expectQuantity(page, selector, labeled){
 function watchPage(page){
   const errors=[];
   const failed=[];
-  page.on("console",message=>{if(message.type()==="error")errors.push(message.text());});
+  page.on("console",message=>recordConsoleError(message,errors));
   page.on("pageerror",error=>errors.push(error.message));
   page.on("response",response=>{if(response.status()>=400)failed.push(`${response.status()} ${response.url()}`);});
   return {errors,failed};
@@ -43,7 +44,7 @@ for(const [slug,firstId,firstValue,secondId,secondValue] of cases){
     test(`${slug} default reference case ${folder||"en/"}`,async({page})=>{
       const {errors,failed}=watchPage(page);
       const route=`/tools/${slug}/${folder}`;
-      const response=await page.goto(route,{waitUntil:"networkidle"});
+      const response=await page.goto(route,{waitUntil:"load"});
       expect(response?.status(),route).toBe(200);
       await expectQuantity(page, firstId, firstValue);
       await expectQuantity(page, secondId, secondValue);
@@ -55,7 +56,7 @@ for(const [slug,firstId,firstValue,secondId,secondValue] of cases){
 }
 
 test("invalid input clears results and shows a message",async({page})=>{
-  await page.goto("/tools/ethernet-serialization-delay-calculator/",{waitUntil:"networkidle"});
+  await page.goto("/tools/ethernet-serialization-delay-calculator/",{waitUntil:"load"});
   await page.locator("#frameBytes").fill("10");
   await page.locator("#calculateBtn").click();
   await expect(page.locator("#perHop")).toHaveText("—");
@@ -63,7 +64,7 @@ test("invalid input clears results and shows a message",async({page})=>{
 });
 
 test("STP short method rejects speeds above 10G",async({page})=>{
-  await page.goto("/tools/stp-path-cost-calculator/",{waitUntil:"networkidle"});
+  await page.goto("/tools/stp-path-cost-calculator/",{waitUntil:"load"});
   await page.locator("#method").selectOption("short");
   await page.locator("#pathA").fill("100000");
   await page.locator("#calculateBtn").click();
@@ -72,7 +73,7 @@ test("STP short method rejects speeds above 10G",async({page})=>{
 });
 
 test("chromatic dispersion datasheet mode uses the manual coefficient",async({page})=>{
-  await page.goto("/tools/chromatic-dispersion-calculator/",{waitUntil:"networkidle"});
+  await page.goto("/tools/chromatic-dispersion-calculator/",{waitUntil:"load"});
   await page.locator("#mode").selectOption("manual");
   await page.locator("#manualD").fill("4.5");
   await page.locator("#lengthKm").fill("100");

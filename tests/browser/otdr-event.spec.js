@@ -1,11 +1,12 @@
 const {test,expect}=require("@playwright/test");
+const {recordConsoleError}=require("./runtime-errors");
 
 for(const locale of ["en","zh"]){
  test(`OTDR invalidation and boundary guard ${locale}`,async({page})=>{
   const errors=[];
-  page.on("console",message=>{if(message.type()==="error")errors.push(message.text())});
+  page.on("console",message=>recordConsoleError(message,errors));
   page.on("pageerror",error=>errors.push(error.message));
-  await page.goto(`/tools/otdr-event/${locale==="zh"?"zh/":""}`,{waitUntil:"networkidle"});
+  await page.goto(`/tools/otdr-event/${locale==="zh"?"zh/":""}`,{waitUntil:"load"});
   await expect(page.locator("#references")).toContainText(locale==="zh"?"复核日期：2026-09-01":"Last reviewed: 2026-09-01");
   await expect(page.locator("#eventCount")).toHaveText("5");
   await expect(page.locator("#copyBtn")).toBeEnabled();

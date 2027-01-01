@@ -1,6 +1,1 @@
-if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  addEventListener("load", function () {
-    var base = document.querySelector('meta[name="app-base"]');
-    navigator.serviceWorker.register(((base && base.content) || "./") + "sw.js").catch(function () {});
-  }, { once: true });
-}
+(function(){"use strict";if(!("serviceWorker" in navigator)||location.protocol==="file:")return;const source=document.currentScript?.src,workerUrl=source?new URL("../sw.js",source):new URL("sw.js",location.href);addEventListener("load",()=>navigator.serviceWorker.register(workerUrl.pathname).catch(()=>{}),{once:true})})();

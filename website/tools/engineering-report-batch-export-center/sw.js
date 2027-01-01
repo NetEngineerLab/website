@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-engineering-report-batch-export-center-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-8e66bb1f9726-57bed56a1f92";
+const CACHE = "nel-engineering-report-batch-export-center-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-653865740fb7-4ab54247ce04";
 const CORE = [
   "./index.html",
   "./",
@@ -12,17 +12,17 @@ const CORE = [
   "../../assets/images/logo.svg",
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "./js/engine.js?v=7aa28d9ff224",
-  "./css/style.css?v=52cdacd3751d",
+  "./css/style.css?v=d27b5c91389c",
   "./js/locale-es.js",
   "./js/bw-page-adapter.js",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
   "../../assets/css/pilot-locale-toc.css?v=20261206toc",
-  "../../data/locales.js?v=7789cba6302b",
+  "../../data/locales.js?v=5981af980b8b",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",
-  "../../assets/css/site-shell.css?v=f427e2f1607b",
+  "../../assets/css/site-shell.css?v=cfe5034132d8",
   "../../assets/css/tool-design-system.css?v=fbfd8fc05bdc",
   "../../assets/css/tool-workflow.css?v=8c74b394ef2c",
   "../../assets/css/fb-v3.css?v=b1f693e941a5",
@@ -54,7 +54,7 @@ const CORE = [
   "./pt-br/",
   "./pt-br/index.html",
   "./manifest-pt-br.webmanifest",
-  "./css/style.css?v=20261108-erc-bw1"
+  "./css/style.css?v=20261229-erc-bw2"
 ];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));

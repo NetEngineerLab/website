@@ -24,7 +24,7 @@ test.describe("Database memory planner", () => {
     for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       test(`${item.locale} ${viewport.width} sums the pieces and stays in the directory`, async ({ page }) => {
         await page.setViewportSize(viewport);
-        const response = await page.goto(item.path, { waitUntil: "domcontentloaded" });
+        const response = await page.goto(item.path, { waitUntil: "load" });
         expect(response.status()).toBeLessThan(400);
         await ready(page);
         await expect(page.locator("#demand")).toContainText("22.8");
@@ -53,11 +53,11 @@ test.describe("Database memory planner", () => {
         }));
         expect(overflow.scroll).toBeLessThanOrEqual(overflow.inner + 1);
 
-        const topic = await page.goto(item.topic, { waitUntil: "domcontentloaded" });
+        const topic = await page.goto(item.topic, { waitUntil: "load" });
         expect(topic.status()).toBeLessThan(400);
         await expect(page.locator(`a[href*="database-memory-planner"]`).first()).toContainText(item.name);
 
-        const directory = await page.goto(item.dir, { waitUntil: "domcontentloaded" });
+        const directory = await page.goto(item.dir, { waitUntil: "load" });
         expect(directory.status()).toBeLessThan(400);
         const card = page.locator(`article.tool-card[data-category="memory"]`, { hasText: item.name });
         await expect(card).toHaveCount(1);

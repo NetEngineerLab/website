@@ -245,7 +245,7 @@ test.describe("cross-tool parameter handoff", () => {
       test.setTimeout(240000);
       const copy = handoff.STRINGS[localeId(locale)];
       for (const chain of chains) {
-        await page.goto(route(chain.source, locale), { waitUntil: "domcontentloaded" });
+        await page.goto(route(chain.source, locale), { waitUntil: "load" });
         await expect(page.locator(".nel-tool-handoff h2")).toHaveText(titles[locale]);
         const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
         expect(canonical).not.toContain("#");
@@ -263,7 +263,7 @@ test.describe("cross-tool parameter handoff", () => {
         const expected = handoff.project(chain.source, chain.target, chain.values);
         expect(decoded.fields).toEqual(expected.fields);
         expect(decoded.from).toBe(chain.source);
-        await page.goto(href, { waitUntil: "domcontentloaded" });
+        await page.goto(href, { waitUntil: "load" });
         expect(new URL(page.url()).pathname).toBe(route(chain.target, locale));
         for (const [id, value] of Object.entries(expected.fields)) {
           if (id === "groupIndexPreset") continue;
@@ -294,7 +294,7 @@ test.describe("cross-tool parameter handoff", () => {
 
   test("share links and handoff tokens coexist", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "chrome-desktop", "handoff matrix runs in Chromium");
-    await page.goto("/tools/fiber-latency-calculator/", { waitUntil: "networkidle" });
+    await page.goto("/tools/fiber-latency-calculator/", { waitUntil: "load" });
     await page.locator("#distance").fill("5");
     await page.locator("#distance").dispatchEvent("change");
     await expect(page.locator("#oneWay")).not.toHaveText("—");
@@ -306,7 +306,7 @@ test.describe("cross-tool parameter handoff", () => {
     const share = await page.evaluate(() => window.NELResultWorkspace.lastShareUrl);
     expect(share).toContain("#nel=");
     expect(share).not.toContain("nel-next=");
-    await page.goto(share, { waitUntil: "domcontentloaded" });
+    await page.goto(share, { waitUntil: "load" });
     await expect(page.locator("#distance")).toHaveValue("5");
     await expect(page.locator(".nel-th-import")).toHaveCount(0);
     await expect(page.locator(".nel-result-workspace")).toBeVisible();
@@ -314,7 +314,7 @@ test.describe("cross-tool parameter handoff", () => {
     const payload = handoff.project("fiber-loss", "fiber-latency-calculator", { distance: "18.75", wavelength: "1490", attenuation: "0.3" });
     const combined = new URL(share);
     combined.hash = combined.hash.replace(/^#/, "") + "&" + handoff.encodeHandoff(payload);
-    await page.goto(combined.toString(), { waitUntil: "domcontentloaded" });
+    await page.goto(combined.toString(), { waitUntil: "load" });
     await expect.poll(async () => page.locator("#distance").inputValue(), { timeout: 5000 }).toBe("18.75");
     await expect(page.locator("#distanceUnit")).toHaveValue("km");
     await expect(page.locator(".nel-th-import")).toContainText("Fiber loss");
