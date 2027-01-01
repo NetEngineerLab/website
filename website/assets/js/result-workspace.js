@@ -308,7 +308,12 @@
     "5g-nr-link-budget-coverage-calculator": 1,
     "rf-fresnel-zone-fspl-calculator": 1,
     "optical-dbm-mw-return-loss-calculator": 1,
-    "pon-coexistence-wdm-budget-calculator": 1
+    "pon-coexistence-wdm-budget-calculator": 1,
+    "5g-nr-arfcn-frequency-calculator": 1,
+    "antenna-downtilt-coverage-calculator": 1,
+    "microwave-rain-fade-availability-calculator": 1,
+    "fiber-macrobend-loss-radius-calculator": 1,
+    "optical-osnr-q-factor-ber-calculator": 1
   };
 
   // Every included calculator gets the phone field bar, numeric keypad hints,
