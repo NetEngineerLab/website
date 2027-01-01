@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-nel-locale="en" data-nel-route="topics/server-storage-compute-sizing/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Server Sizing | vCPU, NIC, RAID, memory | NetEngineerLab</title>
+<meta name="description" content="Size vCPU oversubscription, NIC uplinks, RAID usable capacity and DIMM channels, then close a balanced server bill of materials.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Server Sizing | vCPU, NIC, RAID, memory | NetEngineerLab">
+<meta property="og:description" content="Size vCPU oversubscription, NIC uplinks, RAID usable capacity and DIMM channels, then close a balanced server bill of materials.">
+<meta property="og:url" content="https://netengineerlab.com/topics/server-storage-compute-sizing/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/guide.css?v=c1ccd0f51d77">
+<meta name="twitter:title" content="Server Sizing | vCPU, NIC, RAID, memory | NetEngineerLab">
+<meta name="twitter:description" content="Size vCPU oversubscription, NIC uplinks, RAID usable capacity and DIMM channels, then close a balanced server bill of materials.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://netengineerlab.com/topics/"},{"@type":"ListItem","position":3,"name":"Server Compute, NIC Bandwidth and RAID Storage","item":"https://netengineerlab.com/topics/server-storage-compute-sizing/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Server Sizing | vCPU, NIC, RAID, memory | NetEngineerLab","url":"https://netengineerlab.com/topics/server-storage-compute-sizing/","description":"Size vCPU oversubscription, NIC uplinks, RAID usable capacity and DIMM channels, then close a balanced server bill of materials.","inLanguage":"en","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/server-hardware-planner/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/server-vcpu-oversubscription-planner/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/server-nic-port-bandwidth-planner/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/raid-storage-capacity-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/server-memory-planner/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/memory-planning/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/data-center-capacity/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/ai-gpu-networking/"}]}</script>
+<link rel="stylesheet" href="../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Server Sizing | vCPU, NIC, RAID, memory | NetEngineerLab","url":"https://netengineerlab.com/topics/server-storage-compute-sizing/","description":"Size vCPU oversubscription, NIC uplinks, RAID usable capacity and DIMM channels, then close a balanced server bill of materials.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="en">
+<meta name="nel-route" content="topics/server-storage-compute-sizing/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/topics/server-storage-compute-sizing/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/server-storage-compute-sizing/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/server-storage-compute-sizing/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/server-storage-compute-sizing/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/server-storage-compute-sizing/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/server-storage-compute-sizing/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/server-storage-compute-sizing/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does a vCPU machine count prove the NIC ports are enough?","acceptedAnswer":{"@type":"Answer","text":"No. The machine count is a CPU plan. NIC ports are a separate bandwidth check."}},{"@type":"Question","name":"Does RAID usable capacity prove rebuild risk is acceptable?","acceptedAnswer":{"@type":"Answer","text":"No. Usable capacity and rebuild URE risk are two results. Read both before you order disks."}}]}</script>
+<link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../data/locales.js?v=ba71cac14fac"></script>
+<script defer src="../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Network Engineering Intelligence Platform</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../" aria-current="page">Topics</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">English</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/server-storage-compute-sizing/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>English</small></a><a class="language-option" role="menuitem" href="/zh/topics/server-storage-compute-sizing/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinese</small></a><a class="language-option" role="menuitem" href="/es/topics/server-storage-compute-sizing/" lang="es" hreflang="es"><span>Español</span><small>Spanish</small></a><a class="language-option" role="menuitem" href="/id/topics/server-storage-compute-sizing/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesian</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/server-storage-compute-sizing/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Brazilian Portuguese</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">›</span><a href="../">Topics</a><span aria-hidden="true">›</span><span aria-current="page">Server Compute, NIC Bandwidth and RAID Storage</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">SERVER</p>
+  <h1>Server Compute, NIC Bandwidth and RAID Storage</h1>
+  <p class="guide-lead">Size CPU, NIC, RAID and memory as separate checks, then close the hardware bill. Installed RAM on the memory-planning topic stays a DIMM and channel check.</p>
+  <div class="guide-meta"><span>vCPU</span><span>NIC</span><span>RAID</span><span>Memory</span></div>
+</section>
+<section class="topic-tools" aria-label="RELATED TOOL"><div><span class="eyebrow">RELATED TOOL</span><strong>Server Hardware Planner</strong><p>Assess one server, NAS or NVR from sockets, memory modules, RAID disks and an estimated IT load.</p></div><a href="../../tools/server-hardware-planner/">Open tool →</a></section>
+<section class="topic-tools" aria-label="RELATED TOOL"><div><span class="eyebrow">RELATED TOOL</span><strong>Server Virtualization CPU and vCPU Planner</strong><p>See how many virtual machines one host can carry from sockets, cores, threads, a host reserve and the vCPU oversubscription ratio.</p></div><a href="../../tools/server-vcpu-oversubscription-planner/">Open tool →</a></section>
+<section class="topic-tools" aria-label="RELATED TOOL"><div><span class="eyebrow">RELATED TOOL</span><strong>Server NIC Port Bandwidth Planner</strong><p>Add up the ports on a server&#039;s NICs, apply a utilization cap, and see how many ports a traffic demand needs.</p></div><a href="../../tools/server-nic-port-bandwidth-planner/">Open tool →</a></section>
+<section class="topic-tools" aria-label="RELATED TOOL"><div><span class="eyebrow">RELATED TOOL</span><strong>RAID Storage Capacity Calculator</strong><p>Size RAID 0/1/5/6/10/50/60 usable capacity, hot spares, filesystem reserve and rebuild URE risk, or reverse-calculate NVR drives from camera bitrate and retention.</p></div><a href="../../tools/raid-storage-capacity-calculator/">Open tool →</a></section>
+<section class="topic-tools" aria-label="RELATED TOOL"><div><span class="eyebrow">RELATED TOOL</span><strong>Server Memory Planner</strong><p>Plan one server&#039;s DIMM population: installed capacity, the full-slot ceiling at the same module size, free slots, channel balance and usable memory after the reserves you enter.</p></div><a href="../../tools/server-memory-planner/">Open tool →</a></section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="start">Start here</h2>
+  <p>Count virtual machines from sockets, cores, threads, a host reserve and the vCPU ratio in <a href="../../tools/server-vcpu-oversubscription-planner/">Server Virtualization CPU and vCPU Planner</a>. Add NIC ports and a utilization cap in <a href="../../tools/server-nic-port-bandwidth-planner/">Server NIC Port Bandwidth Planner</a>. Size RAID 0/1/5/6/10 usable capacity and rebuild risk in <a href="../../tools/raid-storage-capacity-calculator/">RAID Storage Capacity Calculator</a>. Check DIMM population and usable memory in <a href="../../tools/server-memory-planner/">Server Memory Planner</a>. Close sockets, memory, disks and IT load in <a href="../../tools/server-hardware-planner/">Server Hardware Planner</a>.</p>
+  <h2 id="checks">What to check</h2>
+  <p>vCPU oversubscription turns physical threads into a virtual-machine count after the host reserve. NIC sizing adds port rates, applies a utilization cap and rounds up the ports a demand needs. RAID 0 stripes, RAID 1 mirrors, RAID 5 and RAID 6 keep parity, and RAID 10 mirrors stripes; usable capacity and rebuild risk are different for each. Memory planning checks installed capacity, free slots and channel balance. A hardware bill is balanced only after those four checks agree.</p>
+  <h2 id="sequence">Check order</h2>
+  <ol><li>Write sockets, cores, threads, NIC ports, disk count and DIMM size.</li><li>Read the virtual-machine count from the vCPU ratio.</li><li>Read how many NIC ports the traffic demand needs.</li><li>Read RAID usable capacity and rebuild risk.</li><li>Check DIMM channels, then close the hardware bill.</li></ol>
+  <h2 id="tasks">Choose the check</h2>
+  <ul><li><strong>Count virtual machines</strong> Use <a href="../../tools/server-vcpu-oversubscription-planner/">Server Virtualization CPU and vCPU Planner</a> for the host reserve and the vCPU ratio.</li><li><strong>Size NIC ports</strong> Use <a href="../../tools/server-nic-port-bandwidth-planner/">Server NIC Port Bandwidth Planner</a> for port rate and utilization cap.</li><li><strong>Size RAID capacity</strong> Use <a href="../../tools/raid-storage-capacity-calculator/">RAID Storage Capacity Calculator</a> for usable capacity and rebuild risk.</li><li><strong>Close memory and the bill</strong> Use <a href="../../tools/server-memory-planner/">Server Memory Planner</a>, then <a href="../../tools/server-hardware-planner/">Server Hardware Planner</a>.</li></ul>
+  <h2 id="calculators">Open a calculator</h2>
+  <div class="guide-related-grid"><a href="../../tools/server-hardware-planner/"><strong>Server Hardware Planner</strong><br>Assess one server, NAS or NVR from sockets, memory modules, RAID disks and an estimated IT load.</a><a href="../../tools/server-vcpu-oversubscription-planner/"><strong>Server Virtualization CPU and vCPU Planner</strong><br>See how many virtual machines one host can carry from sockets, cores, threads, a host reserve and the vCPU oversubscription ratio.</a><a href="../../tools/server-nic-port-bandwidth-planner/"><strong>Server NIC Port Bandwidth Planner</strong><br>Add up the ports on a server&#039;s NICs, apply a utilization cap, and see how many ports a traffic demand needs.</a><a href="../../tools/raid-storage-capacity-calculator/"><strong>RAID Storage Capacity Calculator</strong><br>Size RAID 0/1/5/6/10/50/60 usable capacity, hot spares, filesystem reserve and rebuild URE risk, or reverse-calculate NVR drives from camera bitrate and retention.</a><a href="../../tools/server-memory-planner/"><strong>Server Memory Planner</strong><br>Plan one server&#039;s DIMM population: installed capacity, the full-slot ceiling at the same module size, free slots, channel balance and usable memory after the reserves you enter.</a></div>
+  <h2 id="sources">Sources</h2>
+  <p>These references define the terms in the calculation. Open the document and compare it with the numbers you enter.</p>
+  <ul><li><a href="https://www.snia.org/education/storage_networking_primer">SNIA storage primer</a>. RAID usable-capacity terms used after the disk count is known.</li><li><a href="https://www.dmtf.org/standards/redfish">DMTF Redfish</a>. Server inventory terms for sockets, memory and adapters.</li></ul>
+  <h2 id="boundary">Boundary</h2>
+  <p>DIMM population and DDR latency stay on <a href="../memory-planning/">server and memory planning</a>. Rack space, power and cooling stay on <a href="../data-center-capacity/">data center capacity</a>. GPU NIC line rate stays on <a href="../ai-gpu-networking/">AI and GPU networking</a>. This hub sizes one server's CPU, NIC, RAID and memory bill.</p>
+  <h2 id="faq">Frequently asked questions</h2>
+  <details><summary>Does a vCPU machine count prove the NIC ports are enough?</summary><p>No. The machine count is a CPU plan. NIC ports are a separate bandwidth check.</p></details><details><summary>Does RAID usable capacity prove rebuild risk is acceptable?</summary><p>No. Usable capacity and rebuild URE risk are two results. Read both before you order disks.</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="topic-server-storage-compute-sizing" aria-label="Reviewed engineering links"><h2>Reviewed engineering links</h2><ul><li><a href="../../tools/server-vcpu-oversubscription-planner/">Count virtual machines from the vCPU ratio</a></li><li><a href="../../tools/server-nic-port-bandwidth-planner/">Count NIC ports after the utilization cap</a></li><li><a href="../../tools/raid-storage-capacity-calculator/">Read RAID usable capacity and rebuild risk</a></li><li><a href="../../tools/server-memory-planner/">Check DIMM slots and channel balance</a></li><li><a href="../../tools/server-hardware-planner/">Close sockets, disks and IT load together</a></li><li><a href="../../guides/server-vcpu-and-nic-ports/">Keep the 92-machine CPU plan apart from the NIC ports</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article>
+<aside class="guide-toc" aria-label="Topic contents">
+  <strong>Topic contents</strong>
+  <a href="#main">Overview</a>
+  <a href="#start">Start here</a>
+  <a href="#checks">What to check</a>
+  <a href="#sequence">Check order</a>
+  <a href="#tasks">Choose the check</a>
+  <a href="#calculators">Open a calculator</a>
+  <a href="#sources">Sources</a>
+  <a href="#boundary">Boundary</a>
+  <a href="#faq">Frequently asked questions</a>
+</aside>
+</div>
+<section class="content-section"><h2>Related pages</h2><ul>
+<li><a href="../memory-planning/"><strong>Server and Memory Planning</strong></a></li><li><a href="../data-center-capacity/"><strong>Data Center Capacity Planning</strong></a></li><li><a href="../ai-gpu-networking/"><strong>AI and GPU Networking</strong></a></li>
+</ul></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Professional online tools for telecom and network engineers.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Footer navigation">
+      <a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

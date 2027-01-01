@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-optical-power-budget-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-90b07cbc117b";
+const CACHE = "nel-optical-power-budget-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb464fb7ea7e-80075cd79b8a";
 const CORE = [
   "./index.html",
   "./",
@@ -29,15 +29,15 @@ const CORE = [
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
   "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
   "../../assets/css/result-workspace.css?v=5258447fed29",
-  "../../assets/js/result-workspace.js?v=b9ed3f413098",
+  "../../assets/js/result-workspace.js?v=8d1b4cdf7451",
   "../../assets/css/tool-handoff.css?v=21234a1e7e7d",
   "../../assets/js/tool-handoff.js?v=c0aded89eb68",
   "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
-  "../../data/locales.js?v=fe8713cf751a",
+  "../../data/locales.js?v=ba71cac14fac",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",
-  "../../assets/css/site-shell.css?v=f427e2f1607b",
+  "../../assets/css/site-shell.css?v=cfe5034132d8",
   "../../assets/css/tool-design-system.css?v=fbfd8fc05bdc",
   "../../assets/css/tool-workflow.css?v=8c74b394ef2c",
   "../../assets/css/fb-v3.css?v=b1f693e941a5",

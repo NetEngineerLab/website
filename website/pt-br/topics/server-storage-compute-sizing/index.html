@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr" data-nel-locale="pt-BR" data-nel-route="topics/server-storage-compute-sizing/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dimensionamento de servidor | vCPU, NIC, RAID | NetEngineerLab</title>
+<meta name="description" content="Dimensione a oversubscription de vCPU, os uplinks de NIC, a capacidade RAID e os canais DIMM, e feche uma lista de materiais equilibrada.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Dimensionamento de servidor | vCPU, NIC, RAID | NetEngineerLab">
+<meta property="og:description" content="Dimensione a oversubscription de vCPU, os uplinks de NIC, a capacidade RAID e os canais DIMM, e feche uma lista de materiais equilibrada.">
+<meta property="og:url" content="https://netengineerlab.com/pt-br/topics/server-storage-compute-sizing/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77">
+<meta name="twitter:title" content="Dimensionamento de servidor | vCPU, NIC, RAID | NetEngineerLab">
+<meta name="twitter:description" content="Dimensione a oversubscription de vCPU, os uplinks de NIC, a capacidade RAID e os canais DIMM, e feche uma lista de materiais equilibrada.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Tópicos","item":"https://netengineerlab.com/pt-br/topics/"},{"@type":"ListItem","position":3,"name":"Computação de servidor, banda de NIC e armazenamento RAID","item":"https://netengineerlab.com/pt-br/topics/server-storage-compute-sizing/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Dimensionamento de servidor | vCPU, NIC, RAID | NetEngineerLab","url":"https://netengineerlab.com/pt-br/topics/server-storage-compute-sizing/","description":"Dimensione a oversubscription de vCPU, os uplinks de NIC, a capacidade RAID e os canais DIMM, e feche uma lista de materiais equilibrada.","inLanguage":"pt-BR","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/server-hardware-planner/pt-br/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/server-vcpu-oversubscription-planner/pt-br/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/server-nic-port-bandwidth-planner/pt-br/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/raid-storage-capacity-calculator/pt-br/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/server-memory-planner/pt-br/"},{"@type":"WebPage","url":"https://netengineerlab.com/pt-br/topics/memory-planning/"},{"@type":"WebPage","url":"https://netengineerlab.com/pt-br/topics/data-center-capacity/"},{"@type":"WebPage","url":"https://netengineerlab.com/pt-br/topics/ai-gpu-networking/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Dimensionamento de servidor | vCPU, NIC, RAID | NetEngineerLab","url":"https://netengineerlab.com/pt-br/topics/server-storage-compute-sizing/","description":"Dimensione a oversubscription de vCPU, os uplinks de NIC, a capacidade RAID e os canais DIMM, e feche uma lista de materiais equilibrada.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="topics/server-storage-compute-sizing/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/pt-br/topics/server-storage-compute-sizing/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/server-storage-compute-sizing/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/server-storage-compute-sizing/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/server-storage-compute-sizing/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/server-storage-compute-sizing/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/server-storage-compute-sizing/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/server-storage-compute-sizing/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A contagem de máquinas vCPU prova que as portas de NIC bastam?","acceptedAnswer":{"@type":"Answer","text":"Não. A contagem é um plano de CPU. As portas de NIC são outra checagem de banda."}},{"@type":"Question","name":"A capacidade útil RAID prova que o risco de reconstrução é aceitável?","acceptedAnswer":{"@type":"Answer","text":"Não. A capacidade útil e o risco URE de reconstrução são dois resultados. Leia os dois antes de pedir discos."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../../data/locales.js?v=ba71cac14fac"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../">Início</a>
+      <a href="../../../tools/pt-br/">Ferramentas</a>
+      <a href="../../guides/">Guias</a>
+      <a href="../" aria-current="page">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/server-storage-compute-sizing/" lang="en" hreflang="en"><span>English</span><small>Inglês</small></a><a class="language-option" role="menuitem" href="/zh/topics/server-storage-compute-sizing/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinês simplificado</small></a><a class="language-option" role="menuitem" href="/es/topics/server-storage-compute-sizing/" lang="es" hreflang="es"><span>Español</span><small>Espanhol</small></a><a class="language-option" role="menuitem" href="/id/topics/server-storage-compute-sizing/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonésio</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/server-storage-compute-sizing/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Trilha de navegação"><a href="../../">Início</a><span aria-hidden="true">›</span><a href="../">Tópicos</a><span aria-hidden="true">›</span><span aria-current="page">Computação de servidor, banda de NIC e armazenamento RAID</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">SERVIDOR</p>
+  <h1>Computação de servidor, banda de NIC e armazenamento RAID</h1>
+  <p class="guide-lead">Dimensione CPU, NIC, RAID e memória como checagens distintas e feche a lista de hardware. A RAM instalada do tópico de memória continua uma checagem de DIMM e canais.</p>
+  <div class="guide-meta"><span>vCPU</span><span>NIC</span><span>RAID</span><span>Memória</span></div>
+</section>
+<section class="topic-tools" aria-label="FERRAMENTA"><div><span class="eyebrow">FERRAMENTA</span><strong>Planejador de hardware de servidor</strong><p>Avalie um servidor, um NAS ou um NVR a partir de soquetes, módulos, discos RAID e uma carga de TI estimada.</p></div><a href="../../../tools/server-hardware-planner/pt-br/">Abrir ferramenta →</a></section>
+<section class="topic-tools" aria-label="FERRAMENTA"><div><span class="eyebrow">FERRAMENTA</span><strong>Planejador de CPU e vCPU para virtualização de servidores</strong><p>Veja quantas máquinas virtuais um host comporta a partir de soquetes, núcleos, threads, uma reserva do host e a razão de oversubscription de vCPU.</p></div><a href="../../../tools/server-vcpu-oversubscription-planner/pt-br/">Abrir ferramenta →</a></section>
+<section class="topic-tools" aria-label="FERRAMENTA"><div><span class="eyebrow">FERRAMENTA</span><strong>Planejador de banda das portas de NIC</strong><p>Some as portas das NICs de um servidor, aplique um teto de utilização e veja quantas portas uma demanda pede.</p></div><a href="../../../tools/server-nic-port-bandwidth-planner/pt-br/">Abrir ferramenta →</a></section>
+<section class="topic-tools" aria-label="FERRAMENTA"><div><span class="eyebrow">FERRAMENTA</span><strong>Calculadora de capacidade de armazenamento RAID</strong><p>Dimensione a capacidade útil de RAID 0/1/5/6/10/50/60, hot spares, reserva do sistema de arquivos e risco de URE, ou calcule os discos do NVR a partir da taxa e da retenção.</p></div><a href="../../../tools/raid-storage-capacity-calculator/pt-br/">Abrir ferramenta →</a></section>
+<section class="topic-tools" aria-label="FERRAMENTA"><div><span class="eyebrow">FERRAMENTA</span><strong>Planejador de memória de servidor</strong><p>Planeje a população de DIMM de um servidor: capacidade instalada, teto com todos os soquetes no mesmo tamanho, soquetes livres, equilíbrio de canais e memória utilizável após as reservas.</p></div><a href="../../../tools/server-memory-planner/pt-br/">Abrir ferramenta →</a></section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="start">Comece aqui</h2>
+  <p>Conte máquinas virtuais a partir de soquetes, núcleos, threads, reserva e razão de vCPU em <a href="../../../tools/server-vcpu-oversubscription-planner/pt-br/">Planejador de CPU e vCPU para virtualização de servidores</a>. Some portas de NIC e um teto de utilização em <a href="../../../tools/server-nic-port-bandwidth-planner/pt-br/">Planejador de banda das portas de NIC</a>. Dimensione a capacidade útil RAID 0/1/5/6/10 e o risco de reconstrução em <a href="../../../tools/raid-storage-capacity-calculator/pt-br/">Calculadora de capacidade de armazenamento RAID</a>. Confira DIMM e memória utilizável em <a href="../../../tools/server-memory-planner/pt-br/">Planejador de memória de servidor</a>. Feche soquetes, memória, discos e carga de TI em <a href="../../../tools/server-hardware-planner/pt-br/">Planejador de hardware de servidor</a>.</p>
+  <h2 id="checks">O que conferir</h2>
+  <p>A oversubscription de vCPU converte threads físicos em uma contagem de máquinas virtuais depois da reserva. O dimensionamento de NIC soma taxas, aplica um teto e arredonda as portas. RAID 0 reparte, RAID 1 espelha, RAID 5 e 6 guardam paridade e RAID 10 espelha faixas; a capacidade útil e o risco de reconstrução mudam. A memória confere capacidade, soquetes livres e equilíbrio de canais. A lista fica equilibrada quando essas quatro checagens coincidem.</p>
+  <h2 id="sequence">Ordem de conferência</h2>
+  <ol><li>Anote soquetes, núcleos, threads, portas de NIC, discos e tamanho do DIMM.</li><li>Leia a contagem de máquinas virtuais a partir da razão de vCPU.</li><li>Leia quantas portas de NIC a demanda pede.</li><li>Leia a capacidade útil RAID e o risco de reconstrução.</li><li>Confira os canais DIMM e feche a lista de hardware.</li></ol>
+  <h2 id="tasks">Escolha a conferência</h2>
+  <ul><li><strong>Contar máquinas virtuais</strong> Use <a href="../../../tools/server-vcpu-oversubscription-planner/pt-br/">Planejador de CPU e vCPU para virtualização de servidores</a> para a reserva e a razão de vCPU.</li><li><strong>Dimensionar portas de NIC</strong> Use <a href="../../../tools/server-nic-port-bandwidth-planner/pt-br/">Planejador de banda das portas de NIC</a> para a taxa e o teto de utilização.</li><li><strong>Dimensionar RAID</strong> Use <a href="../../../tools/raid-storage-capacity-calculator/pt-br/">Calculadora de capacidade de armazenamento RAID</a> para capacidade útil e risco de reconstrução.</li><li><strong>Fechar memória e a lista</strong> Use <a href="../../../tools/server-memory-planner/pt-br/">Planejador de memória de servidor</a> e depois <a href="../../../tools/server-hardware-planner/pt-br/">Planejador de hardware de servidor</a>.</li></ul>
+  <h2 id="calculators">Abrir uma calculadora</h2>
+  <div class="guide-related-grid"><a href="../../../tools/server-hardware-planner/pt-br/"><strong>Planejador de hardware de servidor</strong><br>Avalie um servidor, um NAS ou um NVR a partir de soquetes, módulos, discos RAID e uma carga de TI estimada.</a><a href="../../../tools/server-vcpu-oversubscription-planner/pt-br/"><strong>Planejador de CPU e vCPU para virtualização de servidores</strong><br>Veja quantas máquinas virtuais um host comporta a partir de soquetes, núcleos, threads, uma reserva do host e a razão de oversubscription de vCPU.</a><a href="../../../tools/server-nic-port-bandwidth-planner/pt-br/"><strong>Planejador de banda das portas de NIC</strong><br>Some as portas das NICs de um servidor, aplique um teto de utilização e veja quantas portas uma demanda pede.</a><a href="../../../tools/raid-storage-capacity-calculator/pt-br/"><strong>Calculadora de capacidade de armazenamento RAID</strong><br>Dimensione a capacidade útil de RAID 0/1/5/6/10/50/60, hot spares, reserva do sistema de arquivos e risco de URE, ou calcule os discos do NVR a partir da taxa e da retenção.</a><a href="../../../tools/server-memory-planner/pt-br/"><strong>Planejador de memória de servidor</strong><br>Planeje a população de DIMM de um servidor: capacidade instalada, teto com todos os soquetes no mesmo tamanho, soquetes livres, equilíbrio de canais e memória utilizável após as reservas.</a></div>
+  <h2 id="sources">Fontes</h2>
+  <p>Estas referências definem os termos do cálculo. Abra o documento e compare com os números que você informa.</p>
+  <ul><li><a href="https://www.snia.org/education/storage_networking_primer">SNIA storage primer</a>. Termos de capacidade útil RAID usados depois que a quantidade de discos é conhecida.</li><li><a href="https://www.dmtf.org/standards/redfish">DMTF Redfish</a>. Termos de inventário de servidor para soquetes, memória e adaptadores.</li></ul>
+  <h2 id="boundary">Limite</h2>
+  <p>A população de DIMM e a latência DDR ficam em <a href="../memory-planning/">planejamento de memória e servidores</a>. Espaço, energia e refrigeração ficam em <a href="../data-center-capacity/">capacidade do data center</a>. A taxa da NIC de GPU fica em <a href="../ai-gpu-networking/">redes de IA e GPU</a>. Este tópico dimensiona a lista de CPU, NIC, RAID e memória de um servidor.</p>
+  <h2 id="faq">Perguntas frequentes</h2>
+  <details><summary>A contagem de máquinas vCPU prova que as portas de NIC bastam?</summary><p>Não. A contagem é um plano de CPU. As portas de NIC são outra checagem de banda.</p></details><details><summary>A capacidade útil RAID prova que o risco de reconstrução é aceitável?</summary><p>Não. A capacidade útil e o risco URE de reconstrução são dois resultados. Leia os dois antes de pedir discos.</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="topic-server-storage-compute-sizing" aria-label="Ligações de engenharia revisadas"><h2>Ligações de engenharia revisadas</h2><ul><li><a href="../../../tools/server-vcpu-oversubscription-planner/pt-br/">Conte máquinas virtuais a partir da razão de vCPU</a></li><li><a href="../../../tools/server-nic-port-bandwidth-planner/pt-br/">Conte portas de NIC depois do teto de utilização</a></li><li><a href="../../../tools/raid-storage-capacity-calculator/pt-br/">Leia a capacidade útil RAID e o risco de reconstrução</a></li><li><a href="../../../tools/server-memory-planner/pt-br/">Confira soquetes DIMM e equilíbrio de canais</a></li><li><a href="../../../tools/server-hardware-planner/pt-br/">Feche soquetes, discos e carga de TI juntos</a></li><li><a href="../../guides/server-vcpu-and-nic-ports/">Deixe o plano de 92 máquinas separado das portas de NIC</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article>
+<aside class="guide-toc" aria-label="Conteúdo do tema">
+  <strong>Conteúdo do tema</strong>
+  <a href="#main">Visão geral</a>
+  <a href="#start">Comece aqui</a>
+  <a href="#checks">O que conferir</a>
+  <a href="#sequence">Ordem de conferência</a>
+  <a href="#tasks">Escolha a conferência</a>
+  <a href="#calculators">Abrir uma calculadora</a>
+  <a href="#sources">Fontes</a>
+  <a href="#boundary">Limite</a>
+  <a href="#faq">Perguntas frequentes</a>
+</aside>
+</div>
+<section class="content-section"><h2>Páginas relacionadas</h2><ul>
+<li><a href="../memory-planning/"><strong>Planejamento de memória e servidores</strong></a></li><li><a href="../data-center-capacity/"><strong>Planejamento de Capacidade de Data Center</strong></a></li><li><a href="../ai-gpu-networking/"><strong>Redes de IA e GPU</strong></a></li>
+</ul></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../about/">Sobre</a><a href="../../contact/">Contato</a><a href="../../privacy/">Privacidade</a><a href="../../terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

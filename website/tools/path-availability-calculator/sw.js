@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-path-availability-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-3861cbef1a69-0f5c1335ef2e";
+const CACHE = "nel-path-availability-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb464fb7ea7e-6677f18cb670";
 const CORE = [
   "./",
   "./index.html",
@@ -20,12 +20,12 @@ const CORE = [
   "../../assets/css/pilot-locale-toc.css?v=20261206toc",
   "../../assets/css/result-workspace.css?v=5258447fed29",
   "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
-  "../../assets/js/result-workspace.js?v=b9ed3f413098",
-  "../../data/locales.js?v=fe8713cf751a",
+  "../../assets/js/result-workspace.js?v=8d1b4cdf7451",
+  "../../data/locales.js?v=ba71cac14fac",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",
-  "../../assets/css/site-shell.css?v=f427e2f1607b",
+  "../../assets/css/site-shell.css?v=cfe5034132d8",
   "../../assets/css/tool-design-system.css?v=fbfd8fc05bdc",
   "../../assets/css/tool-workflow.css?v=8c74b394ef2c",
   "../../assets/css/fb-v3.css?v=b1f693e941a5",

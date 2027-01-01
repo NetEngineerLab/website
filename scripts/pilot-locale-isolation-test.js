@@ -12,10 +12,16 @@ const pilots = new Set(["bandwidth-calculator", "subnet-calculator", "fiber-late
   "ram-capacity-calculator","memory-bandwidth-calculator","ram-latency-calculator","server-hardware-planner",
   "vm-memory-planner","server-memory-planner","memory-utilization-calculator","memory-cost-calculator","database-memory-planner","memory-rank-configuration",
   "gpu-cluster-network-bandwidth","ai-training-fabric-capacity-planner","vpc-cidr-planner","multi-vpc-cidr-conflict-checker","kubernetes-pod-cidr-planner",
-  "kubernetes-service-cidr-planner","netconf-rpc-builder","restconf-request-builder",
-  "server-vcpu-oversubscription-planner","dwdm-channel-capacity-planner","ethernet-ber-test-time-calculator",
-  "pon-port-user-bandwidth-calculator","ran-fronthaul-bandwidth-calculator","server-nic-port-bandwidth-planner",
-  "interface-error-packet-loss-calculator","otn-link-capacity-planner","yang-path-explorer","olt-pon-port-capacity-planner"]);
+  "kubernetes-service-cidr-planner","netconf-rpc-builder","restconf-request-builder","server-vcpu-oversubscription-planner",
+  "dwdm-channel-capacity-planner","ethernet-ber-test-time-calculator","pon-port-user-bandwidth-calculator","ran-fronthaul-bandwidth-calculator",
+  "server-nic-port-bandwidth-planner","interface-error-packet-loss-calculator","otn-link-capacity-planner","yang-path-explorer",
+  "olt-pon-port-capacity-planner","ieee8023-poe-class-power-calculator","tia568-copper-channel-loss-calculator","clos-leaf-spine-radix-calculator",
+  "ieee8023-oma-power-calculator","ieee8023-pcs-lane-rate-calculator","isis-metric-calculator","satellite-propagation-delay-calculator",
+  "satellite-doppler-shift-calculator","itu-e-model-mos-calculator","rfc2697-srtcm-policer-calculator","roce-pfc-headroom-calculator",
+  "qos-queue-bandwidth-allocator","erlang-b-blocking-calculator","voip-delay-budget-calculator","nyquist-symbol-rate-calculator",
+  "5g-nr-throughput-calculator","5g-nr-arfcn-frequency-calculator","5g-nr-link-budget-coverage-calculator","antenna-downtilt-coverage-calculator",
+  "fiber-macrobend-loss-radius-calculator","microwave-rain-fade-availability-calculator","optical-dbm-mw-return-loss-calculator","optical-osnr-q-factor-ber-calculator",
+  "pon-coexistence-wdm-budget-calculator","rf-fresnel-zone-fspl-calculator"]);
 const locales = new Set(["id", "pt-br"]);
 
 assert.ok(fs.existsSync(path.join(drafts, "id", "index.html")), "Indonesian home draft must stay outside website/");
@@ -50,7 +56,7 @@ for (const file of walk(site)) {
   assert.ok(allowedShell.has(shell) || pilots.has(tool) || topicShell || caseShell || guideShell, `unpublished locale file is still in the publish directory: ${path.relative(root, file)}`);
   published.push(path.relative(root, file));
 }
-assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 365);
+assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 431);
 
 const sitemap = fs.readFileSync(path.join(site, "sitemap.xml"), "utf8");
 for (const url of [
