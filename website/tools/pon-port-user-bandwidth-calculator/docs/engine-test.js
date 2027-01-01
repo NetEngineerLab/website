@@ -1,0 +1,18 @@
+"use strict";
+const assert = require("assert");
+const engine = require("../js/engine.js");
+const result = engine.calculate({ splitRatio: 64, downstreamGbps: "2.48832", takeRatePercent: 60, concurrencyPercent: 30, payloadPercent: 92 });
+assert.equal(result.ok, true);
+assert.ok(Math.abs(result.values.subscribed - 38.4) < 1e-9);
+assert.ok(Math.abs(result.values.concurrent - 11.52) < 1e-9);
+assert.ok(Math.abs(result.values.averageMbps - 64.8) < 1e-6);
+assert.ok(Math.abs(result.values.concurrentMbps - 198.72) < 1e-6);
+assert.equal(result.display.subscribed, "38.4");
+assert.equal(result.display.concurrent, "11.52");
+assert.equal(result.display.averageMbps, "64.8");
+assert.equal(result.display.concurrentMbps, "198.7");
+const xgs = engine.calculate({ splitRatio: 64, downstreamGbps: "9.95328", takeRatePercent: 100, concurrencyPercent: 100, payloadPercent: 100 });
+assert.equal(xgs.ok, true);
+assert.equal(xgs.display.subscribed, "64");
+assert.equal(engine.calculate({ splitRatio: 0, downstreamGbps: 2.48832, takeRatePercent: 60, concurrencyPercent: 30, payloadPercent: 92 }).ok, false);
+console.log("pon-port-user-bandwidth-calculator engine tests PASS");

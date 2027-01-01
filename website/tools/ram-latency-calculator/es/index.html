@@ -47,12 +47,12 @@
 <link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
-<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../../data/locales.js?v=c0045b8d87e9"></script>
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../../data/locales.js?v=653145bc4753"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
-<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
 <script defer src="../../../assets/js/es-launch-runtime.js?v=e0fea69289b0"></script>
 <link rel="stylesheet" href="../../../assets/css/tool-handoff.css?v=21234a1e7e7d">
 <script defer src="../../../assets/js/tool-handoff.js?v=c0aded89eb68"></script>
@@ -60,7 +60,7 @@
 <link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
 <link rel="manifest" href="../manifest-es.webmanifest">
 </head>
-<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3 mem-page" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-v3-migrated="1">
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3 mem-page" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1">
 <!-- NEL_HEADER_START -->
 <header class="site-header site-shell-header" data-nav-open="false">
   <div class="site-shell-header-inner">
@@ -91,7 +91,7 @@
   <span aria-current="page">Calculadora de latencia de RAM y velocidad DDR</span>
 </nav>
 <!-- NEL_TOOL_RETURN_END -->
-<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">MEMORIA</p><h1>Calculadora de latencia de RAM y velocidad DDR</h1><p>Pase CAS, tRCD, tRP y tRAS a nanosegundos y lea el reloj de memoria que hay bajo una tasa de transferencia DDR.</p></div></section>
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">MEMORIA</p><h1>Calculadora de latencia de RAM y velocidad DDR</h1><p>Pase CAS, tRCD, tRP y tRAS a nanosegundos y lea el reloj de memoria que hay bajo una tasa de transferencia DDR.</p><div class="hero-tags"><span>CAS</span><span>DDR5</span><span>Latencia</span><span>Planificación</span></div></div></section>
 <main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid mem-tool" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
 <div class="tool-head">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../es/">Inicio</a> <span aria-hidden="true">/</span> <a class="tool-return-link" href="../../es/">Herramientas</a> <span aria-hidden="true">/</span> <span aria-current="page">Calculadora de latencia de RAM y velocidad DDR</span></nav>
@@ -110,7 +110,7 @@
 <div class="blk faq" id="faq"><h2>Preguntas frecuentes</h2><details><summary>¿Por qué CL40 en DDR5-5600 equivale a 14,29 ns?</summary><p>40 × 2000 / 5600 = 14,2857… ns, que se muestra como 14,29 ns. El 2000 son dos transferencias por reloj, pasadas a nanosegundos.</p></details><details><summary>¿Por qué el reloj es la mitad de los MT/s?</summary><p>MT/s cuenta transferencias. El reloj de la memoria avanza una vez cada dos transferencias en DDR. DDR5-5600 funciona, por tanto, a 2800 MHz.</p></details><details><summary>¿Un kit de menos MT/s puede tener la primera palabra más corta?</summary><p>Sí. DDR4-3200 CL16 son 10,00 ns. DDR5-5600 CL40 son 14,29 ns. DDR5-6000 CL30 vuelve a 10,00 ns. La tabla permite comparar esos kits directamente.</p></details><details><summary>¿tRCD y tRP usan el mismo reloj que CAS?</summary><p>Sí. Cada recuento de ciclos publicado se multiplica por los mismos 2000 / MT/s nanosegundos. tRAS suele ser mucho más largo porque cuenta más ciclos, no porque use otro reloj.</p></details><details><summary>¿Dónde están la tasa de comandos y el gear-down?</summary><p>Fuera de esta conversión. Una tasa de comandos 1T o 2T y el gear-down añaden ciclos del controlador que la fórmula CAS no incluye.</p></details></div>
 <section class="blk" id="references"><h2>Referencias de ingeniería</h2><p><a class="std-chip" href="https://www.jedec.org/standards-documents/docs/jesd79-5" rel="noopener">JEDEC JESD79-5 — DDR5 SDRAM</a> · <a class="std-chip" href="https://www.jedec.org/standards-documents/docs/jesd79-4" rel="noopener">JEDEC JESD79-4 — DDR4 SDRAM</a> · <a class="std-chip" href="https://www.iso.org/standard/31897.html" rel="noopener">ISO/IEC 80000-13 — prefijos binarios</a></p><p>Contenido revisado: 2026-12-06. Es una estimación de planificación. Confirme la etiqueta del módulo, el máximo de la placa y los tiempos con la hoja del fabricante.</p></section>
 <nav class="nel-content-associations" aria-label="Conexiones de ingeniería verificadas"><h2>Conexiones de ingeniería verificadas</h2><ul><li><a href="../../memory-bandwidth-calculator/es/">Conserve estos MT/s y lea el ancho de banda teórico.</a></li><li><a href="../../ram-capacity-calculator/es/">Vuelva al plan de capacidad de módulos y VM.</a></li><li><a href="../../raid-storage-capacity-calculator/es/">Dimensione los discos que acompañan a este kit.</a></li><li><a href="../../network-rack-power-cooling-calculator/es/">Estime la energía del rack cuando ya conozca los vatios del servidor.</a></li></ul></nav>
-<p class="hub-return">Forma parte del hub de <a href="../../datacenter-power-calculators/es/">calculadoras de energía y refrigeración del centro de datos</a> .</p>
+<p class="hub-return">Forma parte del tema de <a href="../../../es/topics/memory-planning/">planificación de servidores y memoria</a>.</p>
 <!-- NEL_TOOL_GRAPH_START -->
 <section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="ram-latency-calculator" data-primary-workflow="memory-planning">
 <div class="section-heading"><div><p class="eyebrow">FLUJO DE INGENIERÍA</p><h2 id="nel-tool-graph-title">Continuar el flujo de ingeniería</h2></div></div>
@@ -138,6 +138,6 @@
 <script src="../js/pwa.js"></script>
 <script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
 <script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
-<script defer src="/assets/js/result-workspace.js?v=38d1791494b0"></script>
+<script defer src="/assets/js/result-workspace.js?v=9dca2ad7db2c"></script>
 </body>
 </html>

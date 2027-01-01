@@ -1,11 +1,12 @@
 const {test,expect}=require("@playwright/test");
+const {recordConsoleError}=require("./runtime-errors");
 
 for(const locale of ["en","zh"]){
   test(`PON splitter power window and stale-result guard ${locale}`,async({page})=>{
     const errors=[];
-    page.on("console",message=>{if(message.type()==="error")errors.push(message.text())});
+    page.on("console",message=>recordConsoleError(message,errors));
     page.on("pageerror",error=>errors.push(error.message));
-    await page.goto(`/tools/pon-splitter-loss/${locale==="zh"?"zh/":""}`,{waitUntil:"networkidle"});
+    await page.goto(`/tools/pon-splitter-loss/${locale==="zh"?"zh/":""}`,{waitUntil:"load"});
 
     await page.locator("#txPower").fill("-20");
     await page.locator("#txMaxPower").fill("-20");

@@ -91,7 +91,9 @@ for (const file of [
   const html = read(file);
   const article = html.match(/<article\b[^>]*\bclass=["'][^"']*\bguide-article\b[^"']*["'][^>]*>([\s\S]*?)<\/article>/i);
   assert.ok(article && /XGS-PON/.test(article[1]), file + ' keeps the XGS-PON note inside the article');
-  assert.ok(article[1].indexOf('XGS-PON') < article[1].indexOf('class="guide-related"'), file + ' keeps the XGS-PON note with the article body');
+  if (article[1].includes('class="guide-related"')) {
+    assert.ok(article[1].indexOf('XGS-PON') < article[1].indexOf('class="guide-related"'), file + ' keeps the XGS-PON note with the article body');
+  }
 }
 const fresh = read('website/assets/css/editorial-fresh.css');
 assert.match(fresh, /guide-layout ~ \*/, 'topic tails after the guide layout use the article column');

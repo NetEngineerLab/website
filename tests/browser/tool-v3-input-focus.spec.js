@@ -3,7 +3,7 @@ const {test,expect}=require("@playwright/test");
 for(const slug of ["poe-voltage-drop-calculator","wireless-link-budget-calculator"]){
  for(const locale of ["en","zh","es"]){
   test(`${slug} ${locale}: keyboard input focus has a visible focus owner`,async({page})=>{
-   await page.goto(`/tools/${slug}/${locale==="en"?"":locale+"/"}`,{waitUntil:"networkidle"});
+   await page.goto(`/tools/${slug}/${locale==="en"?"":locale+"/"}`,{waitUntil:"load"});
    const reject=page.locator(".nel-cookie-reject");
    if(await reject.isVisible()){await reject.focus();await page.keyboard.press("Enter");await expect(reject).toBeHidden();}
    const input=page.locator("main .input-wrap input:not([type=hidden]):not([disabled])").first();

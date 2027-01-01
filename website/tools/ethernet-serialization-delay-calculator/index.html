@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#176ff2">
 <title>Ethernet Serialization Delay Calculator | NetEngineerLab</title>
 <meta name="description" content="Calculate Ethernet serialization delay, PPS and line occupancy from frame size and link speed, including preamble, IFG and store-and-forward hops.">
-<link rel="stylesheet" href="css/style.css?v=10eb0d12cf4d">
+<link rel="stylesheet" href="css/style.css?v=7cbd79919ea9">
 <meta name="app-base" content="./">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta property="og:type" content="website">
@@ -47,12 +47,12 @@
 <link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
-<link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../data/locales.js?v=c0045b8d87e9"></script>
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../data/locales.js?v=653145bc4753"></script>
 <script defer src="../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
-<script defer src="../../assets/js/site.js?v=3feb9dda55e8"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
 <link rel="stylesheet" href="../../assets/css/tool-layout.css?v=268d0f012ab8">
 <link rel="stylesheet" href="../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
 <link rel="manifest" href="manifest.webmanifest">
@@ -146,6 +146,17 @@
 <div class="method-grid">
 <article><h3>How to use</h3><ol><li>Enter the frame size from destination MAC to FCS (64–1518 bytes for standard frames).</li><li>Pick a line rate or choose Custom.</li><li>Enter how many store-and-forward devices the frame crosses.</li><li>Read per-hop and total delay, wire time, frames per second and L2 efficiency.</li></ol></article><article><h3>Serialization formula</h3><p>Serialization delay = frame bytes × 8 ÷ line rate. On the wire every frame is preceded by a 7-byte preamble and 1-byte SFD and followed by a minimum 96-bit (12-byte) inter-packet gap, so it occupies frame + 20 bytes. Wire time = (frame + 20) × 8 ÷ rate.</p></article><article><h3>Frame rate and efficiency</h3><p>Maximum frames per second = rate ÷ ((frame + 20) × 8). L2 efficiency = frame ÷ (frame + 20); L2 throughput = efficiency × rate. 64-byte frames at 10 Gbps give 14,880,952 fps and 76.19% efficiency; 1518-byte frames give 812,743 fps and 98.70%.</p></article>
 </div>
+<div class="example-box"><h3>Serialization delay = frame bits ÷ line rate</h3>
+<p>64-byte and 1500-byte frames, payload bits only, before preamble and IFG. Multi-hop store-and-forward adds this delay once per hop. Cable length is propagation, not serialization.</p>
+<table class="compare-table">
+<thead><tr><th>Frame</th><th>1 Gbps</th><th>10 Gbps</th><th>25 Gbps</th><th>100 Gbps</th></tr></thead>
+<tbody>
+<tr><td>64 B (512 bit)</td><td>0.512 µs</td><td>51.2 ns</td><td>20.48 ns</td><td>5.12 ns</td></tr>
+<tr><td>1500 B (12,000 bit)</td><td>12.0 µs</td><td>1.20 µs</td><td>0.480 µs</td><td>0.120 µs</td></tr>
+<tr><td>1518 B (12,144 bit)</td><td>12.144 µs</td><td>1.214 µs</td><td>0.486 µs</td><td>0.121 µs</td></tr>
+</tbody>
+</table>
+<p>Three store-and-forward hops multiply the per-hop figure by 3. A 1500-byte frame at 10 Gbps is 1.20 µs per hop and 3.60 µs over three hops.</p></div>
 <div class="example-box"><h3>Worked case: 64 B and 1518 B at 10 Gbps</h3><p>A 64-byte frame takes 51.20 ns per hop, 153.60 ns over three store-and-forward hops, and occupies 84 bytes (67.20 ns) on the wire: 14,880,952 fps. A 1518-byte frame takes 1.214 µs per hop and 3.643 µs over three hops; at 1 Gbps the same frame takes 12.144 µs per hop.</p></div>
 </section></div></details><div class="blk faq" id="faq" data-nel-v3-title-normalized="1"><h2 id="faq-title">Frequently asked questions</h2><section aria-labelledby="faq-title" class="content-section faq-section nel-tool-supporting-section">
 <div class="section-heading"><div><p class="eyebrow">FAQ</p></div></div>
@@ -158,11 +169,12 @@
 <div class="section-heading"><div><p class="eyebrow">ENGINEERING REFERENCES</p></div></div>
 <ul><li><a href="https://standards.ieee.org/ieee/802.3/10422/" rel="noopener">IEEE 802.3-2022: Clause 3 MAC frame (7-byte preamble, 1-byte SFD, FCS) and Clause 4.4.2 interPacketGap (96 bit times) [clause number UNVERIFIED]</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc2544" rel="noopener">RFC 2544 (1999): benchmarking methodology – section 9 standard frame sizes 64–1518 bytes</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1242" rel="noopener">RFC 1242 (1991): benchmarking terminology – section 3.8 latency of store-and-forward devices</a></li></ul>
 <p>The 20-byte per-frame overhead uses the minimum IFG; some PHYs and rate adaptation (for example WAN PHY) change the effective payload rate. Last reviewed: 2026-10-20.</p>
-</section></div></section><!-- NEL_TOOL_GRAPH_START -->
+</section></div></section><p class="hub-return">Part of the <a href="../../topics/link-delay-latency/">Link Delay and Latency</a> topic.</p>
+<!-- NEL_TOOL_GRAPH_START -->
 <section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="ethernet-serialization-delay-calculator" data-primary-workflow="layer2-path-design">
 <div class="section-heading"><div><p class="eyebrow">ENGINEERING WORKFLOW</p><h2 id="nel-tool-graph-title">Continue the engineering workflow</h2></div></div>
 <div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Current workflow</span><strong>Layer 2 Path Design Workflow</strong><p>Pick the Spanning Tree forwarding path, then estimate the per-hop serialization delay along it.</p></div><div class="nel-workflow-step"><strong>Step 2 of 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="2" aria-valuetext="Step 2 of 2" aria-label="Step 2 of 2"><span style="width:100%"></span></div></div></div><div class="nel-tool-graph-nav"><a class="nel-tool-graph-card" href="/tools/stp-path-cost-calculator/"><span class="nel-tool-graph-label">Previous</span><strong>STP Path Cost Calculator</strong><span class="nel-tool-graph-description">Calculate 802.1D/802.1Q port costs and root path cost for two candidate paths and see which one Spanning Tree prefers.</span></a><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">Next</span><strong>Workflow complete</strong></div></div>
-<h3 class="nel-tool-graph-subtitle">Related tools</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/fiber-latency-calculator/"><strong>Fiber Latency Calculator</strong><span class="nel-tool-graph-description">Calculate one-way and round-trip fiber latency from distance, group index, equipment and serialization delay.</span></a><a class="nel-tool-graph-card" href="/tools/mtu-calculator/"><strong>MTU &amp; MSS Calculator</strong><span class="nel-tool-graph-description">Calculate effective MTU, TCP MSS and fragmentation risk for PPPoE, GRE, VXLAN, MPLS, IPsec and WireGuard.</span></a><a class="nel-tool-graph-card" href="/tools/bandwidth-calculator/"><strong>Bandwidth &amp; Transfer Time Calculator</strong><span class="nel-tool-graph-description">Calculate file transfer time, required link rate, concurrent-user capacity and sustained-rate data volume.</span></a><a class="nel-tool-graph-card" href="/tools/switch-uplink-oversubscription-calculator/"><strong>Switch Uplink Bandwidth &amp; Oversubscription Calculator</strong><span class="nel-tool-graph-description">Size switch uplinks from access ports, utilization, concurrency and redundancy.</span></a></div>
+<h3 class="nel-tool-graph-subtitle">Related tools</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/fiber-latency-calculator/"><strong>Fiber Latency Calculator</strong><span class="nel-tool-graph-description">Calculate one-way and round-trip fiber latency from distance, group index, equipment and serialization delay.</span></a><a class="nel-tool-graph-card" href="/tools/mtu-calculator/"><strong>MTU &amp; MSS Calculator</strong><span class="nel-tool-graph-description">Calculate effective MTU, TCP MSS and fragmentation risk for PPPoE, GRE, VXLAN, MPLS, IPsec and WireGuard.</span></a><a class="nel-tool-graph-card" href="/tools/bandwidth-calculator/"><strong>Bandwidth &amp; Transfer Time Calculator</strong><span class="nel-tool-graph-description">Calculate file transfer time, required link rate, concurrent-user capacity and sustained-rate data volume.</span></a><a class="nel-tool-graph-card" href="/tools/switch-uplink-oversubscription-calculator/"><strong>Switch Uplink Bandwidth &amp; Oversubscription Calculator</strong><span class="nel-tool-graph-description">Size switch uplinks from access ports, utilization, concurrency and redundancy.</span></a></div><div class="nel-workflow-memberships"><span class="nel-workflow-memberships-label">Also used in</span><span class="nel-workflow-chip">Policer color first, then serialization delay</span><span class="nel-workflow-chip">Size the firewall, then read the packet rate on the wire</span></div>
 </section>
 <!-- NEL_TOOL_GRAPH_END -->
 <!-- NEL_CONTENT_ASSOCIATIONS_START -->
@@ -192,6 +204,6 @@
 <script defer src="js/app.js?v=eedd73862a66"></script>
 <script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
 <script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
-<script defer src="../../assets/js/result-workspace.js?v=38d1791494b0"></script>
+<script defer src="../../assets/js/result-workspace.js?v=9dca2ad7db2c"></script>
 </body>
 </html>

@@ -48,12 +48,12 @@
 <link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
-<link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../data/locales.js?v=c0045b8d87e9"></script>
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../data/locales.js?v=653145bc4753"></script>
 <script defer src="../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
-<script defer src="../../assets/js/site.js?v=3feb9dda55e8"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
 <link rel="stylesheet" href="../../assets/css/tool-layout.css?v=268d0f012ab8">
 <link rel="stylesheet" href="../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
 <link rel="manifest" href="manifest.webmanifest">
@@ -121,11 +121,12 @@
 <details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">How it is calculated</span></summary><div class="fb-fold-body"><p class="eq">ρ = λ / μ; E[T] = 1 / (μ − λ); E[W] = ρ / (μ (1 − ρ)).</p><p>For an M/M/1 queue the utilization is ρ = λ/μ and the queue is stable only when μ &gt; λ. Mean sojourn time is 1/(μ−λ). Mean waiting time in the queue is ρ/(μ(1−ρ)). Mean system count is ρ/(1−ρ) and mean queue count is ρ²/(1−ρ). A worked case is λ = 800 per second and μ = 1000 per second: ρ = 0.8, sojourn = 5 ms, wait = 4 ms. Per-minute inputs are divided by 60 before those formulas.</p></div></details>
 <div class="blk faq" id="faq"><h2>FAQ</h2><h3>What if arrival equals service?</h3><p>The model is unstable. The page rejects it.</p><h3>Is the 5 ms result a measurement?</h3><p>No. It is 1/200 second for the worked rates.</p><h3>Do per-minute rates change the formula?</h3><p>Only the unit conversion. The queue formulas use per-second rates.</p><h3>Can I model many servers?</h3><p>No. This is one server.</p></div>
 <section class="blk" id="references"><h2>References</h2><ul class="rel"><li><a href="https://en.wikipedia.org/wiki/M/M/1_queue">M/M/1 queue</a></li><li><a href="https://www.itl.nist.gov/div898/handbook/">NIST engineering statistics handbook</a></li><li><a href="https://en.wikipedia.org/wiki/Kendall%27s_notation">Kendall notation overview</a></li></ul></section>
+<p class="hub-return">Part of the <a href="../../topics/link-delay-latency/">Link Delay and Latency</a> topic.</p>
 <!-- NEL_TOOL_GRAPH_START -->
 <section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="mm1-queue-delay-calculator" data-primary-workflow="loss-and-queue-models">
 <div class="section-heading"><div><p class="eyebrow">ENGINEERING WORKFLOW</p><h2 id="nel-tool-graph-title">Continue the engineering workflow</h2></div></div>
 <div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Current workflow</span><strong>Loss-based TCP and queue delay</strong><p>Estimate a loss-based TCP ceiling, then the sojourn time of one M/M/1 queue.</p></div><div class="nel-workflow-step"><strong>Step 2 of 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="2" aria-valuetext="Step 2 of 2" aria-label="Step 2 of 2"><span style="width:100%"></span></div></div></div><div class="nel-tool-graph-nav"><a class="nel-tool-graph-card" href="/tools/tcp-mathis-throughput-estimator/"><span class="nel-tool-graph-label">Previous</span><strong>TCP Mathis Throughput Estimator</strong><span class="nel-tool-graph-description">Estimate the Mathis loss-based TCP ceiling and the bandwidth-delay product from MSS, RTT and loss probability.</span></a><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">Next</span><strong>Workflow complete</strong></div></div>
-<h3 class="nel-tool-graph-subtitle">Related tools</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/ethernet-serialization-delay-calculator/"><strong>Ethernet Serialization Delay Calculator</strong><span class="nel-tool-graph-description">Calculate per-hop and multi-hop serialization delay, wire time, maximum frame rate and L2 efficiency for an Ethernet link.</span></a><a class="nel-tool-graph-card" href="/tools/bandwidth-calculator/"><strong>Bandwidth &amp; Transfer Time Calculator</strong><span class="nel-tool-graph-description">Calculate file transfer time, required link rate, concurrent-user capacity and sustained-rate data volume.</span></a><a class="nel-tool-graph-card" href="/tools/tcp-mathis-throughput-estimator/"><strong>TCP Mathis Throughput Estimator</strong><span class="nel-tool-graph-description">Estimate the Mathis loss-based TCP ceiling and the bandwidth-delay product from MSS, RTT and loss probability.</span></a></div>
+<h3 class="nel-tool-graph-subtitle">Related tools</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/ethernet-serialization-delay-calculator/"><strong>Ethernet Serialization Delay Calculator</strong><span class="nel-tool-graph-description">Calculate per-hop and multi-hop serialization delay, wire time, maximum frame rate and L2 efficiency for an Ethernet link.</span></a><a class="nel-tool-graph-card" href="/tools/bandwidth-calculator/"><strong>Bandwidth &amp; Transfer Time Calculator</strong><span class="nel-tool-graph-description">Calculate file transfer time, required link rate, concurrent-user capacity and sustained-rate data volume.</span></a><a class="nel-tool-graph-card" href="/tools/tcp-mathis-throughput-estimator/"><strong>TCP Mathis Throughput Estimator</strong><span class="nel-tool-graph-description">Estimate the Mathis loss-based TCP ceiling and the bandwidth-delay product from MSS, RTT and loss probability.</span></a></div><div class="nel-workflow-memberships"><span class="nel-workflow-memberships-label">Also used in</span><span class="nel-workflow-chip">Blocking first, then waiting delay if the system queues</span></div>
 </section>
 <!-- NEL_TOOL_GRAPH_END -->
 </div>
@@ -149,6 +150,6 @@
 <script src="js/pwa.js"></script>
 <script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
 <script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
-<script defer src="../../assets/js/result-workspace.js?v=38d1791494b0"></script>
+<script defer src="../../assets/js/result-workspace.js?v=9dca2ad7db2c"></script>
 </body>
 </html>

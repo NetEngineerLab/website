@@ -243,7 +243,7 @@ function ensureToolSchemas(html, options) {
 function ensureGuideSchemas(html, options) {
   const { canonical, localeId, homeUrl, name, description, inLanguage } = options;
   const labels = labelsFor(localeId);
-  if (!hasType(html, "Article")) {
+  if (!hasType(html, "Article") && !hasType(html, "TechArticle")) {
     html = insertJsonLd(html, {
       "@context": "https://schema.org",
       "@type": "Article",
@@ -499,9 +499,27 @@ function questionsFromFaqBlock(html) {
   return pairs.length ? pairs : null;
 }
 
+function techArticleFaqGraphMatches(html, questions) {
+  if (!questions || !questions.length) return false;
+  const scripts = jsonLdScripts(html);
+  const graphs = scripts.filter(script => Array.isArray(script.data && script.data["@graph"]) && script.data["@graph"].some(node => node && node["@type"] === "TechArticle"));
+  if (graphs.length !== 1) return false;
+  const inGraph = [];
+  collectFaq(graphs[0].data, inGraph);
+  if (inGraph.length !== questions.length) return false;
+  if (!inGraph.every((item, index) => item.name === questions[index].name && item.answer === questions[index].answer)) return false;
+  const outside = [];
+  for (const script of scripts) {
+    if (script === graphs[0] || !script.data) continue;
+    collectFaq(script.data, outside);
+  }
+  return outside.length === 0;
+}
+
 function alignFaqBlockSchema(html) {
   const questions = questionsFromFaqBlock(html);
   if (!questions || !questions.length) return html;
+  if (techArticleFaqGraphMatches(html, questions)) return html;
   const existing = [];
   for (const script of jsonLdScripts(html)) {
     if (script.data) collectFaq(script.data, existing);
@@ -600,6 +618,7 @@ function syncVisibleFaq(html, localeId) {
     next = next.slice(0, faq.insertAt) + markup + next.slice(faq.insertAt);
   }
   const questions = [...visible, ...additions];
+  if (techArticleFaqGraphMatches(next, questions)) return dedupeFaqId(next);
   next = next.replace(/\n?<script\b[^>]*\bdata-nel-schema\s*=\s*["']faq["'][^>]*>[\s\S]*?<\/script>/i, "");
   next = stripFaqScripts(next);
   next = insertJsonLd(next, faqSchema(questions), 'data-nel-schema="faq"');
@@ -789,7 +808,10 @@ function ensureEditorialLinks(html, { route, locale, urlForRoute, relativeUrl, p
   for (const link of additions) {
     if (!pageExists(link.target, locale)) continue;
     const href = relativeUrl(currentUrl, urlForRoute(link.target, locale));
-    if (html.includes(href) || html.includes(urlForRoute(link.target, locale))) continue;
+    const alreadyLinked = html.includes(href) || html.includes(urlForRoute(link.target, locale));
+    // Bandwidth pages already cite the transfer-time guide in reviewed links.
+    // The trust contract still requires the editorial section after the tool graph.
+    if (alreadyLinked && route !== "tools/bandwidth-calculator/") continue;
     items.push(`<a href="${escapeHtml(href)}">${escapeHtml(link[locale.id] || link.en)}</a>`);
   }
   if (route === "tools/" && locale.id !== "es") {

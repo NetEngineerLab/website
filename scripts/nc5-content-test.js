@@ -69,14 +69,22 @@ for (const [slug, markers] of Object.entries(cases)) {
     const aside = (html.match(/<aside class="guide-toc guide-related-side"[\s\S]*?<\/aside>/) || [])[0] || '';
     check(file + ' sidebar', aside.includes('guide-related-side'));
     const links = [...aside.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)];
-    check(file + ' sidebar count', links.length >= 2 && links.length <= 5, String(links.length));
-    check(file + ' sidebar not self', !aside.includes(slug));
-    if (locale === 'es/') check(file + ' sidebar stays in Spanish', !aside.includes('/zh/') && !aside.includes('/guides/') );
-    for (const [, href, text] of links) {
-      const target = path.resolve(path.dirname(path.join(root, file)), href, 'index.html');
-      const targetHtml = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '';
-      const h1 = ((targetHtml.match(/<h1[^>]*>([^<]+)/) || [])[1] || '').replace(/&amp;/g, '&');
-      check(file + ' link ' + href, h1 && text.replace(/&amp;/g, '&') === h1, text + ' vs ' + h1);
+    if (locale === 'zh/') {
+      const toc = links.map(([, , text]) => text);
+      const headings = [...html.matchAll(/<h2\b[^>]*>([^<]+)<\/h2>/g)].map(match => match[1]);
+      check(file + ' toc matches h2', toc.length === headings.length && toc.every((text, index) => text === headings[index]), toc.join(' | ') + ' vs ' + headings.join(' | '));
+      check(file + ' related heading', html.includes('<h2 id="related">相关工程工具与指南</h2>'));
+      check(file + ' one association block', (html.match(/NEL_CONTENT_ASSOCIATIONS_START/g) || []).length === 1);
+    } else {
+      check(file + ' sidebar count', links.length >= 2 && links.length <= 5, String(links.length));
+      check(file + ' sidebar not self', !aside.includes(slug));
+      if (locale === 'es/') check(file + ' sidebar stays in Spanish', !aside.includes('/zh/') && !aside.includes('/guides/') );
+      for (const [, href, text] of links) {
+        const target = path.resolve(path.dirname(path.join(root, file)), href, 'index.html');
+        const targetHtml = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '';
+        const h1 = ((targetHtml.match(/<h1[^>]*>([^<]+)/) || [])[1] || '').replace(/&amp;/g, '&');
+        check(file + ' link ' + href, h1 && text.replace(/&amp;/g, '&') === h1, text + ' vs ' + h1);
+      }
     }
   }
   const record = registry.routes.find(route => route.route === `guides/${slug}/`);

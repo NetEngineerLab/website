@@ -106,16 +106,25 @@ const fieldOpsTools=new Set([
  "dns-ttl-propagation-calculator","edfa-ase-osnr-estimator","ethernet-line-coding-calculator","ethernet-serialization-delay-calculator",
  "fiber-latency-calculator","fiber-loss","ftth-cascade-splitter-topology-calculator","generator-fuel-runtime-calculator",
  "generator-ups-transfer-ride-through-planner","ip-camera-network-planner","ipv6-nat-planner","itu-dwdm-grid-calculator",
- "kubernetes-memory-planner","memory-bandwidth-calculator","mm1-queue-delay-calculator","mtu-calculator","network-capacity-forecast-planner",
+ "database-memory-planner","kubernetes-memory-planner","kubernetes-service-cidr-planner","memory-bandwidth-calculator","memory-cost-calculator","memory-rank-configuration","gpu-cluster-network-bandwidth","ai-training-fabric-capacity-planner","vpc-cidr-planner","multi-vpc-cidr-conflict-checker","kubernetes-pod-cidr-planner","memory-utilization-calculator","mm1-queue-delay-calculator","mtu-calculator","netconf-rpc-builder","network-capacity-forecast-planner",
  "network-rack-power-cooling-calculator","odf-odn-resource-planner","olt-dual-uplink-transport-mse-planner","onu-rx-power",
  "optical-power-budget","ospf-cost-calculator","otdr-event","path-availability-calculator","pathway-fill-calculator",
  "pmd-budget-calculator","poe-power-budget-calculator","poe-voltage-drop-calculator","pon-distance","pon-splitter-loss",
  "pue-data-center-energy-efficiency","raid-storage-capacity-calculator","ram-capacity-calculator","ram-latency-calculator",
- "route-summarization-calculator","server-hardware-planner","sfp-qsfp-compatibility-calculator","shannon-capacity-calculator",
+ "restconf-request-builder","route-summarization-calculator","server-hardware-planner","server-memory-planner","sfp-qsfp-compatibility-calculator","shannon-capacity-calculator",
  "stp-path-cost-calculator","subnet-calculator","switch-uplink-oversubscription-calculator","tcp-mathis-throughput-estimator",
  "telecom-ac-dc-breaker-sizing","telecom-rectifier-dc-power-sizing","telecom-solar-battery-sizing-calculator",
- "transmission-ring-optimization-risk-analyzer","ups-capacity-battery-runtime-calculator","vlan-ip-capacity-planner",
- "wifi-coverage-capacity-planner","wireless-link-budget-calculator"
+ "transmission-ring-optimization-risk-analyzer","ups-capacity-battery-runtime-calculator","vlan-ip-capacity-planner","vm-memory-planner",
+ "wifi-coverage-capacity-planner","wireless-link-budget-calculator",
+ "server-vcpu-oversubscription-planner","dwdm-channel-capacity-planner","ethernet-ber-test-time-calculator","pon-port-user-bandwidth-calculator","ran-fronthaul-bandwidth-calculator",
+ "server-nic-port-bandwidth-planner","interface-error-packet-loss-calculator","otn-link-capacity-planner","yang-path-explorer","olt-pon-port-capacity-planner",
+ "isis-metric-calculator","satellite-propagation-delay-calculator","satellite-doppler-shift-calculator","qos-queue-bandwidth-allocator","erlang-b-blocking-calculator","voip-delay-budget-calculator","nyquist-symbol-rate-calculator",
+ "itu-e-model-mos-calculator","rfc2697-srtcm-policer-calculator","roce-pfc-headroom-calculator",
+ "ieee8023-poe-class-power-calculator","tia568-copper-channel-loss-calculator","clos-leaf-spine-radix-calculator","ieee8023-oma-power-calculator","ieee8023-pcs-lane-rate-calculator",
+ "5g-nr-throughput-calculator","5g-nr-link-budget-coverage-calculator","rf-fresnel-zone-fspl-calculator","optical-dbm-mw-return-loss-calculator","pon-coexistence-wdm-budget-calculator",
+ "5g-nr-arfcn-frequency-calculator","antenna-downtilt-coverage-calculator","microwave-rain-fade-availability-calculator","fiber-macrobend-loss-radius-calculator","optical-osnr-q-factor-ber-calculator",
+ "firewall-throughput-sizing-calculator","cloud-nat-port-capacity-calculator","snmp-polling-capacity-calculator","dhcp-scope-capacity-calculator","wan-failover-capacity-planner",
+ "server-storage-iops-planner","mimo-throughput-estimator","netflow-ipfix-storage-calculator","syslog-eps-storage-calculator","lacp-member-failure-planner"
 ]);
 const assetVersionCache=new Map();
 function isRootDirectoryRoute(route){return rootDirectoryRoutes.has(route)}
@@ -261,6 +270,14 @@ function ensureProgressRole(html){
  });
 }
 function prerenderToolGrid(html,currentInfo,locale){
+ if(currentInfo.kind==="home"){
+  // Category counts live outside the quick-tool grid, including on the
+  // home pages that do not embed a data-tool-grid marker.
+  if(locale.folder&&locale.id!=="zh")html=html.replace(/(<a\b[^>]*data-category-link="([^"]+)"[^>]*href=")[^"]+("[^>]*><strong>)([^<]+)(<\/strong>)/g,(whole,before,category,after,title,close)=>before+`../tools/${locale.folder}/?category=`+category+after+title.replace(/(?: \(English\))+/g,"")+close);
+  const visible=toolCatalog.filter(tool=>!locale.folder||Boolean(tool.translations?.[locale.catalogKey]||tool.translations?.[locale.id]));
+  const counts=visible.reduce((map,tool)=>{map[tool.category]=(map[tool.category]||0)+1;return map},{});
+  html=html.replace(/<(b|span)\b([^>]*\bdata-category-count\s*=\s*["']([^"']+)["'][^>]*)>[\s\S]*?<\/\1>/gi,(whole,tag,attrs,category)=>`<${tag}${attrs}>${counts[category]||0}</${tag}>`);
+ }
  const grid=html.match(/<div\b(?=[^>]*\bdata-(?:tool-grid|home-quick-grid)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?)[^>]*>/i);
  if(!grid)return html;
  const mode=grid[0].match(/\bdata-mode\s*=\s*["']([^"']+)["']/i)?.[1]||"all";
@@ -273,13 +290,6 @@ function prerenderToolGrid(html,currentInfo,locale){
   const emptyClose=tail.match(/^(\s*)<\/div>/i);
   if(!emptyClose)throw new Error(`Tool grid must be empty or contain NEL tool-grid markers: ${currentInfo.route}`);
   html=html.slice(0,contentStart)+rendered+tail.slice(emptyClose[1].length);
- }
- if(currentInfo.kind==="home"){
-  // The Spanish directory now carries every category filter, so Spanish
-  // category cards open /tools/es/?category=… rather than the English list.
-  if(locale.folder&&locale.id!=="zh")html=html.replace(/(<a\b[^>]*data-category-link="([^"]+)"[^>]*href=")[^"]+("[^>]*><strong>)([^<]+)(<\/strong>)/g,(whole,before,category,after,title,close)=>before+`../tools/${locale.folder}/?category=`+category+after+title.replace(/(?: \(English\))+/g,"")+close);
-  const counts=activeTools.reduce((map,tool)=>{map[tool.category]=(map[tool.category]||0)+1;return map},{});
-  html=html.replace(/<(b|span)\b([^>]*\bdata-category-count\s*=\s*["']([^"']+)["'][^>]*)>[\s\S]*?<\/\1>/gi,(whole,tag,attrs,category)=>`<${tag}${attrs}>${counts[category]||0}</${tag}>`);
  }
  if(currentInfo.kind!=="toolsDirectory")return html;
  const localizedCatalog=toolCatalog.filter(tool=>locale.id===defaultLocale.id||Boolean(tool.translations?.[locale.catalogKey]||tool.translations?.[locale.id]));
@@ -495,6 +505,7 @@ function localizeSiteUrl(value,locale){
  try{
   const parsed=new URL(value);
   const route=routeFromSitePath(parsed.pathname);
+  if(/\.[a-z0-9]+$/i.test(route))return value;
   const suffix=parsed.search+parsed.hash;
   let localizedPath=urlForRoute(route,locale);
   if(parsed.pathname.endsWith("/")&&!localizedPath.endsWith("/"))localizedPath+="/";

@@ -1,0 +1,17 @@
+"use strict";
+const assert = require("assert");
+const engine = require("../js/engine.js");
+const result = engine.calculate({ lineRate: 10, lineRateUnit: "Gbps", duration: 100, durationUnit: "s", errors: 3, targetBer: "1e-12", confidencePercent: 95 });
+assert.equal(result.ok, true);
+assert.equal(result.values.bits, 1e12);
+assert.equal(result.values.measuredBer, 3e-12);
+const expectedBits = -Math.log(0.05) / 1e-12;
+assert.ok(Math.abs(result.values.zeroErrorBits - expectedBits) / expectedBits < 1e-12);
+assert.ok(Math.abs(result.values.zeroErrorSeconds - expectedBits / 1e10) < 1e-9);
+assert.equal(result.display.bits, "1e12");
+assert.equal(result.display.measuredBer, "3e-12");
+assert.equal(result.display.zeroErrorBits, "2.996e12");
+assert.equal(result.display.zeroErrorSeconds, "299.6");
+assert.equal(engine.calculate({ lineRate: 10, lineRateUnit: "Gbps", duration: 0, durationUnit: "s", errors: 0, targetBer: "1e-12", confidencePercent: 95 }).ok, false);
+assert.equal(engine.calculate({ lineRate: 10, lineRateUnit: "Gbps", duration: 100, durationUnit: "s", errors: 0, targetBer: "1e-12", confidencePercent: 100 }).ok, false);
+console.log("ethernet-ber-test-time-calculator engine tests PASS");

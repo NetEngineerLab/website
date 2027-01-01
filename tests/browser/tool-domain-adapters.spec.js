@@ -21,7 +21,7 @@ for(const locale of ['en','zh','es']){
  const suffix=locale==='en'?'':locale+'/';
  for(const [slug,field] of [['poe-voltage-drop-calculator','#lengthM'],['wireless-link-budget-calculator','#distanceKm']]){
   test(`${slug} ${locale}: only manual invalid Calculate moves focus to a field or error summary`,async({page})=>{
-   await page.goto('/tools/'+slug+'/'+suffix,{waitUntil:'networkidle'});
+   await page.goto('/tools/'+slug+'/'+suffix,{waitUntil:'load'});
    await dismissCookie(page);
    const input=page.locator(field),calculate=page.locator('[data-nel-action="calculate"]'),reset=page.locator('[data-nel-action="reset"]'),error=page.locator('#error');
    // An intermediate minus is a real native number badInput, not a test-added
@@ -40,7 +40,7 @@ for(const locale of ['en','zh','es']){
  }
  test(`PoE ${locale}: optional empty budget, invalid state and recovery retain engine behavior`,async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));await captureClipboard(page);
-  await page.goto('/tools/poe-voltage-drop-calculator/'+suffix,{waitUntil:'networkidle'});
+  await page.goto('/tools/poe-voltage-drop-calculator/'+suffix,{waitUntil:'load'});
   await dismissCookie(page);
   await expect(page.locator('#remoteV')).toHaveText('45.64');
   await verifyInputActions(page,'#lengthM','100','#remoteV');
@@ -61,7 +61,7 @@ for(const locale of ['en','zh','es']){
  });
  test(`Wireless ${locale}: actual Copy, JSON and CSV carry valid calculated reports`,async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));await captureClipboard(page);
-  await page.goto('/tools/wireless-link-budget-calculator/'+suffix,{waitUntil:'networkidle'});
+  await page.goto('/tools/wireless-link-budget-calculator/'+suffix,{waitUntil:'load'});
   await dismissCookie(page);
   await verifyInputActions(page,'#distanceKm','10','#rxPower');
   if(locale==='es'){await expect(page.locator('label[for="rainLoss"]')).toHaveText('Pérdida por lluvia');await expect(page.locator('label[for="protectionLinks"]')).toHaveText('Enlaces de protección');await expect(page.locator('#engineeringDetails')).toContainText('Riesgos');await expect(page.locator('#engineeringDetails')).toContainText('Falta un enlace de protección N+1');}

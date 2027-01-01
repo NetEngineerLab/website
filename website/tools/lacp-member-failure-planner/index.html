@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-nel-locale="en" data-nel-route="tools/lacp-member-failure-planner/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-base" content="./">
+<title>LACP Member Failure Planner: Surviving Capacity and Utilization | NetEngineerLab</title>
+<meta name="description" content="Compare LAG capacity before and after member failures, then check utilization against a planning threshold. Hash imbalance can reduce real balance.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" href="/assets/icons/favicon.svg?v=1.9.5-06" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="/assets/css/mobile-branding.css?v=345784b6b020">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/fb-v3.css?v=b1f693e941a5">
+<link rel="stylesheet" href="/assets/css/fb-v3-prod.css?v=1f1b69d09674">
+<link rel="stylesheet" href="css/style.css?v=2bac5912aa51">
+<script defer src="/assets/js/tool-v3-navigation.js?v=b8d825e0f678"></script>
+<meta name="theme-color" content="#176ff2">
+<meta property="og:url" content="https://netengineerlab.com/tools/lacp-member-failure-planner/">
+<meta property="og:title" content="LACP Member Failure Planner: Surviving Capacity and Utilization | NetEngineerLab">
+<meta property="og:description" content="Compare LAG capacity before and after member failures, then check utilization against a planning threshold. Hash imbalance can reduce real balance.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LACP Member Failure Planner: Surviving Capacity and Utilization | NetEngineerLab">
+<meta name="twitter:description" content="Compare LAG capacity before and after member failures, then check utilization against a planning threshold. Hash imbalance can reduce real balance.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://netengineerlab.com/tools/"},{"@type":"ListItem","position":3,"name":"LACP Member Failure Planner","item":"https://netengineerlab.com/tools/lacp-member-failure-planner/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LACP Member Failure Planner","url":"https://netengineerlab.com/tools/lacp-member-failure-planner/","description":"Compare LAG capacity before and after member failures, then check utilization against a planning threshold. Hash imbalance can reduce real balance.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../../assets/css/result-workspace.css?v=5258447fed29">
+<link rel="stylesheet" href="/assets/css/tool-workflow.css?v=8c74b394ef2c" data-nel-workflow-style>
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"LACP Member Failure Planner: Surviving Capacity and Utilization | NetEngineerLab","url":"https://netengineerlab.com/tools/lacp-member-failure-planner/","description":"Compare LAG capacity before and after member failures, then check utilization against a planning threshold. Hash imbalance can reduce real balance.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="en">
+<meta name="nel-route" content="tools/lacp-member-failure-planner/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/tools/lacp-member-failure-planner/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/tools/lacp-member-failure-planner/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/tools/lacp-member-failure-planner/zh/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/tools/lacp-member-failure-planner/es/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/tools/lacp-member-failure-planner/id/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/tools/lacp-member-failure-planner/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/tools/lacp-member-failure-planner/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is surviving capacity 30 Gbps?","acceptedAnswer":{"@type":"Answer","text":"Four 10 Gbps members minus one failed member leave three members, 30 Gbps."}},{"@type":"Question","name":"Why is post-failure utilization 66.6667%?","acceptedAnswer":{"@type":"Answer","text":"20 ÷ 30 = 0.666667, which is 66.6667%."}},{"@type":"Question","name":"When is the result a warning rather than a fail?","acceptedAnswer":{"@type":"Answer","text":"If demand still fits in the surviving capacity but the utilization is above the threshold, the result is a warning. If demand exceeds surviving capacity, the result is a fail."}},{"@type":"Question","name":"Does this model hash imbalance?","acceptedAnswer":{"@type":"Answer","text":"No. It assumes the demand can use the surviving members evenly. A single heavy flow can still congest one member."}}]}</script>
+<link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../data/locales.js?v=653145bc4753"></script>
+<script defer src="../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
+<link rel="stylesheet" href="../../assets/css/tool-layout.css?v=268d0f012ab8">
+<link rel="stylesheet" href="../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1" data-nel-offline-worker="1">
+<a class="skip" href="#calculator">Skip to calculator</a>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Network Engineering Intelligence Platform</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../" aria-current="page">Tools</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../../topics/">Topics</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">English</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/tools/lacp-member-failure-planner/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>English</small></a><a class="language-option" role="menuitem" href="/tools/lacp-member-failure-planner/zh/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinese</small></a><a class="language-option" role="menuitem" href="/tools/lacp-member-failure-planner/es/" lang="es" hreflang="es"><span>Español</span><small>Spanish</small></a><a class="language-option" role="menuitem" href="/tools/lacp-member-failure-planner/id/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesian</small></a><a class="language-option" role="menuitem" href="/tools/lacp-member-failure-planner/pt-br/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Brazilian Portuguese</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"><a href="#calculator">Start calculating</a></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<!-- NEL_TOOL_RETURN_START -->
+<nav class="breadcrumbs tool-return-nav" aria-label="Breadcrumb">
+  <a href="../../">Home</a>
+  <span aria-hidden="true">/</span>
+  <a class="tool-return-link" href="../">Tools</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">LACP Member Failure Planner</span>
+</nav>
+<!-- NEL_TOOL_RETURN_END -->
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">LINK AGGREGATION</p><p class="hero-title">LACP Member Failure Planner</p><p>Compare LAG capacity before and after member failures, then check utilization against a planning threshold. Hash imbalance can reduce real balance.</p><div class="hero-tags"><span>LACP</span><span>LAG</span><span>N-1</span></div></div></section>
+<main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid" data-engine="NEL_LacpFailure" data-primary="postUtil" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
+<div class="tool-head">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> <a href="../">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">LACP Member Failure Planner</span></nav>
+<h1 class="tool-page-label">LACP Member Failure Planner</h1>
+<p class="tool-lede">Compare LAG capacity before and after member failures, then check utilization against a planning threshold. Hash imbalance can reduce real balance.</p>
+</div>
+<div class="workspace">
+<section class="input-panel card nel-tool-input fb-panel">
+<h2 class="panel-h">Inputs</h2>
+<p class="hint">The result follows the inputs. An invalid input explains why and clears the previous numbers.</p>
+<div class="fields"><div class="field f"><label for="memberCount">LAG member links</label><div class="inp input-wrap"><input id="memberCount" data-field="memberCount" data-example="4" type="text" inputmode="decimal" value="4"><span>links</span></div></div><div class="field f"><label for="linkSpeedGbps">Speed of one member</label><div class="inp input-wrap sel"><select id="linkSpeedGbps" data-example="10" data-field="linkSpeedGbps"><option value="1">1 Gbps</option><option value="10" selected>10 Gbps</option><option value="25">25 Gbps</option><option value="40">40 Gbps</option><option value="100">100 Gbps</option><option value="400">400 Gbps</option></select></div></div><div class="field f"><label for="failedMembers">Failed member links</label><div class="inp input-wrap"><input id="failedMembers" data-field="failedMembers" data-example="1" type="text" inputmode="decimal" value="1"><span>links</span></div></div><div class="field f"><label for="demandGbps">Peak aggregate traffic demand</label><div class="inp input-wrap"><input id="demandGbps" data-field="demandGbps" data-example="20" type="text" inputmode="decimal" value="20" step="0.001"><span>Gbps</span></div></div><div class="field f"><label for="utilizationThreshold">Target maximum utilization</label><div class="inp input-wrap"><input id="utilizationThreshold" data-field="utilizationThreshold" data-example="80" type="text" inputmode="decimal" value="80" step="0.1"><span>%</span></div></div></div>
+<p id="validation" class="validation" role="alert"></p>
+<div class="input-actions"><button id="calculateBtn" class="btn btn-primary" type="button">Calculate</button><button id="exampleBtn" class="btn btn-ghost" type="button">Load example</button><button id="resetBtn" class="btn btn-ghost" type="button">Reset</button></div>
+<div class="formula-card"><h3>Formula</h3><code>Nominal capacity = member links × link speed. Surviving capacity = (members − failed members) × link speed. Normal utilization = demand ÷ nominal capacity. Post-failure utilization = demand ÷ surviving capacity. Headroom = surviving capacity − demand. Pass if post-failure utilization is at most the threshold, warning if it is above the threshold but at most 100%, fail if demand exceeds surviving capacity.</code><p>This is a planning estimate. It is not a measurement from the live host, line system, or test set.</p></div>
+</section>
+<section class="result-panel card nel-tool-result readout" id="result" aria-live="polite">
+<h2 class="ro-h">Result</h2>
+<p id="statusLine" class="hint"></p>
+<div class="metric-grid"><article class="metric"><span class="lbl" id="lbl-nominalGbps">Nominal LAG capacity</span><span class="val" id="out-nominalGbps" data-out="nominalGbps"><span class="num">—</span><span class="unit">Gbps</span></span></article><article class="metric"><span class="lbl" id="lbl-survivingGbps">Surviving capacity after failure</span><span class="val" id="out-survivingGbps" data-out="survivingGbps"><span class="num">—</span><span class="unit">Gbps</span></span></article><article class="metric"><span class="lbl" id="lbl-normalUtil">Normal utilization</span><span class="val" id="out-normalUtil" data-out="normalUtil"><span class="num">—</span><span class="unit">%</span></span></article><article class="metric"><span class="lbl" id="lbl-postUtil">Post-failure utilization</span><span class="val" id="out-postUtil" data-out="postUtil"><span class="num">—</span><span class="unit">%</span></span></article><article class="metric"><span class="lbl" id="lbl-headroomGbps">Headroom remaining</span><span class="val" id="out-headroomGbps" data-out="headroomGbps"><span class="num">—</span><span class="unit">Gbps</span></span></article><article class="metric"><span class="lbl" id="lbl-status">Against the utilization threshold</span><span class="val" id="out-status" data-out="status"><span class="num">—</span></span></article></div>
+<div class="result-actions ro-acts"><button id="copyBtn" type="button">Copy result</button><button id="csvBtn" type="button">Export CSV</button></div>
+</section>
+</div>
+<div class="below">
+<nav class="toc" aria-label="On this page"><h4>On this page</h4><a href="#about-scope">About and applicability</a><a href="#methodology">How it is calculated</a><a href="#faq">FAQ</a><a href="#references">References</a><a href="#nel-tool-graph">Engineering workflow</a></nav>
+<div class="prose">
+<details class="fb-fold blk" id="about-scope" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">About and applicability</span></summary><div class="fb-fold-body"><p>Four 10 Gbps members make a 40 Gbps LAG. With one member failed, 30 Gbps remains. A 20 Gbps demand is 50% of the healthy LAG and 66.6667% after the failure, with 10 Gbps of headroom. Against an 80% threshold that is a pass. Real per-flow hashing can put more than an equal share on one surviving member, so this equal-split plan is an upper bound on balance.</p><p>This is a planning estimate. It is not a measurement from the live host, line system, or test set.</p><p class="about-meta">Content reviewed: 2026-12-27</p></div></details>
+<details class="fb-fold blk" id="methodology" data-nel-v3-title-normalized="1"><summary class="fb-fold-sum"><span class="fb-fold-title">How it is calculated</span></summary><div class="fb-fold-body"><p class="eq">Nominal capacity = member links × link speed. Surviving capacity = (members − failed members) × link speed. Normal utilization = demand ÷ nominal capacity. Post-failure utilization = demand ÷ surviving capacity. Headroom = surviving capacity − demand. Pass if post-failure utilization is at most the threshold, warning if it is above the threshold but at most 100%, fail if demand exceeds surviving capacity.</p><p>Failed members must be fewer than the member count, otherwise no capacity remains. The threshold is the utilization you are willing to schedule after the failure, not a measured load. Headroom is surviving capacity minus demand, so it can be negative on a fail. Open the switch uplink calculator when the question is access-port oversubscription rather than LAG member loss.</p></div></details>
+<div class="blk faq" id="faq"><h2>FAQ</h2><h3>Why is surviving capacity 30 Gbps?</h3><p>Four 10 Gbps members minus one failed member leave three members, 30 Gbps.</p><h3>Why is post-failure utilization 66.6667%?</h3><p>20 ÷ 30 = 0.666667, which is 66.6667%.</p><h3>When is the result a warning rather than a fail?</h3><p>If demand still fits in the surviving capacity but the utilization is above the threshold, the result is a warning. If demand exceeds surviving capacity, the result is a fail.</p><h3>Does this model hash imbalance?</h3><p>No. It assumes the demand can use the surviving members evenly. A single heavy flow can still congest one member.</p></div>
+<section class="blk" id="references"><h2>References</h2><ul class="rel"><li><a href="https://standards.ieee.org/ieee/802.1AX/6768/">standards.ieee.org/ieee/802.1AX/6768/</a></li><li><a href="https://www.ieee802.org/1/pages/802.1ax.html">www.ieee802.org/1/pages/802.1ax.html</a></li></ul></section>
+<!-- NEL_TOOL_GRAPH_START -->
+<section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="lacp-member-failure-planner" data-primary-workflow="lacp-failure-and-uplink-oversubscription">
+<div class="section-heading"><div><p class="eyebrow">ENGINEERING WORKFLOW</p><h2 id="nel-tool-graph-title">Continue the engineering workflow</h2></div></div>
+<div class="nel-workflow-context"><div><span class="nel-workflow-kicker">Current workflow</span><strong>LAG member loss first, then access-port oversubscription</strong><p>Read surviving LAG capacity and post-failure utilization, then open the switch uplink calculator when the question is access ports versus uplink capacity.</p></div><div class="nel-workflow-step"><strong>Step 1 of 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Step 1 of 2" aria-label="Step 1 of 2"><span style="width:50%"></span></div></div></div><div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">Previous</span><strong>Workflow start</strong></div><a class="nel-tool-graph-card" href="/tools/switch-uplink-oversubscription-calculator/"><span class="nel-tool-graph-label">Next</span><strong>Switch Uplink Bandwidth &amp; Oversubscription Calculator</strong><span class="nel-tool-graph-description">Size switch uplinks from access ports, utilization, concurrency and redundancy.</span></a></div>
+<h3 class="nel-tool-graph-subtitle">Related tools</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/switch-uplink-oversubscription-calculator/"><strong>Switch Uplink Bandwidth &amp; Oversubscription Calculator</strong><span class="nel-tool-graph-description">Size switch uplinks from access ports, utilization, concurrency and redundancy.</span></a><a class="nel-tool-graph-card" href="/tools/bandwidth-calculator/"><strong>Bandwidth &amp; Transfer Time Calculator</strong><span class="nel-tool-graph-description">Calculate file transfer time, required link rate, concurrent-user capacity and sustained-rate data volume.</span></a><a class="nel-tool-graph-card" href="/tools/ethernet-line-coding-calculator/"><strong>Ethernet Line-Coding Overhead Calculator</strong><span class="nel-tool-graph-description">Expand a payload bit rate by the published 8b/10b, 64b/66b and RS-FEC codeword ratios.</span></a></div>
+</section>
+<!-- NEL_TOOL_GRAPH_END -->
+</div>
+</div>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Professional online tools for telecom and network engineers.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Footer navigation">
+      <a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script type="application/json" id="nel-copy">{"calculate":"Calculate","example":"Load example","reset":"Reset","copy":"Copy result","csv":"Export CSV","invalid":"Check the highlighted limit. The previous result has been cleared.","ready":"Result updated from the current inputs.","status":{"pass":"Pass: post-failure utilization is within the threshold","warning":"Warning: post-failure utilization is above the threshold","fail":"Fail: demand exceeds surviving capacity"},"errors":{"empty":"Enter a value.","invalid-number":"Enter a finite decimal number.","non-finite":"The value must be finite.","overflow":"The calculation overflowed. Use a smaller input.","bad-unit":"Choose a supported unit.","member-range":"Enter 1 to 64 member links.","speed-range":"Link speed must be greater than 0 and at most 800 Gbps.","fail-range":"Failed members must be a whole number from 0 to 63.","fail-all":"Failed members must be fewer than the member count, otherwise no capacity remains.","demand-range":"Demand must be 0 or a positive rate up to 100000000 Gbps.","util-range":"The utilization threshold must be greater than 0 and at most 100%."}}</script>
+<script src="js/engine.js?v=4c13c9112af6"></script>
+<script src="js/app.js?v=66811795f782"></script>
+<script src="js/pwa.js"></script>
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+<script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
+<script defer src="../../assets/js/result-workspace.js?v=9dca2ad7db2c"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@ const {test,expect}=require("@playwright/test");
 for(const slug of ["ipv6-nat-planner","wifi-coverage-capacity-planner","otdr-event"]){
  for(const locale of ["en","zh","es"]){
   test(`${slug} ${locale}: narrow tabs and result actions stay inside their component`,async({page})=>{
-   await page.goto(`/tools/${slug}/${locale==="en"?"":locale+"/"}`,{waitUntil:"networkidle"});
+   await page.goto(`/tools/${slug}/${locale==="en"?"":locale+"/"}`,{waitUntil:"load"});
    for(const width of [320,375]){
     await page.setViewportSize({width,height:900});
     const geometry=await page.evaluate(()=>{

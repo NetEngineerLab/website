@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr" data-nel-locale="pt-BR" data-nel-route="topics/ai-gpu-networking/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redes de IA e GPU | taxa de NIC, leaf-spine, all-reduce | NetEngineerLab</title>
+<meta name="description" content="Calcule a taxa de linha das NIC, a sobressubscrição leaf-spine e o tempo do all-reduce em anel a partir dos números que você informa.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Redes de IA e GPU | taxa de NIC, leaf-spine, all-reduce | NetEngineerLab">
+<meta property="og:description" content="Calcule a taxa de linha das NIC, a sobressubscrição leaf-spine e o tempo do all-reduce em anel a partir dos números que você informa.">
+<meta property="og:url" content="https://netengineerlab.com/pt-br/topics/ai-gpu-networking/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77">
+<link rel="stylesheet" href="../../../assets/css/pilot-locale-toc.css?v=20261206toc">
+<meta name="twitter:title" content="Redes de IA e GPU | taxa de NIC, leaf-spine, all-reduce | NetEngineerLab">
+<meta name="twitter:description" content="Calcule a taxa de linha das NIC, a sobressubscrição leaf-spine e o tempo do all-reduce em anel a partir dos números que você informa.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Tópicos","item":"https://netengineerlab.com/pt-br/topics/"},{"@type":"ListItem","position":3,"name":"Redes de IA e GPU","item":"https://netengineerlab.com/pt-br/topics/ai-gpu-networking/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Redes de IA e GPU | taxa de NIC, leaf-spine, all-reduce | NetEngineerLab","url":"https://netengineerlab.com/pt-br/topics/ai-gpu-networking/","description":"Calcule a taxa de linha das NIC, a sobressubscrição leaf-spine e o tempo do all-reduce em anel a partir dos números que você informa.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="topics/ai-gpu-networking/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/pt-br/topics/ai-gpu-networking/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/ai-gpu-networking/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/ai-gpu-networking/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/ai-gpu-networking/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/ai-gpu-networking/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/ai-gpu-networking/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/ai-gpu-networking/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A taxa de linha das NIC diz o tempo do passo de all-reduce?","acceptedAnswer":{"@type":"Answer","text":"Não. A calculadora de NIC usa quantidades e uma taxa de linha. Ela não pede o tamanho do modelo. O tempo do all-reduce em anel usa 2(N−1)/N vezes o buffer de gradiente, dividido pela largura de banda efetiva por GPU, mais 2(N−1) vezes a latência que você informa."}},{"@type":"Question","name":"O que é a sobressubscrição leaf-spine aqui?","acceptedAnswer":{"@type":"Answer","text":"A demanda de NIC dos hosts dividida pela capacidade de uplink dos leaves. Os dois lados usam as taxas que você informa. N-1 remove um uplink de cada leaf. Não remove um leaf inteiro nem um spine."}},{"@type":"Question","name":"Acrescentar GPUs dobra o tráfego que cada GPU envia?","acceptedAnswer":{"@type":"Answer","text":"Só um pouco. O fator de anel é 1,5 com 4 GPUs, 1,75 com 8 e 1,98 com 128. Ele se aproxima de 2 quando N cresce. O termo de latência cresce de forma linear com N."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../../data/locales.js?v=653145bc4753"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../">Início</a>
+      <a href="../../../tools/pt-br/">Ferramentas</a>
+      <a href="../../guides/">Guias</a>
+      <a href="../" aria-current="page">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/ai-gpu-networking/" lang="en" hreflang="en"><span>English</span><small>Inglês</small></a><a class="language-option" role="menuitem" href="/zh/topics/ai-gpu-networking/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinês simplificado</small></a><a class="language-option" role="menuitem" href="/es/topics/ai-gpu-networking/" lang="es" hreflang="es"><span>Español</span><small>Espanhol</small></a><a class="language-option" role="menuitem" href="/id/topics/ai-gpu-networking/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonésio</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/ai-gpu-networking/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Trilha de navegação"><a href="../../">Início</a><span aria-hidden="true">›</span><a href="../">Tópicos</a><span aria-hidden="true">›</span><span aria-current="page">Redes de IA e GPU</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">REDES DE IA</p>
+  <h1>Redes de IA e GPU</h1>
+  <p class="guide-lead">Confira juntas a taxa de linha das NIC, a relação leaf-spine e o passo do all-reduce em anel. Uma taxa que você digita não é, por si só, o tráfego que um passo de treinamento move.</p>
+  <div class="guide-meta"><span>Taxa de NIC</span><span>Leaf-spine</span><span>All-reduce</span></div>
+</section>
+<section class="topic-tools" aria-label="Ferramentas relacionadas">
+  <div><span class="eyebrow">FERRAMENTA</span><strong>Calculadora de largura de banda de rede de um cluster de GPU</strong><p>A quantidade de servidores arredonda a quantidade de GPU para cima. A taxa agregada é essa quantidade vezes as NIC de cada servidor vezes os Gbps que você informa.</p></div>
+  <a href="../../../tools/gpu-cluster-network-bandwidth/pt-br/">Abrir ferramenta →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="checks">O que um plano de rede de GPU confere junto</h2>
+  <p><strong>Taxa de linha das NIC.</strong> Divida a quantidade de GPU pelas GPU de cada servidor e arredonde para cima. Essa é a quantidade de servidores. Multiplique pelas NIC de cada servidor e depois pelos Gbps que você informa. GB/s decimais são esse agregado dividido por 8. Um gigabyte decimal é 10^9 bytes. Esta conferência não imprime GiB/s. O último servidor parcial ainda recebe a quantidade inteira de NIC, porque a entrada é por servidor. Os trilhos usam divisão inteira: o quociente fica equilibrado e o resto não é forçado em um trilho.</p>
+  <p><strong>Capacidade leaf-spine.</strong> A demanda dos hosts é a quantidade de hosts vezes as NIC de cada host vezes a taxa da NIC. A sobressubscrição é essa demanda dividida pela capacidade de uplink dos leaves. Essa capacidade é a quantidade de leaves vezes os uplinks de cada leaf vezes a taxa de uplink. N-1 remove um uplink de cada leaf. Não remove um leaf inteiro nem um spine. Se um leaf tem só um uplink, a capacidade restante é zero e a página não divide por ela. Os hosts que cabem usam divisão para baixo, então as portas de downlink que sobram não são outro host. Cada downlink é contada na taxa de NIC que você informa.</p>
+  <p><strong>All-reduce em anel.</strong> Cada GPU envia e recebe 2(N−1)/N vezes o buffer de gradiente. O tráfego total do fabric é 2(N−1) vezes esse buffer. O tempo do passo é 2(N−1) vezes a latência que você informa, mais os bytes por GPU divididos pela largura de banda efetiva por GPU. A largura de barramento no estilo NCCL é a largura do algoritmo vezes o mesmo fator 2(N−1)/N. A página de NIC não pede o tamanho do modelo. Esta conferência pede.</p>
+  <h2 id="sequence">Em que ordem conferir</h2>
+  <ol>
+    <li>Escreva o limite: quantidade de GPU, GPU por servidor, NIC por servidor e a taxa de linha que você pretende usar. Marque quais números são medidos e quais são supostos.</li>
+    <li>Leia a taxa agregada das NIC, a parte por GPU e qualquer resto de trilho.</li>
+    <li>Conte hosts, downlinks de leaf e uplinks de leaf. Leia a sobressubscrição e depois a capacidade após remover um uplink de cada leaf.</li>
+    <li>Informe o tamanho do gradiente, o tipo de dado, a eficiência e a latência por passo. Leia o tráfego por GPU e o tempo do passo.</li>
+    <li>Fique com o resultado mais apertado. Um total maior de NIC não encurta por si só o passo de all-reduce.</li>
+  </ol>
+  <p>O limite do plano é a conferência mais apertada, não a maior taxa de linha do exemplo.</p>
+  <h2 id="example">Exemplo resolvido: 3200 Gbps, sobressubscrição 4 e 24,5 GB por GPU</h2>
+  <p>Leia a taxa de linha, a relação leaf-spine e o passo do anel como três conferências separadas. Juntas, não são um projeto de um único cluster nem um pedido de compra.</p>
+  <p>Exemplo de NIC: 64 GPUs, 8 GPUs por servidor, 1 NIC por servidor, 400 Gbps, 1 trilho e 100 por cento de eficiência. Servidores = 8. NICs = 8. Agregado = 3200 Gbps = 400 GB/s decimais. Por GPU = 50 Gbps. Com 8 NICs por servidor e 8 trilhos, há 64 NICs e o agregado é 25600 Gbps. Cada trilho é 8 × 400 = 3200 Gbps.</p>
+  <p>Exemplo leaf-spine: 32 hosts, 8 NICs, 400 Gbps, 8 leaves, 32 downlinks, 8 uplinks a 400 Gbps e 8 spines. Demanda = 32 × 8 × 400 = 102400 Gbps. Portas de downlink = 256, então 32 hosts cabem exatamente. Capacidade de uplink = 8 × 8 × 400 = 25600 Gbps. Sobressubscrição = 102400 / 25600 = 4. Capacidade N-1 = 8 × 7 × 400 = 22400 Gbps, e 102400 / 22400 = 32/7. Portas voltadas ao spine = 64, então cada spine tem 8.</p>
+  <p>Exemplo de all-reduce: 8 GPUs e 7 bilhões de gradientes FP16. O buffer é 7 × 10^9 × 2 bytes = 14 GB. O fator de anel 2 × 7 / 8 = 1,75, então cada GPU envia 24,5 GB e o fabric carrega 196 GB. A 400 Gbps (50 GB/s) e 100 por cento de eficiência, o termo de largura de banda é 490 ms. A 80 por cento é 612,5 ms, mais 14 × 5 µs = 70 µs de latência. A largura de barramento fica logo abaixo da taxa efetiva de 40 GB/s.</p>
+  <h2 id="calculators">Abra a calculadora de cada conferência</h2>
+  <div class="guide-related-grid">
+    <a href="../../../tools/gpu-cluster-network-bandwidth/pt-br/"><strong>Calculadora de largura de banda de rede de um cluster de GPU</strong><br>Servidores, taxa agregada, GB/s decimais e o resto dos trilhos.</a>
+    <a href="../../../tools/ai-training-fabric-capacity-planner/pt-br/"><strong>Planejador de capacidade de fabric de treinamento de IA</strong><br>Demanda de NIC dos hosts dividida pela capacidade de uplink dos leaves, e N-1 após remover um uplink de cada leaf.</a>
+    <a href="../../../tools/all-reduce-traffic-estimator/pt-br/"><strong>Estimador de tráfego all-reduce</strong><br>Bytes por GPU, tráfego do fabric, tempo do passo e largura de barramento no estilo NCCL para um anel.</a>
+  </div>
+  <h2 id="boundary">Limite de engenharia</h2>
+  <p>Use esta página para triar um plano. Ela não é uma folha de dados de switch, uma tabela de produtos de GPU nem um projeto de fabric certificado. Os 400 Gbps são um exemplo que você pode trocar. GB/s decimais dividem os gigabits por 8 e não imprimem GiB/s. A conferência de all-reduce supõe um anel plano, sem sobrepor cálculo e comunicação, e sem redução dentro da rede. A eficiência e a latência por passo são os números que você informa. Calibre-os com nccl-tests no fabric que você vai usar antes de decidir a capacidade. Algoritmos em árvore, hierárquicos e SHARP mudam o termo de latência. A página leaf-spine não é o planejador de convergência do data center, que usa camadas de borda, intermediária e superior.</p>
+  <h2 id="faq">Perguntas frequentes</h2>
+  <details>
+    <summary>A taxa de linha das NIC diz o tempo do passo de all-reduce?</summary>
+    <p>Não. A calculadora de NIC usa quantidades e uma taxa de linha. Ela não pede o tamanho do modelo. O tempo do all-reduce em anel usa 2(N−1)/N vezes o buffer de gradiente, dividido pela largura de banda efetiva por GPU, mais 2(N−1) vezes a latência que você informa.</p>
+  </details>
+  <details>
+    <summary>O que é a sobressubscrição leaf-spine aqui?</summary>
+    <p>A demanda de NIC dos hosts dividida pela capacidade de uplink dos leaves. Os dois lados usam as taxas que você informa. N-1 remove um uplink de cada leaf. Não remove um leaf inteiro nem um spine.</p>
+  </details>
+  <details>
+    <summary>Acrescentar GPUs dobra o tráfego que cada GPU envia?</summary>
+    <p>Só um pouco. O fator de anel é 1,5 com 4 GPUs, 1,75 com 8 e 1,98 com 128. Ele se aproxima de 2 quando N cresce. O termo de latência cresce de forma linear com N.</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="Neste tópico">
+  <strong>Neste tópico</strong>
+  <a href="#main">Visão geral</a>
+  <a href="#checks">O que conferir</a>
+  <a href="#sequence">Ordem</a>
+  <a href="#example">Exemplo</a>
+  <a href="#calculators">Calculadoras</a>
+  <a href="#boundary">Limite</a>
+  <a href="#faq">Perguntas</a>
+</aside>
+</div>
+<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../../../tools/data-center-network-convergence-fabric-capacity-planner/pt-br/"><strong>Planejador de convergência e capacidade da fabric do data center</strong></a> Se a fabric for de borda, intermediária e superior, e não leaf-spine de dois níveis, confira ali a convergência e o N-1 do spine.</p></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../about/">Sobre</a><a href="../../contact/">Contato</a><a href="../../privacy/">Privacidade</a><a href="../../terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

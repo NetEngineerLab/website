@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-nel-locale="id" data-nel-route="topics/network-automation/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otomatisasi jaringan | rpc NETCONF dan permintaan RESTCONF | NetEngineerLab</title>
+<meta name="description" content="Tulis elemen rpc NETCONF dan permintaan HTTP RESTCONF menurut RFC 6241 dan RFC 8040. Keduanya tidak membuka sesi.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Otomatisasi jaringan | rpc NETCONF dan permintaan RESTCONF | NetEngineerLab">
+<meta property="og:description" content="Tulis elemen rpc NETCONF dan permintaan HTTP RESTCONF menurut RFC 6241 dan RFC 8040. Keduanya tidak membuka sesi.">
+<meta property="og:url" content="https://netengineerlab.com/id/topics/network-automation/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77">
+<link rel="stylesheet" href="../../../assets/css/pilot-locale-toc.css?v=20261206toc">
+<meta name="twitter:title" content="Otomatisasi jaringan | rpc NETCONF dan permintaan RESTCONF | NetEngineerLab">
+<meta name="twitter:description" content="Tulis elemen rpc NETCONF dan permintaan HTTP RESTCONF menurut RFC 6241 dan RFC 8040. Keduanya tidak membuka sesi.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Topik","item":"https://netengineerlab.com/id/topics/"},{"@type":"ListItem","position":3,"name":"Otomatisasi jaringan","item":"https://netengineerlab.com/id/topics/network-automation/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Otomatisasi jaringan | rpc NETCONF dan permintaan RESTCONF | NetEngineerLab","url":"https://netengineerlab.com/id/topics/network-automation/","description":"Tulis elemen rpc NETCONF dan permintaan HTTP RESTCONF menurut RFC 6241 dan RFC 8040. Keduanya tidak membuka sesi.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="topics/network-automation/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/id/topics/network-automation/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/network-automation/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/network-automation/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/network-automation/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/network-automation/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/network-automation/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/network-automation/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah salah satu halaman membuka sesi?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Halaman NETCONF menulis elemen rpc dan meninggalkan XML di halaman. Halaman RESTCONF menulis permintaan HTTP dan tidak mengirimnya. Host hanya satu baris header."}},{"@type":"Question","name":"Bisakah delete-config menargetkan datastore running?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Halaman ini menerima candidate atau startup untuk delete-config. RFC 6241 tidak memakai delete-config pada konfigurasi running."}},{"@type":"Question","name":"Mengapa root RESTCONF adalah /restconf?","acceptedAnswer":{"@type":"Answer","text":"RFC 8040 memakai /restconf pada contohnya. Ubah bidang itu bila server yang Anda maksud memakai root lain. Halaman ini tidak menemukan root."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../../data/locales.js?v=653145bc4753"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../">Beranda</a>
+      <a href="../../../tools/id/">Alat</a>
+      <a href="../../guides/">Panduan</a>
+      <a href="../" aria-current="page">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/network-automation/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/zh/topics/network-automation/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/es/topics/network-automation/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/id/topics/network-automation/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/network-automation/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Jejak navigasi"><a href="../../">Beranda</a><span aria-hidden="true">›</span><a href="../">Topik</a><span aria-hidden="true">›</span><span aria-current="page">Otomatisasi jaringan</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">OTOMATISASI</p>
+  <h1>Otomatisasi jaringan</h1>
+  <p class="guide-lead">Pilih operasi dasar NETCONF atau metode RESTCONF, lalu baca pesan yang ditulis di peramban. Teksnya tetap di halaman. Tidak ada sesi yang dibuka dan tidak ada permintaan yang dikirim.</p>
+  <div class="guide-meta"><span>NETCONF</span><span>RESTCONF</span><span>RFC 6241</span><span>RFC 8040</span></div>
+</section>
+<section class="topic-tools" aria-label="Alat terkait">
+  <div><span class="eyebrow">ALAT TERKAIT</span><strong>Pembuat RPC NETCONF</strong><p>Halaman ini menulis satu elemen rpc untuk operasi yang disebut di RFC 6241. Ruang namanya urn:ietf:params:xml:ns:netconf:base:1.0. message-id adalah token yang Anda isi.</p></div>
+  <a href="../../../tools/netconf-rpc-builder/id/">Buka alat →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="checks">Apa yang ditulis kedua pembuat ini</h2>
+  <p><strong>Rpc NETCONF.</strong> Operasinya adalah get, get-config, edit-config, copy-config, delete-config, lock, unlock, commit, discard-changes, validate, close-session, dan kill-session. Filter atau isi konfigurasi disisipkan hanya bila fragmennya XML yang terbentuk baik. Elemen opsional ditinggalkan bila Anda memilih Omit. Filter kosong ditinggalkan pada get dan get-config. edit-config membutuhkan fragmen konfigurasi. delete-config menerima candidate atau startup, bukan running, karena RFC 6241 tidak memakai delete-config pada konfigurasi running. copy-config membutuhkan dua datastore yang berbeda. Commit terkonfirmasi menulis elemen confirmed. Bila batas waktu kosong, batas waktunya 600 detik, contoh dalam RFC.</p>
+  <p><strong>Permintaan RESTCONF.</strong> Metodenya adalah OPTIONS, HEAD, GET, POST, PUT, PATCH, dan DELETE. Target permintaan adalah root yang Anda isi ditambah jalur sumber daya, dengan satu garis miring di antaranya. Query ditambahkan setelah tanda tanya. Root bawaan adalah /restconf karena itulah root pada contoh RFC 8040. Halaman ini tidak menemukan root server. Accept adalah application/yang-data+json atau application/yang-data+xml. Isi, beserta Content-Type-nya, ditulis hanya untuk POST, PUT, dan PATCH. Karakter .. ditolak di jalur. Host hanya satu baris header.</p>
+  <h2 id="sequence">Urutan pemeriksaan</h2>
+  <ol>
+    <li>Putuskan apakah perubahan itu rpc NETCONF atau permintaan HTTP RESTCONF.</li>
+    <li>Untuk NETCONF, pilih operasi dasar, isi message-id, dan tempel fragmen yang terbentuk baik hanya bila operasi itu memakainya.</li>
+    <li>Untuk RESTCONF, pilih metode, ubah root bila bukan /restconf, lalu isi jalur sumber daya.</li>
+    <li>Baca XML atau permintaan HTTP di halaman. Periksa datastore, target, dan isi sebelum menyalin teks.</li>
+    <li>Buka sesi pada perangkat atau pengontrol yang Anda operasikan. Halaman ini tidak membukanya.</li>
+  </ol>
+  <p>Hasil yang berguna adalah teks di halaman. Permintaan yang disalin tetap harus dikirim oleh sesi yang Anda buka di tempat lain.</p>
+  <h2 id="example">Contoh teks: filter example.com dan batas waktu terkonfirmasi 600 detik</h2>
+  <p>Mulai dari filter pengguna example.com dan jalur jukebox. Keduanya bukan model sebuah perangkat. Ganti dengan fragmen dan sumber daya yang ingin Anda tulis, lalu periksa datastore dan root sebelum menyalin teks.</p>
+  <p>Filter preset NETCONF adalah subtree pengguna example.com dari RFC 6241. Halaman ini tidak memeriksa modul YANG. Dengan commit terkonfirmasi menyala dan batas waktu kosong, batas waktu terkonfirmasi yang ditulis pada elemen adalah 600 detik.</p>
+  <p>Jalur preset RESTCONF adalah /data/example-jukebox:jukebox, modul contoh di RFC 8040. Host bawaan adalah example.com, juga dari contoh itu. Ubah root bila server yang Anda maksud memakai root lain. Halaman ini tetap tidak mengirim permintaan.</p>
+  <h2 id="yang-path">Jalur YANG di samping teks permintaan</h2><p>Buka halaman jalur YANG bila nama modul dan simpul data sudah ada, dan Anda perlu jalur YANG serta jalur data RESTCONF. Teksnya tetap di peramban. Halaman ini tidak membuka sesi, dan tidak menggantikan halaman rpc NETCONF atau halaman permintaan RESTCONF. Pakai dua halaman itu bila pertanyaannya adalah pesannya.</p><h2 id="calculators">Buka kalkulator untuk tiap pemeriksaan</h2>
+  <div class="guide-related-grid">
+    <a href="../../../tools/netconf-rpc-builder/id/"><strong>Pembuat RPC NETCONF</strong><br>Satu elemen rpc, ruang nama dasar, dan aturan datastore dari RFC 6241.</a>
+    <a href="../../../tools/restconf-request-builder/id/"><strong>Pembuat permintaan RESTCONF</strong><br>Satu permintaan HTTP/1.1, root contoh /restconf, dan tipe media yang-data dari RFC 8040.</a>
+  <a href="../../../tools/yang-path-explorer/id/"><strong>Penjelajah jalur YANG</strong><br>Pakai ini untuk menyusun modul dan simpul menjadi jalur YANG dan jalur data RESTCONF. Ini tidak menulis rpc atau permintaan HTTP.</a></div>
+  <h2 id="boundary">Batas rekayasa</h2>
+  <p>Kedua halaman menulis teks di peramban. Tidak ada bidang host yang membuka sesi NETCONF, dan baris Host RESTCONF bukan koneksi. XML preset dan jalur jukebox adalah contoh RFC. delete-config tidak dapat menargetkan running. Fragmen harus XML yang terbentuk baik. Halaman ini tidak memvalidasi YANG dan tidak menemukan root RESTCONF.</p>
+  <h2 id="faq">Tanya jawab</h2>
+  <details>
+    <summary>Apakah salah satu halaman membuka sesi?</summary>
+    <p>Tidak. Halaman NETCONF menulis elemen rpc dan meninggalkan XML di halaman. Halaman RESTCONF menulis permintaan HTTP dan tidak mengirimnya. Host hanya satu baris header.</p>
+  </details>
+  <details>
+    <summary>Bisakah delete-config menargetkan datastore running?</summary>
+    <p>Tidak. Halaman ini menerima candidate atau startup untuk delete-config. RFC 6241 tidak memakai delete-config pada konfigurasi running.</p>
+  </details>
+  <details>
+    <summary>Mengapa root RESTCONF adalah /restconf?</summary>
+    <p>RFC 8040 memakai /restconf pada contohnya. Ubah bidang itu bila server yang Anda maksud memakai root lain. Halaman ini tidak menemukan root.</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="Isi topik">
+  <strong>Isi topik</strong>
+  <a href="#main">Ikhtisar</a>
+  <a href="#checks">Yang diperiksa</a>
+  <a href="#sequence">Urutan</a>
+  <a href="#example">Contoh</a>
+  <a href="#calculators">Kalkulator</a>
+  <a href="#boundary">Batas</a>
+  <a href="#faq">Tanya jawab</a>
+</aside>
+</div>
+<section class="content-section"><h2>Halaman terkait</h2><p><a href="../../../tools/restconf-request-builder/id/"><strong>Pembuat permintaan RESTCONF</strong></a> Jika perubahan lewat HTTP, bukan rpc NETCONF, tulis baris permintaan, root, dan Accept berikutnya. Tetap jangan kirim.</p></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../about/">Tentang</a><a href="../../contact/">Kontak</a><a href="../../privacy/">Privasi</a><a href="../../terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

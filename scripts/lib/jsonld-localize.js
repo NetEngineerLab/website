@@ -34,6 +34,7 @@ const SCHEMA_TYPES = new Set([
   "Answer",
   "AboutPage",
   "Article",
+  "TechArticle",
   "BreadcrumbList",
   "CollectionPage",
   "FAQPage",

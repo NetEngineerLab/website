@@ -44,7 +44,7 @@ test.describe("result workspace rollout", () => {
         const stack = String(error.stack || "");
         if (stack.includes("result-workspace.js")) errors.push(error.message);
       });
-      await page.goto(route(slug, locale), { waitUntil: "domcontentloaded" });
+      await page.goto(route(slug, locale), { waitUntil: "load" });
       await page.evaluate((tool) => localStorage.removeItem("nel:scenarios:v1:" + tool), slug);
       const workspace = page.locator(".nel-result-workspace");
       await expect(workspace).toBeVisible();
@@ -65,7 +65,7 @@ test.describe("result workspace rollout", () => {
       await workspace.getByRole("button", { name: shareLabel[locale], exact: true }).click();
       const shared = await page.evaluate(() => window.NELResultWorkspace.lastShareUrl);
       expect(shared).toContain("#nel=");
-      await page.goto(shared, { waitUntil: "domcontentloaded" });
+      await page.goto(shared, { waitUntil: "load" });
       await expect(page.locator(input)).toHaveValue(value);
       await expect.poll(async () => (await page.locator(result).innerText()).trim(), { timeout: 5000 }).not.toBe("");
       const restored = (await page.locator(result).innerText()).trim();
@@ -79,7 +79,7 @@ test.describe("result workspace rollout", () => {
     test.setTimeout(60000);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.addInitScript(() => localStorage.setItem("nel_cookie_consent_v1", "false"));
-    await page.goto(route("subnet-calculator", "zh"), { waitUntil: "domcontentloaded" });
+    await page.goto(route("subnet-calculator", "zh"), { waitUntil: "load" });
     await expect(page.locator(".nel-result-workspace")).toBeVisible();
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     const bar = page.locator(".nel-field-ops");

@@ -10,7 +10,7 @@ for(const slug of slugs){
   const fixtures=JSON.parse(fs.readFileSync(path.join(__dirname,"../../website/tools",slug,"docs/scenarios-fixtures.json"),"utf8"));
   for(const folder of ["","zh/","es/"]){
     test(`${slug} scenarios block ${folder||"en/"}`,async({page})=>{
-      await page.goto(`/tools/${slug}/${folder}`,{waitUntil:"networkidle"});
+      await page.goto(`/tools/${slug}/${folder}`,{waitUntil:"load"});
       await expect(page.locator("#scenarios .nel-scenario-card")).toHaveCount(fixtures.length);
       await expect(page.locator("#standards .nel-standards-list li").first()).toBeVisible();
     });
@@ -18,7 +18,7 @@ for(const slug of slugs){
       test(`${slug} scenario ${f.id} ${folder||"en/"}`,async({page})=>{
         const errors=[];
         page.on("pageerror",error=>errors.push(error.message));
-        const response=await page.goto(`/tools/${slug}/${folder}?scenario=${f.id}#calculator`,{waitUntil:"networkidle"});
+        const response=await page.goto(`/tools/${slug}/${folder}?scenario=${f.id}#calculator`,{waitUntil:"load"});
         expect(response.status()).toBe(200);
         const ids=[...LOCALE_SAFE[slug],...(folder===""?(EN_ONLY[slug]||[]):[])];
         for(const id of ids)await expect(page.locator(`#${id}`)).toHaveText(f.checks[id]);

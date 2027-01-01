@@ -1,0 +1,12 @@
+"use strict";
+const assert = require("assert");
+const engine = require("../js/engine.js");
+const result = engine.calculate({ sockets: 2, coresPerSocket: 24, threadsPerCore: 2, reservedLogical: 4, oversubscription: 4, vcpuPerVm: 4 });
+assert.equal(result.ok, true);
+assert.deepEqual(result.values, { physicalCores: 48, logicalCpus: 96, availableLogical: 92, allocatableVcpu: 368, vmCount: 92 });
+assert.equal(engine.calculate({ sockets: 2, coresPerSocket: 24, threadsPerCore: 2, reservedLogical: 97, oversubscription: 4, vcpuPerVm: 4 }).ok, false);
+assert.equal(engine.calculate({ sockets: 0, coresPerSocket: 24, threadsPerCore: 2, reservedLogical: 4, oversubscription: 4, vcpuPerVm: 4 }).ok, false);
+const partial = engine.calculate({ sockets: 1, coresPerSocket: 8, threadsPerCore: 2, reservedLogical: 2, oversubscription: 1.5, vcpuPerVm: 4 });
+assert.equal(partial.ok, true);
+assert.equal(partial.values.vmCount, Math.floor((16 - 2) * 1.5 / 4));
+console.log("server-vcpu-oversubscription-planner engine tests PASS");

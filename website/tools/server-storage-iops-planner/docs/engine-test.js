@@ -1,0 +1,18 @@
+"use strict";
+const assert = require("assert");
+const engine = require("../js/engine.js");
+const result = engine.calculate({ driveCount: 4, perDriveIops: 200, readPercent: 75, writePenalty: 2, blockSizeKB: 16 });
+assert.equal(result.ok, true);
+assert.equal(result.values.rawIops, 800);
+assert.equal(result.values.effectiveIops, 640);
+assert.equal(result.values.readIops, 480);
+assert.equal(result.values.writeIops, 160);
+assert.equal(result.values.throughputMBps, 10);
+assert.equal(result.display.effectiveIops, "640");
+const raid5 = engine.calculate({ driveCount: 10, perDriveIops: 100, readPercent: 50, writePenalty: 4, blockSizeKB: 4 });
+assert.equal(raid5.values.rawIops, 1000);
+assert.equal(raid5.values.effectiveIops, 400);
+assert.equal(engine.calculate({ driveCount: 0, perDriveIops: 200, readPercent: 75, writePenalty: 2, blockSizeKB: 16 }).ok, false);
+assert.equal(engine.calculate({ driveCount: 4, perDriveIops: 200, readPercent: 75, writePenalty: 0, blockSizeKB: 16 }).ok, false);
+assert.equal(engine.calculate({ driveCount: 4, perDriveIops: -1, readPercent: 75, writePenalty: 2, blockSizeKB: 16 }).ok, false);
+console.log("server-storage-iops-planner engine tests PASS");

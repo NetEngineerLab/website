@@ -1,0 +1,16 @@
+"use strict";
+const assert = require("assert");
+const engine = require("../js/engine.js");
+const result = engine.calculate({ deviceCount: 50, epsPerDevice: 20, messageBytes: 200, compressionRatio: 2, retentionDays: 90 });
+assert.equal(result.ok, true);
+assert.equal(result.values.totalEps, 1000);
+assert.equal(result.values.ingestMbps, 1.6);
+assert.equal(result.values.rawDailyGB, 17.28);
+assert.equal(result.values.compressedDailyGB, 8.64);
+assert.equal(result.values.retentionGB, 777.6);
+assert.equal(result.display.retentionTB, "0.7776");
+assert.ok(Math.abs(result.values.retentionTB - 0.7776) < 1e-12);
+assert.equal(engine.calculate({ deviceCount: 0, epsPerDevice: 20, messageBytes: 200, compressionRatio: 2, retentionDays: 90 }).ok, false);
+assert.equal(engine.calculate({ deviceCount: 50, epsPerDevice: -1, messageBytes: 200, compressionRatio: 2, retentionDays: 90 }).ok, false);
+assert.equal(engine.calculate({ deviceCount: 50, epsPerDevice: 20, messageBytes: 0, compressionRatio: 2, retentionDays: 90 }).ok, false);
+console.log("syslog-eps-storage-calculator engine tests PASS");

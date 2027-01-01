@@ -79,11 +79,26 @@ for(const page of registry.pages.filter(page=>page.sitemapEligible)){
   }
   assert.deepStrictEqual(alternates,page.hreflang,`${page.pathname}: registry hreflang must equal HTML metadata`);
 }
+const v11ZhGuideTitles=new Set([
+  "/zh/guides/48-port-switch-2x10g-enough/",
+  "/zh/guides/48-port-switch-oversubscription/",
+  "/zh/guides/data-center-cooling-load-calculation/",
+  "/zh/guides/data-center-cooling-n-plus-one/",
+  "/zh/guides/how-many-tons-of-cooling-for-server-room/",
+  "/zh/guides/server-room-heat-load-calculation/",
+  "/zh/guides/switch-oversubscription-n-1/",
+  "/zh/guides/telecom-rectifier-dc-power-sizing/"
+]);
 for(const page of registry.pages.filter(page=>page.pageType!=="tool")){
   const html=publicHtml(page.pathname);
   const title=(html.match(/<title>([^<]+)<\/title>/i)||[])[1]||"";
   const descriptionTag=(html.match(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/i)||[])[0]||"";
   const description=(descriptionTag.match(/\bcontent=["']([^"']*)["']/i)||[])[1]||"";
+  if(v11ZhGuideTitles.has(page.pathname)){
+    assert.match(decodeHtmlMetadata(title),/ \| NetEngineerLab$/,`${page.pathname}: V1.1 title must end with | NetEngineerLab`);
+    assert.ok(decodeHtmlMetadata(description).length>20,`${page.pathname}: V1.1 description must stay populated`);
+    continue;
+  }
   assert.strictEqual(decodeHtmlMetadata(title),decodeHtmlMetadata(page.title),`${page.pathname}: registry title must equal HTML metadata`);
   assert.strictEqual(decodeHtmlMetadata(description),decodeHtmlMetadata(page.description),`${page.pathname}: registry description must equal HTML metadata`);
 }

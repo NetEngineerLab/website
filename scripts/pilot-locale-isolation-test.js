@@ -7,7 +7,24 @@ const path = require("path");
 const root = path.resolve(__dirname, "..");
 const site = path.join(root, "website");
 const drafts = path.join(root, "drafts", "locale-rollout", "website");
-const pilots = new Set(["bandwidth-calculator", "subnet-calculator", "fiber-latency-calculator", "ethernet-serialization-delay-calculator", "stp-path-cost-calculator", "chromatic-dispersion-calculator", "copper-propagation-delay-calculator", "shannon-capacity-calculator", "tcp-mathis-throughput-estimator", "mm1-queue-delay-calculator", "ethernet-line-coding-calculator", "dc-feeder-voltage-drop-calculator", "itu-dwdm-grid-calculator", "edfa-ase-osnr-estimator", "path-availability-calculator", "fiber-loss", "pmd-budget-calculator", "pon-splitter-loss", "pon-distance", "poe-power-budget-calculator", "poe-voltage-drop-calculator", "pathway-fill-calculator", "ospf-cost-calculator", "route-summarization-calculator", "wireless-link-budget-calculator", "pue-data-center-energy-efficiency", "dns-ttl-propagation-calculator", "switch-uplink-oversubscription-calculator", "vlan-ip-capacity-planner", "telecom-ac-dc-breaker-sizing", "data-center-cooling-load-calculator", "sfp-qsfp-compatibility-calculator", "network-rack-power-cooling-calculator", "dc-plant-efficiency-load-sharing", "telecom-solar-battery-sizing-calculator", "ups-capacity-battery-runtime-calculator", "data-center-airflow-containment-planner", "mtu-calculator", "onu-rx-power", "48v-battery-runtime", "generator-fuel-runtime-calculator", "all-reduce-traffic-estimator", "transmission-ring-optimization-risk-analyzer", "generator-ups-transfer-ride-through-planner", "data-center-network-convergence-fabric-capacity-planner", "odf-odn-resource-planner", "network-capacity-forecast-planner", "otdr-event", "olt-dual-uplink-transport-mse-planner", "network-risk-hidden-hazard-assessment-generator", "telecom-rectifier-dc-power-sizing", "engineering-report-batch-export-center", "ipv6-nat-planner", "wifi-coverage-capacity-planner", "acl-generator-validator", "network-change-planner-mop-generator", "application-bandwidth-analyzer", "ip-camera-network-planner", "network-asset-lifecycle-tracker", "optical-power-budget", "datacenter-power-calculators", "pon-fiber-calculators", "switching-bandwidth-calculators", "data-center-architecture-decision-workshop", "oob-network-design-planner"]);
+const pilots = new Set(["bandwidth-calculator", "subnet-calculator", "fiber-latency-calculator", "ethernet-serialization-delay-calculator", "stp-path-cost-calculator", "chromatic-dispersion-calculator", "copper-propagation-delay-calculator", "shannon-capacity-calculator", "tcp-mathis-throughput-estimator", "mm1-queue-delay-calculator", "ethernet-line-coding-calculator", "dc-feeder-voltage-drop-calculator", "itu-dwdm-grid-calculator", "edfa-ase-osnr-estimator", "path-availability-calculator", "fiber-loss", "pmd-budget-calculator", "pon-splitter-loss", "pon-distance", "poe-power-budget-calculator", "poe-voltage-drop-calculator", "pathway-fill-calculator", "ospf-cost-calculator", "route-summarization-calculator", "wireless-link-budget-calculator", "pue-data-center-energy-efficiency", "dns-ttl-propagation-calculator", "switch-uplink-oversubscription-calculator", "vlan-ip-capacity-planner", "telecom-ac-dc-breaker-sizing", "data-center-cooling-load-calculator", "sfp-qsfp-compatibility-calculator", "network-rack-power-cooling-calculator", "dc-plant-efficiency-load-sharing", "telecom-solar-battery-sizing-calculator", "ups-capacity-battery-runtime-calculator", "data-center-airflow-containment-planner", "mtu-calculator", "onu-rx-power", "48v-battery-runtime", "generator-fuel-runtime-calculator", "all-reduce-traffic-estimator", "transmission-ring-optimization-risk-analyzer", "generator-ups-transfer-ride-through-planner", "data-center-network-convergence-fabric-capacity-planner", "odf-odn-resource-planner", "network-capacity-forecast-planner", "otdr-event", "olt-dual-uplink-transport-mse-planner", "network-risk-hidden-hazard-assessment-generator", "telecom-rectifier-dc-power-sizing", "engineering-report-batch-export-center", "ipv6-nat-planner", "wifi-coverage-capacity-planner", "acl-generator-validator", "network-change-planner-mop-generator", "application-bandwidth-analyzer", "ip-camera-network-planner", "network-asset-lifecycle-tracker", "optical-power-budget", "datacenter-power-calculators", "pon-fiber-calculators", "switching-bandwidth-calculators", "data-center-architecture-decision-workshop", "oob-network-design-planner",
+  "ftth-cascade-splitter-topology-calculator","raid-storage-capacity-calculator",
+  "ram-capacity-calculator","memory-bandwidth-calculator","ram-latency-calculator","server-hardware-planner",
+  "vm-memory-planner","server-memory-planner","memory-utilization-calculator","memory-cost-calculator","database-memory-planner","memory-rank-configuration",
+  "gpu-cluster-network-bandwidth","ai-training-fabric-capacity-planner","vpc-cidr-planner","multi-vpc-cidr-conflict-checker","kubernetes-pod-cidr-planner",
+  "kubernetes-service-cidr-planner","netconf-rpc-builder","restconf-request-builder","server-vcpu-oversubscription-planner",
+  "dwdm-channel-capacity-planner","ethernet-ber-test-time-calculator","pon-port-user-bandwidth-calculator","ran-fronthaul-bandwidth-calculator",
+  "server-nic-port-bandwidth-planner","interface-error-packet-loss-calculator","otn-link-capacity-planner","yang-path-explorer",
+  "olt-pon-port-capacity-planner","ieee8023-poe-class-power-calculator","tia568-copper-channel-loss-calculator","clos-leaf-spine-radix-calculator",
+  "ieee8023-oma-power-calculator","ieee8023-pcs-lane-rate-calculator","isis-metric-calculator","satellite-propagation-delay-calculator",
+  "satellite-doppler-shift-calculator","itu-e-model-mos-calculator","rfc2697-srtcm-policer-calculator","roce-pfc-headroom-calculator",
+  "qos-queue-bandwidth-allocator","erlang-b-blocking-calculator","voip-delay-budget-calculator","nyquist-symbol-rate-calculator",
+  "5g-nr-throughput-calculator","5g-nr-arfcn-frequency-calculator","5g-nr-link-budget-coverage-calculator","antenna-downtilt-coverage-calculator",
+  "fiber-macrobend-loss-radius-calculator","microwave-rain-fade-availability-calculator","optical-dbm-mw-return-loss-calculator","optical-osnr-q-factor-ber-calculator",
+  "pon-coexistence-wdm-budget-calculator","rf-fresnel-zone-fspl-calculator",
+  "firewall-throughput-sizing-calculator","cloud-nat-port-capacity-calculator","snmp-polling-capacity-calculator","dhcp-scope-capacity-calculator","wan-failover-capacity-planner",
+  "server-storage-iops-planner","mimo-throughput-estimator","netflow-ipfix-storage-calculator","syslog-eps-storage-calculator","lacp-member-failure-planner",
+  "kubernetes-memory-planner"]);
 const locales = new Set(["id", "pt-br"]);
 
 assert.ok(fs.existsSync(path.join(drafts, "id", "index.html")), "Indonesian home draft must stay outside website/");
@@ -42,7 +59,7 @@ for (const file of walk(site)) {
   assert.ok(allowedShell.has(shell) || pilots.has(tool) || topicShell || caseShell || guideShell, `unpublished locale file is still in the publish directory: ${path.relative(root, file)}`);
   published.push(path.relative(root, file));
 }
-assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 244);
+assert.equal(published.filter(file => file.endsWith(`${path.sep}index.html`) || file.endsWith("/index.html")).length, 453);
 
 const sitemap = fs.readFileSync(path.join(site, "sitemap.xml"), "utf8");
 for (const url of [
@@ -166,6 +183,26 @@ for (const url of [
   "https://netengineerlab.com/tools/data-center-architecture-decision-workshop/pt-br/",
   "https://netengineerlab.com/tools/oob-network-design-planner/id/",
   "https://netengineerlab.com/tools/oob-network-design-planner/pt-br/",
+  "https://netengineerlab.com/tools/server-vcpu-oversubscription-planner/id/",
+  "https://netengineerlab.com/tools/server-vcpu-oversubscription-planner/pt-br/",
+  "https://netengineerlab.com/tools/dwdm-channel-capacity-planner/id/",
+  "https://netengineerlab.com/tools/dwdm-channel-capacity-planner/pt-br/",
+  "https://netengineerlab.com/tools/ethernet-ber-test-time-calculator/id/",
+  "https://netengineerlab.com/tools/ethernet-ber-test-time-calculator/pt-br/",
+  "https://netengineerlab.com/tools/pon-port-user-bandwidth-calculator/id/",
+  "https://netengineerlab.com/tools/pon-port-user-bandwidth-calculator/pt-br/",
+  "https://netengineerlab.com/tools/ran-fronthaul-bandwidth-calculator/id/",
+  "https://netengineerlab.com/tools/ran-fronthaul-bandwidth-calculator/pt-br/",
+  "https://netengineerlab.com/tools/server-nic-port-bandwidth-planner/id/",
+  "https://netengineerlab.com/tools/server-nic-port-bandwidth-planner/pt-br/",
+  "https://netengineerlab.com/tools/interface-error-packet-loss-calculator/id/",
+  "https://netengineerlab.com/tools/interface-error-packet-loss-calculator/pt-br/",
+  "https://netengineerlab.com/tools/otn-link-capacity-planner/id/",
+  "https://netengineerlab.com/tools/otn-link-capacity-planner/pt-br/",
+  "https://netengineerlab.com/tools/yang-path-explorer/id/",
+  "https://netengineerlab.com/tools/yang-path-explorer/pt-br/",
+  "https://netengineerlab.com/tools/olt-pon-port-capacity-planner/id/",
+  "https://netengineerlab.com/tools/olt-pon-port-capacity-planner/pt-br/",
   "https://netengineerlab.com/id/cases/evpn-ce-ping-failure/",
   "https://netengineerlab.com/pt-br/cases/evpn-ce-ping-failure/",
   "https://netengineerlab.com/id/troubleshoot/evpn-control-plane-up-data-plane-down/",
@@ -185,7 +222,17 @@ for (const url of [
   "https://netengineerlab.com/id/topics/switch-oversubscription/",
   "https://netengineerlab.com/pt-br/topics/switch-oversubscription/",
   "https://netengineerlab.com/id/topics/telecom-power-energy/",
-  "https://netengineerlab.com/pt-br/topics/telecom-power-energy/"
+  "https://netengineerlab.com/pt-br/topics/telecom-power-energy/",
+  "https://netengineerlab.com/id/topics/memory-planning/",
+  "https://netengineerlab.com/pt-br/topics/memory-planning/",
+  "https://netengineerlab.com/id/topics/optical-transport-dwdm/",
+  "https://netengineerlab.com/pt-br/topics/optical-transport-dwdm/",
+  "https://netengineerlab.com/id/topics/link-delay-latency/",
+  "https://netengineerlab.com/pt-br/topics/link-delay-latency/",
+  "https://netengineerlab.com/id/topics/throughput-channel-capacity/",
+  "https://netengineerlab.com/pt-br/topics/throughput-channel-capacity/",
+  "https://netengineerlab.com/id/topics/path-cost-route-selection/",
+  "https://netengineerlab.com/pt-br/topics/path-cost-route-selection/"
 ]) assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
 for (const url of [
   "https://netengineerlab.com/id/",
@@ -201,7 +248,7 @@ for (const url of [
   "https://netengineerlab.com/pt-br/privacy/",
   "https://netengineerlab.com/pt-br/terms/"
 ]) assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
-for (const slug of ["10g-vs-25g-uplinks","24-port-2-5g-single-10g-uplink","24-port-switch-single-10g-uplink","48-port-switch-2x10g-enough","48-port-switch-40-percent-uplink-count","48-port-switch-oversubscription","48v-string-four-hour-runtime","5kw-server-closet-cooling-n-plus-one","bandwidth-transfer-time-guide","campus-fiber-six-connector-pairs","data-center-cooling-load-calculation","data-center-cooling-n-plus-one","data-center-fiber-6db-connector-budget","data-center-pue-calculation","dc-feeder-46v-floor","dns-ttl-explained","fiber-link-budget-guide","fiber-loss-per-kilometer","generator-fuel-runtime-planning","how-many-tons-of-cooling-for-server-room","ip-camera-network-bandwidth-poe","lacp-member-congestion","monthly-energy-pue-not-redundancy","om4-300m-multimode-link-budget","onu-receive-level-warning-margin","onu-rx-power-troubleshooting","poe-switch-budget-16-versus-24-cameras","poe-voltage-after-90m","pon-splitter-loss-guide","rack-breaker-before-cooling","server-room-airflow-from-delta-t","server-room-extra-sensible-heat-unit-count","server-room-heat-load-calculation","stp-path-cost-explained","subnet-calculator-guide","switch-oversubscription-n-1","switch-oversubscription-ratio","switch-uplink-20-percent-growth-n-1","telecom-rectifier-dc-power-sizing","ups-battery-minutes-versus-n-plus-one"]) {
+for (const slug of ["10g-vs-25g-uplinks","24-port-2-5g-single-10g-uplink","24-port-switch-single-10g-uplink","48-port-switch-2x10g-enough","48-port-switch-40-percent-uplink-count","48-port-switch-oversubscription","48v-string-four-hour-runtime","5kw-server-closet-cooling-n-plus-one","access-uplink-growth","bandwidth-transfer-time-guide","campus-fiber-six-connector-pairs","data-center-cooling-load-calculation","data-center-cooling-n-plus-one","data-center-fiber-6db-connector-budget","data-center-pue-calculation","dc-feeder-46v-floor","dns-ttl-explained","fiber-link-budget-guide","fiber-loss-per-kilometer","generator-fuel-runtime-planning","generator-ups-transfer","how-many-tons-of-cooling-for-server-room","ip-camera-network-bandwidth-poe","lacp-member-congestion","monthly-energy-pue-not-redundancy","mtu-mss-troubleshooting","odf-odn-resource-planning","om4-300m-multimode-link-budget","onu-receive-level-warning-margin","onu-rx-power-troubleshooting","poe-switch-budget-16-versus-24-cameras","poe-voltage-after-90m","pon-splitter-loss-guide","rack-breaker-before-cooling","server-room-airflow-from-delta-t","server-room-extra-sensible-heat-unit-count","server-room-heat-load-calculation","stp-path-cost-explained","subnet-calculator-guide","switch-oversubscription-n-1","switch-oversubscription-ratio","switch-uplink-20-percent-growth-n-1","telecom-rectifier-dc-power-sizing","ups-battery-minutes-versus-n-plus-one","vlan-ip-segmentation","backup-window-bandwidth","dwdm-waves-and-otn-slots","ethernet-ber-and-packet-loss","fiber-propagation-rtt","pon-port-bandwidth-and-olt-capacity","route-summarization-alignment","server-vcpu-and-nic-ports","wireless-link-budget-fade-margin"]) {
   for (const prefix of ["id", "pt-br"]) assert.ok(sitemap.includes(`<loc>https://netengineerlab.com/${prefix}/guides/${slug}/</loc>`), slug + " " + prefix);
 }
 for (const prefix of ["id", "pt-br"]) assert.ok(sitemap.includes(`<loc>https://netengineerlab.com/${prefix}/guides/</loc>`), prefix + " guides index");

@@ -97,6 +97,8 @@ const publishedGuides = [
   "48-port-switch-oversubscription",
   "48v-string-four-hour-runtime",
   "5kw-server-closet-cooling-n-plus-one",
+  "access-uplink-growth",
+  "backup-window-bandwidth",
   "bandwidth-transfer-time-guide",
   "campus-fiber-six-connector-pairs",
   "data-center-cooling-load-calculation",
@@ -105,21 +107,30 @@ const publishedGuides = [
   "data-center-pue-calculation",
   "dc-feeder-46v-floor",
   "dns-ttl-explained",
+  "dwdm-waves-and-otn-slots",
+  "ethernet-ber-and-packet-loss",
   "fiber-link-budget-guide",
+  "fiber-propagation-rtt",
   "fiber-loss-per-kilometer",
   "generator-fuel-runtime-planning",
+  "generator-ups-transfer",
   "how-many-tons-of-cooling-for-server-room",
   "ip-camera-network-bandwidth-poe",
   "lacp-member-congestion",
   "monthly-energy-pue-not-redundancy",
+  "mtu-mss-troubleshooting",
+  "odf-odn-resource-planning",
   "om4-300m-multimode-link-budget",
   "onu-receive-level-warning-margin",
   "onu-rx-power-troubleshooting",
   "poe-switch-budget-16-versus-24-cameras",
   "poe-voltage-after-90m",
+  "pon-port-bandwidth-and-olt-capacity",
   "pon-splitter-loss-guide",
   "rack-breaker-before-cooling",
+  "route-summarization-alignment",
   "server-room-airflow-from-delta-t",
+  "server-vcpu-and-nic-ports",
   "server-room-extra-sensible-heat-unit-count",
   "server-room-heat-load-calculation",
   "stp-path-cost-explained",
@@ -128,7 +139,9 @@ const publishedGuides = [
   "switch-oversubscription-ratio",
   "switch-uplink-20-percent-growth-n-1",
   "telecom-rectifier-dc-power-sizing",
-  "ups-battery-minutes-versus-n-plus-one"
+  "ups-battery-minutes-versus-n-plus-one",
+  "vlan-ip-segmentation",
+  "wireless-link-budget-fade-margin"
 ];
 const unpublishedGuides = [];
 for (const locale of ["id", "pt-br"]) {
@@ -151,7 +164,7 @@ for (const locale of ["id", "pt-br"]) {
   assert.equal(fs.existsSync(path.join(root, "website", locale, "troubleshoot", "evpn-control-plane-up-data-plane-down", "index.html")), true, `${locale} evpn troubleshoot`);
   assert.equal(fs.existsSync(path.join(root, "website", "tools", "oob-network-design-planner", "es", "index.html")), false, "Spanish OOB workshop stays unpublished");
   assert.equal(fs.existsSync(path.join(root, "website", locale, "topics", "index.html")), true, `${locale} topic directory`);
-  for (const slug of ["data-center-capacity", "data-center-cooling-capacity", "ip-camera-network-bandwidth-poe", "network-monitoring-observability", "pon-optical", "switch-oversubscription", "telecom-power-energy"]) {
+  for (const slug of ["data-center-capacity", "data-center-cooling-capacity", "ip-camera-network-bandwidth-poe", "network-monitoring-observability", "pon-optical", "switch-oversubscription", "telecom-power-energy", "memory-planning"]) {
     assert.equal(fs.existsSync(path.join(root, "website", locale, "topics", slug, "index.html")), true, `${locale} topic ${slug}`);
   }
 }

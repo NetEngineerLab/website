@@ -2,11 +2,11 @@ const {defineConfig,devices}=require("@playwright/test");
 
 module.exports=defineConfig({
   testDir:"./tests/browser",
-  timeout:30000,
+  timeout:45000,
   expect:{timeout:5000},
-  fullyParallel:false,
-  workers:process.env.CI?2:1,
-  // GitHub runners can SIGSEGV Chromium while two workers share the job. Retry that test once.
+  fullyParallel:true,
+  // GitHub-hosted runners have 4 vCPUs. Keep one retry because Chromium can SIGSEGV under load.
+  workers:process.env.CI?4:1,
   retries:process.env.CI?1:0,
   reporter:[["line"],["html",{open:"never"}]],
   use:{baseURL:"http://127.0.0.1:4173",serviceWorkers:"allow",trace:"retain-on-failure",screenshot:"only-on-failure"},

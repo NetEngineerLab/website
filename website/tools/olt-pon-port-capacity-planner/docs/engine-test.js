@@ -1,0 +1,14 @@
+"use strict";
+const assert = require("assert");
+const engine = require("../js/engine.js");
+const result = engine.calculate({ plannedUsers: 2000, splitRatio: 64, takeRatePercent: 70, reservePorts: 5 });
+assert.equal(result.ok, true);
+assert.equal(result.display.usersPerPort, "44.8");
+assert.equal(result.values.portsRequired, 45);
+assert.equal(result.values.portsWithReserve, 50);
+assert.equal(engine.calculate({ plannedUsers: 2000, splitRatio: 64, takeRatePercent: 0, reservePorts: 5 }).ok, false);
+assert.equal(engine.calculate({ plannedUsers: -1, splitRatio: 64, takeRatePercent: 70, reservePorts: 5 }).ok, false);
+const exact = engine.calculate({ plannedUsers: 0, splitRatio: 64, takeRatePercent: 70, reservePorts: 5 });
+assert.equal(exact.values.portsRequired, 0);
+assert.equal(exact.values.portsWithReserve, 5);
+console.log("olt-pon-port-capacity-planner engine tests PASS");

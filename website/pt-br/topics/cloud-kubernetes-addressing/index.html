@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr" data-nel-locale="pt-BR" data-nel-route="topics/cloud-kubernetes-addressing/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Endereços VPC e Kubernetes | sobreposição, pods, Services | NetEngineerLab</title>
+<meta name="description" content="Fatie um prefixo de VPC, veja quais CIDRs se sobrepõem e dimensione as faixas de pods e de Services com os números que você informa.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Endereços VPC e Kubernetes | sobreposição, pods, Services | NetEngineerLab">
+<meta property="og:description" content="Fatie um prefixo de VPC, veja quais CIDRs se sobrepõem e dimensione as faixas de pods e de Services com os números que você informa.">
+<meta property="og:url" content="https://netengineerlab.com/pt-br/topics/cloud-kubernetes-addressing/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77">
+<link rel="stylesheet" href="../../../assets/css/pilot-locale-toc.css?v=20261206toc">
+<meta name="twitter:title" content="Endereços VPC e Kubernetes | sobreposição, pods, Services | NetEngineerLab">
+<meta name="twitter:description" content="Fatie um prefixo de VPC, veja quais CIDRs se sobrepõem e dimensione as faixas de pods e de Services com os números que você informa.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Tópicos","item":"https://netengineerlab.com/pt-br/topics/"},{"@type":"ListItem","position":3,"name":"Planejamento de endereços na nuvem e no Kubernetes","item":"https://netengineerlab.com/pt-br/topics/cloud-kubernetes-addressing/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Endereços VPC e Kubernetes | sobreposição, pods, Services | NetEngineerLab","url":"https://netengineerlab.com/pt-br/topics/cloud-kubernetes-addressing/","description":"Fatie um prefixo de VPC, veja quais CIDRs se sobrepõem e dimensione as faixas de pods e de Services com os números que você informa.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="topics/cloud-kubernetes-addressing/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/pt-br/topics/cloud-kubernetes-addressing/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/cloud-kubernetes-addressing/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/cloud-kubernetes-addressing/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/cloud-kubernetes-addressing/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/cloud-kubernetes-addressing/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/cloud-kubernetes-addressing/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/cloud-kubernetes-addressing/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Por que uma necessidade de 112 pods é arredondada para 128?","acceptedAnswer":{"@type":"Answer","text":"Um bloco de nó derivado é a próxima potência de dois. 64 já é potência de dois, então fica 64 e o prefixo é /26. 112 não é, então o bloco é 128 e o prefixo é /25."}},{"@type":"Question","name":"A conferência de sobreposição resume rotas?","acceptedAnswer":{"@type":"Answer","text":"Não. O resumo procura um prefixo que cubra uma lista. Esta conferência só informa quais pares se sobrepõem, e cada par uma vez."}},{"@type":"Question","name":"Um prefixo Service IPv6 também perde dois endereços?","acceptedAnswer":{"@type":"Answer","text":"Não. O exemplo de subtrair 2 na página do Kubernetes Extend Service IP Ranges é IPv4. Esta página guarda cada endereço IPv6 do prefixo e não atribui um endereço kubernetes.default a ele."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../../data/locales.js?v=653145bc4753"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../">Início</a>
+      <a href="../../../tools/pt-br/">Ferramentas</a>
+      <a href="../../guides/">Guias</a>
+      <a href="../" aria-current="page">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/cloud-kubernetes-addressing/" lang="en" hreflang="en"><span>English</span><small>Inglês</small></a><a class="language-option" role="menuitem" href="/zh/topics/cloud-kubernetes-addressing/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinês simplificado</small></a><a class="language-option" role="menuitem" href="/es/topics/cloud-kubernetes-addressing/" lang="es" hreflang="es"><span>Español</span><small>Espanhol</small></a><a class="language-option" role="menuitem" href="/id/topics/cloud-kubernetes-addressing/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonésio</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/cloud-kubernetes-addressing/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Trilha de navegação"><a href="../../">Início</a><span aria-hidden="true">›</span><a href="../">Tópicos</a><span aria-hidden="true">›</span><span aria-current="page">Planejamento de endereços na nuvem e no Kubernetes</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">ENDEREÇOS</p>
+  <h1>Planejamento de endereços na nuvem e no Kubernetes</h1>
+  <p class="guide-lead">Corte blocos de VPC iguais, veja quais prefixos se sobrepõem e depois dimensione um bloco de nó e uma faixa de Service. Um corte do pai não é um CIDR de pods, e uma contagem de Services não é uma contagem de hosts da VPC.</p>
+  <div class="guide-meta"><span>Prefixo de VPC</span><span>Sobreposição</span><span>CIDR de pods</span><span>CIDR de Service</span></div>
+</section>
+<section class="topic-tools" aria-label="Ferramentas relacionadas">
+  <div><span class="eyebrow">FERRAMENTA</span><strong>Planejador de CIDR de VPC</strong><p>O endereço pai é mascarado até o prefixo e depois cortado em blocos iguais e alinhados. A quantidade de filhos iguais é 2 elevado ao comprimento filho menos o comprimento pai.</p></div>
+  <a href="../../../tools/vpc-cidr-planner/pt-br/">Abrir ferramenta →</a>
+</section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="checks">O que um plano de endereços confere junto</h2>
+  <p><strong>Blocos de VPC.</strong> Mascare o pai primeiro, então 10.1.2.3/8 fica 10.0.0.0/8. Os endereços de um prefixo são 2^(32 − comprimento). O máximo de filhos iguais é 2^(comprimento filho − comprimento pai). Os hosts utilizáveis dos comprimentos 0 a 30 subtraem 2. Um /31 tem 2 endereços utilizáveis, como o RFC 3021 descreve para enlaces ponto a ponto. Um /32 é o próprio endereço. As sub-redes opcionais aplicam a mesma regra de cortes iguais ao primeiro bloco de VPC. Esta regra de contagem não é uma reserva do console da nuvem.</p>
+  <p><strong>Sobreposição.</strong> Cada endereço é mascarado até o prefixo. A faixa vai desse endereço de rede até o último endereço, e as duas pontas contam. Dois prefixos entram em conflito quando o início de A não passa do fim de B e o início de B não passa do fim de A. A relação se chama igual, contém, dentro ou parcial. Cada par é informado uma vez, com a linha anterior primeiro. Uma linha que não é um prefixo IPv4 interrompe a conferência. Esta página não procura um prefixo que cubra a lista.</p>
+  <p><strong>Faixa de pods.</strong> Os endereços necessários são os pods por nó mais a reserva que você informa. A página não escolhe um valor de CNI para essa reserva. O bloco de nó derivado é a próxima potência de dois que alcance essa contagem. O comprimento do prefixo do nó é 32 menos o logaritmo de base 2 desse bloco. Se você informa um comprimento, esse comprimento é usado e o bloco ainda precisa caber a contagem. O endereço do cluster é mascarado primeiro. Cada pod é um endereço. Um prefixo de nó em branco não é uma máscara padrão do Kubernetes.</p>
+  <p><strong>Faixa de Service.</strong> Em IPv4, os endereços utilizáveis são 2^(32 − prefixo) − 2, a subtração da página do Kubernetes Extend Service IP Ranges. O deslocamento da faixa estática é min(max(16, cidrSize/16), 256), em que cidrSize é a potência de dois antes dessa subtração. Se a reserva continua ligada, o Service kubernetes usa o primeiro endereço depois do endereço de rede. Um prefixo IPv6 é contado como 2^(128 − prefixo), sem subtração e sem endereço kubernetes.default. CIDRs extras são comparados por sobreposição de faixas. Nada é enviado a um cluster.</p>
+  <h2 id="sequence">Em que ordem conferir</h2>
+  <ol>
+    <li>Mascare o pai e liste os blocos de VPC que você vai usar de fato, inclusive as sub-redes cortadas do primeiro bloco.</li>
+    <li>Coloque esses prefixos, mais as faixas de nó ou de pod que você informa, na conferência de sobreposição. Leia quais pares entram em conflito e de que modo.</li>
+    <li>Dimensione o bloco de nó com os pods por nó e a reserva que você informa. Se a quantidade de nós não cabe, leia quantos blocos existem.</li>
+    <li>Conte os endereços de Service com a regra de subtrair 2 e depois separe as faixas estática e dinâmica.</li>
+    <li>Mantenha os quatro resultados separados. A contagem de hosts utilizáveis de um prefixo de VPC não é a contagem dinâmica do Service.</li>
+  </ol>
+  <p>O plano serve quando os blocos cabem, os prefixos que você vai rotear não se sobrepõem e a faixa de Service ainda tem espaço depois da faixa estática.</p>
+  <h2 id="example">Exemplo resolvido: três /16, uma sobreposição e um bloco de nó /26</h2>
+  <p>Corte 10.0.0.0/8 em três /16 e veja que 10.1.0.0/16 contém 10.1.2.0/24. Sessenta e quatro pods continuam em /26; 112 endereços passam a /25. Mantenha esses resultados separados. Não são uma única conta de nuvem.</p>
+  <p>Exemplo de VPC: pai 10.0.0.0/8, comprimento de VPC 16, 3 VPCs, comprimento de sub-rede 24 e 4 sub-redes. Máximo de VPCs = 2^(16−8) = 256. Endereços por VPC = 65536. Os três primeiros blocos são 10.0.0.0/16, 10.1.0.0/16 e 10.2.0.0/16. Máximo de sub-redes /24 em um /16 = 256. Hosts utilizáveis em um /24 = 254. As quatro primeiras sub-redes vão de 10.0.0.0/24 a 10.0.3.0/24.</p>
+  <p>Exemplo de sobreposição: vpc-a 10.1.0.0/16, vpc-b 10.1.2.0/24 e vpc-c 10.2.0.0/16. O /16 vai de 10.1.0.0 a 10.1.255.255, então contém 10.1.2.0/24. 10.2.0.0/16 não se sobrepõe a nenhum dos dois. Um par é informado. Uma segunda linha escrita como 10.1.1.9/16 é mascarada para a mesma faixa de vpc-a e é um conflito igual.</p>
+  <p>Exemplo de pods: 10.244.0.0/16, 10 nós, 64 pods e reserva 0. Necessários = 64, que já é potência de dois, então o prefixo do nó é /26. Blocos que cabem = 2^(26−16) = 1024. Os dois primeiros blocos são 10.244.0.0/26 e 10.244.0.64/26. Com 110 pods e uma reserva de 2, necessários = 112 e o bloco passa a 128, prefixo /25.</p>
+  <p>Exemplo de Service: 10.96.0.0/28 tem 2^(32−28)−2 = 14 endereços utilizáveis. O exemplo citado do Kubernetes coloca o Service kubernetes em 10.96.0.1 e deixa outros 13 Services. Em 10.96.0.0/24 o tamanho da faixa é 254, o deslocamento é 16, a faixa estática vai de 10.96.0.1 a 10.96.0.16 e a contagem dinâmica é 238.</p>
+  <h2 id="calculators">Abra a calculadora de cada conferência</h2>
+  <div class="guide-related-grid">
+    <a href="../../../tools/vpc-cidr-planner/pt-br/"><strong>Planejador de CIDR de VPC</strong><br>Pai mascarado, prefixos filhos iguais e hosts utilizáveis pela regra de contagem indicada.</a>
+    <a href="../../../tools/multi-vpc-cidr-conflict-checker/pt-br/"><strong>Verificador de conflito de CIDR entre VPCs</strong><br>Um prefixo por linha. Um par entra em conflito quando as faixas mascaradas se sobrepõem.</a>
+    <a href="../../../tools/kubernetes-pod-cidr-planner/pt-br/"><strong>Planejador de CIDR de pods do Kubernetes</strong><br>Pods por nó mais a reserva que você informa, e depois o próximo bloco potência de dois.</a>
+    <a href="../../../tools/kubernetes-service-cidr-planner/pt-br/"><strong>Planejador de CIDR de serviço do Kubernetes</strong><br>Contagem IPv4 utilizável menos 2, a faixa estática e a reserva opcional do kubernetes.</a>
+  </div>
+  <h2 id="boundary">Limite de engenharia</h2>
+  <p>Use esta página para triar a aritmética de endereços. Ela não atribui blocos num console de nuvem, não escolhe um padrão de CNI e não envia uma faixa a um cluster. A subtração de hosts utilizáveis é a regra de contagem indicada na calculadora. Você informa as faixas de nó e de pod que não devem se sobrepor à faixa de Service. O verificador de conflito não resume rotas. O planejador de pods não copia uma máscara de nó padrão do Kubernetes. O planejador de Service não atribui um endereço kubernetes.default em IPv6.</p>
+  <h2 id="faq">Perguntas frequentes</h2>
+  <details>
+    <summary>Por que uma necessidade de 112 pods é arredondada para 128?</summary>
+    <p>Um bloco de nó derivado é a próxima potência de dois. 64 já é potência de dois, então fica 64 e o prefixo é /26. 112 não é, então o bloco é 128 e o prefixo é /25.</p>
+  </details>
+  <details>
+    <summary>A conferência de sobreposição resume rotas?</summary>
+    <p>Não. O resumo procura um prefixo que cubra uma lista. Esta conferência só informa quais pares se sobrepõem, e cada par uma vez.</p>
+  </details>
+  <details>
+    <summary>Um prefixo Service IPv6 também perde dois endereços?</summary>
+    <p>Não. O exemplo de subtrair 2 na página do Kubernetes Extend Service IP Ranges é IPv4. Esta página guarda cada endereço IPv6 do prefixo e não atribui um endereço kubernetes.default a ele.</p>
+  </details>
+</article>
+<aside class="guide-toc" aria-label="Neste tópico">
+  <strong>Neste tópico</strong>
+  <a href="#main">Visão geral</a>
+  <a href="#checks">O que conferir</a>
+  <a href="#sequence">Ordem</a>
+  <a href="#example">Exemplo</a>
+  <a href="#calculators">Calculadoras</a>
+  <a href="#boundary">Limite</a>
+  <a href="#faq">Perguntas</a>
+</aside>
+</div>
+<section class="content-section"><h2>Páginas relacionadas</h2><p><a href="../../../tools/subnet-calculator/pt-br/"><strong>Calculadora de sub-rede IPv4</strong></a> Depois de cortar um bloco, leia o endereço de rede, o endereço de broadcast e os hosts utilizáveis desse bloco.</p></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../about/">Sobre</a><a href="../../contact/">Contato</a><a href="../../privacy/">Privacidade</a><a href="../../terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

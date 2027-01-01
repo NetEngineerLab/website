@@ -121,7 +121,7 @@ test.describe("FTTH cascade, camera storage, and PUE savings", () => {
     test(`cascade ${locale}`, async ({ page }) => {
       test.setTimeout(90000);
       await page.setViewportSize({ width: 1280, height: 900 });
-      await page.goto(route("ftth-cascade-splitter-topology-calculator", locale), { waitUntil: "domcontentloaded" });
+      await page.goto(route("ftth-cascade-splitter-topology-calculator", locale), { waitUntil: "load" });
       await expect(page.locator("#cascadeDiagram svg")).toBeVisible();
       await expect(page.locator("#stageTable tbody tr").first()).toBeVisible();
       await expect(page.locator("#marginBadge")).toHaveText(copy[locale].pass);
@@ -140,7 +140,7 @@ test.describe("FTTH cascade, camera storage, and PUE savings", () => {
       await page.locator(".nel-th-link[data-nel-handoff-target='onu-rx-power']").click();
       await expect(page).toHaveURL(/onu-rx-power/);
       await expect(page.locator("#distance")).not.toHaveValue("");
-      await page.goto(route("ftth-cascade-splitter-topology-calculator", locale), { waitUntil: "domcontentloaded" });
+      await page.goto(route("ftth-cascade-splitter-topology-calculator", locale), { waitUntil: "load" });
       await page.evaluate((tool) => localStorage.removeItem("nel:scenarios:v1:" + tool), "ftth-cascade-splitter-topology-calculator");
       await page.getByRole("button", { name: copy[locale].save, exact: true }).click();
       await expect(page.locator(".nel-result-workspace table")).toBeVisible();
@@ -157,7 +157,7 @@ test.describe("FTTH cascade, camera storage, and PUE savings", () => {
     test(`camera storage ${locale}`, async ({ page }) => {
       test.setTimeout(90000);
       await page.setViewportSize({ width: 1280, height: 900 });
-      await page.goto(route("ip-camera-network-planner", locale), { waitUntil: "domcontentloaded" });
+      await page.goto(route("ip-camera-network-planner", locale), { waitUntil: "load" });
       await expect(page.locator("label[for='duty']")).toHaveText(copy[locale].duty);
       await page.locator("#duty").fill("40");
       await page.locator("#raid").selectOption("raid5");
@@ -172,7 +172,7 @@ test.describe("FTTH cascade, camera storage, and PUE savings", () => {
       await page.locator(".nel-th-link[data-nel-handoff-target='poe-power-budget-calculator']").click();
       await expect(page.locator("#deviceCount")).toHaveValue("100");
       await page.setViewportSize({ width: 390, height: 844 });
-      await page.goto(route("ip-camera-network-planner", locale), { waitUntil: "domcontentloaded" });
+      await page.goto(route("ip-camera-network-planner", locale), { waitUntil: "load" });
       const mobile = await shell(page);
       expect(mobile.scroll).toBeLessThanOrEqual(mobile.inner + 1);
       await polish(page, 390);
@@ -181,7 +181,7 @@ test.describe("FTTH cascade, camera storage, and PUE savings", () => {
     test(`pue savings ${locale}`, async ({ page }) => {
       test.setTimeout(90000);
       await page.setViewportSize({ width: 1280, height: 900 });
-      await page.goto(route("pue-data-center-energy-efficiency", locale), { waitUntil: "domcontentloaded" });
+      await page.goto(route("pue-data-center-energy-efficiency", locale), { waitUntil: "load" });
       await expect(page.locator("label[for='retrofitCapex']")).toBeVisible();
       await expect(page.getByText(copy[locale].payback, { exact: true })).toBeVisible();
       await page.locator("#targetPUE").fill("1.4");
@@ -194,7 +194,7 @@ test.describe("FTTH cascade, camera storage, and PUE savings", () => {
       await page.locator(".nel-th-link[data-nel-handoff-target='data-center-cooling-load-calculator']").click();
       await expect(page.locator("#itKW")).toHaveValue(/350/);
       await page.setViewportSize({ width: 390, height: 844 });
-      await page.goto(route("pue-data-center-energy-efficiency", locale), { waitUntil: "domcontentloaded" });
+      await page.goto(route("pue-data-center-energy-efficiency", locale), { waitUntil: "load" });
       const mobile = await shell(page);
       expect(mobile.scroll).toBeLessThanOrEqual(mobile.inner + 1);
       await polish(page, 390);

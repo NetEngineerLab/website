@@ -62,6 +62,19 @@ async function hubReturnAlignment(page) {
     const hub = document.querySelector(".hub-return");
     if (!hub) return {error: "missing hub-return"};
     const hubBox = hub.getBoundingClientRect();
+    const topicArticle = document.body.classList.contains("topic-hub-page")
+      ? document.querySelector("main.guide-shell .guide-article")
+      : null;
+    if (topicArticle) {
+      const cardBox = topicArticle.getBoundingClientRect();
+      const following = hub.nextElementSibling;
+      return {
+        left: Math.abs(hubBox.left - cardBox.left),
+        right: Math.abs(hubBox.right - cardBox.right),
+        gap: following ? following.getBoundingClientRect().top - hubBox.bottom : null,
+        toolPage: false
+      };
+    }
     const prose = hub.closest("#hub .prose");
     if (prose) {
       const card = prose.querySelector("#related") || prose.querySelector(".blk.panel");

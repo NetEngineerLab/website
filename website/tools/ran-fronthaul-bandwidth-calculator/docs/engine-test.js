@@ -1,0 +1,17 @@
+"use strict";
+const assert = require("assert");
+const engine = require("../js/engine.js");
+const result = engine.calculate({ sampleRateMsps: "30.72", bitsPerSample: 15, antennas: 2, controlWord: "cpri-1/16", lineCoding: "8b10b", interfaceGbps: "2.4576" });
+assert.equal(result.ok, true);
+assert.equal(result.values.iqBps, 1843200000);
+assert.equal(result.values.lineBps, 2457600000);
+assert.equal(result.display.iqGbps, "1.8432");
+assert.equal(result.display.lineGbps, "2.4576");
+assert.equal(result.display.utilizationPercent, "100");
+assert.equal(result.display.interfaceFit, "enough");
+const short = engine.calculate({ sampleRateMsps: "30.72", bitsPerSample: 15, antennas: 2, controlWord: "cpri-1/16", lineCoding: "8b10b", interfaceGbps: "2" });
+assert.equal(short.display.interfaceFit, "short");
+const plain = engine.calculate({ sampleRateMsps: "30.72", bitsPerSample: 15, antennas: 2, controlWord: "none", lineCoding: "none", interfaceGbps: "10" });
+assert.equal(plain.values.lineBps, plain.values.iqBps);
+assert.equal(engine.calculate({ sampleRateMsps: 0, bitsPerSample: 15, antennas: 2, controlWord: "cpri-1/16", lineCoding: "8b10b", interfaceGbps: 10 }).ok, false);
+console.log("ran-fronthaul-bandwidth-calculator engine tests PASS");

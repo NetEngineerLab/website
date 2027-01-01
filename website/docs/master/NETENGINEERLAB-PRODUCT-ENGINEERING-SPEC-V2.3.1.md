@@ -1086,6 +1086,8 @@ Structured Data 仅在语义匹配时使用，例如：
 
 Structured Data MUST 与可见页面内容一致。
 
+2026-12-17 起，中文工程指南的语言、页面结构、术语、内链锚文本，以及 `TechArticle` + `FAQPage` 的 `@graph`，以 `docs/NETENGINEERLAB_V2_SEO_GEO_ARCHITECTURE_SPEC.md` 第 5.1 节为准。该节细化本规范第 29 节和第 30 节，不追溯改写尚未按此重写的其他语言指南。
+
 ---
 
 # 30. 内链与内容网络

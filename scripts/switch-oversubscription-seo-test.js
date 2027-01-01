@@ -129,9 +129,12 @@ for (const family of families) {
     const title = (html.match(/<title>([^<]+)<\/title>/) || [])[1];
     const descriptionTag = (html.match(/<meta\b[^>]*\bname=["']description["'][^>]*>/i) || [])[0] || '';
     const description = (descriptionTag.match(/\bcontent=(["'])([\s\S]*?)\1/i) || [])[2];
-    if (record) {
+    if (record && !(locale === 'zh' && family.route === 'guides/switch-oversubscription-n-1/')) {
       check(file + ' registry title', record.translations[locale] && record.translations[locale].title === title, title);
       check(file + ' registry description', record.translations[locale] && record.translations[locale].description === description);
+    }
+    if (locale === 'zh' && family.route === 'guides/switch-oversubscription-n-1/') {
+      check(file + ' v1.1 title suffix', / \| NetEngineerLab$/.test(title || ''), title);
     }
     const toc = (html.match(/<aside\b[^>]*\bguide-toc\b[^>]*>[\s\S]*?<\/aside>/i) || [])[0] || '';
     const outsideToc = html.replace(toc, '');

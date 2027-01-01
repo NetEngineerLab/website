@@ -47,19 +47,19 @@
 <link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
-<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../../data/locales.js?v=c0045b8d87e9"></script>
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../../data/locales.js?v=653145bc4753"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
-<script defer src="../../../assets/js/site.js?v=3feb9dda55e8"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
 <link rel="stylesheet" href="../../../assets/css/tool-handoff.css?v=21234a1e7e7d">
 <script defer src="../../../assets/js/tool-handoff.js?v=c0aded89eb68"></script>
 <link rel="stylesheet" href="../../../assets/css/tool-layout.css?v=268d0f012ab8">
 <link rel="stylesheet" href="../../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
 <link rel="manifest" href="../manifest-zh.webmanifest">
 </head>
-<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3 srv-page" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-v3-migrated="1">
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3 srv-page" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1">
 <!-- NEL_HEADER_START -->
 <header class="site-header site-shell-header" data-nav-open="false">
   <div class="site-shell-header-inner">
@@ -90,7 +90,7 @@
   <span aria-current="page">服务器硬件规划</span>
 </nav>
 <!-- NEL_TOOL_RETURN_END -->
-<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">服务器</p><h1>服务器硬件规划</h1><p>填写计算、内存、RAID 硬盘和电力余量，读一份服务器、NAS 或 NVR 的硬件评估。</p></div></section>
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">服务器</p><h1>服务器硬件规划</h1><p>填写计算、内存、RAID 硬盘和电力余量，读一份服务器、NAS 或 NVR 的硬件评估。</p><div class="hero-tags"><span>服务器</span><span>RAID</span><span>电力</span><span>规划</span></div></div></section>
 <main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid srv-tool" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
 <div class="tool-head">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../zh/">首页</a> <span aria-hidden="true">/</span> <a class="tool-return-link" href="../../zh/">工具</a> <span aria-hidden="true">/</span> <span aria-current="page">服务器硬件规划</span></nav>
@@ -109,12 +109,12 @@
 <div class="blk faq" id="faq"><h2>常见问题</h2><details><summary>这一页会给 CPU 型号排名或引用跑分吗？</summary><p>不会。CPU 名称和核心数都是标注。电力使用你填写的 TDP 瓦数。短短的示例列表只把瓦数填进这个栏，你也可以改成别的瓦数。</p></details><details><summary>为什么内存结果同时写出 GB 和 GiB？</summary><p>单条容量先换成字节。十进制 GB 是 10 的幂，很多内存标签用这种写法。GiB 是 2 的幂，不少操作系统用它报告同一批字节。一条 16 GB 大约是 14.90 GiB。</p></details><details><summary>内存带宽是实测结果吗？</summary><p>不是。它是总线的理论峰值：传输速率 MT/s 乘以总线位数，再乘以通道数，然后除以 8。内存控制器、rank 排布或基准测试都可能低于这个峰值。</p></details><details><summary>可用 RAID 容量和硬盘标称之和有什么差别？</summary><p>热备先拿出去。然后按与 RAID 存储容量计算器相同的规则去掉校验或镜像空间。文件系统预留，例如 ext4 的 5%，从剩下的容量里再扣。容错是这套布局能丢失的硬盘块数。</p></details><details><summary>电力估算包含哪些项，电源提示什么时候出现？</summary><p>估算把每个插槽的 CPU TDP、每条内存的公开余量、每块数据盘和热备盘的瓦数，以及主板、BMC 和网卡基线加在一起。这些余量写在结果上，也可以改。合计超过你填写的电源额定值的 80% 时出现提示。达到或超过额定值时，提示说这份估算放不进这台电源。</p></details></div>
 <section class="blk" id="references"><h2>工程参考</h2><p><a class="std-chip" href="https://www.jedec.org/standards-documents/docs/jesd79-5" rel="noopener">JEDEC JESD79-5</a> · <a class="std-chip" href="https://www.iso.org/standard/31897.html" rel="noopener">ISO/IEC 80000-13</a> · <a class="std-chip" href="https://www.snia.org/education/dictionary/r" rel="noopener">SNIA RAID</a></p><p>内容复核：2026年12月6日。可用 RAID 容量、理论带宽和估算电力都是按本页假设算出的结果，不是厂商保证。</p></section>
 <section class="nel-content-associations" aria-label="已核验的工程关联"><h2>已核验的工程关联</h2><ul><li><a href="../../ram-capacity-calculator/zh/">用这组条数和单条容量打开内存容量计算器。</a></li><li><a href="../../memory-bandwidth-calculator/zh/">用这个速率、位宽和通道数打开内存带宽计算器。</a></li><li><a href="../../ram-latency-calculator/zh/">用这个传输速率打开 DDR 延迟计算器。</a></li><li><a href="../../raid-storage-capacity-calculator/zh/">用这套硬盘方案打开 RAID 计算器。</a></li><li><a href="../../network-rack-power-cooling-calculator/zh/">把估算瓦数送进机柜电力与制冷。</a></li><li><a href="../../ups-capacity-battery-runtime-calculator/zh/">把估算负载送进 UPS 续航计算器。</a></li></ul></section>
-<p class="hub-return">属于<a href="../../datacenter-power-calculators/zh/">数据中心电力与制冷计算器</a>专题。</p>
+<p class="hub-return">属于 <a href="../../../zh/topics/memory-planning/">服务器与内存规划</a> 专题。</p>
 <!-- NEL_TOOL_GRAPH_START -->
 <section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="server-hardware-planner" data-primary-workflow="server-hardware-assessment">
 <div class="section-heading"><div><p class="eyebrow">工程工作流</p><h2 id="nel-tool-graph-title">继续下一步工程任务</h2></div></div>
 <div class="nel-workflow-context"><div><span class="nel-workflow-kicker">当前流程</span><strong>服务器硬件评估</strong><p>先看可用内存、RAID 容量和估算的 IT 负载，再把同一套硬盘方案送进 RAID 计算器。</p></div><div class="nel-workflow-step"><strong>步骤 1 / 2</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="步骤 1 / 2" aria-label="步骤 1 / 2"><span style="width:50%"></span></div></div></div><div class="nel-tool-graph-nav"><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">上一步</span><strong>流程起点</strong></div><a class="nel-tool-graph-card" href="/tools/raid-storage-capacity-calculator/zh/"><span class="nel-tool-graph-label">下一步</span><strong>RAID 存储容量计算器</strong><span class="nel-tool-graph-description">计算 RAID 0/1/5/6/10/50/60 的可用容量、热备、文件系统预留和重建 URE 风险，或按摄像机码率与保留天数反推硬盘数量。</span></a></div>
-<h3 class="nel-tool-graph-subtitle">相关工具</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/ram-capacity-calculator/zh/"><strong>内存容量计算器</strong><span class="nel-tool-graph-description">规划台式机、NAS 和服务器内存：条数乘以单条容量、主板上限、利用率、剩余容量、多服务器合计，以及基本的虚拟机内存需求。</span></a><a class="nel-tool-graph-card" href="/tools/memory-bandwidth-calculator/zh/"><strong>内存带宽与通道计算器</strong><span class="nel-tool-graph-description">按传输速率、总线位宽和通道数计算 DDR 理论带宽，并估算传输时间与带宽利用率。</span></a><a class="nel-tool-graph-card" href="/tools/raid-storage-capacity-calculator/zh/"><strong>RAID 存储容量计算器</strong><span class="nel-tool-graph-description">计算 RAID 0/1/5/6/10/50/60 的可用容量、热备、文件系统预留和重建 URE 风险，或按摄像机码率与保留天数反推硬盘数量。</span></a><a class="nel-tool-graph-card" href="/tools/network-rack-power-cooling-calculator/zh/"><strong>网络机柜功耗与制冷量计算器</strong><span class="nel-tool-graph-description">计算机柜功耗、电流、制冷量、耗电量和电费。</span></a></div>
+<h3 class="nel-tool-graph-subtitle">相关工具</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/ram-capacity-calculator/zh/"><strong>内存容量计算器</strong><span class="nel-tool-graph-description">规划台式机、NAS 和服务器内存：条数乘以单条容量、主板上限、利用率、剩余容量、多服务器合计，以及基本的虚拟机内存需求。</span></a><a class="nel-tool-graph-card" href="/tools/memory-bandwidth-calculator/zh/"><strong>内存带宽与通道计算器</strong><span class="nel-tool-graph-description">按传输速率、总线位宽和通道数计算 DDR 理论带宽，并估算传输时间与带宽利用率。</span></a><a class="nel-tool-graph-card" href="/tools/raid-storage-capacity-calculator/zh/"><strong>RAID 存储容量计算器</strong><span class="nel-tool-graph-description">计算 RAID 0/1/5/6/10/50/60 的可用容量、热备、文件系统预留和重建 URE 风险，或按摄像机码率与保留天数反推硬盘数量。</span></a><a class="nel-tool-graph-card" href="/tools/network-rack-power-cooling-calculator/zh/"><strong>网络机柜功耗与制冷量计算器</strong><span class="nel-tool-graph-description">计算机柜功耗、电流、制冷量、耗电量和电费。</span></a></div><div class="nel-workflow-memberships"><span class="nel-workflow-memberships-label">同时用于</span><span class="nel-workflow-chip">先排宿主机 CPU，再看这台服务器的其余资源</span><span class="nel-workflow-chip">先排网卡端口，再看这台服务器的其余资源</span></div>
 </section>
 <!-- NEL_TOOL_GRAPH_END -->
 </div>
@@ -138,6 +138,6 @@
 <script src="../js/pwa.js"></script>
 <script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
 <script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
-<script defer src="/assets/js/result-workspace.js?v=38d1791494b0"></script>
+<script defer src="/assets/js/result-workspace.js?v=9dca2ad7db2c"></script>
 </body>
 </html>

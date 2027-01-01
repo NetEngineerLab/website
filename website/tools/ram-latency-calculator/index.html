@@ -47,19 +47,19 @@
 <link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
-<link rel="stylesheet" href="../../assets/css/site-shell.css?v=f427e2f1607b">
-<script defer src="../../data/locales.js?v=c0045b8d87e9"></script>
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../data/locales.js?v=653145bc4753"></script>
 <script defer src="../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
-<script defer src="../../assets/js/site.js?v=3feb9dda55e8"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
 <link rel="stylesheet" href="../../assets/css/tool-handoff.css?v=21234a1e7e7d">
 <script defer src="../../assets/js/tool-handoff.js?v=c0aded89eb68"></script>
 <link rel="stylesheet" href="../../assets/css/tool-layout.css?v=268d0f012ab8">
 <link rel="stylesheet" href="../../assets/css/mobile-field-ops.css?v=192defbf3dcc">
 <link rel="manifest" href="manifest.webmanifest">
 </head>
-<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3 mem-page" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-v3-migrated="1">
+<body class="nel-tool-detail-page nel-tool-v3 has-mbar v3 mem-page" data-nel-offline-worker="1" data-nel-template="tool-detail-v1.3.1" data-nel-visual="network-change-planner-reference" data-nel-v3-migrated="1">
 <!-- NEL_HEADER_START -->
 <header class="site-header site-shell-header" data-nav-open="false">
   <div class="site-shell-header-inner">
@@ -90,7 +90,7 @@
   <span aria-current="page">RAM Latency &amp; DDR Speed Calculator</span>
 </nav>
 <!-- NEL_TOOL_RETURN_END -->
-<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">MEMORY</p><h1>RAM Latency &amp; DDR Speed Calculator</h1><p>Turn CAS, tRCD, tRP and tRAS into nanoseconds, and read the memory clock that sits under a DDR transfer rate.</p></div></section>
+<section class="hero nel-tool-hero" aria-hidden="true"><div class="hero-inner"><p class="eyebrow">MEMORY</p><h1>RAM Latency &amp; DDR Speed Calculator</h1><p>Turn CAS, tRCD, tRP and tRAS into nanoseconds, and read the memory clock that sits under a DDR transfer rate.</p><div class="hero-tags"><span>CAS</span><span>DDR5</span><span>Latency</span><span>Planning</span></div></div></section>
 <main id="calculator" class="tool-shell nel-tool-main nel-tool-grid nel-tool-primary-grid mem-tool" data-nel-readout-rows=".result-box%2C.metric-card%20%3E%20div%2C.metric%2C.kv">
 <div class="tool-head">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> <a class="tool-return-link" href="../">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">RAM Latency &amp; DDR Speed Calculator</span></nav>
@@ -109,7 +109,7 @@
 <div class="blk faq" id="faq"><h2>FAQ</h2><details><summary>Why is CL40 at DDR5-5600 equal to 14.29 ns?</summary><p>40 × 2000 / 5600 = 14.2857… ns, shown as 14.29 ns. The 2000 is two transfers per clock, converted into nanoseconds.</p></details><details><summary>Why is the clock half of the MT/s number?</summary><p>MT/s counts transfers. The memory clock ticks once per two transfers on DDR. DDR5-5600 therefore runs a 2800 MHz clock.</p></details><details><summary>Can a lower MT/s kit have a shorter first word?</summary><p>Yes. DDR4-3200 CL16 is 10.00 ns. DDR5-5600 CL40 is 14.29 ns. DDR5-6000 CL30 returns to 10.00 ns. The table is there so those kits can be compared directly.</p></details><details><summary>Do tRCD and tRP use the same clock as CAS?</summary><p>Yes. Each published cycle count is multiplied by the same 2000 / MT/s nanoseconds. tRAS is usually much longer because it counts more cycles, not because it uses another clock.</p></details><details><summary>Where are command rate and gear-down mode?</summary><p>They are outside this conversion. A 1T or 2T command rate and gear-down add controller cycles that a CAS formula does not include.</p></details></div>
 <section class="blk" id="references"><h2>Engineering references</h2><p><a class="std-chip" href="https://www.jedec.org/standards-documents/docs/jesd79-5" rel="noopener">JEDEC JESD79-5 — DDR5 SDRAM</a> · <a class="std-chip" href="https://www.jedec.org/standards-documents/docs/jesd79-4" rel="noopener">JEDEC JESD79-4 — DDR4 SDRAM</a> · <a class="std-chip" href="https://www.iso.org/standard/31897.html" rel="noopener">ISO/IEC 80000-13 — binary prefixes</a></p><p>Content reviewed: 2026-12-06. Planning estimate only. Confirm the module label, the board maximum and the kit timings with the vendor datasheet.</p></section>
 <nav class="nel-content-associations" aria-label="Verified Engineering Connections"><h2>Verified Engineering Connections</h2><ul><li><a href="../memory-bandwidth-calculator/">Keep this MT/s and read the theoretical bandwidth.</a></li><li><a href="../ram-capacity-calculator/">Return to the module and VM capacity plan.</a></li><li><a href="../raid-storage-capacity-calculator/">Size the disks next to this memory kit.</a></li><li><a href="../network-rack-power-cooling-calculator/">Estimate rack power after the server watts are known.</a></li></ul></nav>
-<p class="hub-return">Part of the <a href="../datacenter-power-calculators/">data center power and cooling calculators</a> hub.</p>
+<p class="hub-return">Part of the <a href="../../topics/memory-planning/">server and memory planning</a> topic.</p>
 <!-- NEL_TOOL_GRAPH_START -->
 <section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="ram-latency-calculator" data-primary-workflow="memory-planning">
 <div class="section-heading"><div><p class="eyebrow">ENGINEERING WORKFLOW</p><h2 id="nel-tool-graph-title">Continue the engineering workflow</h2></div></div>
@@ -136,6 +136,6 @@
 <script src="js/pwa.js"></script>
 <script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
 <script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
-<script defer src="/assets/js/result-workspace.js?v=38d1791494b0"></script>
+<script defer src="/assets/js/result-workspace.js?v=9dca2ad7db2c"></script>
 </body>
 </html>
