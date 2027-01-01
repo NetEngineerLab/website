@@ -223,6 +223,7 @@
     "memory-bandwidth-calculator": 1,
     "ram-latency-calculator": 1,
     "server-hardware-planner": 1,
+    "kubernetes-memory-planner": 1,
     "vm-memory-planner": 1,
     "server-memory-planner": 1,
     "memory-utilization-calculator": 1,

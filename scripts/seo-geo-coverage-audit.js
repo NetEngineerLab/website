@@ -74,6 +74,7 @@ const intentByTool=Object.freeze({
   "ftth-cascade-splitter-topology-calculator":"planning",
   "raid-storage-capacity-calculator":"calculation",
   "server-hardware-planner":"planning",
+  "kubernetes-memory-planner":"planning",
   "vm-memory-planner":"planning",
   "server-memory-planner":"planning",
   "memory-utilization-calculator":"calculation",

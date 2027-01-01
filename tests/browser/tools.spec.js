@@ -125,6 +125,7 @@ const calculationOutputs={
   ,"netflow-ipfix-storage-calculator":["#out-retentionGB .num","—"]
   ,"syslog-eps-storage-calculator":["#out-retentionGB .num","—"]
   ,"lacp-member-failure-planner":["#out-survivingGbps .num","—"]
+  ,"kubernetes-memory-planner":["#totalRequest","—"]
 };
 const contentContracts={
   "fiber-loss":{
