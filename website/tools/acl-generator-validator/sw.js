@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-acl-generator-validator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-e5457f909866";
+const CACHE = "nel-acl-generator-validator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-49e18d9cc96b";
 const CORE = [
   "./index.html",
   "./",
@@ -32,7 +32,7 @@ const CORE = [
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "./js/engine.js?v=428941136e16",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
-  "../../assets/js/pt-br-launch-runtime.js?v=0fd2f9c5dc5d",
+  "../../assets/js/pt-br-launch-runtime.js?v=f8b937584068",
   "../../assets/css/pilot-locale-toc.css?v=20261206toc",
   "../../data/locales.js?v=82812e30c666",
   "../../data/site-config.js?v=83744458e18b",

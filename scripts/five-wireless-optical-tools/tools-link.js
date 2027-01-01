@@ -32,9 +32,9 @@ module.exports = {
   seo: L(
     "5G NR Link Budget Coverage Calculator | NetEngineerLab",
     "5G NR 链路预算与覆盖半径计算器 | NetEngineerLab",
-    "Calculadora de cobertura 5G NR | NetEngineerLab",
+    "Calculadora de cobertura y MAPL 5G NR | NetEngineerLab",
     "Kalkulator cakupan 5G NR | NetEngineerLab",
-    "Calculadora de cobertura 5G NR | NetEngineerLab"
+    "Calculadora de cobertura e MAPL 5G NR | NetEngineerLab"
   ),
   description: L(
     "Compute downlink and uplink MAPL, the limiting direction, and a 3GPP TR 38.901 cell radius for UMa, UMi or RMa.",
