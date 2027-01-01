@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-dc-feeder-voltage-drop-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-0fbac8b7c85a-1940d3e0b556";
+const CACHE = "nel-dc-feeder-voltage-drop-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-038a02dfbda4-23b4cf74e132";
 const CORE = [
   "./",
   "./index.html",
@@ -23,7 +23,7 @@ const CORE = [
   "../../assets/js/result-workspace.js?v=e9a678ae0e82",
   "../../assets/css/tool-handoff.css?v=21234a1e7e7d",
   "../../assets/js/tool-handoff.js?v=c0aded89eb68",
-  "../../data/locales.js?v=f45b35c21da2",
+  "../../data/locales.js?v=3f40440555f4",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",
