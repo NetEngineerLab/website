@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-otn-link-capacity-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb464fb7ea7e-13518fc75d42";
+const CACHE = "nel-otn-link-capacity-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb464fb7ea7e-6bed53a42b23";
 const CORE = [
   "./",
   "./index.html",

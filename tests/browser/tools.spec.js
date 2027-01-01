@@ -1,5 +1,6 @@
 const {test,expect}=require("@playwright/test");
 const catalog=require("../../website/data/tools-catalog.json");
+const {recordConsoleError}=require("./runtime-errors");
 
 const tools=catalog.filter(tool=>tool.status==="active");
 const calculationOutputs={
@@ -74,6 +75,36 @@ const calculationOutputs={
   ,"ieee8023-poe-class-power-calculator":["#out-pdMaxW .num","—"]
   ,"copper-propagation-delay-calculator":["#out-delayNs .num","—"]
   ,"shannon-capacity-calculator":["#out-capacityMbps .num","—"]
+  ,"ftth-cascade-splitter-topology-calculator":["#cascadeResult","—"]
+  ,"raid-storage-capacity-calculator":["#usableAfter","—"]
+  ,"ram-capacity-calculator":["#totalCapacity","—"]
+  ,"memory-bandwidth-calculator":["#headline","—"]
+  ,"ram-latency-calculator":["#casNs","—"]
+  ,"server-hardware-planner":["#ramOut","—"]
+  ,"vm-memory-planner":["#overcommitRatio","—"]
+  ,"server-memory-planner":["#installed","—"]
+  ,"memory-utilization-calculator":["#clusterUtilization","—"]
+  ,"memory-cost-calculator":["#cost","—"]
+  ,"database-memory-planner":["#demand","—"]
+  ,"memory-rank-configuration":["#freeSlots","—"]
+  ,"gpu-cluster-network-bandwidth":["#aggregate","—"]
+  ,"ai-training-fabric-capacity-planner":["#oversub","—"]
+  ,"vpc-cidr-planner":["#vpcList","—"]
+  ,"multi-vpc-cidr-conflict-checker":["#conflictCount","—"]
+  ,"kubernetes-pod-cidr-planner":["#nodePrefixOut","—"]
+  ,"kubernetes-service-cidr-planner":["#usableOut","—"]
+  ,"netconf-rpc-builder":["#requestOut",""]
+  ,"restconf-request-builder":["#requestOut",""]
+  ,"server-vcpu-oversubscription-planner":["#out-allocatableVcpu .num","—"]
+  ,"dwdm-channel-capacity-planner":["#out-totalGbps .num","—"]
+  ,"ethernet-ber-test-time-calculator":["#out-measuredBer .num","—"]
+  ,"pon-port-user-bandwidth-calculator":["#out-averageMbps .num","—"]
+  ,"ran-fronthaul-bandwidth-calculator":["#out-iqGbps .num","—"]
+  ,"server-nic-port-bandwidth-planner":["#out-usableGbps .num","—"]
+  ,"interface-error-packet-loss-calculator":["#out-errorPercent .num","—"]
+  ,"otn-link-capacity-planner":["#out-totalGbps .num","—"]
+  ,"yang-path-explorer":["#out-yangPath .num","—"]
+  ,"olt-pon-port-capacity-planner":["#out-portsRequired .num","—"]
   ,"isis-metric-calculator":["#out-pathMetric .num","—"]
   ,"satellite-propagation-delay-calculator":["#out-oneWayMs .num","—"]
   ,"satellite-doppler-shift-calculator":["#out-shiftHz .num","—"]
@@ -232,7 +263,7 @@ const contentContracts={
 
 function captureRuntimeErrors(page){
   const errors=[];
-  page.on("console",message=>{if(message.type()==="error")errors.push(`console: ${message.text()}`)});
+  page.on("console",message=>recordConsoleError(message,errors,text=>`console: ${text}`));
   page.on("pageerror",error=>errors.push(`page: ${error.message}`));
   return errors;
 }
@@ -252,7 +283,7 @@ test.describe("all configured tools",()=>{
         const sourceResponse=await request.get(route);
         expect(sourceResponse.status()).toBe(200);
         expect(sourceCanonical(await sourceResponse.text())).toBe(expectedCanonical);
-        const response=await page.goto(route,{waitUntil:"networkidle"});
+        const response=await page.goto(route,{waitUntil:"load"});
         expect(response?.status()).toBe(200);
         await expect(page.locator("main").first()).toBeVisible();
         expect((await page.title()).trim().length).toBeGreaterThan(10);

@@ -1,11 +1,11 @@
 "use strict";
-const CACHE = "nel-ftth-cascade-splitter-topology-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb464fb7ea7e-c5a3ce76c7b1";
+const CACHE = "nel-ftth-cascade-splitter-topology-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb464fb7ea7e-e99e8ec89293";
 const CORE = [
   "./index.html",
   "./",
   "./offline.html",
   "./manifest.webmanifest",
-  "./css/style.css?v=50dc92973d6d",
+  "./css/style.css?v=18403ff0e882",
   "../../assets/css/tool-layout.css?v=268d0f012ab8",
   "../../assets/css/fieldbook.css?v=2821c9cf0988",
   "./js/app.js?v=f944055a4955",
@@ -29,6 +29,7 @@ const CORE = [
   "../../assets/css/tool-handoff.css?v=21234a1e7e7d",
   "../../assets/js/tool-handoff.js?v=c0aded89eb68",
   "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
+  "./js/pwa.js",
   "../../data/locales.js?v=ba71cac14fac",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",

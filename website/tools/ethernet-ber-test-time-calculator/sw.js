@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-ethernet-ber-test-time-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb464fb7ea7e-8f6d8092c69b";
+const CACHE = "nel-ethernet-ber-test-time-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb464fb7ea7e-66372fa7a984";
 const CORE = [
   "./",
   "./index.html",

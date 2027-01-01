@@ -12,7 +12,7 @@ test("unit inputs have a single outer border on every tool", async ({ page }, te
   await page.setViewportSize({ width: 1280, height: 900 });
   const problems = [];
   for (const slug of tools) {
-    const response = await page.goto(`/tools/${slug}/`, { waitUntil: "domcontentloaded" });
+    const response = await page.goto(`/tools/${slug}/`, { waitUntil: "load" });
     if (!response || response.status() >= 400) {
       problems.push({ slug, status: response ? response.status() : 0 });
       continue;

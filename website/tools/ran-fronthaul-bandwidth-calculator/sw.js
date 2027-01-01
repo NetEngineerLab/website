@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-ran-fronthaul-bandwidth-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb464fb7ea7e-9d3503e6ae6b";
+const CACHE = "nel-ran-fronthaul-bandwidth-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb464fb7ea7e-e152ef2512cf";
 const CORE = [
   "./",
   "./index.html",

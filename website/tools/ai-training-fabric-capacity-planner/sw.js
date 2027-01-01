@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-ai-training-fabric-capacity-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb464fb7ea7e-62c4d62a1902";
+"use strict";const CACHE = "nel-ai-training-fabric-capacity-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb464fb7ea7e-4b3e88a1b1d0";
 const CORE = [
   "./",
   "./index.html",

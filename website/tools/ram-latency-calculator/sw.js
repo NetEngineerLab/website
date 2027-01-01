@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-ram-latency-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb464fb7ea7e-44d56e8d30aa";
+"use strict";const CACHE = "nel-ram-latency-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb464fb7ea7e-a9eb7327106d";
 const CORE = [
   "./",
   "./index.html",

@@ -1,12 +1,13 @@
 const {test,expect}=require("@playwright/test");
+const {recordConsoleError}=require("./runtime-errors");
 const fs=require("fs");
 
 for(const locale of ["en","zh"]){
   test(`ONU RX thresholds and stale-result guard ${locale}`,async({page})=>{
     const errors=[];
-    page.on("console",message=>{if(message.type()==="error")errors.push(message.text())});
+    page.on("console",message=>recordConsoleError(message,errors));
     page.on("pageerror",error=>errors.push(error.message));
-    await page.goto(`/tools/onu-rx-power/${locale==="zh"?"zh/":""}`,{waitUntil:"networkidle"});
+    await page.goto(`/tools/onu-rx-power/${locale==="zh"?"zh/":""}`,{waitUntil:"load"});
 
     await page.locator("#measuredRx").fill("-24");
     await page.locator("#rxSensitivity").fill("-27");

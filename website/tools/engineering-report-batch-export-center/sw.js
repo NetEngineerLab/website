@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-engineering-report-batch-export-center-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb464fb7ea7e-a205c9247225";
+const CACHE = "nel-engineering-report-batch-export-center-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-eb464fb7ea7e-a0b702c143e8";
 const CORE = [
   "./index.html",
   "./",
@@ -12,7 +12,7 @@ const CORE = [
   "../../assets/images/logo.svg",
   "../../assets/js/es-launch-runtime.js?v=e0fea69289b0",
   "./js/engine.js?v=7aa28d9ff224",
-  "./css/style.css?v=52cdacd3751d",
+  "./css/style.css?v=d27b5c91389c",
   "./js/locale-es.js",
   "./js/bw-page-adapter.js",
   "../../assets/js/id-launch-runtime.js?v=15e82e115f7b",
@@ -54,7 +54,7 @@ const CORE = [
   "./pt-br/",
   "./pt-br/index.html",
   "./manifest-pt-br.webmanifest",
-  "./css/style.css?v=20261108-erc-bw1"
+  "./css/style.css?v=20261229-erc-bw2"
 ];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));
