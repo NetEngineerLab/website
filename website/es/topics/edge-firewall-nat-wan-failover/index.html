@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-nel-locale="es" data-nel-route="topics/edge-firewall-nat-wan-failover/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dimensionado de firewall, puertos NAT y failover WAN | NetEngineerLab</title>
+<meta name="description" content="Dimensione el caudal y las sesiones del firewall, cuente puertos NAT, revise el failover WAN y valide la ACL del nuevo camino.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Dimensionado de firewall, puertos NAT y failover WAN | NetEngineerLab">
+<meta property="og:description" content="Dimensione el caudal y las sesiones del firewall, cuente puertos NAT, revise el failover WAN y valide la ACL del nuevo camino.">
+<meta property="og:url" content="https://netengineerlab.com/es/topics/edge-firewall-nat-wan-failover/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77">
+<meta name="twitter:title" content="Dimensionado de firewall, puertos NAT y failover WAN | NetEngineerLab">
+<meta name="twitter:description" content="Dimensione el caudal y las sesiones del firewall, cuente puertos NAT, revise el failover WAN y valide la ACL del nuevo camino.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://netengineerlab.com/es/"},{"@type":"ListItem","position":2,"name":"Temas","item":"https://netengineerlab.com/es/topics/"},{"@type":"ListItem","position":3,"name":"Dimensionado de firewall de borde, puertos NAT en la nube y capacidad de failover WAN","item":"https://netengineerlab.com/es/topics/edge-firewall-nat-wan-failover/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Dimensionado de firewall, puertos NAT y failover WAN | NetEngineerLab","url":"https://netengineerlab.com/es/topics/edge-firewall-nat-wan-failover/","description":"Dimensione el caudal y las sesiones del firewall, cuente puertos NAT, revise el failover WAN y valide la ACL del nuevo camino.","inLanguage":"es","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/firewall-throughput-sizing-calculator/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/wan-failover-capacity-planner/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/acl-generator-validator/es/"},{"@type":"WebPage","url":"https://netengineerlab.com/es/topics/network-availability-reliability/"},{"@type":"WebPage","url":"https://netengineerlab.com/es/topics/network-change-validation/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Dimensionado de firewall, puertos NAT y failover WAN | NetEngineerLab","url":"https://netengineerlab.com/es/topics/edge-firewall-nat-wan-failover/","description":"Dimensione el caudal y las sesiones del firewall, cuente puertos NAT, revise el failover WAN y valide la ACL del nuevo camino.","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/es/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="es">
+<meta name="nel-route" content="topics/edge-firewall-nat-wan-failover/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/es/topics/edge-firewall-nat-wan-failover/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/edge-firewall-nat-wan-failover/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/edge-firewall-nat-wan-failover/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/edge-firewall-nat-wan-failover/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/edge-firewall-nat-wan-failover/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/edge-firewall-nat-wan-failover/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/edge-firewall-nat-wan-failover/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Un firewall aprobado demuestra los puertos NAT?","acceptedAnswer":{"@type":"Answer","text":"No. La capacidad del firewall es caudal y sesiones. La capacidad NAT es traducciones concurrentes y puertos por dirección."}},{"@type":"Question","name":"¿El failover WAN sustituye la comprobación de ACL?","acceptedAnswer":{"@type":"Answer","text":"No. El failover es el conjunto de circuitos que queda. La ACL todavía tiene que permitir el tráfico de esos circuitos."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../../data/locales.js?v=82812e30c666"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligencia para ingeniería de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegación"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegación principal">
+      <a href="../../">Inicio</a>
+      <a href="../../../tools/es/">Herramientas</a>
+      <a href="../../guides/">Guías</a>
+      <a href="../" aria-current="page">Temas</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Español</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/edge-firewall-nat-wan-failover/" lang="en" hreflang="en"><span>English</span><small>Inglés</small></a><a class="language-option" role="menuitem" href="/zh/topics/edge-firewall-nat-wan-failover/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chino simplificado</small></a><a class="language-option" role="menuitem" href="/es/topics/edge-firewall-nat-wan-failover/" lang="es" hreflang="es" aria-current="page"><span>Español</span><small>Español</small></a><a class="language-option" role="menuitem" href="/id/topics/edge-firewall-nat-wan-failover/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesio</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/edge-firewall-nat-wan-failover/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugués de Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Migas de pan"><a href="../../">Inicio</a><span aria-hidden="true">›</span><a href="../">Temas</a><span aria-hidden="true">›</span><span aria-current="page">Dimensionado de firewall de borde, puertos NAT en la nube y capacidad de failover WAN</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">Borde</p>
+  <h1>Dimensionado de firewall de borde, puertos NAT en la nube y capacidad de failover WAN</h1>
+  <p class="guide-lead">Empiece por el caudal y las sesiones del firewall. El recuento de puertos NAT y el failover WAN son comprobaciones aparte. El validador de ACL confirma las reglas; no dimensiona el firewall.</p>
+  <div class="guide-meta"><span>Firewall</span><span>NAT</span><span>Failover WAN</span><span>ACL</span></div>
+</section>
+<section class="topic-tools" aria-label="HERRAMIENTA"><div><span class="eyebrow">HERRAMIENTA</span><strong>Calculadora de rendimiento y sesiones de cortafuegos</strong><p>Pase el ancho de banda pico, el tamaño medio de trama, las sesiones, las conexiones nuevas por segundo y un margen a la capacidad que pide el cortafuegos.</p></div><a href="../../../tools/firewall-throughput-sizing-calculator/es/">Abrir herramienta →</a></section>
+<section class="topic-tools" aria-label="HERRAMIENTA"><div><span class="eyebrow">HERRAMIENTA</span><strong>Calculadora de capacidad de puertos NAT en la nube</strong><p>Cuente el pool de puertos SNAT a partir de las direcciones NAT y los puertos por dirección, y vea cuántas instancias admite la asignación elegida.</p></div><a href="../../../tools/cloud-nat-port-capacity-calculator/es/">Abrir herramienta →</a></section>
+<section class="topic-tools" aria-label="HERRAMIENTA"><div><span class="eyebrow">HERRAMIENTA</span><strong>Planificador de capacidad de conmutación WAN</strong><p>Compare el ancho de banda WAN principal y de respaldo con la demanda crítica y de mejor esfuerzo, y vea si la conmutación mantiene todo el tráfico o solo el crítico dentro del tope.</p></div><a href="../../../tools/wan-failover-capacity-planner/es/">Abrir herramienta →</a></section>
+<section class="topic-tools" aria-label="HERRAMIENTA"><div><span class="eyebrow">HERRAMIENTA</span><strong>Generador y validador de ACL multivendor</strong><p>Genera, convierte y valida ACL IPv4 para Cisco IOS, Huawei VRP, H3C Comware y Juniper Junos con comprobaciones locales deterministas.</p></div><a href="../../../tools/acl-generator-validator/es/">Abrir herramienta →</a></section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="start">Empiece aquí</h2>
+  <p>Introduzca caudal pico, tamaño de trama, sesiones y conexiones nuevas en <a href="../../../tools/firewall-throughput-sizing-calculator/es/">Calculadora de caudal y sesiones de firewall</a>. Cuente traducciones concurrentes en <a href="../../../tools/cloud-nat-port-capacity-calculator/es/">Calculadora de capacidad de puertos NAT</a>. Tras caer un circuito, lea la capacidad WAN restante en <a href="../../../tools/wan-failover-capacity-planner/es/">Planificador de capacidad de failover WAN</a>. Escriba y revise las reglas IPv4 en <a href="../../../tools/acl-generator-validator/es/">Generador y validador de ACL multi-fabricante</a>.</p>
+  <h2 id="checks">Qué revisar</h2>
+  <p>La capacidad del firewall sale del ancho de banda, el tamaño de trama, las sesiones, las conexiones nuevas y el margen. La capacidad NAT sale de las traducciones concurrentes y los puertos por dirección. El failover WAN es el conjunto de circuitos que queda tras caer un camino. La ACL confirma el orden de permiso y denegación. Un firewall aprobado no demuestra puertos NAT ni failover.</p>
+  <h2 id="sequence">Orden de revisión</h2>
+  <ol><li>Anote el caudal pico, las sesiones y las conexiones nuevas.</li><li>Lea el resultado de caudal y sesiones del firewall.</li><li>Cuente los puertos NAT para las traducciones concurrentes.</li><li>Lea la capacidad WAN restante tras caer un circuito.</li><li>Valide la ACL que aplicará el camino restante.</li></ol>
+  <h2 id="tasks">Elija la comprobación</h2>
+  <ul><li><strong>Dimensionar el firewall</strong> Use <a href="../../../tools/firewall-throughput-sizing-calculator/es/">Calculadora de caudal y sesiones de firewall</a> para ancho de banda, sesiones y margen.</li><li><strong>Contar puertos NAT</strong> Use <a href="../../../tools/cloud-nat-port-capacity-calculator/es/">Calculadora de capacidad de puertos NAT</a> para traducciones concurrentes.</li><li><strong>Revisar el failover WAN</strong> Use <a href="../../../tools/wan-failover-capacity-planner/es/">Planificador de capacidad de failover WAN</a> tras caer un circuito.</li><li><strong>Validar la ACL</strong> Use <a href="../../../tools/acl-generator-validator/es/">Generador y validador de ACL multi-fabricante</a> para las reglas IPv4.</li></ul>
+  <h2 id="calculators">Abrir una calculadora</h2>
+  <div class="guide-related-grid"><a href="../../../tools/firewall-throughput-sizing-calculator/es/"><strong>Calculadora de rendimiento y sesiones de cortafuegos</strong><br>Pase el ancho de banda pico, el tamaño medio de trama, las sesiones, las conexiones nuevas por segundo y un margen a la capacidad que pide el cortafuegos.</a><a href="../../../tools/cloud-nat-port-capacity-calculator/es/"><strong>Calculadora de capacidad de puertos NAT en la nube</strong><br>Cuente el pool de puertos SNAT a partir de las direcciones NAT y los puertos por dirección, y vea cuántas instancias admite la asignación elegida.</a><a href="../../../tools/wan-failover-capacity-planner/es/"><strong>Planificador de capacidad de conmutación WAN</strong><br>Compare el ancho de banda WAN principal y de respaldo con la demanda crítica y de mejor esfuerzo, y vea si la conmutación mantiene todo el tráfico o solo el crítico dentro del tope.</a><a href="../../../tools/acl-generator-validator/es/"><strong>Generador y validador de ACL multivendor</strong><br>Genera, convierte y valida ACL IPv4 para Cisco IOS, Huawei VRP, H3C Comware y Juniper Junos con comprobaciones locales deterministas.</a></div>
+  <h2 id="sources">Fuentes</h2>
+  <p>Estas referencias definen los términos del cálculo. Abra el documento y compárelo con los números que introduce.</p>
+  <ul><li><a href="https://www.rfc-editor.org/rfc/rfc3022">RFC 3022</a>. Terminología NAT tradicional usada al contar sesiones traducidas.</li><li><a href="https://www.rfc-editor.org/rfc/rfc4787">RFC 4787</a>. Comportamiento UDP de NAT que afecta la asignación de puertos.</li></ul>
+  <h2 id="boundary">Límite</h2>
+  <p>El cálculo de disponibilidad queda en <a href="../network-availability-reliability/">disponibilidad y fiabilidad de caminos</a>. Los diffs de cambio quedan en <a href="../network-change-validation/">cambio de red y comprobación de ACL</a>. Este tema dimensiona el firewall de borde, los puertos NAT y el failover WAN.</p>
+  <h2 id="faq">Preguntas frecuentes</h2>
+  <details><summary>¿Un firewall aprobado demuestra los puertos NAT?</summary><p>No. La capacidad del firewall es caudal y sesiones. La capacidad NAT es traducciones concurrentes y puertos por dirección.</p></details><details><summary>¿El failover WAN sustituye la comprobación de ACL?</summary><p>No. El failover es el conjunto de circuitos que queda. La ACL todavía tiene que permitir el tráfico de esos circuitos.</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="topic-edge-firewall-nat-wan-failover" aria-label="Enlaces de ingeniería revisados"><h2>Enlaces de ingeniería revisados</h2><ul><li><a href="../../../tools/firewall-throughput-sizing-calculator/es/">Dimensione el firewall antes del recuento NAT</a></li><li><a href="../../../tools/cloud-nat-port-capacity-calculator/es/">Cuente puertos NAT para traducciones concurrentes</a></li><li><a href="../../../tools/wan-failover-capacity-planner/es/">Lea la capacidad WAN restante tras un fallo</a></li><li><a href="../../../tools/acl-generator-validator/es/">Valide la ACL del camino restante</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article>
+<aside class="guide-toc" aria-label="Contenido del tema">
+  <strong>Contenido del tema</strong>
+  <a href="#main">Resumen</a>
+  <a href="#start">Empiece aquí</a>
+  <a href="#checks">Qué revisar</a>
+  <a href="#sequence">Orden de revisión</a>
+  <a href="#tasks">Elija la comprobación</a>
+  <a href="#calculators">Abrir una calculadora</a>
+  <a href="#sources">Fuentes</a>
+  <a href="#boundary">Límite</a>
+  <a href="#faq">Preguntas frecuentes</a>
+</aside>
+</div>
+<section class="content-section"><h2>Páginas relacionadas</h2><ul>
+<li><a href="../network-availability-reliability/"><strong>Disponibilidad y fiabilidad del trayecto</strong></a></li><li><a href="../network-change-validation/"><strong>Cambios de red y comprobación de ACL</strong></a></li>
+</ul></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Herramientas profesionales en línea para ingenieros de telecomunicaciones y redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegación del pie de página">
+      <a href="../../about/">Acerca de</a><a href="../../contact/">Contacto</a><a href="../../privacy/">Privacidad</a><a href="../../terms/">Términos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

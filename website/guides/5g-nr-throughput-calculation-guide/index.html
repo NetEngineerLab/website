@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>5G NR Throughput Formula: TS 38.306 Peak Rate, TDD Split | NetEngineerLab</title><meta name="description" content="Default FR1 100 MHz, 30 kHz SCS, 4 layers and 256QAM prints 2337 Mbps peak downlink. With 70% TDD downlink the net rate is 1635.9 Mbps. Formula, overhead and calculator."><link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/css/site.css"><link rel="stylesheet" href="../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="en_US"><meta property="og:url" content="https://netengineerlab.com/guides/5g-nr-throughput-calculation-guide/">
+<meta property="og:title" content="5G NR Throughput Formula: TS 38.306 Peak Rate, TDD Split | NetEngineerLab">
+<meta property="og:description" content="Default FR1 100 MHz, 30 kHz SCS, 4 layers and 256QAM prints 2337 Mbps peak downlink. With 70% TDD downlink the net rate is 1635.9 Mbps. Formula, overhead and calculator.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="5G NR Throughput Formula: TS 38.306 Peak Rate, TDD Split | NetEngineerLab">
+<meta name="twitter:description" content="Default FR1 100 MHz, 30 kHz SCS, 4 layers and 256QAM prints 2337 Mbps peak downlink. With 70% TDD downlink the net rate is 1635.9 Mbps. Formula, overhead and calculator.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/guides/5g-nr-throughput-calculation-guide/#article","headline":"How to calculate 5G NR peak throughput","description":"Default FR1 100 MHz, 30 kHz SCS, 4 layers and 256QAM prints 2337 Mbps peak downlink. With 70% TDD downlink the net rate is 1635.9 Mbps. Formula, overhead and calculator.","url":"https://netengineerlab.com/guides/5g-nr-throughput-calculation-guide/","inLanguage":"en","datePublished":"2027-01-01","dateModified":"2027-01-01","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/guides/5g-nr-throughput-calculation-guide/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What peak downlink rate does the default 100 MHz NR carrier print?","acceptedAnswer":{"@type":"Answer","text":"The opened calculator uses FR1, 100 MHz, 30 kHz SCS, 4 layers, 256QAM, scaling 1, one carrier and TDD 70% downlink. Peak downlink is 2337 Mbps and peak uplink is 2500.05 Mbps."}},{"@type":"Question","name":"Why is uplink peak higher than downlink peak on the default row?","acceptedAnswer":{"@type":"Answer","text":"Both directions use the same layers, Qm, PRB count and numerology. FR1 uplink overhead defaults to 0.08 and downlink overhead defaults to 0.14, so the uplink peak is higher before the TDD split."}},{"@type":"Question","name":"How does the 70% TDD downlink share change the default result?","acceptedAnswer":{"@type":"Answer","text":"Net downlink is 2337 × 0.70 = 1635.9 Mbps. Net uplink is 2500.05 × 0.30 = 750.01 Mbps. Peak rates stay unchanged."}},{"@type":"Question","name":"Does a TS 38.306 peak rate prove coverage or fronthaul capacity?","acceptedAnswer":{"@type":"Answer","text":"No. Peak throughput is carrier arithmetic. MAPL, cell radius and eCPRI bandwidth are separate checks."}}],"@id":"https://netengineerlab.com/guides/5g-nr-throughput-calculation-guide/#faq"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"How to calculate 5G NR peak throughput","item":"https://netengineerlab.com/guides/5g-nr-throughput-calculation-guide/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=cfe5034132d8">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"5G NR Throughput Formula: TS 38.306 Peak Rate, TDD Split | NetEngineerLab","url":"https://netengineerlab.com/guides/5g-nr-throughput-calculation-guide/","description":"Default FR1 100 MHz, 30 kHz SCS, 4 layers and 256QAM prints 2337 Mbps peak downlink. With 70% TDD downlink the net rate is 1635.9 Mbps. Formula, overhead and calculator.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="en">
+<meta name="nel-route" content="guides/5g-nr-throughput-calculation-guide/">
+<meta name="nel-available-locales" content="en,zh">
+<link rel="canonical" href="https://netengineerlab.com/guides/5g-nr-throughput-calculation-guide/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/5g-nr-throughput-calculation-guide/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/5g-nr-throughput-calculation-guide/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/5g-nr-throughput-calculation-guide/">
+<link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../data/locales.js?v=82812e30c666"></script>
+<script defer src="../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Network Engineering Intelligence Platform</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../" aria-current="page">Guides</a>
+      <a href="../../topics/">Topics</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">English</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/5g-nr-throughput-calculation-guide/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>English</small></a><a class="language-option" role="menuitem" href="/zh/guides/5g-nr-throughput-calculation-guide/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinese</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">›</span><a href="../">Guides</a><span aria-hidden="true">›</span><span aria-current="page">How to calculate 5G NR peak throughput</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">5G NR</p><h1>How to calculate 5G NR peak throughput</h1><p class="guide-lead">The 3GPP TS 38.306 peak rate is carrier arithmetic. The calculator opens on FR1, 100 MHz, 30 kHz subcarrier spacing (SCS), 4 MIMO layers, 256QAM, scaling 1, one carrier, TDD with 70% downlink, and blank overhead so FR1 uses 0.14 downlink and 0.08 uplink. That default prints 273 PRBs, 2337 Mbps peak downlink, 2500.05 Mbps peak uplink, 1635.9 Mbps net downlink and 750.01 Mbps net uplink.</p><div class="guide-meta"><span>273 PRB</span><span>2337 Mbps peak DL</span><span>1635.9 Mbps net DL</span><span>TDD 70/30</span></div></section><div class="guide-tool-link"><strong>5G NR Peak Throughput Calculator</strong><p>Default load is FR1, 100 MHz, 30 kHz SCS, 4 layers, 256QAM, scaling 1, CA 1, TDD 70% downlink. Overhead fields stay blank, so the page uses 0.14 and 0.08.</p><a href="../../tools/5g-nr-throughput-calculator/">Open the 5G NR throughput calculator</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="formula">Core formula</h2>
+<p>TS 38.306 clause 4.1.2 writes the approximate peak data rate from layers, modulation order, scaling, the 948/1024 maximum code rate, PRB count, numerology and overhead.</p>
+<div class="guide-formula"><p>Ts = 10<sup>−3</sup> / (14 × 2<sup>μ</sup>)</p></div>
+<div class="guide-formula"><p>Peak Mbps = 10<sup>−6</sup> × layers × Qm × f × (948/1024) × (NPRB × 12 / Ts) × (1 − OH) × CA</p></div>
+<div class="guide-formula"><p>Net DL = Peak DL × TDD DL share; Net UL = Peak UL × (1 − TDD DL share)</p></div>
+<p>FR1 downlink overhead defaults to 0.14 and uplink to 0.08. FR2 uses 0.18 and 0.10. FDD sets both TDD shares to 1, so net rate equals peak rate.</p>
+<h2 id="case">Worked 100 MHz example</h2>
+<p>The opened calculator uses FR1, 100 MHz, 30 kHz SCS, 4 layers, 256QAM (Qm = 8), scaling 1, CA 1 and TDD 70% downlink.</p>
+<div class="guide-formula"><p>NPRB = 273; μ = 1; Ts = 0.001 / 28 s</p></div>
+<div class="guide-formula"><p>NPRB × 12 / Ts = 91,728,000 resource elements per second</p></div>
+<div class="guide-formula"><p>Peak DL = 10<sup>−6</sup> × 4 × 8 × 1 × (948/1024) × 91,728,000 × (1 − 0.14) = 2337.00 Mbps</p></div>
+<div class="guide-formula"><p>Peak UL uses OH 0.08 and prints 2500.05 Mbps</p></div>
+<div class="guide-formula"><p>Net DL = 2337.00 × 0.70 = 1635.90 Mbps; Net UL = 2500.05 × 0.30 = 750.01 Mbps</p></div>
+<p>If the TDD downlink share is changed to 80%, peak rates stay 2337 and 2500.05 Mbps, and the net rates become 1869.6 Mbps downlink and 500.01 Mbps uplink. That 80% row is a changed input, not the opened default.</p>
+<h2 id="results">Result summary</h2>
+<table><thead><tr><th>Item</th><th>Default result</th></tr></thead><tbody>
+<tr><td>NPRB / μ</td><td>273 / 1</td></tr>
+<tr><td>Rmax</td><td>948/1024</td></tr>
+<tr><td>OH DL / OH UL</td><td>0.14 / 0.08</td></tr>
+<tr><td>Peak DL / Peak UL</td><td>2337 Mbps / 2500.05 Mbps</td></tr>
+<tr><td>Net DL / Net UL</td><td>1635.9 Mbps / 750.01 Mbps</td></tr>
+<tr><td>Verdict</td><td>pass</td></tr>
+</tbody></table>
+<h2 id="status">Status, warning and risk</h2>
+<p>The default verdict is pass. The calculator warns when layers are at least 8, modulation is 256QAM and bandwidth is at least 100 MHz, or when carrier aggregation count is above 8. Those warnings flag an aggressive peak assumption. They do not change the printed Mbps.</p>
+<p>A high peak rate with a thin TDD downlink share still leaves a small net downlink. Read peak and net as two different numbers.</p>
+<h2 id="standards">Standards and thresholds</h2>
+<p>3GPP TS 38.306 defines the peak-rate approximation and the FR1/FR2 overhead defaults used here. 3GPP TS 38.101 gives the FR1 PRB table: 100 MHz at 30 kHz SCS is 273 PRBs.</p>
+<p>The 0.14 / 0.08 overhead pair is the calculator default for FR1, not a measured cell overhead. Live scheduler overhead, control channels and retransmission sit outside this peak formula.</p>
+<h2 id="boundary">Boundary comparison</h2>
+<p>The same 100 MHz, 4-layer, 256QAM, TDD 70% inputs on FR2 at 120 kHz SCS use 66 PRBs and FR2 overhead 0.18 / 0.10. That changed case prints 2154.84 Mbps peak downlink and 1508.39 Mbps net downlink. FR2 is a different PRB table and overhead pair.</p>
+<p>Peak throughput does not prove cell radius, MAPL or fronthaul bandwidth. Those checks stay on the coverage and fronthaul calculators.</p>
+<h2 id="faq">Frequently asked questions</h2><details><summary>What peak downlink rate does the default 100 MHz NR carrier print?</summary><p>The opened calculator uses FR1, 100 MHz, 30 kHz SCS, 4 layers, 256QAM, scaling 1, one carrier and TDD 70% downlink. Peak downlink is 2337 Mbps and peak uplink is 2500.05 Mbps.</p></details><details><summary>Why is uplink peak higher than downlink peak on the default row?</summary><p>Both directions use the same layers, Qm, PRB count and numerology. FR1 uplink overhead defaults to 0.08 and downlink overhead defaults to 0.14, so the uplink peak is higher before the TDD split.</p></details><details><summary>How does the 70% TDD downlink share change the default result?</summary><p>Net downlink is 2337 × 0.70 = 1635.9 Mbps. Net uplink is 2500.05 × 0.30 = 750.01 Mbps. Peak rates stay unchanged.</p></details><details><summary>Does a TS 38.306 peak rate prove coverage or fronthaul capacity?</summary><p>No. Peak throughput is carrier arithmetic. MAPL, cell radius and eCPRI bandwidth are separate checks.</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-5g-nr-throughput-calculation-guide" aria-label="Related engineering tools and guides"><h2 id="related">Related engineering tools and guides</h2><ul><li><a href="../../tools/5g-nr-throughput-calculator/">Recalculate the TS 38.306 peak on the live form</a></li><li><a href="../../tools/5g-nr-link-budget-coverage-calculator/">Check MAPL after the peak-rate arithmetic</a></li><li><a href="../rf-fresnel-zone-clearance-fspl-guide/">Keep Fresnel clearance separate from NR peak rate</a></li><li><a href="../wireless-link-budget-fade-margin/">Read fade margin on a separate RF hop</a></li><li><a href="../../topics/5g-wireless-radio-planning/">5G NR radio planning topic</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#formula">Core formula</a></li><li><a href="#case">Worked 100 MHz example</a></li><li><a href="#results">Result summary</a></li><li><a href="#status">Status, warning and risk</a></li><li><a href="#standards">Standards and thresholds</a></li><li><a href="#boundary">Boundary comparison</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related engineering tools and guides</a></li></ul></aside></div><p class="hub-return">Part of the <a href="../../topics/5g-wireless-radio-planning/">5G NR radio planning</a> topic.</p></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Professional online tools for telecom and network engineers.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Footer navigation">
+      <a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>

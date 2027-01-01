@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr" data-nel-locale="zh" data-nel-route="topics/edge-firewall-nat-wan-failover/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>防火墙容量、云 NAT 端口与 WAN 故障切换 | NetEngineerLab</title>
+<meta name="description" content="先核算防火墙吞吐和会话，再统计云 NAT 端口、核对 WAN 故障切换容量，最后校验新路径要用的 ACL。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="防火墙容量、云 NAT 端口与 WAN 故障切换 | NetEngineerLab">
+<meta property="og:description" content="先核算防火墙吞吐和会话，再统计云 NAT 端口、核对 WAN 故障切换容量，最后校验新路径要用的 ACL。">
+<meta property="og:url" content="https://netengineerlab.com/zh/topics/edge-firewall-nat-wan-failover/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77">
+<meta name="twitter:title" content="防火墙容量、云 NAT 端口与 WAN 故障切换 | NetEngineerLab">
+<meta name="twitter:description" content="先核算防火墙吞吐和会话，再统计云 NAT 端口、核对 WAN 故障切换容量，最后校验新路径要用的 ACL。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"专题","item":"https://netengineerlab.com/zh/topics/"},{"@type":"ListItem","position":3,"name":"边缘防火墙容量、云 NAT 端口与 WAN 故障切换容量","item":"https://netengineerlab.com/zh/topics/edge-firewall-nat-wan-failover/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"防火墙容量、云 NAT 端口与 WAN 故障切换 | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/edge-firewall-nat-wan-failover/","description":"先核算防火墙吞吐和会话，再统计云 NAT 端口、核对 WAN 故障切换容量，最后校验新路径要用的 ACL。","inLanguage":"zh-CN","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/firewall-throughput-sizing-calculator/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/cloud-nat-port-capacity-calculator/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/wan-failover-capacity-planner/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/acl-generator-validator/zh/"},{"@type":"WebPage","url":"https://netengineerlab.com/zh/topics/network-availability-reliability/"},{"@type":"WebPage","url":"https://netengineerlab.com/zh/topics/network-change-validation/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"防火墙容量、云 NAT 端口与 WAN 故障切换 | NetEngineerLab","url":"https://netengineerlab.com/zh/topics/edge-firewall-nat-wan-failover/","description":"先核算防火墙吞吐和会话，再统计云 NAT 端口、核对 WAN 故障切换容量，最后校验新路径要用的 ACL。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="topics/edge-firewall-nat-wan-failover/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/zh/topics/edge-firewall-nat-wan-failover/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/edge-firewall-nat-wan-failover/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/edge-firewall-nat-wan-failover/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/edge-firewall-nat-wan-failover/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/edge-firewall-nat-wan-failover/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/edge-firewall-nat-wan-failover/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/edge-firewall-nat-wan-failover/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"防火墙容量通过能否证明云 NAT 端口足够？","acceptedAnswer":{"@type":"Answer","text":"不能。防火墙容量看吞吐和会话。云 NAT 容量看并发转换和每个地址的端口数。"}},{"@type":"Question","name":"WAN 故障切换容量能否代替 ACL 核对？","acceptedAnswer":{"@type":"Answer","text":"不能。故障切换容量是仍存活的电路集合。这些电路承载的流量仍要由 ACL 允许。"}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../../data/locales.js?v=82812e30c666"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../../guides/">工程指南</a>
+      <a href="../" aria-current="page">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/edge-firewall-nat-wan-failover/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/topics/edge-firewall-nat-wan-failover/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/es/topics/edge-firewall-nat-wan-failover/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/id/topics/edge-firewall-nat-wan-failover/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/edge-firewall-nat-wan-failover/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">专题</a><span aria-hidden="true">›</span><span aria-current="page">边缘防火墙容量、云 NAT 端口与 WAN 故障切换容量</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">边缘</p>
+  <h1>边缘防火墙容量、云 NAT 端口与 WAN 故障切换容量</h1>
+  <p class="guide-lead">先看防火墙吞吐和会话。云 NAT 端口数和 WAN 故障切换容量是另外两项核对。ACL 校验器确认规则集，不核算防火墙容量。</p>
+  <div class="guide-meta"><span>防火墙</span><span>云 NAT</span><span>WAN 切换</span><span>ACL</span></div>
+</section>
+<section class="topic-tools" aria-label="相关工具"><div><span class="eyebrow">相关工具</span><strong>防火墙吞吐与会话规模计算器</strong><p>按峰值带宽、平均帧长、并发会话、每秒新建连接和余量系数，算出防火墙需要具备的容量。</p></div><a href="../../../tools/firewall-throughput-sizing-calculator/zh/">打开工具 →</a></section>
+<section class="topic-tools" aria-label="相关工具"><div><span class="eyebrow">相关工具</span><strong>云 NAT 端口容量计算器</strong><p>按 NAT 地址数和每地址可用端口算出 SNAT 端口池，再看选定的每实例分配能支撑多少后端实例。</p></div><a href="../../../tools/cloud-nat-port-capacity-calculator/zh/">打开工具 →</a></section>
+<section class="topic-tools" aria-label="相关工具"><div><span class="eyebrow">相关工具</span><strong>广域网故障切换容量规划器</strong><p>把主备广域网带宽与关键、尽力而为流量对照，看切换后是全部流量还是仅关键流量仍在利用率上限内。</p></div><a href="../../../tools/wan-failover-capacity-planner/zh/">打开工具 →</a></section>
+<section class="topic-tools" aria-label="相关工具"><div><span class="eyebrow">相关工具</span><strong>多厂商ACL生成与验证工具</strong><p>生成、转换并验证Cisco IOS、华为VRP、H3C Comware和Juniper Junos IPv4 ACL。</p></div><a href="../../../tools/acl-generator-validator/zh/">打开工具 →</a></section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="start">从这里开始</h2>
+  <p>在 <a href="../../../tools/firewall-throughput-sizing-calculator/zh/">防火墙吞吐与会话规模计算器</a> 里填入峰值带宽、帧长、会话和每秒新建连接。在 <a href="../../../tools/cloud-nat-port-capacity-calculator/zh/">云 NAT 端口容量计算器</a> 里统计并发转换。电路故障后，用 <a href="../../../tools/wan-failover-capacity-planner/zh/">WAN 故障切换容量规划器</a> 读剩余广域网容量。IPv4 规则集在 <a href="../../../tools/acl-generator-validator/zh/">多厂商 ACL 生成与校验工具</a> 里编写和核对。</p>
+  <h2 id="checks">要核对什么</h2>
+  <p>防火墙容量由带宽、帧长、会话、新建连接和余量算出。云 NAT 容量由并发转换和每个地址的端口数算出。WAN 故障切换容量是一条路径失效后仍存活的电路集合。ACL 核对确认允许和拒绝的顺序。防火墙容量通过，不能证明 NAT 端口或故障切换容量足够。</p>
+  <h2 id="sequence">核对顺序</h2>
+  <ol><li>写下峰值带宽、会话和新建连接。</li><li>读取防火墙吞吐和会话结果。</li><li>按并发转换统计云 NAT 端口。</li><li>一条电路失效后读取剩余 WAN 容量。</li><li>校验剩余路径要执行的 ACL。</li></ol>
+  <h2 id="tasks">按任务选择</h2>
+  <ul><li><strong>核算防火墙</strong> 用 <a href="../../../tools/firewall-throughput-sizing-calculator/zh/">防火墙吞吐与会话规模计算器</a> 看带宽、会话和余量。</li><li><strong>统计 NAT 端口</strong> 用 <a href="../../../tools/cloud-nat-port-capacity-calculator/zh/">云 NAT 端口容量计算器</a> 统计并发转换。</li><li><strong>核对 WAN 切换</strong> 用 <a href="../../../tools/wan-failover-capacity-planner/zh/">WAN 故障切换容量规划器</a> 看一条电路失效后的容量。</li><li><strong>校验 ACL</strong> 用 <a href="../../../tools/acl-generator-validator/zh/">多厂商 ACL 生成与校验工具</a> 核对 IPv4 规则集。</li></ul>
+  <h2 id="calculators">打开计算器</h2>
+  <div class="guide-related-grid"><a href="../../../tools/firewall-throughput-sizing-calculator/zh/"><strong>防火墙吞吐与会话规模计算器</strong><br>按峰值带宽、平均帧长、并发会话、每秒新建连接和余量系数，算出防火墙需要具备的容量。</a><a href="../../../tools/cloud-nat-port-capacity-calculator/zh/"><strong>云 NAT 端口容量计算器</strong><br>按 NAT 地址数和每地址可用端口算出 SNAT 端口池，再看选定的每实例分配能支撑多少后端实例。</a><a href="../../../tools/wan-failover-capacity-planner/zh/"><strong>广域网故障切换容量规划器</strong><br>把主备广域网带宽与关键、尽力而为流量对照，看切换后是全部流量还是仅关键流量仍在利用率上限内。</a><a href="../../../tools/acl-generator-validator/zh/"><strong>多厂商ACL生成与验证工具</strong><br>生成、转换并验证Cisco IOS、华为VRP、H3C Comware和Juniper Junos IPv4 ACL。</a></div>
+  <h2 id="sources">依据</h2>
+  <p>下面的文件说明这些量怎么定义。打开链接，对照你填进计算器的数。</p>
+  <ul><li><a href="https://www.rfc-editor.org/rfc/rfc3022">RFC 3022</a>. 统计转换会话时使用的传统 NAT 术语。</li><li><a href="https://www.rfc-editor.org/rfc/rfc4787">RFC 4787</a>. 影响端口分配的 NAT UDP 行为。</li></ul>
+  <h2 id="boundary">边界</h2>
+  <p>路径可用度计算留在 <a href="../network-availability-reliability/">路径可用度与可靠性</a>。变更对比留在 <a href="../network-change-validation/">网络变更与 ACL 核对</a>。本专题核算边缘防火墙、云 NAT 端口和 WAN 故障切换容量。</p>
+  <h2 id="faq">常见问题</h2>
+  <details><summary>防火墙容量通过能否证明云 NAT 端口足够？</summary><p>不能。防火墙容量看吞吐和会话。云 NAT 容量看并发转换和每个地址的端口数。</p></details><details><summary>WAN 故障切换容量能否代替 ACL 核对？</summary><p>不能。故障切换容量是仍存活的电路集合。这些电路承载的流量仍要由 ACL 允许。</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="topic-edge-firewall-nat-wan-failover" aria-label="相关工程工具与指南"><h2 id="related">相关工程工具与指南</h2><ul><li><a href="../../../tools/firewall-throughput-sizing-calculator/zh/">先核算防火墙吞吐再统计 NAT</a></li><li><a href="../../../tools/cloud-nat-port-capacity-calculator/zh/">按并发转换统计云 NAT 端口</a></li><li><a href="../../../tools/wan-failover-capacity-planner/zh/">一条电路失效后读取剩余 WAN 容量</a></li><li><a href="../../../tools/acl-generator-validator/zh/">校验剩余路径要执行的 ACL</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article>
+<aside class="guide-toc" aria-label="本页">
+  <strong>本页</strong>
+  <a href="#main">概览</a>
+  <a href="#start">从这里开始</a>
+  <a href="#checks">要核对什么</a>
+  <a href="#sequence">核对顺序</a>
+  <a href="#tasks">按任务选择</a>
+  <a href="#calculators">打开计算器</a>
+  <a href="#sources">依据</a>
+  <a href="#boundary">边界</a>
+  <a href="#faq">常见问题</a>
+</aside>
+</div>
+<section class="content-section"><h2>相关页面</h2><ul>
+<li><a href="../network-availability-reliability/"><strong>路径可用度与可靠性</strong></a></li><li><a href="../network-change-validation/"><strong>网络变更与 ACL 验证</strong></a></li>
+</ul></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

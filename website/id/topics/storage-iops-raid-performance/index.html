@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-nel-locale="id" data-nel-route="topics/storage-iops-raid-performance/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Penalti tulis RAID, IOPS penyimpanan, dan retensi log | NetEngineerLab</title>
+<meta name="description" content="Terapkan penalti tulis RAID pada IOPS acak, lalu periksa kapasitas RAID terpakai dan penyimpanan retensi NetFlow atau syslog.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Penalti tulis RAID, IOPS penyimpanan, dan retensi log | NetEngineerLab">
+<meta property="og:description" content="Terapkan penalti tulis RAID pada IOPS acak, lalu periksa kapasitas RAID terpakai dan penyimpanan retensi NetFlow atau syslog.">
+<meta property="og:url" content="https://netengineerlab.com/id/topics/storage-iops-raid-performance/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77">
+<meta name="twitter:title" content="Penalti tulis RAID, IOPS penyimpanan, dan retensi log | NetEngineerLab">
+<meta name="twitter:description" content="Terapkan penalti tulis RAID pada IOPS acak, lalu periksa kapasitas RAID terpakai dan penyimpanan retensi NetFlow atau syslog.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Topik","item":"https://netengineerlab.com/id/topics/"},{"@type":"ListItem","position":3,"name":"Penalti tulis RAID, IOPS penyimpanan, dan ukuran retensi log/NetFlow","item":"https://netengineerlab.com/id/topics/storage-iops-raid-performance/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Penalti tulis RAID, IOPS penyimpanan, dan retensi log | NetEngineerLab","url":"https://netengineerlab.com/id/topics/storage-iops-raid-performance/","description":"Terapkan penalti tulis RAID pada IOPS acak, lalu periksa kapasitas RAID terpakai dan penyimpanan retensi NetFlow atau syslog.","inLanguage":"id","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/server-storage-iops-planner/id/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/raid-storage-capacity-calculator/id/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/netflow-ipfix-storage-calculator/id/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/syslog-eps-storage-calculator/id/"},{"@type":"WebPage","url":"https://netengineerlab.com/id/topics/server-storage-compute-sizing/"},{"@type":"WebPage","url":"https://netengineerlab.com/id/topics/network-monitoring-observability/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Penalti tulis RAID, IOPS penyimpanan, dan retensi log | NetEngineerLab","url":"https://netengineerlab.com/id/topics/storage-iops-raid-performance/","description":"Terapkan penalti tulis RAID pada IOPS acak, lalu periksa kapasitas RAID terpakai dan penyimpanan retensi NetFlow atau syslog.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="topics/storage-iops-raid-performance/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/id/topics/storage-iops-raid-performance/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/storage-iops-raid-performance/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/storage-iops-raid-performance/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/storage-iops-raid-performance/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/storage-iops-raid-performance/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/storage-iops-raid-performance/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/storage-iops-raid-performance/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah jumlah IOPS mentah membuktikan set RAID memenuhi aplikasi?","acceptedAnswer":{"@type":"Answer","text":"Tidak. IOPS efektif membagi jumlah mentah dengan porsi baca plus porsi tulis kali penalti RAID."}},{"@type":"Question","name":"Apakah hasil IOPS mengukur retensi NetFlow atau syslog?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Penyimpanan retensi tumbuh menurut peristiwa atau aliran per detik, ukuran rekaman, dan hari simpan."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../../data/locales.js?v=82812e30c666"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../">Beranda</a>
+      <a href="../../../tools/id/">Alat</a>
+      <a href="../../guides/">Panduan</a>
+      <a href="../" aria-current="page">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/storage-iops-raid-performance/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/zh/topics/storage-iops-raid-performance/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/es/topics/storage-iops-raid-performance/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/id/topics/storage-iops-raid-performance/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/storage-iops-raid-performance/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Jejak navigasi"><a href="../../">Beranda</a><span aria-hidden="true">›</span><a href="../">Topik</a><span aria-hidden="true">›</span><span aria-current="page">Penalti tulis RAID, IOPS penyimpanan, dan ukuran retensi log/NetFlow</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">Penyimpanan</p>
+  <h1>Penalti tulis RAID, IOPS penyimpanan, dan ukuran retensi log/NetFlow</h1>
+  <p class="guide-lead">Mulai dari penalti tulis RAID dan IOPS efektif. Kapasitas RAID terpakai adalah pemeriksaan lain. Retensi NetFlow dan syslog tumbuh menurut peristiwa per detik dan hari simpan.</p>
+  <div class="guide-meta"><span>Penalti tulis</span><span>IOPS</span><span>Kapasitas RAID</span><span>Retensi</span></div>
+</section>
+<section class="topic-tools" aria-label="ALAT TERKAIT"><div><span class="eyebrow">ALAT TERKAIT</span><strong>Perencana IOPS dan throughput penyimpanan server</strong><p>Ubah jumlah drive dan IOPS acak per drive menjadi IOPS array mentah, IOPS terpakai setelah penalti tulis RAID, dan perkiraan throughput.</p></div><a href="../../../tools/server-storage-iops-planner/id/">Buka alat →</a></section>
+<section class="topic-tools" aria-label="ALAT TERKAIT"><div><span class="eyebrow">ALAT TERKAIT</span><strong>Kalkulator kapasitas penyimpanan RAID</strong><p>Hitung kapasitas berguna RAID 0/1/5/6/10/50/60, hot spare, cadangan sistem berkas, dan risiko URE, atau balikkan jumlah drive NVR dari bitrate kamera dan retensi.</p></div><a href="../../../tools/raid-storage-capacity-calculator/id/">Buka alat →</a></section>
+<section class="topic-tools" aria-label="ALAT TERKAIT"><div><span class="eyebrow">ALAT TERKAIT</span><strong>Kalkulator penyimpanan NetFlow dan IPFIX</strong><p>Ubah aliran terekspor per detik dan byte per rekaman menjadi bandwidth kolektor, penyimpanan harian, dan volume retensi.</p></div><a href="../../../tools/netflow-ipfix-storage-calculator/id/">Buka alat →</a></section>
+<section class="topic-tools" aria-label="ALAT TERKAIT"><div><span class="eyebrow">ALAT TERKAIT</span><strong>Kalkulator EPS syslog dan retensi log</strong><p>Ubah jumlah perangkat, peristiwa per detik, dan ukuran pesan menjadi EPS klaster, bandwidth ingest, volume log harian, dan penyimpanan retensi.</p></div><a href="../../../tools/syslog-eps-storage-calculator/id/">Buka alat →</a></section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="start">Mulai di sini</h2>
+  <p>Masukkan jumlah disk, IOPS per disk, campuran baca, dan penalti RAID di <a href="../../../tools/server-storage-iops-planner/id/">Perencana IOPS dan throughput penyimpanan server</a>. Periksa tebibyte terpakai di <a href="../../../tools/raid-storage-capacity-calculator/id/">Kalkulator kapasitas penyimpanan RAID</a>. Ukur retensi aliran di <a href="../../../tools/netflow-ipfix-storage-calculator/id/">Kalkulator penyimpanan NetFlow dan IPFIX</a> dan retensi log di <a href="../../../tools/syslog-eps-storage-calculator/id/">Kalkulator EPS syslog dan retensi log</a>.</p>
+  <h2 id="checks">Apa yang diperiksa</h2>
+  <p>IOPS efektif berasal dari IOPS mentah, campuran baca/tulis, dan penalti tulis RAID. Kapasitas RAID adalah ruang terpakai setelah cermin atau paritas. Penyimpanan NetFlow tumbuh menurut aliran per detik, ukuran rekaman, dan hari retensi. Syslog tumbuh menurut peristiwa per detik, ukuran pesan, dan hari retensi. IOPS yang lulus tidak membuktikan disk retensi cukup besar.</p>
+  <h2 id="sequence">Urutan pemeriksaan</h2>
+  <ol><li>Tulis jumlah disk, IOPS per disk, campuran baca, dan tingkat RAID.</li><li>Baca IOPS efektif setelah penalti tulis.</li><li>Periksa kapasitas RAID terpakai untuk set disk yang sama.</li><li>Ukur penyimpanan retensi NetFlow atau IPFIX.</li><li>Ukur penyimpanan retensi syslog untuk jendela yang sama.</li></ol>
+  <h2 id="tasks">Pilih pemeriksaan</h2>
+  <ul><li><strong>Baca IOPS efektif</strong> Pakai <a href="../../../tools/server-storage-iops-planner/id/">Perencana IOPS dan throughput penyimpanan server</a> untuk penalti dan campuran.</li><li><strong>Periksa kapasitas RAID</strong> Pakai <a href="../../../tools/raid-storage-capacity-calculator/id/">Kalkulator kapasitas penyimpanan RAID</a> untuk ruang terpakai.</li><li><strong>Ukur retensi aliran</strong> Pakai <a href="../../../tools/netflow-ipfix-storage-calculator/id/">Kalkulator penyimpanan NetFlow dan IPFIX</a> untuk disk kolektor.</li><li><strong>Ukur retensi log</strong> Pakai <a href="../../../tools/syslog-eps-storage-calculator/id/">Kalkulator EPS syslog dan retensi log</a> untuk peristiwa per detik.</li></ul>
+  <h2 id="calculators">Buka kalkulator</h2>
+  <div class="guide-related-grid"><a href="../../../tools/server-storage-iops-planner/id/"><strong>Perencana IOPS dan throughput penyimpanan server</strong><br>Ubah jumlah drive dan IOPS acak per drive menjadi IOPS array mentah, IOPS terpakai setelah penalti tulis RAID, dan perkiraan throughput.</a><a href="../../../tools/raid-storage-capacity-calculator/id/"><strong>Kalkulator kapasitas penyimpanan RAID</strong><br>Hitung kapasitas berguna RAID 0/1/5/6/10/50/60, hot spare, cadangan sistem berkas, dan risiko URE, atau balikkan jumlah drive NVR dari bitrate kamera dan retensi.</a><a href="../../../tools/netflow-ipfix-storage-calculator/id/"><strong>Kalkulator penyimpanan NetFlow dan IPFIX</strong><br>Ubah aliran terekspor per detik dan byte per rekaman menjadi bandwidth kolektor, penyimpanan harian, dan volume retensi.</a><a href="../../../tools/syslog-eps-storage-calculator/id/"><strong>Kalkulator EPS syslog dan retensi log</strong><br>Ubah jumlah perangkat, peristiwa per detik, dan ukuran pesan menjadi EPS klaster, bandwidth ingest, volume log harian, dan penyimpanan retensi.</a></div>
+  <h2 id="sources">Sumber</h2>
+  <p>Rujukan ini menjelaskan istilah dalam perhitungan. Buka dokumen dan bandingkan dengan angka yang Anda masukkan.</p>
+  <ul><li><a href="https://www.snia.org/">SNIA</a>. Istilah kinerja penyimpanan untuk membandingkan IOPS dan throughput.</li><li><a href="https://www.rfc-editor.org/rfc/rfc7011">RFC 7011</a>. Ekspor pesan IPFIX yang dipakai saat mengukur retensi aliran.</li></ul>
+  <h2 id="boundary">Batas</h2>
+  <p>Perencanaan vCPU, NIC, dan kapasitas RAID tetap di <a href="../server-storage-compute-sizing/">ukuran komputasi server dan RAID</a>. Beban polling kolektor tetap di <a href="../network-monitoring-observability/">pemantauan dan observabilitas jaringan</a>. Topik ini mengukur IOPS setelah penalti, ruang RAID terpakai, dan disk retensi.</p>
+  <h2 id="faq">Pertanyaan yang sering diajukan</h2>
+  <details><summary>Apakah jumlah IOPS mentah membuktikan set RAID memenuhi aplikasi?</summary><p>Tidak. IOPS efektif membagi jumlah mentah dengan porsi baca plus porsi tulis kali penalti RAID.</p></details><details><summary>Apakah hasil IOPS mengukur retensi NetFlow atau syslog?</summary><p>Tidak. Penyimpanan retensi tumbuh menurut peristiwa atau aliran per detik, ukuran rekaman, dan hari simpan.</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="topic-storage-iops-raid-performance" aria-label="Tautan rekayasa yang ditinjau"><h2>Tautan rekayasa yang ditinjau</h2><ul><li><a href="../../../tools/server-storage-iops-planner/id/">Terapkan penalti tulis RAID pada IOPS</a></li><li><a href="../../../tools/raid-storage-capacity-calculator/id/">Periksa ruang RAID terpakai setelah IOPS</a></li><li><a href="../../../tools/netflow-ipfix-storage-calculator/id/">Ukur disk retensi aliran dari rekaman per detik</a></li><li><a href="../../../tools/syslog-eps-storage-calculator/id/">Ukur retensi syslog dari peristiwa per detik</a></li><li><a href="../../guides/server-vcpu-and-nic-ports/">Simpan CPU host dan port NIC sebagai cek terpisah</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article>
+<aside class="guide-toc" aria-label="Isi topik">
+  <strong>Isi topik</strong>
+  <a href="#main">Ikhtisar</a>
+  <a href="#start">Mulai di sini</a>
+  <a href="#checks">Apa yang diperiksa</a>
+  <a href="#sequence">Urutan pemeriksaan</a>
+  <a href="#tasks">Pilih pemeriksaan</a>
+  <a href="#calculators">Buka kalkulator</a>
+  <a href="#sources">Sumber</a>
+  <a href="#boundary">Batas</a>
+  <a href="#faq">Pertanyaan yang sering diajukan</a>
+</aside>
+</div>
+<section class="content-section"><h2>Halaman terkait</h2><ul>
+<li><a href="../server-storage-compute-sizing/"><strong>Komputasi server, bandwidth NIC, dan penyimpanan RAID</strong></a></li><li><a href="../network-monitoring-observability/"><strong>Pemantauan dan observabilitas jaringan</strong></a></li>
+</ul></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../about/">Tentang</a><a href="../../contact/">Kontak</a><a href="../../privacy/">Privasi</a><a href="../../terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAID 写惩罚与存储 IOPS 计算公式：RAID 10 算例（附在线计算器） | NetEngineerLab</title><meta name="description" content="默认 4 块盘、每盘 200 IOPS、读 75%、RAID 10 写惩罚 2，原始 IOPS 800，有效 IOPS 640。附公式、介质对比与在线计算器。"><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://netengineerlab.com/zh/guides/raid-write-penalty-storage-iops-guide/">
+<meta property="og:title" content="RAID 写惩罚与存储 IOPS 计算公式：RAID 10 算例（附在线计算器） | NetEngineerLab">
+<meta property="og:description" content="默认 4 块盘、每盘 200 IOPS、读 75%、RAID 10 写惩罚 2，原始 IOPS 800，有效 IOPS 640。附公式、介质对比与在线计算器。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RAID 写惩罚与存储 IOPS 计算公式：RAID 10 算例（附在线计算器） | NetEngineerLab">
+<meta name="twitter:description" content="默认 4 块盘、每盘 200 IOPS、读 75%、RAID 10 写惩罚 2，原始 IOPS 800，有效 IOPS 640。附公式、介质对比与在线计算器。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/zh/guides/raid-write-penalty-storage-iops-guide/#article","headline":"RAID 写惩罚和存储 IOPS 怎么算","description":"默认 4 块盘、每盘 200 IOPS、读 75%、RAID 10 写惩罚 2，原始 IOPS 800，有效 IOPS 640。附公式、介质对比与在线计算器。","url":"https://netengineerlab.com/zh/guides/raid-write-penalty-storage-iops-guide/","inLanguage":"zh-CN","datePublished":"2027-01-01","dateModified":"2027-01-01","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/zh/guides/raid-write-penalty-storage-iops-guide/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"默认 RAID 10 的有效 IOPS 是多少？","acceptedAnswer":{"@type":"Answer","text":"打开后默认是 4 块盘、200 IOPS、读 75%、惩罚 2、16 KB。原始 IOPS 800，有效 IOPS 640，吞吐 10 MB/s。"}},{"@type":"Question","name":"为什么 RAID 5 的写惩罚是 4？","acceptedAnswer":{"@type":"Answer","text":"随机 RAID 5 写通常要读旧数据和旧校验，再写新数据和新校验。计算器预设用 4。RAID 6 用 6。RAID 1 或 10 用 2。"}},{"@type":"Question","name":"75/25 读写比怎样改写 800 原始 IOPS？","acceptedAnswer":{"@type":"Answer","text":"分母是 0.75 + 0.25 × 2 = 1.25，所以 800 / 1.25 = 640 有效 IOPS。读 IOPS 480，写 IOPS 160。"}},{"@type":"Question","name":"原始 IOPS 更高能否证明阵列满足应用？","acceptedAnswer":{"@type":"Answer","text":"不能。要把写惩罚之后的有效 IOPS 和应用随机 I/O 需求对比。容量、时延和重建时间是另外的核对。"}}],"@id":"https://netengineerlab.com/zh/guides/raid-write-penalty-storage-iops-guide/#faq"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"RAID 写惩罚和存储 IOPS 怎么算","item":"https://netengineerlab.com/zh/guides/raid-write-penalty-storage-iops-guide/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"RAID 写惩罚与存储 IOPS 计算公式：RAID 10 算例（附在线计算器） | NetEngineerLab","url":"https://netengineerlab.com/zh/guides/raid-write-penalty-storage-iops-guide/","description":"默认 4 块盘、每盘 200 IOPS、读 75%、RAID 10 写惩罚 2，原始 IOPS 800，有效 IOPS 640。附公式、介质对比与在线计算器。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="guides/raid-write-penalty-storage-iops-guide/">
+<meta name="nel-available-locales" content="en,zh">
+<link rel="canonical" href="https://netengineerlab.com/zh/guides/raid-write-penalty-storage-iops-guide/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/raid-write-penalty-storage-iops-guide/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/raid-write-penalty-storage-iops-guide/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/raid-write-penalty-storage-iops-guide/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=82812e30c666"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../" aria-current="page">工程指南</a>
+      <a href="../../topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/raid-write-penalty-storage-iops-guide/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/guides/raid-write-penalty-storage-iops-guide/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">指南</a><span aria-hidden="true">›</span><span aria-current="page">RAID 写惩罚和存储 IOPS 怎么算</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">存储</p><h1>RAID 写惩罚和存储 IOPS 怎么算</h1><p class="guide-lead">RAID 组的随机 IOPS 不能直接用各盘 IOPS 相加，因为写操作要付出惩罚。计算器默认加载 4 块盘、每盘 200 IOPS、读 75%、RAID 1 或 10 写惩罚 2、块大小 16 KB。默认结果是原始 IOPS 800，有效 IOPS 640，读 IOPS 480，写 IOPS 160，吞吐 10 MB/s。</p><div class="guide-meta"><span>原始 800 IOPS</span><span>有效 640 IOPS</span><span>惩罚 2</span><span>10 MB/s</span></div></section><div class="guide-tool-link"><strong>服务器存储 IOPS 与吞吐规划器</strong><p>默认加载 4 块盘、每盘 200 IOPS、读 75%、RAID 1 或 10 惩罚 2、块大小 16 KB。</p><a href="../../../tools/server-storage-iops-planner/zh/">存储 IOPS 在线计算器</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="formula">核心计算公式</h2>
+<p>原始 IOPS 等于盘数乘以单盘随机 IOPS。混合负载再用读比例加上写比例乘写惩罚，去除原始值。</p>
+<div class="guide-formula"><p>原始 IOPS = 盘数 × 单盘 IOPS</p></div>
+<div class="guide-formula"><p>有效 IOPS = 原始 IOPS / (读比例 + 写比例 × 写惩罚)</p></div>
+<div class="guide-formula"><p>读 IOPS = 有效 IOPS × 读比例；写 IOPS = 有效 IOPS × 写比例</p></div>
+<div class="guide-formula"><p>吞吐 MB/s = 有效 IOPS × 块大小 KB / 1024</p></div>
+<p>预设写惩罚是 RAID 0 = 1，RAID 1 或 10 = 2，RAID 5 = 4，RAID 6 = 6。</p>
+<h2 id="case">RAID 10 默认算例</h2>
+<p>打开后的默认输入是 4 块盘、200 IOPS、读 75%、惩罚 2、16 KB。</p>
+<div class="guide-formula"><p>原始 IOPS = 4 × 200 = 800</p></div>
+<div class="guide-formula"><p>分母 = 0.75 + 0.25 × 2 = 1.25</p></div>
+<div class="guide-formula"><p>有效 IOPS = 800 / 1.25 = 640</p></div>
+<div class="guide-formula"><p>读 IOPS = 480；写 IOPS = 160；吞吐 = 640 × 16 / 1024 = 10 MB/s</p></div>
+<p>盘数、单盘 IOPS、读写比和块大小不变，改成 RAID 5 惩罚 4 时，有效 IOPS 为 457.1429，吞吐 7.1429 MB/s。改成 RAID 6 惩罚 6 时，有效 IOPS 为 355.5556，吞吐 5.5556 MB/s。RAID 5 和 RAID 6 是改过输入后的结果。</p>
+<h2 id="results">计算结果汇总</h2>
+<table><thead><tr><th>项目</th><th>默认结果</th></tr></thead><tbody>
+<tr><td>原始 IOPS</td><td>800</td></tr>
+<tr><td>写比例 / 写惩罚</td><td>25% / 2</td></tr>
+<tr><td>有效 IOPS</td><td>640</td></tr>
+<tr><td>读 / 写 IOPS</td><td>480 / 160</td></tr>
+<tr><td>吞吐</td><td>10 MB/s</td></tr>
+</tbody></table>
+<table><thead><tr><th>介质与填入的单盘 IOPS</th><th>有效 IOPS</th><th>吞吐</th></tr></thead><tbody>
+<tr><td>8 块 NVMe、每盘 50000、读 70%、RAID 5、8 KB</td><td>210526.3158</td><td>1644.7368 MB/s</td></tr>
+<tr><td>8 块 SATA SSD、每盘 20000、同一组合</td><td>84210.5263</td><td>657.8947 MB/s</td></tr>
+<tr><td>8 块 SAS HDD、每盘 200、同一组合</td><td>842.1053</td><td>6.5789 MB/s</td></tr>
+</tbody></table>
+<p>介质对比表使用另行填入的单盘 IOPS，不是打开即得的默认结果。</p>
+<h2 id="status">状态、告警与风险解读</h2>
+<p>这台规划器给出 IOPS 和吞吐，不给出通过或失败徽章。风险出现在有效 IOPS 低于应用随机 I/O 需求时，或重建期间仍要读取存活成员、写惩罚也还在时。</p>
+<p>原始 IOPS 更高的 RAID 5 或 RAID 6，在写比例偏高时仍可能不如 RAID 10，因为惩罚是 4 或 6，而不是 2。</p>
+<h2 id="standards">工程标准与常用门限</h2>
+<p>写惩罚 1、2、4、6 是计算器对 RAID 0、RAID 1/10、RAID 5、RAID 6 的预设。它们是随机写的规划因子，不是 SNIA 认证结果。</p>
+<p>单盘 IOPS 要按准备运行的介质和队列深度填写。默认 200 IOPS 是小型规划示例，不是 NVMe 标称值。</p>
+<h2 id="boundary">边界条件与多场景对比</h2>
+<p>RAID 容量是另一项核对：镜像或校验之后的可用太字节。日志和流量保留也是另一项：NetFlow 和 syslog 存储随每秒事件数和保留天数增长。</p>
+<p>有效 IOPS 不能证明时延、重建时间或缓存命中率。</p>
+<h2 id="faq">常见问题</h2><details><summary>默认 RAID 10 的有效 IOPS 是多少？</summary><p>打开后默认是 4 块盘、200 IOPS、读 75%、惩罚 2、16 KB。原始 IOPS 800，有效 IOPS 640，吞吐 10 MB/s。</p></details><details><summary>为什么 RAID 5 的写惩罚是 4？</summary><p>随机 RAID 5 写通常要读旧数据和旧校验，再写新数据和新校验。计算器预设用 4。RAID 6 用 6。RAID 1 或 10 用 2。</p></details><details><summary>75/25 读写比怎样改写 800 原始 IOPS？</summary><p>分母是 0.75 + 0.25 × 2 = 1.25，所以 800 / 1.25 = 640 有效 IOPS。读 IOPS 480，写 IOPS 160。</p></details><details><summary>原始 IOPS 更高能否证明阵列满足应用？</summary><p>不能。要把写惩罚之后的有效 IOPS 和应用随机 I/O 需求对比。容量、时延和重建时间是另外的核对。</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-raid-write-penalty-storage-iops-guide" aria-label="相关工程工具与指南"><h2 id="related">相关工程工具与指南</h2><ul><li><a href="../../../tools/server-storage-iops-planner/zh/">复算 RAID 写惩罚和有效 IOPS</a></li><li><a href="../../../tools/raid-storage-capacity-calculator/zh/">IOPS 组合算完后再核可用容量</a></li><li><a href="../kubernetes-node-memory-requests-limits-guide/">节点内存是否放得下是另一项主机核对</a></li><li><a href="../server-vcpu-and-nic-ports/">vCPU 和网卡端口不能代替磁盘 IOPS</a></li><li><a href="../../topics/storage-iops-raid-performance/">存储 IOPS 与 RAID 专题</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="本页"><strong>本页</strong><ul><li><a href="#formula">核心计算公式</a></li><li><a href="#case">RAID 10 默认算例</a></li><li><a href="#results">计算结果汇总</a></li><li><a href="#status">状态、告警与风险解读</a></li><li><a href="#standards">工程标准与常用门限</a></li><li><a href="#boundary">边界条件与多场景对比</a></li><li><a href="#faq">常见问题</a></li><li><a href="#related">相关工程工具与指南</a></li></ul></aside></div><p class="hub-return">属于<a href="../../topics/storage-iops-raid-performance/">存储 IOPS 与 RAID</a>专题。</p></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>

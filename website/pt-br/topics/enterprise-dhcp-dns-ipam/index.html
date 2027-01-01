@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr" data-nel-locale="pt-BR" data-nel-route="topics/enterprise-dhcp-dns-ipam/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escopo DHCP, TTL DNS e planejamento IPv6 | NetEngineerLab</title>
+<meta name="description" content="Dimensione um escopo DHCP, converta o TTL DNS em tempo de cache e confira sub-rede, VLAN e IPv6 ou NAT.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="Escopo DHCP, TTL DNS e planejamento IPv6 | NetEngineerLab">
+<meta property="og:description" content="Dimensione um escopo DHCP, converta o TTL DNS em tempo de cache e confira sub-rede, VLAN e IPv6 ou NAT.">
+<meta property="og:url" content="https://netengineerlab.com/pt-br/topics/enterprise-dhcp-dns-ipam/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77">
+<meta name="twitter:title" content="Escopo DHCP, TTL DNS e planejamento IPv6 | NetEngineerLab">
+<meta name="twitter:description" content="Dimensione um escopo DHCP, converta o TTL DNS em tempo de cache e confira sub-rede, VLAN e IPv6 ou NAT.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Tópicos","item":"https://netengineerlab.com/pt-br/topics/"},{"@type":"ListItem","position":3,"name":"Escopos DHCP empresariais, TTL DNS e planejamento IPv6/NAT","item":"https://netengineerlab.com/pt-br/topics/enterprise-dhcp-dns-ipam/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"Escopo DHCP, TTL DNS e planejamento IPv6 | NetEngineerLab","url":"https://netengineerlab.com/pt-br/topics/enterprise-dhcp-dns-ipam/","description":"Dimensione um escopo DHCP, converta o TTL DNS em tempo de cache e confira sub-rede, VLAN e IPv6 ou NAT.","inLanguage":"pt-BR","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/dhcp-scope-capacity-calculator/pt-br/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/dns-ttl-propagation-calculator/pt-br/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/subnet-calculator/pt-br/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/vlan-ip-capacity-planner/pt-br/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/ipv6-nat-planner/pt-br/"},{"@type":"WebPage","url":"https://netengineerlab.com/pt-br/topics/ip-subnet-planning/"},{"@type":"WebPage","url":"https://netengineerlab.com/pt-br/topics/cloud-kubernetes-addressing/"}]}</script>
+<link rel="stylesheet" href="../../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Escopo DHCP, TTL DNS e planejamento IPv6 | NetEngineerLab","url":"https://netengineerlab.com/pt-br/topics/enterprise-dhcp-dns-ipam/","description":"Dimensione um escopo DHCP, converta o TTL DNS em tempo de cache e confira sub-rede, VLAN e IPv6 ou NAT.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="topics/enterprise-dhcp-dns-ipam/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/pt-br/topics/enterprise-dhcp-dns-ipam/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/enterprise-dhcp-dns-ipam/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/enterprise-dhcp-dns-ipam/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/enterprise-dhcp-dns-ipam/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/enterprise-dhcp-dns-ipam/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/enterprise-dhcp-dns-ipam/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/enterprise-dhcp-dns-ipam/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Um escopo DHCP aprovado prova que o cache DNS expirou?","acceptedAnswer":{"@type":"Answer","text":"Não. A capacidade DHCP é concessões e tamanho do pool. O TTL DNS é quanto tempo um resolvedor pode guardar a resposta antiga."}},{"@type":"Question","name":"Uma divisão de sub-rede dimensiona o pool DHCP?","acceptedAnswer":{"@type":"Answer","text":"Não. A sub-rede dá hosts úteis. O escopo DHCP ainda precisa reservar endereços e caber o número de clientes."}}]}</script>
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../../data/locales.js?v=82812e30c666"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../">Início</a>
+      <a href="../../../tools/pt-br/">Ferramentas</a>
+      <a href="../../guides/">Guias</a>
+      <a href="../" aria-current="page">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/enterprise-dhcp-dns-ipam/" lang="en" hreflang="en"><span>English</span><small>Inglês</small></a><a class="language-option" role="menuitem" href="/zh/topics/enterprise-dhcp-dns-ipam/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinês simplificado</small></a><a class="language-option" role="menuitem" href="/es/topics/enterprise-dhcp-dns-ipam/" lang="es" hreflang="es"><span>Español</span><small>Espanhol</small></a><a class="language-option" role="menuitem" href="/id/topics/enterprise-dhcp-dns-ipam/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonésio</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/enterprise-dhcp-dns-ipam/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Trilha de navegação"><a href="../../">Início</a><span aria-hidden="true">›</span><a href="../">Tópicos</a><span aria-hidden="true">›</span><span aria-current="page">Escopos DHCP empresariais, TTL DNS e planejamento IPv6/NAT</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">Endereçamento</p>
+  <h1>Escopos DHCP empresariais, TTL DNS e planejamento IPv6/NAT</h1>
+  <p class="guide-lead">Comece pela capacidade de concessões DHCP. O TTL DNS é tempo de cache, não um relógio de corte. Sub-rede, VLAN e IPv6 ou NAT são checagens de endereço separadas.</p>
+  <div class="guide-meta"><span>DHCP</span><span>TTL DNS</span><span>Sub-rede</span><span>VLAN</span><span>IPv6</span></div>
+</section>
+<section class="topic-tools" aria-label="FERRAMENTA"><div><span class="eyebrow">FERRAMENTA</span><strong>Calculadora de capacidade de escopo DHCP</strong><p>Transforme um prefixo IPv4, endereços reservados, clientes de pico, tempo de concessão e um limiar em tamanho de pool e estado DHCP.</p></div><a href="../../../tools/dhcp-scope-capacity-calculator/pt-br/">Abrir ferramenta →</a></section>
+<section class="topic-tools" aria-label="FERRAMENTA"><div><span class="eyebrow">FERRAMENTA</span><strong>Calculadora de TTL e tempo de propagação DNS</strong><p>Converta TTLs DNS em minutos e horas e estime o cache restante e a janela de propagação.</p></div><a href="../../../tools/dns-ttl-propagation-calculator/pt-br/">Abrir ferramenta →</a></section>
+<section class="topic-tools" aria-label="FERRAMENTA"><div><span class="eyebrow">FERRAMENTA</span><strong>Calculadora de sub-rede IP</strong><p>Calcular IPv4, IPv6, CIDR, máscaras, faixas de transmissão e capacidade de host, com planejamento VLSM.</p></div><a href="../../../tools/subnet-calculator/pt-br/">Abrir ferramenta →</a></section>
+<section class="topic-tools" aria-label="FERRAMENTA"><div><span class="eyebrow">FERRAMENTA</span><strong>Planejador de capacidade de VLAN e sub-rede IP</strong><p>Planeje a quantidade de VLANs, o prefixo IPv4, a capacidade de endereços e a folga de crescimento.</p></div><a href="../../../tools/vlan-ip-capacity-planner/pt-br/">Abrir ferramenta →</a></section>
+<section class="topic-tools" aria-label="FERRAMENTA"><div><span class="eyebrow">FERRAMENTA</span><strong>Calculadora de planejamento IPv6 e NAT</strong><p>Planeje prefixos IPv6, a capacidade NAT44, blocos de portas CGNAT determinísticos e o endereçamento NAT64 e DNS64.</p></div><a href="../../../tools/ipv6-nat-planner/pt-br/">Abrir ferramenta →</a></section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="start">Comece aqui</h2>
+  <p>Informe o tamanho do pool, o tempo de concessão e o número de clientes em <a href="../../../tools/dhcp-scope-capacity-calculator/pt-br/">Calculadora de capacidade de escopo DHCP</a>. Converta o TTL em <a href="../../../tools/dns-ttl-propagation-calculator/pt-br/">Calculadora de TTL e propagação DNS</a>. Divida o prefixo em <a href="../../../tools/subnet-calculator/pt-br/">Calculadora de sub-rede IP</a> e confira os hosts VLAN em <a href="../../../tools/vlan-ip-capacity-planner/pt-br/">Planejador de capacidade VLAN e IP</a>. Planos de pilha dupla ou tradução usam <a href="../../../tools/ipv6-nat-planner/pt-br/">Calculadora de planejamento IPv6 e NAT</a>.</p>
+  <h2 id="checks">O que conferir</h2>
+  <p>A capacidade DHCP sai do tamanho do pool, das reservas, do tempo de concessão e do número de clientes. O TTL DNS é quanto tempo um resolvedor pode guardar a resposta antiga. Uma divisão de sub-rede dá rede, broadcast e hosts úteis. A capacidade VLAN confere se os hosts cabem nos prefixos. IPv6 e NAT são outra família de endereços. Um DHCP aprovado não prova que o cache DNS expirou.</p>
+  <h2 id="sequence">Ordem de conferência</h2>
+  <ol><li>Anote o tamanho do pool, o tempo de concessão e os clientes.</li><li>Leia a utilização do escopo DHCP e as concessões restantes.</li><li>Converta o TTL DNS em tempo de cache.</li><li>Divida o prefixo IPv4 e conte hosts úteis.</li><li>Confira a capacidade VLAN e depois IPv6 ou NAT.</li></ol>
+  <h2 id="tasks">Escolha a conferência</h2>
+  <ul><li><strong>Dimensionar o escopo DHCP</strong> Use <a href="../../../tools/dhcp-scope-capacity-calculator/pt-br/">Calculadora de capacidade de escopo DHCP</a> para pool, concessão e clientes.</li><li><strong>Converter o TTL DNS</strong> Use <a href="../../../tools/dns-ttl-propagation-calculator/pt-br/">Calculadora de TTL e propagação DNS</a> para o tempo de cache.</li><li><strong>Dividir o prefixo</strong> Use <a href="../../../tools/subnet-calculator/pt-br/">Calculadora de sub-rede IP</a> para rede e hosts úteis.</li><li><strong>Conferir capacidade VLAN</strong> Use <a href="../../../tools/vlan-ip-capacity-planner/pt-br/">Planejador de capacidade VLAN e IP</a> para hosts planejados.</li><li><strong>Planejar IPv6 ou NAT</strong> Use <a href="../../../tools/ipv6-nat-planner/pt-br/">Calculadora de planejamento IPv6 e NAT</a> para a outra família.</li></ul>
+  <h2 id="calculators">Abrir uma calculadora</h2>
+  <div class="guide-related-grid"><a href="../../../tools/dhcp-scope-capacity-calculator/pt-br/"><strong>Calculadora de capacidade de escopo DHCP</strong><br>Transforme um prefixo IPv4, endereços reservados, clientes de pico, tempo de concessão e um limiar em tamanho de pool e estado DHCP.</a><a href="../../../tools/dns-ttl-propagation-calculator/pt-br/"><strong>Calculadora de TTL e tempo de propagação DNS</strong><br>Converta TTLs DNS em minutos e horas e estime o cache restante e a janela de propagação.</a><a href="../../../tools/subnet-calculator/pt-br/"><strong>Calculadora de sub-rede IP</strong><br>Calcular IPv4, IPv6, CIDR, máscaras, faixas de transmissão e capacidade de host, com planejamento VLSM.</a><a href="../../../tools/vlan-ip-capacity-planner/pt-br/"><strong>Planejador de capacidade de VLAN e sub-rede IP</strong><br>Planeje a quantidade de VLANs, o prefixo IPv4, a capacidade de endereços e a folga de crescimento.</a><a href="../../../tools/ipv6-nat-planner/pt-br/"><strong>Calculadora de planejamento IPv6 e NAT</strong><br>Planeje prefixos IPv6, a capacidade NAT44, blocos de portas CGNAT determinísticos e o endereçamento NAT64 e DNS64.</a></div>
+  <h2 id="sources">Fontes</h2>
+  <p>Estas referências definem os termos do cálculo. Abra o documento e compare com os números que você informa.</p>
+  <ul><li><a href="https://www.rfc-editor.org/rfc/rfc2131">RFC 2131</a>. Comportamento de concessão e escopo DHCP.</li><li><a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035</a>. TTL DNS como tempo de vida de cache.</li></ul>
+  <h2 id="boundary">Limite</h2>
+  <p>A divisão de prefixos LAN se alinha com <a href="../ip-subnet-planning/">planejamento de IP e sub-rede</a>. Os CIDR de VPC e pod ficam em <a href="../cloud-kubernetes-addressing/">endereçamento cloud e Kubernetes</a>. Este tópico dimensiona DHCP, TTL DNS, hosts VLAN e IPv6 ou NAT.</p>
+  <h2 id="faq">Perguntas frequentes</h2>
+  <details><summary>Um escopo DHCP aprovado prova que o cache DNS expirou?</summary><p>Não. A capacidade DHCP é concessões e tamanho do pool. O TTL DNS é quanto tempo um resolvedor pode guardar a resposta antiga.</p></details><details><summary>Uma divisão de sub-rede dimensiona o pool DHCP?</summary><p>Não. A sub-rede dá hosts úteis. O escopo DHCP ainda precisa reservar endereços e caber o número de clientes.</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="topic-enterprise-dhcp-dns-ipam" aria-label="Ligações de engenharia revisadas"><h2>Ligações de engenharia revisadas</h2><ul><li><a href="../../../tools/dhcp-scope-capacity-calculator/pt-br/">Dimensione o pool DHCP antes da VLAN</a></li><li><a href="../../../tools/dns-ttl-propagation-calculator/pt-br/">Converta o TTL DNS em tempo de cache</a></li><li><a href="../../../tools/subnet-calculator/pt-br/">Divida o prefixo e conte hosts úteis</a></li><li><a href="../../../tools/vlan-ip-capacity-planner/pt-br/">Confira se os hosts VLAN cabem</a></li><li><a href="../../../tools/ipv6-nat-planner/pt-br/">Planeje IPv6 ou NAT depois da divisão IPv4</a></li><li><a href="../../guides/dns-ttl-explained/">Leia os casos de cache TTL DNS</a></li><li><a href="../../guides/subnet-calculator-guide/">Siga o método de cálculo de sub-rede IPv4</a></li><li><a href="../../guides/vlan-ip-segmentation/">Mantenha a contagem de hosts VLAN no plano</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article>
+<aside class="guide-toc" aria-label="Conteúdo do tema">
+  <strong>Conteúdo do tema</strong>
+  <a href="#main">Visão geral</a>
+  <a href="#start">Comece aqui</a>
+  <a href="#checks">O que conferir</a>
+  <a href="#sequence">Ordem de conferência</a>
+  <a href="#tasks">Escolha a conferência</a>
+  <a href="#calculators">Abrir uma calculadora</a>
+  <a href="#sources">Fontes</a>
+  <a href="#boundary">Limite</a>
+  <a href="#faq">Perguntas frequentes</a>
+</aside>
+</div>
+<section class="content-section"><h2>Páginas relacionadas</h2><ul>
+<li><a href="../ip-subnet-planning/"><strong>Planejamento de IP e sub-rede</strong></a></li><li><a href="../cloud-kubernetes-addressing/"><strong>Planejamento de endereços na nuvem e no Kubernetes</strong></a></li>
+</ul></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../about/">Sobre</a><a href="../../contact/">Contato</a><a href="../../privacy/">Privacidade</a><a href="../../terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

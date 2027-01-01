@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-nel-locale="en" data-nel-route="topics/storage-iops-raid-performance/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAID Write Penalty, Storage IOPS and Log Retention | NetEngineerLab</title>
+<meta name="description" content="Apply the RAID write penalty to random IOPS, then check usable RAID capacity and NetFlow or syslog retention storage.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="RAID Write Penalty, Storage IOPS and Log Retention | NetEngineerLab">
+<meta property="og:description" content="Apply the RAID write penalty to random IOPS, then check usable RAID capacity and NetFlow or syslog retention storage.">
+<meta property="og:url" content="https://netengineerlab.com/topics/storage-iops-raid-performance/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/guide.css?v=c1ccd0f51d77">
+<meta name="twitter:title" content="RAID Write Penalty, Storage IOPS and Log Retention | NetEngineerLab">
+<meta name="twitter:description" content="Apply the RAID write penalty to random IOPS, then check usable RAID capacity and NetFlow or syslog retention storage.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://netengineerlab.com/topics/"},{"@type":"ListItem","position":3,"name":"RAID Write Penalty, Storage IOPS and Log/NetFlow Retention Sizing","item":"https://netengineerlab.com/topics/storage-iops-raid-performance/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"RAID Write Penalty, Storage IOPS and Log Retention | NetEngineerLab","url":"https://netengineerlab.com/topics/storage-iops-raid-performance/","description":"Apply the RAID write penalty to random IOPS, then check usable RAID capacity and NetFlow or syslog retention storage.","inLanguage":"en","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/server-storage-iops-planner/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/raid-storage-capacity-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/netflow-ipfix-storage-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/syslog-eps-storage-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/server-storage-compute-sizing/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/network-monitoring-observability/"},{"@type":"WebPage","url":"https://netengineerlab.com/guides/raid-write-penalty-storage-iops-guide/"}]}</script>
+<link rel="stylesheet" href="../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"RAID Write Penalty, Storage IOPS and Log Retention | NetEngineerLab","url":"https://netengineerlab.com/topics/storage-iops-raid-performance/","description":"Apply the RAID write penalty to random IOPS, then check usable RAID capacity and NetFlow or syslog retention storage.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="en">
+<meta name="nel-route" content="topics/storage-iops-raid-performance/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/topics/storage-iops-raid-performance/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/storage-iops-raid-performance/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/storage-iops-raid-performance/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/storage-iops-raid-performance/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/storage-iops-raid-performance/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/storage-iops-raid-performance/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/storage-iops-raid-performance/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does a raw IOPS sum prove the RAID set meets the application?","acceptedAnswer":{"@type":"Answer","text":"No. Effective IOPS divide the raw sum by the read share plus the write share times the RAID write penalty."}},{"@type":"Question","name":"Does an IOPS result size NetFlow or syslog retention?","acceptedAnswer":{"@type":"Answer","text":"No. Retention storage grows with events or flows per second, record size and days kept."}}]}</script>
+<link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../data/locales.js?v=82812e30c666"></script>
+<script defer src="../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Network Engineering Intelligence Platform</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../" aria-current="page">Topics</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">English</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/storage-iops-raid-performance/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>English</small></a><a class="language-option" role="menuitem" href="/zh/topics/storage-iops-raid-performance/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinese</small></a><a class="language-option" role="menuitem" href="/es/topics/storage-iops-raid-performance/" lang="es" hreflang="es"><span>Español</span><small>Spanish</small></a><a class="language-option" role="menuitem" href="/id/topics/storage-iops-raid-performance/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesian</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/storage-iops-raid-performance/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Brazilian Portuguese</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">›</span><a href="../">Topics</a><span aria-hidden="true">›</span><span aria-current="page">RAID Write Penalty, Storage IOPS and Log/NetFlow Retention Sizing</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">Storage</p>
+  <h1>RAID Write Penalty, Storage IOPS and Log/NetFlow Retention Sizing</h1>
+  <p class="guide-lead">Start with RAID write penalty and effective IOPS. Usable RAID capacity is a different check. NetFlow and syslog retention grow with events per second and days kept.</p>
+  <div class="guide-meta"><span>Write penalty</span><span>IOPS</span><span>RAID capacity</span><span>Retention</span></div>
+</section>
+<section class="topic-tools" aria-label="RELATED TOOL"><div><span class="eyebrow">RELATED TOOL</span><strong>Server Storage IOPS and Throughput Planner</strong><p>Turn drive count and per-drive random IOPS into raw array IOPS, usable IOPS after the RAID write penalty, and estimated throughput.</p></div><a href="../../tools/server-storage-iops-planner/">Open tool →</a></section>
+<section class="topic-tools" aria-label="RELATED TOOL"><div><span class="eyebrow">RELATED TOOL</span><strong>RAID Storage Capacity Calculator</strong><p>Size RAID 0/1/5/6/10/50/60 usable capacity, hot spares, filesystem reserve and rebuild URE risk, or reverse-calculate NVR drives from camera bitrate and retention.</p></div><a href="../../tools/raid-storage-capacity-calculator/">Open tool →</a></section>
+<section class="topic-tools" aria-label="RELATED TOOL"><div><span class="eyebrow">RELATED TOOL</span><strong>NetFlow and IPFIX Storage Calculator</strong><p>Turn exported flows per second and bytes per record into collector bandwidth, daily storage and retention volume.</p></div><a href="../../tools/netflow-ipfix-storage-calculator/">Open tool →</a></section>
+<section class="topic-tools" aria-label="RELATED TOOL"><div><span class="eyebrow">RELATED TOOL</span><strong>Syslog EPS and Log Retention Calculator</strong><p>Turn device count, events per second and message size into cluster EPS, ingest bandwidth, daily log volume and retention storage.</p></div><a href="../../tools/syslog-eps-storage-calculator/">Open tool →</a></section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="start">Start here</h2>
+  <p>Enter drive count, per-drive IOPS, read mix and RAID penalty in <a href="../../tools/server-storage-iops-planner/">Server Storage IOPS and Throughput Planner</a>. Check usable tebibytes in <a href="../../tools/raid-storage-capacity-calculator/">RAID Storage Capacity Calculator</a>. Size flow retention in <a href="../../tools/netflow-ipfix-storage-calculator/">NetFlow and IPFIX Storage Calculator</a> and log retention in <a href="../../tools/syslog-eps-storage-calculator/">Syslog EPS and Log Retention Calculator</a>. The worked RAID 10 row is in <a href="../../guides/raid-write-penalty-storage-iops-guide/">RAID write penalty and storage IOPS</a>.</p>
+  <h2 id="checks">What to check</h2>
+  <p>Effective IOPS come from raw drive IOPS, the read/write mix and the RAID write penalty. RAID capacity is usable space after mirrors or parity. NetFlow storage grows with flows per second, record size and retention days. Syslog storage grows with events per second, message size and retention days. An IOPS pass does not prove retention disk is large enough.</p>
+  <h2 id="sequence">Check order</h2>
+  <ol><li>Write drive count, per-drive IOPS, read mix and RAID level.</li><li>Read effective IOPS after the write penalty.</li><li>Check usable RAID capacity for the same disk set.</li><li>Size NetFlow or IPFIX retention storage.</li><li>Size syslog retention storage for the same retention window.</li></ol>
+  <h2 id="tasks">Choose the check</h2>
+  <ul><li><strong>Read effective IOPS</strong> Use <a href="../../tools/server-storage-iops-planner/">Server Storage IOPS and Throughput Planner</a> for the write penalty and mix.</li><li><strong>Check RAID capacity</strong> Use <a href="../../tools/raid-storage-capacity-calculator/">RAID Storage Capacity Calculator</a> for usable space.</li><li><strong>Size flow retention</strong> Use <a href="../../tools/netflow-ipfix-storage-calculator/">NetFlow and IPFIX Storage Calculator</a> for collector disk.</li><li><strong>Size log retention</strong> Use <a href="../../tools/syslog-eps-storage-calculator/">Syslog EPS and Log Retention Calculator</a> for events per second.</li></ul>
+  <h2 id="calculators">Open a calculator</h2>
+  <div class="guide-related-grid"><a href="../../tools/server-storage-iops-planner/"><strong>Server Storage IOPS and Throughput Planner</strong><br>Turn drive count and per-drive random IOPS into raw array IOPS, usable IOPS after the RAID write penalty, and estimated throughput.</a><a href="../../tools/raid-storage-capacity-calculator/"><strong>RAID Storage Capacity Calculator</strong><br>Size RAID 0/1/5/6/10/50/60 usable capacity, hot spares, filesystem reserve and rebuild URE risk, or reverse-calculate NVR drives from camera bitrate and retention.</a><a href="../../tools/netflow-ipfix-storage-calculator/"><strong>NetFlow and IPFIX Storage Calculator</strong><br>Turn exported flows per second and bytes per record into collector bandwidth, daily storage and retention volume.</a><a href="../../tools/syslog-eps-storage-calculator/"><strong>Syslog EPS and Log Retention Calculator</strong><br>Turn device count, events per second and message size into cluster EPS, ingest bandwidth, daily log volume and retention storage.</a></div>
+  <h2 id="sources">Sources</h2>
+  <p>These references define the terms in the calculation. Open the document and compare it with the numbers you enter.</p>
+  <ul><li><a href="https://www.snia.org/">SNIA</a>. Storage performance terms used when comparing IOPS and throughput.</li><li><a href="https://www.rfc-editor.org/rfc/rfc7011">RFC 7011</a>. IPFIX message export used when sizing flow retention.</li></ul>
+  <h2 id="boundary">Boundary</h2>
+  <p>Host vCPU, NIC and RAID capacity planning stays on <a href="../server-storage-compute-sizing/">server compute and RAID sizing</a>. Collector polling load stays on <a href="../network-monitoring-observability/">network monitoring and observability</a>. This hub sizes write-penalty IOPS, usable RAID space and retention disk.</p>
+  <h2 id="faq">Frequently asked questions</h2>
+  <details><summary>Does a raw IOPS sum prove the RAID set meets the application?</summary><p>No. Effective IOPS divide the raw sum by the read share plus the write share times the RAID write penalty.</p></details><details><summary>Does an IOPS result size NetFlow or syslog retention?</summary><p>No. Retention storage grows with events or flows per second, record size and days kept.</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="topic-storage-iops-raid-performance" aria-label="Reviewed engineering links"><h2>Reviewed engineering links</h2><ul><li><a href="../../tools/server-storage-iops-planner/">Apply the RAID write penalty to random IOPS</a></li><li><a href="../../tools/raid-storage-capacity-calculator/">Check usable RAID space after the IOPS mix</a></li><li><a href="../../tools/netflow-ipfix-storage-calculator/">Size flow retention disk from records per second</a></li><li><a href="../../tools/syslog-eps-storage-calculator/">Size syslog retention from events per second</a></li><li><a href="../../guides/raid-write-penalty-storage-iops-guide/">Walk the default RAID 10 IOPS example</a></li><li><a href="../../guides/server-vcpu-and-nic-ports/">Keep host CPU and NIC ports as a separate check</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article>
+<aside class="guide-toc" aria-label="On this page">
+  <strong>On this page</strong>
+  <a href="#main">Overview</a>
+  <a href="#start">Start here</a>
+  <a href="#checks">What to check</a>
+  <a href="#sequence">Check order</a>
+  <a href="#tasks">Choose the check</a>
+  <a href="#calculators">Open a calculator</a>
+  <a href="#sources">Sources</a>
+  <a href="#boundary">Boundary</a>
+  <a href="#faq">Frequently asked questions</a>
+</aside>
+</div>
+<section class="content-section"><h2>Related pages</h2><ul>
+<li><a href="../server-storage-compute-sizing/"><strong>Server Compute, NIC Bandwidth and RAID Storage</strong></a></li><li><a href="../network-monitoring-observability/"><strong>Network Monitoring &amp; Observability</strong></a></li>
+</ul></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Professional online tools for telecom and network engineers.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Footer navigation">
+      <a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>

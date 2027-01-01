@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>5G NR 吞吐计算公式：TS 38.306 峰值与 TDD 时隙（附在线计算器） | NetEngineerLab</title><meta name="description" content="默认 FR1、100 MHz、30 kHz SCS、4 层、256QAM，峰值下行 2337 Mbps。TDD 下行占比 70% 时，净下行 1635.9 Mbps。附计算公式与在线计算器。"><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://netengineerlab.com/zh/guides/5g-nr-throughput-calculation-guide/">
+<meta property="og:title" content="5G NR 吞吐计算公式：TS 38.306 峰值与 TDD 时隙（附在线计算器） | NetEngineerLab">
+<meta property="og:description" content="默认 FR1、100 MHz、30 kHz SCS、4 层、256QAM，峰值下行 2337 Mbps。TDD 下行占比 70% 时，净下行 1635.9 Mbps。附计算公式与在线计算器。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="5G NR 吞吐计算公式：TS 38.306 峰值与 TDD 时隙（附在线计算器） | NetEngineerLab">
+<meta name="twitter:description" content="默认 FR1、100 MHz、30 kHz SCS、4 层、256QAM，峰值下行 2337 Mbps。TDD 下行占比 70% 时，净下行 1635.9 Mbps。附计算公式与在线计算器。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/zh/guides/5g-nr-throughput-calculation-guide/#article","headline":"5G NR 峰值吞吐怎么算","description":"默认 FR1、100 MHz、30 kHz SCS、4 层、256QAM，峰值下行 2337 Mbps。TDD 下行占比 70% 时，净下行 1635.9 Mbps。附计算公式与在线计算器。","url":"https://netengineerlab.com/zh/guides/5g-nr-throughput-calculation-guide/","inLanguage":"zh-CN","datePublished":"2027-01-01","dateModified":"2027-01-01","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/zh/guides/5g-nr-throughput-calculation-guide/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"默认 100 MHz NR 载波的峰值下行是多少？","acceptedAnswer":{"@type":"Answer","text":"打开计算器后默认是 FR1、100 MHz、30 kHz SCS、4 层、256QAM、缩放 1、单载波、TDD 下行 70%。峰值下行 2337 Mbps，峰值上行 2500.05 Mbps。"}},{"@type":"Question","name":"默认为什么上行峰值高于下行峰值？","acceptedAnswer":{"@type":"Answer","text":"两个方向的层数、Qm、PRB 和参数集相同。FR1 上行开销默认 0.08，下行开销默认 0.14，所以在 TDD 分割之前上行峰值更高。"}},{"@type":"Question","name":"TDD 下行占比 70% 怎样改写默认结果？","acceptedAnswer":{"@type":"Answer","text":"净下行 = 2337 × 0.70 = 1635.9 Mbps。净上行 = 2500.05 × 0.30 = 750.01 Mbps。峰值速率不变。"}},{"@type":"Question","name":"TS 38.306 峰值速率能否证明覆盖或前传容量？","acceptedAnswer":{"@type":"Answer","text":"不能。峰值吞吐是载波运算。MAPL、小区半径和 eCPRI 带宽是另外三项核对。"}}],"@id":"https://netengineerlab.com/zh/guides/5g-nr-throughput-calculation-guide/#faq"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"5G NR 峰值吞吐怎么算","item":"https://netengineerlab.com/zh/guides/5g-nr-throughput-calculation-guide/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"5G NR 吞吐计算公式：TS 38.306 峰值与 TDD 时隙（附在线计算器） | NetEngineerLab","url":"https://netengineerlab.com/zh/guides/5g-nr-throughput-calculation-guide/","description":"默认 FR1、100 MHz、30 kHz SCS、4 层、256QAM，峰值下行 2337 Mbps。TDD 下行占比 70% 时，净下行 1635.9 Mbps。附计算公式与在线计算器。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="guides/5g-nr-throughput-calculation-guide/">
+<meta name="nel-available-locales" content="en,zh">
+<link rel="canonical" href="https://netengineerlab.com/zh/guides/5g-nr-throughput-calculation-guide/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/5g-nr-throughput-calculation-guide/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/5g-nr-throughput-calculation-guide/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/5g-nr-throughput-calculation-guide/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=82812e30c666"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../" aria-current="page">工程指南</a>
+      <a href="../../topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/5g-nr-throughput-calculation-guide/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/guides/5g-nr-throughput-calculation-guide/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">指南</a><span aria-hidden="true">›</span><span aria-current="page">5G NR 峰值吞吐怎么算</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">5G NR</p><h1>5G NR 峰值吞吐怎么算</h1><p class="guide-lead">3GPP TS 38.306 的峰值速率是载波运算。计算器默认加载 FR1、100 MHz、30 kHz 子载波间隔（SCS）、4 层 MIMO、256QAM、缩放因子 1、单载波、TDD 下行 70%，开销栏留空，因此 FR1 下行开销 0.14、上行开销 0.08。默认结果是 273 个 PRB，峰值下行 2337 Mbps，峰值上行 2500.05 Mbps，净下行 1635.9 Mbps，净上行 750.01 Mbps。</p><div class="guide-meta"><span>273 PRB</span><span>峰值下行 2337 Mbps</span><span>净下行 1635.9 Mbps</span><span>TDD 70/30</span></div></section><div class="guide-tool-link"><strong>5G NR 峰值吞吐计算器</strong><p>默认加载 FR1、100 MHz、30 kHz SCS、4 层、256QAM、缩放 1、载波聚合 1、TDD 下行 70%。开销留空时使用 0.14 和 0.08。</p><a href="../../../tools/5g-nr-throughput-calculator/zh/">5G NR 峰值吞吐在线计算器</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="formula">核心计算公式</h2>
+<p>TS 38.306 第 4.1.2 条用层数、调制阶数、缩放因子、最大码率 948/1024、PRB 数、参数集和开销估算峰值速率。</p>
+<div class="guide-formula"><p>Ts = 10<sup>−3</sup> / (14 × 2<sup>μ</sup>)</p></div>
+<div class="guide-formula"><p>峰值 Mbps = 10<sup>−6</sup> × 层数 × Qm × f × (948/1024) × (NPRB × 12 / Ts) × (1 − OH) × 载波数</p></div>
+<div class="guide-formula"><p>净下行 = 峰值下行 × TDD 下行占比；净上行 = 峰值上行 × (1 − TDD 下行占比)</p></div>
+<p>FR1 下行开销默认 0.14，上行默认 0.08。FR2 分别是 0.18 和 0.10。FDD 时两个方向占比都按 1，净速率等于峰值速率。</p>
+<h2 id="case">100 MHz 默认算例</h2>
+<p>打开计算器后的默认输入是 FR1、100 MHz、30 kHz SCS、4 层、256QAM（Qm = 8）、缩放 1、载波聚合 1、TDD 下行 70%。</p>
+<div class="guide-formula"><p>NPRB = 273；μ = 1；Ts = 0.001 / 28 s</p></div>
+<div class="guide-formula"><p>NPRB × 12 / Ts = 每秒 91,728,000 个资源单元</p></div>
+<div class="guide-formula"><p>峰值下行 = 10<sup>−6</sup> × 4 × 8 × 1 × (948/1024) × 91,728,000 × (1 − 0.14) = 2337.00 Mbps</p></div>
+<div class="guide-formula"><p>峰值上行改用开销 0.08，结果是 2500.05 Mbps</p></div>
+<div class="guide-formula"><p>净下行 = 2337.00 × 0.70 = 1635.90 Mbps；净上行 = 2500.05 × 0.30 = 750.01 Mbps</p></div>
+<p>若把 TDD 下行占比改成 80%，峰值仍是 2337 Mbps 和 2500.05 Mbps，净下行变成 1869.6 Mbps，净上行变成 500.01 Mbps。80% 这一组是改过输入后的结果，不是打开即得。</p>
+<h2 id="results">计算结果汇总</h2>
+<table><thead><tr><th>项目</th><th>默认结果</th></tr></thead><tbody>
+<tr><td>NPRB / μ</td><td>273 / 1</td></tr>
+<tr><td>Rmax</td><td>948/1024</td></tr>
+<tr><td>下行开销 / 上行开销</td><td>0.14 / 0.08</td></tr>
+<tr><td>峰值下行 / 峰值上行</td><td>2337 Mbps / 2500.05 Mbps</td></tr>
+<tr><td>净下行 / 净上行</td><td>1635.9 Mbps / 750.01 Mbps</td></tr>
+<tr><td>判定</td><td>通过</td></tr>
+</tbody></table>
+<h2 id="status">状态、告警与风险解读</h2>
+<p>默认判定为通过。层数不少于 8、调制为 256QAM 且带宽不少于 100 MHz，或载波聚合数大于 8 时，计算器给出警告。警告表示峰值假设偏满，不改写已经算出的 Mbps。</p>
+<p>峰值很高而 TDD 下行占比偏低时，净下行仍然可能不够。峰值和净速率要分开读。</p>
+<h2 id="standards">工程标准与常用门限</h2>
+<p>3GPP TS 38.306 给出峰值近似公式和本页使用的 FR1/FR2 开销默认值。3GPP TS 38.101 给出 FR1 的 PRB 表：100 MHz、30 kHz SCS 对应 273 个 PRB。</p>
+<p>0.14 / 0.08 是计算器的 FR1 默认开销，不是现场测到的小区开销。调度开销、控制信道和重传不在这条峰值公式里。</p>
+<h2 id="boundary">边界条件与多场景对比</h2>
+<p>同样 100 MHz、4 层、256QAM、TDD 70%，改到 FR2、120 kHz SCS 后，PRB 变成 66，开销变成 0.18 / 0.10。这一组改动后的结果是峰值下行 2154.84 Mbps，净下行 1508.39 Mbps。FR2 使用另一张 PRB 表和另一对开销。</p>
+<p>峰值吞吐不能证明小区半径、最大允许路径损耗（MAPL）或前传带宽。这三项分别在覆盖计算器和前传计算器里核对。</p>
+<h2 id="faq">常见问题</h2><details><summary>默认 100 MHz NR 载波的峰值下行是多少？</summary><p>打开计算器后默认是 FR1、100 MHz、30 kHz SCS、4 层、256QAM、缩放 1、单载波、TDD 下行 70%。峰值下行 2337 Mbps，峰值上行 2500.05 Mbps。</p></details><details><summary>默认为什么上行峰值高于下行峰值？</summary><p>两个方向的层数、Qm、PRB 和参数集相同。FR1 上行开销默认 0.08，下行开销默认 0.14，所以在 TDD 分割之前上行峰值更高。</p></details><details><summary>TDD 下行占比 70% 怎样改写默认结果？</summary><p>净下行 = 2337 × 0.70 = 1635.9 Mbps。净上行 = 2500.05 × 0.30 = 750.01 Mbps。峰值速率不变。</p></details><details><summary>TS 38.306 峰值速率能否证明覆盖或前传容量？</summary><p>不能。峰值吞吐是载波运算。MAPL、小区半径和 eCPRI 带宽是另外三项核对。</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-5g-nr-throughput-calculation-guide" aria-label="相关工程工具与指南"><h2 id="related">相关工程工具与指南</h2><ul><li><a href="../../../tools/5g-nr-throughput-calculator/zh/">用同一组默认输入复算峰值速率</a></li><li><a href="../../../tools/5g-nr-link-budget-coverage-calculator/zh/">峰值算完后再核 MAPL 和小区半径</a></li><li><a href="../rf-fresnel-zone-clearance-fspl-guide/">菲涅尔净空不要和 NR 峰值混成一项</a></li><li><a href="../wireless-link-budget-fade-margin/">独立射频跳距再看衰落余量</a></li><li><a href="../../topics/5g-wireless-radio-planning/">5G NR 无线规划专题</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="本页"><strong>本页</strong><ul><li><a href="#formula">核心计算公式</a></li><li><a href="#case">100 MHz 默认算例</a></li><li><a href="#results">计算结果汇总</a></li><li><a href="#status">状态、告警与风险解读</a></li><li><a href="#standards">工程标准与常用门限</a></li><li><a href="#boundary">边界条件与多场景对比</a></li><li><a href="#faq">常见问题</a></li><li><a href="#related">相关工程工具与指南</a></li></ul></aside></div><p class="hub-return">属于<a href="../../topics/5g-wireless-radio-planning/">5G NR 无线规划</a>专题。</p></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>

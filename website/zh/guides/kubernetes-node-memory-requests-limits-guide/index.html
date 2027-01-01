@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kubernetes 节点内存请求与限制计算公式：可分配容量校核（附在线计算器） | NetEngineerLab</title><meta name="description" content="默认 16 GiB 节点减去 2 GiB 预留后，可分配 14 GiB。8 个 1 GiB 请求合计 8 GiB，利用率 57.14%，请求放得下。附公式与在线计算器。"><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://netengineerlab.com/zh/guides/kubernetes-node-memory-requests-limits-guide/">
+<meta property="og:title" content="Kubernetes 节点内存请求与限制计算公式：可分配容量校核（附在线计算器） | NetEngineerLab">
+<meta property="og:description" content="默认 16 GiB 节点减去 2 GiB 预留后，可分配 14 GiB。8 个 1 GiB 请求合计 8 GiB，利用率 57.14%，请求放得下。附公式与在线计算器。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kubernetes 节点内存请求与限制计算公式：可分配容量校核（附在线计算器） | NetEngineerLab">
+<meta name="twitter:description" content="默认 16 GiB 节点减去 2 GiB 预留后，可分配 14 GiB。8 个 1 GiB 请求合计 8 GiB，利用率 57.14%，请求放得下。附公式与在线计算器。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/zh/guides/kubernetes-node-memory-requests-limits-guide/#article","headline":"Kubernetes 请求、限制和可分配内存怎么校核","description":"默认 16 GiB 节点减去 2 GiB 预留后，可分配 14 GiB。8 个 1 GiB 请求合计 8 GiB，利用率 57.14%，请求放得下。附公式与在线计算器。","url":"https://netengineerlab.com/zh/guides/kubernetes-node-memory-requests-limits-guide/","inLanguage":"zh-CN","datePublished":"2027-01-01","dateModified":"2027-01-01","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/zh/guides/kubernetes-node-memory-requests-limits-guide/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"默认可分配内存是多少？","acceptedAnswer":{"@type":"Answer","text":"打开后默认是 16 GiB 节点、2 GiB 预留，可分配 14 GiB。8 个 1 GiB 请求占用 8 GiB，剩余 6 GiB。"}},{"@type":"Question","name":"什么时候请求放得下，限制仍然超分？","acceptedAnswer":{"@type":"Answer","text":"请求合计不超过可分配时，请求放得下。限制合计高于可分配，或任一使用中的行限制留空时，属于限制超分。"}},{"@type":"Question","name":"内存限制留空表示什么？","acceptedAnswer":{"@type":"Answer","text":"限制留空表示无上限，不是 0。这时限制合计没有上限，即使请求放得下，页面也会报告限制超分。"}},{"@type":"Question","name":"请求合计放得下，能否证明节点不会 OOM？","acceptedAnswer":{"@type":"Answer","text":"不能。放得下只说明调度器能预留这些请求。限制高于可分配，或缺少限制，节点仍可能超分。"}}],"@id":"https://netengineerlab.com/zh/guides/kubernetes-node-memory-requests-limits-guide/#faq"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"Kubernetes 请求、限制和可分配内存怎么校核","item":"https://netengineerlab.com/zh/guides/kubernetes-node-memory-requests-limits-guide/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Kubernetes 节点内存请求与限制计算公式：可分配容量校核（附在线计算器） | NetEngineerLab","url":"https://netengineerlab.com/zh/guides/kubernetes-node-memory-requests-limits-guide/","description":"默认 16 GiB 节点减去 2 GiB 预留后，可分配 14 GiB。8 个 1 GiB 请求合计 8 GiB，利用率 57.14%，请求放得下。附公式与在线计算器。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="guides/kubernetes-node-memory-requests-limits-guide/">
+<meta name="nel-available-locales" content="en,zh">
+<link rel="canonical" href="https://netengineerlab.com/zh/guides/kubernetes-node-memory-requests-limits-guide/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/kubernetes-node-memory-requests-limits-guide/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/kubernetes-node-memory-requests-limits-guide/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/kubernetes-node-memory-requests-limits-guide/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=82812e30c666"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../" aria-current="page">工程指南</a>
+      <a href="../../topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/kubernetes-node-memory-requests-limits-guide/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/guides/kubernetes-node-memory-requests-limits-guide/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">指南</a><span aria-hidden="true">›</span><span aria-current="page">Kubernetes 请求、限制和可分配内存怎么校核</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">Kubernetes</p><h1>Kubernetes 请求、限制和可分配内存怎么校核</h1><p class="guide-lead">调度器按内存请求放置 Pod。限制是这个 Pod 可以使用的上限。计算器默认加载 16 GiB 节点、2 GiB 预留，以及 8 个副本、每个请求 1 GiB、限制 1 GiB。可分配内存 14 GiB，请求合计 8 GiB，剩余 6 GiB，请求利用率 57.14%，请求放得下，限制也没有超分。</p><div class="guide-meta"><span>可分配 14 GiB</span><span>请求 8 GiB</span><span>57.14%</span><span>请求放得下</span></div></section><div class="guide-tool-link"><strong>Kubernetes 内存规划器</strong><p>默认加载节点模式、GiB、节点内存 16 GiB、预留 2 GiB，以及 8 个副本、请求 1 GiB、限制 1 GiB。</p><a href="../../../tools/kubernetes-memory-planner/zh/">Kubernetes 内存规划在线计算器</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="formula">核心计算公式</h2>
+<p>节点模式下，可分配内存等于节点内存减去预留内存。二进制 GiB 按 2<sup>30</sup> 字节。限制留空表示无上限，不是 0。</p>
+<div class="guide-formula"><p>可分配 = 节点内存 − 预留内存</p></div>
+<div class="guide-formula"><p>请求合计 = Σ（Pod 请求 × 副本数）</p></div>
+<div class="guide-formula"><p>限制合计 = Σ（Pod 限制 × 副本数）；任一使用中的行限制留空时，限制合计无上限</p></div>
+<div class="guide-formula"><p>请求合计 ≤ 可分配时，请求放得下。限制合计高于可分配，或存在空白限制时，属于限制超分。</p></div>
+<h2 id="case">默认算例与四行示例</h2>
+<p>打开后的默认输入是节点 16 GiB、预留 2 GiB、8 个副本、请求 1 GiB、限制 1 GiB。</p>
+<div class="guide-formula"><p>可分配 = 16 − 2 = 14 GiB</p></div>
+<div class="guide-formula"><p>请求合计 = 8 × 1 = 8 GiB；剩余 = 6 GiB；利用率 = 8 / 14 = 57.14%</p></div>
+<p>四行示例要在默认加载之后另行填写：节点 32 GiB、预留 4 GiB，可分配 28 GiB。第 1 行请求 2 GiB、限制 4 GiB、4 副本。第 2 行 1 / 2 / 4。第 3 行 0.5 / 1 / 8。第 4 行 4 / 8 / 1。请求合计 20 GiB，限制合计 40 GiB，剩余 8 GiB，利用率 71.43%。请求放得下。限制合计 40 GiB 高于 28 GiB，属于限制超分。这组四行数字是改过输入后的结果，不是打开即得。</p>
+<h2 id="results">计算结果汇总</h2>
+<table><thead><tr><th>项目</th><th>默认结果</th></tr></thead><tbody>
+<tr><td>节点 / 预留 / 可分配</td><td>16 GiB / 2 GiB / 14 GiB</td></tr>
+<tr><td>请求合计 / 限制合计</td><td>8 GiB / 8 GiB</td></tr>
+<tr><td>剩余</td><td>6 GiB</td></tr>
+<tr><td>请求利用率</td><td>57.14%</td></tr>
+<tr><td>请求是否放得下</td><td>是</td></tr>
+<tr><td>限制是否超分</td><td>否</td></tr>
+</tbody></table>
+<h2 id="status">状态、告警与风险解读</h2>
+<p>请求合计高于可分配时，调度器不能放置这套规划，这是放不下。请求放得下、但限制高于可分配，或限制留空时，页面报告限制超分。超分是风险，不是调度失败。</p>
+<p>超分预设仍用 16 GiB 和 2 GiB 预留，改成 10 个副本、请求 0.5 GiB、限制 2 GiB。请求合计 5 GiB，放得下。限制合计 20 GiB，超过 14 GiB 可分配内存。</p>
+<h2 id="standards">工程标准与常用门限</h2>
+<p>Kubernetes 文档把请求写成调度预留，把限制写成使用上限。可分配内存是扣除 kube 预留、系统预留和驱逐阈值之后的节点容量。这台计算器不自动填写这些预留，预留栏就是你输入的值。</p>
+<p>放得下的判定是请求合计 ≤ 可分配。引擎里没有另设利用率目标。</p>
+<h2 id="boundary">边界条件与多场景对比</h2>
+<p>放不下预设使用 8 GiB 可分配，以及 5 个副本、请求和限制都是 2 GiB。请求合计 10 GiB，剩余 −2 GiB，利用率 125%，请求放不下。</p>
+<p>这项节点校核不能代替内存条选型、CPU 或 Pod CIDR。那些分别在主机内存、vCPU 和 Kubernetes 地址工具里核对。</p>
+<h2 id="faq">常见问题</h2><details><summary>默认可分配内存是多少？</summary><p>打开后默认是 16 GiB 节点、2 GiB 预留，可分配 14 GiB。8 个 1 GiB 请求占用 8 GiB，剩余 6 GiB。</p></details><details><summary>什么时候请求放得下，限制仍然超分？</summary><p>请求合计不超过可分配时，请求放得下。限制合计高于可分配，或任一使用中的行限制留空时，属于限制超分。</p></details><details><summary>内存限制留空表示什么？</summary><p>限制留空表示无上限，不是 0。这时限制合计没有上限，即使请求放得下，页面也会报告限制超分。</p></details><details><summary>请求合计放得下，能否证明节点不会 OOM？</summary><p>不能。放得下只说明调度器能预留这些请求。限制高于可分配，或缺少限制，节点仍可能超分。</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-kubernetes-node-memory-requests-limits-guide" aria-label="相关工程工具与指南"><h2 id="related">相关工程工具与指南</h2><ul><li><a href="../../../tools/kubernetes-memory-planner/zh/">复算可分配内存、请求和限制</a></li><li><a href="../../../tools/server-memory-planner/zh/">先配主机内存条再扣节点预留</a></li><li><a href="../server-vcpu-and-nic-ports/">CPU 和网卡端口仍是另一项主机核对</a></li><li><a href="../raid-write-penalty-storage-iops-guide/">存储 IOPS 不能代替节点内存是否放得下</a></li><li><a href="../../topics/memory-planning/">服务器与内存规划专题</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="本页"><strong>本页</strong><ul><li><a href="#formula">核心计算公式</a></li><li><a href="#case">默认算例与四行示例</a></li><li><a href="#results">计算结果汇总</a></li><li><a href="#status">状态、告警与风险解读</a></li><li><a href="#standards">工程标准与常用门限</a></li><li><a href="#boundary">边界条件与多场景对比</a></li><li><a href="#faq">常见问题</a></li><li><a href="#related">相关工程工具与指南</a></li></ul></aside></div><p class="hub-return">属于<a href="../../topics/memory-planning/">服务器与内存规划</a>专题。</p></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>

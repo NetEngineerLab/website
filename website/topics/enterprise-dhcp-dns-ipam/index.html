@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-nel-locale="en" data-nel-route="topics/enterprise-dhcp-dns-ipam/">
+<head>
+<meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DHCP Scope, DNS TTL and IPv6 Address Planning | NetEngineerLab</title>
+<meta name="description" content="Size a DHCP scope, convert DNS TTL to cache time, then check subnet, VLAN and IPv6 or NAT address plans.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetEngineerLab">
+<meta property="og:title" content="DHCP Scope, DNS TTL and IPv6 Address Planning | NetEngineerLab">
+<meta property="og:description" content="Size a DHCP scope, convert DNS TTL to cache time, then check subnet, VLAN and IPv6 or NAT address plans.">
+<meta property="og:url" content="https://netengineerlab.com/topics/enterprise-dhcp-dns-ipam/">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/guide.css?v=c1ccd0f51d77">
+<meta name="twitter:title" content="DHCP Scope, DNS TTL and IPv6 Address Planning | NetEngineerLab">
+<meta name="twitter:description" content="Size a DHCP scope, convert DNS TTL to cache time, then check subnet, VLAN and IPv6 or NAT address plans.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://netengineerlab.com/topics/"},{"@type":"ListItem","position":3,"name":"Enterprise DHCP Scopes, DNS TTL and IPv6/NAT Planning","item":"https://netengineerlab.com/topics/enterprise-dhcp-dns-ipam/"}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../assets/css/site-pages-v2.css?v=20261105-v2">
+<link rel="stylesheet" href="../../assets/css/editorial-fresh.css?v=20261206-callout">
+<script type="application/ld+json" data-nel-schema="collection">{"@context":"https://schema.org","@type":"CollectionPage","name":"DHCP Scope, DNS TTL and IPv6 Address Planning | NetEngineerLab","url":"https://netengineerlab.com/topics/enterprise-dhcp-dns-ipam/","description":"Size a DHCP scope, convert DNS TTL to cache time, then check subnet, VLAN and IPv6 or NAT address plans.","inLanguage":"en","hasPart":[{"@type":"WebPage","url":"https://netengineerlab.com/tools/dhcp-scope-capacity-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/dns-ttl-propagation-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/subnet-calculator/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/vlan-ip-capacity-planner/"},{"@type":"WebPage","url":"https://netengineerlab.com/tools/ipv6-nat-planner/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/ip-subnet-planning/"},{"@type":"WebPage","url":"https://netengineerlab.com/topics/cloud-kubernetes-addressing/"}]}</script>
+<link rel="stylesheet" href="../../assets/css/topic-hub.css?v=5a0cf14d3558">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"DHCP Scope, DNS TTL and IPv6 Address Planning | NetEngineerLab","url":"https://netengineerlab.com/topics/enterprise-dhcp-dns-ipam/","description":"Size a DHCP scope, convert DNS TTL to cache time, then check subnet, VLAN and IPv6 or NAT address plans.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="en">
+<meta name="nel-route" content="topics/enterprise-dhcp-dns-ipam/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/topics/enterprise-dhcp-dns-ipam/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/topics/enterprise-dhcp-dns-ipam/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/topics/enterprise-dhcp-dns-ipam/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/topics/enterprise-dhcp-dns-ipam/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/topics/enterprise-dhcp-dns-ipam/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/topics/enterprise-dhcp-dns-ipam/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/topics/enterprise-dhcp-dns-ipam/">
+<script type="application/ld+json" data-nel-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does a DHCP scope pass prove the DNS cache has expired?","acceptedAnswer":{"@type":"Answer","text":"No. DHCP capacity is leases and pool size. DNS TTL is how long a resolver may keep the old answer."}},{"@type":"Question","name":"Does a subnet split size the DHCP pool?","acceptedAnswer":{"@type":"Answer","text":"No. A subnet split gives usable hosts. The DHCP scope still has to reserve addresses and fit the client count."}}]}</script>
+<link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=cfe5034132d8">
+<script defer src="../../data/locales.js?v=82812e30c666"></script>
+<script defer src="../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
+</head>
+<body class="guide-page topic-hub-page guide-fresh">
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Network Engineering Intelligence Platform</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../" aria-current="page">Topics</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">English</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/topics/enterprise-dhcp-dns-ipam/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>English</small></a><a class="language-option" role="menuitem" href="/zh/topics/enterprise-dhcp-dns-ipam/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinese</small></a><a class="language-option" role="menuitem" href="/es/topics/enterprise-dhcp-dns-ipam/" lang="es" hreflang="es"><span>Español</span><small>Spanish</small></a><a class="language-option" role="menuitem" href="/id/topics/enterprise-dhcp-dns-ipam/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesian</small></a><a class="language-option" role="menuitem" href="/pt-br/topics/enterprise-dhcp-dns-ipam/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Brazilian Portuguese</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END -->
+<nav class="topic-hub-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">›</span><a href="../">Topics</a><span aria-hidden="true">›</span><span aria-current="page">Enterprise DHCP Scopes, DNS TTL and IPv6/NAT Planning</span></nav>
+<main class="guide-shell" id="main">
+<section class="guide-hero">
+  <p class="eyebrow">Addressing</p>
+  <h1>Enterprise DHCP Scopes, DNS TTL and IPv6/NAT Planning</h1>
+  <p class="guide-lead">Start with DHCP lease capacity. DNS TTL is cache time, not a cutover clock. Subnet, VLAN and IPv6 or NAT plans are separate address checks.</p>
+  <div class="guide-meta"><span>DHCP</span><span>DNS TTL</span><span>Subnet</span><span>VLAN</span><span>IPv6</span></div>
+</section>
+<section class="topic-tools" aria-label="RELATED TOOL"><div><span class="eyebrow">RELATED TOOL</span><strong>DHCP Scope Capacity Calculator</strong><p>Turn an IPv4 prefix, reserved addresses, peak clients, lease time and a utilization threshold into DHCP pool size and status.</p></div><a href="../../tools/dhcp-scope-capacity-calculator/">Open tool →</a></section>
+<section class="topic-tools" aria-label="RELATED TOOL"><div><span class="eyebrow">RELATED TOOL</span><strong>DNS TTL &amp; Propagation Time Calculator</strong><p>Estimate DNS cache expiry, propagation window and TTL change schedule.</p></div><a href="../../tools/dns-ttl-propagation-calculator/">Open tool →</a></section>
+<section class="topic-tools" aria-label="RELATED TOOL"><div><span class="eyebrow">RELATED TOOL</span><strong>IP Subnet Calculator</strong><p>Calculate IPv4, IPv6, CIDR, masks, broadcast ranges and host capacity, with VLSM planning.</p></div><a href="../../tools/subnet-calculator/">Open tool →</a></section>
+<section class="topic-tools" aria-label="RELATED TOOL"><div><span class="eyebrow">RELATED TOOL</span><strong>VLAN &amp; IP Subnet Capacity Planner</strong><p>Plan VLAN count, IPv4 prefix, address capacity and growth headroom.</p></div><a href="../../tools/vlan-ip-capacity-planner/">Open tool →</a></section>
+<section class="topic-tools" aria-label="RELATED TOOL"><div><span class="eyebrow">RELATED TOOL</span><strong>IPv6 &amp; NAT Planning Calculator</strong><p>Plan IPv6 prefixes, NAT44 capacity, deterministic CGNAT blocks, NAT64 and DNS64 addressing.</p></div><a href="../../tools/ipv6-nat-planner/">Open tool →</a></section>
+<div class="guide-layout">
+<article class="guide-article">
+  <h2 id="start">Start here</h2>
+  <p>Enter pool size, lease time and client count in <a href="../../tools/dhcp-scope-capacity-calculator/">DHCP Scope Capacity Calculator</a>. Convert the record TTL in <a href="../../tools/dns-ttl-propagation-calculator/">DNS TTL and Propagation Time Calculator</a>. Split the prefix in <a href="../../tools/subnet-calculator/">IP Subnet Calculator</a>, then check VLAN host counts in <a href="../../tools/vlan-ip-capacity-planner/">VLAN and IP Subnet Capacity Planner</a>. Dual-stack or translation plans use <a href="../../tools/ipv6-nat-planner/">IPv6 and NAT Planning Calculator</a>.</p>
+  <h2 id="checks">What to check</h2>
+  <p>DHCP capacity comes from pool size, reservations, lease time and client count. DNS TTL is how long a resolver may keep the old answer. A subnet split gives network, broadcast and usable hosts. VLAN capacity checks whether the planned hosts fit the chosen prefixes. IPv6 and NAT planning is a separate address-family check. A DHCP pass does not prove the DNS cache has expired.</p>
+  <h2 id="sequence">Check order</h2>
+  <ol><li>Write pool size, lease time and client count.</li><li>Read DHCP scope utilization and remaining leases.</li><li>Convert the DNS TTL to cache time.</li><li>Split the IPv4 prefix and count usable hosts.</li><li>Check VLAN capacity, then IPv6 or NAT address plans.</li></ol>
+  <h2 id="tasks">Choose the check</h2>
+  <ul><li><strong>Size the DHCP scope</strong> Use <a href="../../tools/dhcp-scope-capacity-calculator/">DHCP Scope Capacity Calculator</a> for pool, lease and clients.</li><li><strong>Convert DNS TTL</strong> Use <a href="../../tools/dns-ttl-propagation-calculator/">DNS TTL and Propagation Time Calculator</a> for cache time.</li><li><strong>Split the prefix</strong> Use <a href="../../tools/subnet-calculator/">IP Subnet Calculator</a> for network and usable hosts.</li><li><strong>Check VLAN capacity</strong> Use <a href="../../tools/vlan-ip-capacity-planner/">VLAN and IP Subnet Capacity Planner</a> for planned hosts.</li><li><strong>Plan IPv6 or NAT</strong> Use <a href="../../tools/ipv6-nat-planner/">IPv6 and NAT Planning Calculator</a> for the other address family.</li></ul>
+  <h2 id="calculators">Open a calculator</h2>
+  <div class="guide-related-grid"><a href="../../tools/dhcp-scope-capacity-calculator/"><strong>DHCP Scope Capacity Calculator</strong><br>Turn an IPv4 prefix, reserved addresses, peak clients, lease time and a utilization threshold into DHCP pool size and status.</a><a href="../../tools/dns-ttl-propagation-calculator/"><strong>DNS TTL &amp; Propagation Time Calculator</strong><br>Estimate DNS cache expiry, propagation window and TTL change schedule.</a><a href="../../tools/subnet-calculator/"><strong>IP Subnet Calculator</strong><br>Calculate IPv4, IPv6, CIDR, masks, broadcast ranges and host capacity, with VLSM planning.</a><a href="../../tools/vlan-ip-capacity-planner/"><strong>VLAN &amp; IP Subnet Capacity Planner</strong><br>Plan VLAN count, IPv4 prefix, address capacity and growth headroom.</a><a href="../../tools/ipv6-nat-planner/"><strong>IPv6 &amp; NAT Planning Calculator</strong><br>Plan IPv6 prefixes, NAT44 capacity, deterministic CGNAT blocks, NAT64 and DNS64 addressing.</a></div>
+  <h2 id="sources">Sources</h2>
+  <p>These references define the terms in the calculation. Open the document and compare it with the numbers you enter.</p>
+  <ul><li><a href="https://www.rfc-editor.org/rfc/rfc2131">RFC 2131</a>. DHCP lease and scope behavior.</li><li><a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035</a>. DNS TTL as a cache lifetime.</li></ul>
+  <h2 id="boundary">Boundary</h2>
+  <p>LAN prefix division stays aligned with <a href="../ip-subnet-planning/">IP and subnet planning</a>. VPC and pod CIDRs stay on <a href="../cloud-kubernetes-addressing/">cloud and Kubernetes addressing</a>. This hub sizes DHCP, DNS TTL, VLAN hosts and IPv6 or NAT plans. The worked TTL cases are in <a href="../../guides/dns-ttl-explained/">DNS TTL explained</a>.</p>
+  <h2 id="faq">Frequently asked questions</h2>
+  <details><summary>Does a DHCP scope pass prove the DNS cache has expired?</summary><p>No. DHCP capacity is leases and pool size. DNS TTL is how long a resolver may keep the old answer.</p></details><details><summary>Does a subnet split size the DHCP pool?</summary><p>No. A subnet split gives usable hosts. The DHCP scope still has to reserve addresses and fit the client count.</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="topic-enterprise-dhcp-dns-ipam" aria-label="Reviewed engineering links"><h2>Reviewed engineering links</h2><ul><li><a href="../../tools/dhcp-scope-capacity-calculator/">Size the DHCP pool before the VLAN check</a></li><li><a href="../../tools/dns-ttl-propagation-calculator/">Convert DNS TTL to cache time</a></li><li><a href="../../tools/subnet-calculator/">Split the prefix and count usable hosts</a></li><li><a href="../../tools/vlan-ip-capacity-planner/">Check whether planned VLAN hosts fit</a></li><li><a href="../../tools/ipv6-nat-planner/">Plan IPv6 or NAT after the IPv4 split</a></li><li><a href="../../guides/dns-ttl-explained/">Read the worked DNS TTL cache cases</a></li><li><a href="../../guides/subnet-calculator-guide/">Follow the IPv4 subnet calculation method</a></li><li><a href="../../guides/vlan-ip-segmentation/">Keep VLAN host counts with the address plan</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article>
+<aside class="guide-toc" aria-label="On this page">
+  <strong>On this page</strong>
+  <a href="#main">Overview</a>
+  <a href="#start">Start here</a>
+  <a href="#checks">What to check</a>
+  <a href="#sequence">Check order</a>
+  <a href="#tasks">Choose the check</a>
+  <a href="#calculators">Open a calculator</a>
+  <a href="#sources">Sources</a>
+  <a href="#boundary">Boundary</a>
+  <a href="#faq">Frequently asked questions</a>
+</aside>
+</div>
+<section class="content-section"><h2>Related pages</h2><ul>
+<li><a href="../ip-subnet-planning/"><strong>IP and Subnet Planning</strong></a></li><li><a href="../cloud-kubernetes-addressing/"><strong>Cloud and Kubernetes Address Planning</strong></a></li>
+</ul></section>
+</main>
+<!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Professional online tools for telecom and network engineers.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Footer navigation">
+      <a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body>
+</html>
