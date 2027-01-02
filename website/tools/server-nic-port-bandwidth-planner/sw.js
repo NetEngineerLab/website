@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-server-nic-port-bandwidth-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-c3a4a787096c";
+const CACHE = "nel-server-nic-port-bandwidth-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-46aa420fec74";
 const CORE = [
   "./",
   "./index.html",

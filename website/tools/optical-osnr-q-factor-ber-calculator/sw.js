@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-optical-osnr-q-factor-ber-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-5b1cb45d0849";
+const CACHE = "nel-optical-osnr-q-factor-ber-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-a0b254852a75";
 const CORE = [
   "./",
   "./index.html",

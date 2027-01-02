@@ -73,71 +73,71 @@
 <section class="page-hero"><div class="page-hero-inner"><p class="eyebrow">ENGINEERING TOOL DIRECTORY</p><h1>工具中心</h1><p>现有<span data-tool-count>123</span>个光通信、PON、维护诊断、IP网络、通信电源及Wi-Fi规划工具已经完成。</p></div></section>
 <main class="section" id="main"><div class="filter-row"><button aria-pressed="true" class="filter active" data-filter="all" data-filter-label="全部">全部 <span class="filter-count" data-category-count="all">123</span></button><button aria-pressed="false" class="filter" data-filter="optical" data-filter-label="光通信">光通信 <span class="filter-count" data-category-count="optical">14</span></button><button aria-pressed="false" class="filter" data-filter="pon" data-filter-label="PON规划">PON规划 <span class="filter-count" data-category-count="pon">6</span></button><button aria-pressed="false" class="filter" data-filter="maintenance" data-filter-label="维护诊断">维护诊断 <span class="filter-count" data-category-count="maintenance">5</span></button><button aria-pressed="false" class="filter" data-filter="network" data-filter-label="IP网络">IP网络 <span class="filter-count" data-category-count="network">41</span></button><button aria-pressed="false" class="filter" data-filter="wireless" data-filter-label="无线与Wi-Fi">无线与Wi-Fi <span class="filter-count" data-category-count="wireless">14</span></button><button aria-pressed="false" class="filter" data-filter="transport" data-filter-label="传输网络">传输网络 <span class="filter-count" data-category-count="transport">5</span></button><button aria-pressed="false" class="filter" data-filter="operations" data-filter-label="运维与报告">运维与报告 <span class="filter-count" data-category-count="operations">7</span></button><button aria-pressed="false" class="filter" data-filter="power" data-filter-label="动力环境">动力环境 <span class="filter-count" data-category-count="power">17</span></button><button aria-pressed="false" class="filter" data-filter="memory" data-filter-label="内存">内存 <span class="filter-count" data-category-count="memory">10</span></button><button aria-pressed="false" class="filter" data-filter="server" data-filter-label="服务器">服务器 <span class="filter-count" data-category-count="server">4</span></button></div><p aria-live="polite" class="filter-status" data-filter-status="" data-template="共 {count} 个工具 · {category}" role="status">共 123 个工具 · 全部</p>
 <div class="tool-grid" data-mode="all" data-tool-grid=""><!-- NEL_TOOL_GRID_START --><article class="tool-card" data-category="optical">
-    <div class="tool-icon">FL</div><h2>光纤链路损耗计算器</h2><p>计算光纤、熔接、连接器、分光器及工程余量，输出物理损耗与设计损耗。</p>
+    <div class="tool-icon">FL</div><h2>光纤链路损耗计算器</h2><p>光纤每公里损耗等于衰减系数（dB/km）乘以长度，再叠加熔接、连接器和分光。0.35与0.25 dB/km是规划输入，不是光缆实测。</p>
     <div class="tool-tags"><span>光纤</span><span>链路损耗</span><span>工程预算</span></div>
     <a class="open" href="../fiber-loss/zh/">打开工具</a>
    </article><article class="tool-card" data-category="optical">
-    <div class="tool-icon">PB</div><h2>光功率预算计算器</h2><p>结合发送功率、接收灵敏度、光学代价和ODN损耗验证完整光链路预算。</p>
+    <div class="tool-icon">PB</div><h2>光功率预算计算器</h2><p>从发送功率减去光纤、连接器、熔接和分光损耗，核算GPON光链路预算，并与ONU灵敏度窗口比较。结果供开通前复核，并对照设备指标书。</p>
     <div class="tool-tags"><span>ODN</span><span>光功率</span><span>C+</span></div>
     <a class="open" href="../optical-power-budget/zh/">打开工具</a>
    </article><article class="tool-card" data-category="pon">
-    <div class="tool-icon">SP</div><h2>PON分光器损耗计算器</h2><p>支持一级、二级、三级分光级联，并计算总分光比、实际插入损耗和有效距离。</p>
+    <div class="tool-icon">SP</div><h2>PON分光器损耗计算器</h2><p>理想分光损耗按10 log10(N)计算。对照1:2至1:64的规划插入损耗，再计入光纤、连接器和熔接。本页计算分光器的插入损耗。</p>
     <div class="tool-tags"><span>PON</span><span>1:64</span><span>分光器</span></div>
     <a class="open" href="../pon-splitter-loss/zh/">打开工具</a>
    </article><article class="tool-card" data-category="maintenance">
-    <div class="tool-icon">RX</div><h2>ONU接收光功率诊断</h2><p>根据实测光功率、灵敏度和过载门限判断正常、弱光、过载或疑似无光。</p>
+    <div class="tool-icon">RX</div><h2>ONU接收光功率诊断工具</h2><p>把ONU实测收光与灵敏度、过载门限，以及光纤、分光、连接器和熔接后的预期dBm比较。这是收光核对，不是光功率预算，差值也不能定位故障。</p>
     <div class="tool-tags"><span>ONU</span><span>弱光</span><span>故障诊断</span></div>
     <a class="open" href="../onu-rx-power/zh/">打开工具</a>
    </article><article class="tool-card" data-category="pon">
-    <div class="tool-icon">KM</div><h2>PON最大传输距离计算器</h2><p>区分光预算最大距离和系统有效距离，并验证规划链路是否保留工程余量。</p>
+    <div class="tool-icon">KM</div><h2>PON最大传输距离计算器</h2><p>免费PON距离计算：按分光比、发送功率、接收灵敏度、光纤与分光损耗，即时算出GPON最大距离，并判断受光预算还是20 km系统距离限制。</p>
     <div class="tool-tags"><span>PON</span><span>最大距离</span><span>规划</span></div>
     <a class="open" href="../pon-distance/zh/">打开工具</a>
    </article><article class="tool-card" data-category="maintenance">
-    <div class="tool-icon">OT</div><h2>OTDR事件分析工具</h2><p>支持多事件录入、双波长对比，识别熔接、连接器、弯曲、断纤、鬼影及盲区影响。</p>
+    <div class="tool-icon">OT</div><h2>OTDR事件分析工具</h2><p>专业OTDR事件分析工具，识别熔接点、连接器、弯曲、断纤、鬼影和盲区影响，并生成维护建议。</p>
     <div class="tool-tags"><span>OTDR</span><span>双波长</span><span>维护诊断</span></div>
     <a class="open" href="../otdr-event/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
-    <div class="tool-icon">MT</div><h2>MTU与MSS计算器</h2><p>计算PPPoE、GRE、VXLAN、MPLS、IPsec和WireGuard封装后的有效MTU、TCP MSS与分片风险。</p>
+    <div class="tool-icon">MT</div><h2>MTU与MSS计算器</h2><p>专业MTU与MSS计算器，支持PPPoE、VLAN、GRE、VXLAN、MPLS、IPsec和WireGuard封装开销与分片风险分析。</p>
     <div class="tool-tags"><span>MTU</span><span>MSS</span><span>封装</span></div>
     <a class="open" href="../mtu-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
-    <div class="tool-icon">IP</div><h2>IP子网计算器</h2><p>计算IPv4、IPv6、CIDR、掩码、广播地址、主机容量，并支持VLSM地址规划。</p>
+    <div class="tool-icon">IP</div><h2>IP子网计算器</h2><p>计算IPv4的CIDR、子网掩码、通配符掩码、可用主机数和VLSM划分。本页另有IPv6前缀查看，主计算仍然是IPv4子网与主机容量。</p>
     <div class="tool-tags"><span>IPv4</span><span>IPv6</span><span>VLSM</span></div>
     <a class="open" href="../subnet-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
-    <div class="tool-icon">BW</div><h2>带宽与传输时间计算器</h2><p>计算文件传输时间、所需链路速率、并发用户容量和持续速率对应的数据量。</p>
+    <div class="tool-icon">BW</div><h2>文件传输时间与带宽计算器</h2><p>估算下载时间，并做传输速率与带宽单位互算。输入文件大小和 Mbps/Gbps，也可按完成窗口反算所需带宽。</p>
     <div class="tool-tags"><span>带宽</span><span>传输时间</span><span>并发容量</span></div>
     <a class="open" href="../bandwidth-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="power">
-    <div class="tool-icon">48</div><h2>-48V通信机房蓄电池续航计算器</h2><p>计算通信直流电池续航、所需容量、并联组数及恒功率负载电流变化。</p>
+    <div class="tool-icon">48</div><h2>-48V通信机房蓄电池续航计算器</h2><p>面向OLT、BBU、传输、核心交换机等通信设备的-48V蓄电池续航、容量及并联组数计算工具。</p>
     <div class="tool-tags"><span>-48V</span><span>蓄电池</span><span>续航</span></div>
     <a class="open" href="../48v-battery-runtime/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
-    <div class="tool-icon">N6</div><h2>IPv6与NAT规划计算器</h2><p>规划IPv6前缀、NAT44容量、CGNAT确定性端口块、NAT64及DNS64地址。</p>
+    <div class="tool-icon">N6</div><h2>IPv6与NAT规划计算器</h2><p>IPv6前缀、NAT44、CGNAT确定性端口块、NAT64及DNS64规划计算工具。</p>
     <div class="tool-tags"><span>IPv6</span><span>CGNAT</span><span>NAT64</span></div>
     <a class="open" href="../ipv6-nat-planner/zh/">打开工具</a>
    </article><article class="tool-card" data-category="wireless">
-    <div class="tool-icon">WF</div><h2>Wi-Fi覆盖与容量规划计算器</h2><p>估算双向射频覆盖、AP数量、用户容量、吞吐量及信道复用压力。</p>
+    <div class="tool-icon">WF</div><h2>Wi-Fi覆盖与容量规划计算器</h2><p>计算Wi-Fi覆盖半径、AP数量、用户容量、吞吐量和信道复用压力，支持Wi-Fi 5、6、6E和7。</p>
     <div class="tool-tags"><span>Wi-Fi 7</span><span>覆盖</span><span>容量</span></div>
     <a class="open" href="../wifi-coverage-capacity-planner/zh/">打开工具</a>
    </article><article class="tool-card" data-category="power">
-    <div class="tool-icon">PE</div><h2>PoE功率预算计算器</h2><p>按总功率、端口、网线损耗、工程余量和802.3af/at/bt等级规划PoE交换机。</p>
+    <div class="tool-icon">PE</div><h2>PoE功率预算计算器</h2><p>按设备负载、端口数、IEEE等级、线缆损耗和余量估算PoE交换机所需瓦数。这是交换机供电预算，不是摄像头的网络带宽或码率。请按峰值填写。</p>
     <div class="tool-tags"><span>PoE++</span><span>交换机选型</span><span>摄像头</span></div>
     <a class="open" href="../poe-power-budget-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="optical">
-    <div class="tool-icon">TR</div><h2>SFP与QSFP光模块兼容性查询</h2><p>检查SFP、SFP28、QSFP和QSFP28速率、通道、光纤、波长及光链路预算。</p>
+    <div class="tool-icon">TR</div><h2>SFP与QSFP光模块兼容性查询</h2><p>免费SFP光模块兼容性查询工具：检查SFP+与SFP28、QSFP+与QSFP28的速率、通道、单模多模光纤、波长、接口及光链路预算。</p>
     <div class="tool-tags"><span>SFP28</span><span>QSFP28</span><span>光链路预算</span></div>
     <a class="open" href="../sfp-qsfp-compatibility-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="wireless">
-    <div class="tool-icon">RF</div><h2>无线链路预算计算器</h2><p>计算无线链路EIRP、自由空间损耗、接收电平、衰落余量和菲涅尔区净空。</p>
+    <div class="tool-icon">RF</div><h2>无线链路预算计算器</h2><p>计算无线链路EIRP、自由空间路径损耗、接收电平、衰落余量和菲涅尔区净空。</p>
     <div class="tool-tags"><span>无线链路</span><span>FSPL</span><span>菲涅尔区</span></div>
     <a class="open" href="../wireless-link-budget-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="power">
-    <div class="tool-icon">VD</div><h2>网线PoE压降计算器</h2><p>计算PoE网线回路电阻、压降、远端电压、电流和功率损耗。</p>
+    <div class="tool-icon">VD</div><h2>PoE压降计算器：远端电压</h2><p>回答给定长度、线径和负载后的远端电压。PoE 交换机功率预算不能代替它，结果也不是摄像机数据吞吐量。</p>
     <div class="tool-tags"><span>PoE</span><span>压降</span><span>线规</span></div>
     <a class="open" href="../poe-voltage-drop-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="power">
-    <div class="tool-icon">RC</div><h2>网络机柜功耗与制冷量计算器</h2><p>计算机柜功耗、电流、制冷量、耗电量和电费。</p>
+    <div class="tool-icon">RC</div><h2>网络机柜功耗与制冷量计算器</h2><p>计算网络机柜功耗、电流、BTU制冷量、耗电量与电费。</p>
     <div class="tool-tags"><span>机柜功耗</span><span>制冷</span><span>BTU</span></div>
     <a class="open" href="../network-rack-power-cooling-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
@@ -145,119 +145,119 @@
     <div class="tool-tags"><span>VLAN</span><span>IPv4</span><span>Capacity</span></div>
     <a class="open" href="../vlan-ip-capacity-planner/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
-    <div class="tool-icon">UP</div><h2>交换机上联带宽与超售比计算器</h2><p>根据接入端口、利用率、并发率与冗余方式规划交换机上联带宽。</p>
+    <div class="tool-icon">UP</div><h2>交换机上联带宽与超售比计算器</h2><p>超售比＝接入线速÷正在转发的上联线速。48×1G配2×10G为2.4:1，该比例不是实测拥塞。</p>
     <div class="tool-tags"><span>Uplink</span><span>Oversubscription</span><span>Switch</span></div>
     <a class="open" href="../switch-uplink-oversubscription-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
-    <div class="tool-icon">DN</div><h2>DNS TTL与传播时间计算器</h2><p>估算DNS缓存到期、传播窗口与TTL变更时间表。</p>
+    <div class="tool-icon">DN</div><h2>DNS TTL与传播时间计算器</h2><p>TTL 300＝5分钟，600＝10分钟，3600＝1小时，14400＝4小时，86400＝24小时。换算DNS缓存到期时间。</p>
     <div class="tool-tags"><span>DNS</span><span>TTL</span><span>Propagation</span></div>
     <a class="open" href="../dns-ttl-propagation-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
-    <div class="tool-icon">AC</div><h2>多厂商ACL生成与验证工具</h2><p>生成、转换并验证Cisco IOS、华为VRP、H3C Comware和Juniper Junos IPv4 ACL。</p>
+    <div class="tool-icon">AC</div><h2>多厂商 ACL 生成与验证工具</h2><p>在浏览器本地生成、转换并验证 Cisco IOS、华为 VRP、H3C Comware 和 Juniper Junos IPv4 ACL，提供确定性检查与行号证据。</p>
     <div class="tool-tags"><span>ACL</span><span>Firewall</span><span>Configuration</span></div>
     <a class="open" href="../acl-generator-validator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
-    <div class="tool-icon">MP</div><h2>网络变更规划与MOP生成器</h2><p>解析现网配置，对齐LAG/VLAN目标意图，生成最小变更与回退命令、风险评分、MOP，并自动评估变更后验证输出。</p>
+    <div class="tool-icon">MP</div><h2>网络变更规划与MOP生成器</h2><p>粘贴现网配置并输入目标LAG/VLAN变更，自动生成最小差异、风险评分、MOP、回退配置，并评估变更后验证输出。</p>
     <div class="tool-tags"><span>Change</span><span>MOP</span><span>Automation</span></div>
     <a class="open" href="../network-change-planner-mop-generator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="power">
-    <div class="tool-icon">PU</div><h2>数据中心PUE与能效分析器</h2><p>在同一周期和同一边界内，用数据中心总能耗除以IT设备能耗来计算PUE。</p>
+    <div class="tool-icon">PU</div><h2>数据中心 PUE 与能效分析器</h2><p>按数据中心PUE计算公式，用总能耗除以IT能耗，对照能效分级并在线计算。kW与kWh请分开填写。</p>
     <div class="tool-tags"><span>PUE</span><span>数据中心</span><span>能效</span></div>
     <a class="open" href="../pue-data-center-energy-efficiency/zh/">打开工具</a>
    </article><article class="tool-card" data-category="power">
-    <div class="tool-icon">PV</div><h2>通信站点光伏发电与储能配置计算器</h2><p>面向并网混合或离网站点计算通信负载、光伏阵列、储能续航、供电平衡、经济性和减排。</p>
+    <div class="tool-icon">PV</div><h2>通信站点光伏发电与储能配置计算器</h2><p>根据通信站点负载、峰值日照、系统损耗、备电目标和经济参数，计算光伏阵列、储能、发电平衡与节能减排。</p>
     <div class="tool-tags"><span>光伏</span><span>储能</span><span>通信电源</span></div>
     <a class="open" href="../telecom-solar-battery-sizing-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="power">
-    <div class="tool-icon">DG</div><h2>油机油耗与应急续航计算器</h2><p>根据油机厂家负载油耗曲线，计算通信站点分时油耗、油箱续航、保障油量、补油次数及电池协同。</p>
+    <div class="tool-icon">DG</div><h2>油机油耗与应急续航计算器</h2><p>根据厂商负载曲线和通信站点负载估算油耗、停电续航、补给和燃油储备。</p>
     <div class="tool-tags"><span>油机</span><span>柴油</span><span>通信电源</span></div>
     <a class="open" href="../generator-fuel-runtime-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="power">
-    <div class="tool-icon">DC</div><h2>通信开关电源与整流模块容量配置计算器</h2><p>计算通信开关电源整流模块数量、电池回充电流、N+1/N+2冗余、故障余量、交流输入需求与扩容空间。</p>
+    <div class="tool-icon">DC</div><h2>通信开关电源与整流模块容量配置计算器</h2><p>计算通信开关电源整流模块、电池回充峰值、N+1/N+2冗余、故障余量、交流输入需求与扩容空间。</p>
     <div class="tool-tags"><span>整流模块</span><span>-48V</span><span>N+1</span></div>
     <a class="open" href="../telecom-rectifier-dc-power-sizing/zh/">打开工具</a>
    </article><article class="tool-card" data-category="power">
-    <div class="tool-icon">CB</div><h2>通信站点 AC/DC 电源容量与空开配置工具</h2><p>根据负载、电压、相制、功率因数、效率、工程余量和降额条件估算通信站点交流馈电、空开、直流支路及导体电流。</p>
+    <div class="tool-icon">CB</div><h2>通信站点 AC/DC 电源容量与空开配置工具</h2><p>根据负载、电压、相制、功率因数、效率、工程余量和降额条件估算通信站点 AC/DC 馈电与空开规划电流。</p>
     <div class="tool-tags"><span>交流馈电</span><span>空开</span><span>直流支路</span></div>
     <a class="open" href="../telecom-ac-dc-breaker-sizing/zh/">打开工具</a>
    </article><article class="tool-card" data-category="power">
-    <div class="tool-icon">UPS</div><h2>UPS容量与电池后备时间计算器</h2><p>计算UPS kW/kVA容量、模块冗余、电池后备时间、老化/温度修正、回充需求与旁路电流。</p>
+    <div class="tool-icon">UPS</div><h2>UPS容量与电池续航计算器</h2><p>根据关键负载、功率因数、效率、老化和冗余，规划 UPS 的 kW/kVA 容量与模块化 N+1，并估算电池后备时间；也可按目标续航反算。结果为规划值，需用厂家曲线复核。</p>
     <div class="tool-tags"><span>UPS</span><span>电池续航</span><span>N+1</span></div>
     <a class="open" href="../ups-capacity-battery-runtime-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="power">
-    <div class="tool-icon">HVAC</div><h2>数据中心制冷负荷与精密空调容量计算器</h2><p>根据IT及设施热源计算数据中心显热负荷、N+1精密空调容量、BTU/h、冷吨和风量。</p>
+    <div class="tool-icon">HVAC</div><h2>数据中心制冷负荷与精密空调容量计算器</h2><p>根据IT发热、UPS/PDU损耗、人员照明、围护结构、工程余量与冗余，计算数据中心显热负荷、精密空调台数、BTU/h、冷吨和风量。</p>
     <div class="tool-tags"><span>数据中心制冷</span><span>精密空调</span><span>N+1</span></div>
     <a class="open" href="../data-center-cooling-load-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="power">
-    <div class="tool-icon">DC</div><h2>直流电源系统效率与整流模块均流分析器</h2><p>分析通信直流电源整流模块均流偏差、模块负载、冗余、实测转换效率与在线模块运行质量。</p>
+    <div class="tool-icon">DC</div><h2>直流电源系统效率与整流模块均流分析器</h2><p>分析通信直流电源整流模块均流偏差、模块负载、N+1冗余、直流输出、实测转换效率、损耗和在线模块运行质量。</p>
     <div class="tool-tags"><span>整流模块</span><span>均流</span><span>直流效率</span></div>
     <a class="open" href="../dc-plant-efficiency-load-sharing/zh/">打开工具</a>
    </article><article class="tool-card" data-category="power">
-    <div class="tool-icon">AIR</div><h2>数据中心气流组织与冷热通道规划工具</h2><p>规划机柜风量、旁路风与热回流控制、CRAH/CRAC风量、显冷量、冷热通道封闭效果和N+1冗余。</p>
+    <div class="tool-icon">AIR</div><h2>数据中心气流组织与冷热通道规划工具</h2><p>根据机柜热负荷、送回风温差、旁路风、热回流、CRAC/CRAH风量与显冷量规划冷热通道、封闭效果和N+1余量。</p>
     <div class="tool-tags"><span>数据中心气流</span><span>冷热通道</span><span>CRAH</span></div>
     <a class="open" href="../data-center-airflow-containment-planner/zh/">打开工具</a>
    </article><article class="tool-card" data-category="power">
-    <div class="tool-icon">ATS</div><h2>油机 + UPS 切换与不间断供电保障规划器</h2><p>规划市电故障后的UPS跨越、油机启动重试、ATS切换、容量冗余与关键负载供电连续性。</p>
+    <div class="tool-icon">ATS</div><h2>油机 + UPS 切换与不间断供电保障规划器</h2><p>规划市电故障后UPS跨越、油机启动重试、ATS切换、容量冗余与不间断供电时间链。</p>
     <div class="tool-tags"><span>UPS跨越</span><span>油机切换</span><span>ATS</span></div>
     <a class="open" href="../generator-ups-transfer-ride-through-planner/zh/">打开工具</a>
    </article><article class="tool-card" data-category="transport">
-    <div class="tool-icon">TR</div><h2>传输环优化与保护风险分析器</h2><p>建立传输环业务模型，模拟N-1链路故障，识别保护倒换瓶颈、风险和扩容优化效果。</p>
+    <div class="tool-icon">TR</div><h2>传输环优化与保护风险分析器</h2><p>模拟传输环业务承载与N-1链路故障，识别保护倒换后的瓶颈、风险和扩容优化效果。</p>
     <div class="tool-tags"><span>传输环</span><span>N-1保护</span><span>容量优化</span></div>
     <a class="open" href="../transmission-ring-optimization-risk-analyzer/zh/">打开工具</a>
    </article><article class="tool-card" data-category="transport">
-    <div class="tool-icon">OLT</div><h2>OLT双上联容量、传输波道与MSE端口规划工具</h2><p>计算OLT双上联端口、传输波道、MSE端口和板卡资源，并校验单边故障承载与双路由独立性。</p>
+    <div class="tool-icon">OLT</div><h2>OLT双上联、传输波道与 MSE 端口规划</h2><p>计算OLT双上联、传输波道、MSE端口和板卡资源，并校验单边故障100%承载与双路由独立性。</p>
     <div class="tool-tags"><span>OLT双上联</span><span>传输波道</span><span>MSE端口</span></div>
     <a class="open" href="../olt-dual-uplink-transport-mse-planner/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
-    <div class="tool-icon">DC</div><h2>数据中心网络收敛比与 Fabric 容量规划器</h2><p>规划 Leaf-Spine 和三层数据中心的收敛比、东西向/南北向业务、Spine N-1、瓶颈与增长容量。</p>
+    <div class="tool-icon">DC</div><h2>数据中心网络收敛比与 Fabric 容量规划器</h2><p>计算 Leaf-Spine、接入-汇聚-核心多层收敛比、东西向/南北向流量、Spine N-1 容量、瓶颈与增长扩容需求。</p>
     <div class="tool-tags"><span>数据中心Fabric</span><span>收敛比</span><span>Leaf-Spine</span></div>
     <a class="open" href="../data-center-network-convergence-fabric-capacity-planner/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
-    <div class="tool-icon">RISK</div><h2>网络风险与隐患评估报告生成器</h2><p>筛查五类网络现场风险，保留未知项，对比整改前后风险，并落实整改责任。</p>
+    <div class="tool-icon">RISK</div><h2>网络风险与隐患评估报告生成器</h2><p>使用可追溯的整改前后风险评分、关键规则覆盖、责任人与复核日期评估网络现场隐患。</p>
     <div class="tool-tags"><span>风险评估</span><span>隐患排查</span><span>整改闭环</span></div>
     <a class="open" href="../network-risk-hidden-hazard-assessment-generator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="optical">
-    <div class="tool-icon">ODF</div><h2>ODF / ODN 光纤资源与分光规划器</h2><p>比较 ODF/ODN 资源方案，计算 PON 端口、分光器、纤芯、ODF 容量、资源缺口与规划 BOM。</p>
+    <div class="tool-icon">ODF</div><h2>ODF / ODN 光纤资源与分光规划器</h2><p>比较 A/B/C 分光资源方案，计算 PON 端口、分光器、纤芯、ODF 容量、资源缺口与规划 BOM。</p>
     <div class="tool-tags"><span>ODF</span><span>ODN</span><span>光纤资源</span></div>
     <a class="open" href="../odf-odn-resource-planner/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
-    <div class="tool-icon">OSPF</div><h2>OSPF Cost计算器</h2><p>根据参考带宽计算OSPF接口Cost，比较路径总成本并识别ECMP候选。</p>
+    <div class="tool-icon">OSPF</div><h2>OSPF Cost 计算器</h2><p>根据参考带宽计算OSPF接口Cost，比较路径成本并识别ECMP候选。所有计算在浏览器本地完成。</p>
     <div class="tool-tags"><span>OSPF</span><span>路由</span><span>ECMP</span></div>
     <a class="open" href="../ospf-cost-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
-    <div class="tool-icon">FC</div><h2>网络容量增长预测规划器</h2><p>根据实测利用率预测网络增长、扩容时机和目标容量。</p>
+    <div class="tool-icon">FC</div><h2>网络容量增长预测规划器</h2><p>根据实测忙时需求、复合增长率、峰值余量和扩容阈值预测网络容量。</p>
     <div class="tool-tags"><span>容量</span><span>预测</span><span>规划</span></div>
     <a class="open" href="../network-capacity-forecast-planner/zh/">打开工具</a>
    </article><article class="tool-card" data-category="operations">
-    <div class="tool-icon">ER</div><h2>工程报告与批量导出中心</h2><p>汇总网络工具结果，生成可追溯工程报告、MOP、复核检查表和批量台账。</p>
+    <div class="tool-icon">ER</div><h2>工程报告与批量导出中心</h2><p>汇总多个网络工程工具的结果，生成可追溯工程报告、MOP、复核检查表和结果台账。支持本地导入 JSON/CSV 与批量导出。</p>
     <div class="tool-tags"><span>工程报告</span><span>MOP</span><span>批量导出</span></div>
     <a class="open" href="../engineering-report-batch-export-center/zh/">打开工具</a>
    </article><article class="tool-card" data-category="optical">
-    <div class="tool-icon">LY</div><h2>光纤时延计算器</h2><p>根据距离、群折射率、设备时延和串行化时延计算光纤单向时延与往返 RTT。</p>
+    <div class="tool-icon">LY</div><h2>光纤时延计算器</h2><p>按距离计算光纤单向时延和RTT。单模约4.9微秒/公里，100公里约0.49毫秒，可加路由系数、设备时延和串行化。</p>
     <div class="tool-tags"><span>光纤</span><span>时延</span><span>RTT</span></div>
     <a class="open" href="../fiber-latency-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="optical">
-    <div class="tool-icon">CD</div><h2>色散计算器</h2><p>计算 G.652 色散系数、累积与残余色散以及色散受限链路长度。</p>
+    <div class="tool-icon">CD</div><h2>色散计算器</h2><p>1550 nm 的色度色散系数约为 17 ps/(nm·km)。再用 G.652 的 D(λ) 公式计算 ps/nm、补偿后的残余色散和脉冲展宽。</p>
     <div class="tool-tags"><span>光纤</span><span>色散</span><span>DWDM</span></div>
     <a class="open" href="../chromatic-dispersion-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="optical">
-    <div class="tool-icon">PM</div><h2>偏振模色散（PMD）预算计算器</h2><p>根据 PMD 系数计算光纤与链路平均 DGD，对比码元周期容限并求 PMD 受限距离。</p>
+    <div class="tool-icon">PM</div><h2>偏振模色散（PMD）预算计算器</h2><p>平均DGD = PMD系数 × √km。0.20 ps/√km 在 80 km 为 1.79 ps，再与码元周期比较，判断是否达到PMD受限距离。</p>
     <div class="tool-tags"><span>光纤</span><span>PMD</span><span>DGD</span></div>
     <a class="open" href="../pmd-budget-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
-    <div class="tool-icon">SD</div><h2>以太网串行化时延计算器</h2><p>计算以太网链路的单跳与多跳串行化时延、线路占用时间、最大帧速率和二层效率。</p>
+    <div class="tool-icon">SD</div><h2>以太网串行化时延计算器</h2><p>按帧长和链路速率计算以太网串行化时延、每秒帧数和线路占用时间，包含前导码、帧间隙，以及存储转发的逐跳时延。用于评估逐跳的转发延迟。</p>
     <div class="tool-tags"><span>以太网</span><span>时延</span><span>包速率</span></div>
     <a class="open" href="../ethernet-serialization-delay-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
-    <div class="tool-icon">ST</div><h2>STP 路径开销计算器</h2><p>计算两条候选路径的 802.1D/802.1Q 端口开销与根路径开销，判断生成树优选路径。</p>
+    <div class="tool-icon">ST</div><h2>根路径开销计算器与STP开销表</h2><p>1 Gbps根路径开销：长开销20,000，短开销4。查STP开销表，把两条路径相加，看生成树优选哪一条路径。</p>
     <div class="tool-tags"><span>STP</span><span>交换</span><span>路径开销</span></div>
     <a class="open" href="../stp-path-cost-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
-    <div class="tool-icon">AR</div><h2>All-Reduce 流量估算器</h2><p>估算模型梯度环形 All-Reduce 的每卡与全网流量、单次耗时和总线带宽。</p>
+    <div class="tool-icon">AR</div><h2>All-Reduce 流量估算器</h2><p>估算分布式 GPU 训练的环形 All-Reduce 流量：每卡发送字节（2(N−1)/N × 缓冲区）、全网流量、带宽与时延耗时、算法带宽和 NCCL 总线带宽。</p>
     <div class="tool-tags"><span>AI</span><span>GPU</span><span>All-Reduce</span></div>
     <a class="open" href="../all-reduce-traffic-estimator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
-    <div class="tool-icon">RS</div><h2>路由汇总计算器</h2><p>把多条 IPv4 或 IPv6 前缀收成更少的汇总路由，并标出已被覆盖的重复前缀。</p>
+    <div class="tool-icon">RS</div><h2>路由汇总计算器</h2><p>把多条 IPv4 或 IPv6 前缀收成更少的汇总路由，并标出已被覆盖的重复前缀。汇总可能盖住未列出的地址，发布前要核对。</p>
     <div class="tool-tags"><span>IPv4</span><span>IPv6</span><span>路由汇总</span></div>
     <a class="open" href="../route-summarization-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="optical">
@@ -281,19 +281,19 @@
     <div class="tool-tags"><span>M/M/1</span><span>排队</span><span>时延</span></div>
     <a class="open" href="../mm1-queue-delay-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="operations">
-    <div class="tool-icon">AV</div><h2>路径可用度计算器</h2><p>把相互独立的串联或并联可用度合成，或把 MTBF 与 MTTR 换成可用度和年停机时间。</p>
+    <div class="tool-icon">AV</div><h2>端到端路径可用度计算器</h2><p>把相互独立的串联或并联可用度合成，或把 MTBF 与 MTTR 换成可用度和年停机时间。</p>
     <div class="tool-tags"><span>可用度</span><span>MTBF</span><span>冗余</span></div>
     <a class="open" href="../path-availability-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="power">
-    <div class="tool-icon">FD</div><h2>直流馈电线压降计算器</h2><p>按电流、长度、铜截面积和温度估算单程或往返直流馈电线压降。</p>
+    <div class="tool-icon">FD</div><h2>直流馈电线电压降计算器</h2><p>按电流、长度、铜截面积和温度估算单程或往返直流馈电线压降。</p>
     <div class="tool-tags"><span>直流系统</span><span>压降</span><span>铜导体</span></div>
     <a class="open" href="../dc-feeder-voltage-drop-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="power">
-    <div class="tool-icon">PF</div><h2>通道几何填充率计算器</h2><p>用电缆组的圆面积和圆形通道内截面积比较几何填充率。</p>
+    <div class="tool-icon">PF</div><h2>电缆通道几何填充率计算器</h2><p>用电缆组的圆面积和圆形通道内截面积比较几何填充率。</p>
     <div class="tool-tags"><span>导管</span><span>填充率</span><span>通道</span></div>
     <a class="open" href="../pathway-fill-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
-    <div class="tool-icon">CD</div><h2>铜缆传播时延计算器</h2><p>用你输入的长度和速度系数计算铜缆单向传播时延。</p>
+    <div class="tool-icon">CD</div><h2>铜缆单向传播时延计算器</h2><p>用你输入的长度和速度系数计算铜缆单向传播时延。</p>
     <div class="tool-tags"><span>时延</span><span>速度系数</span><span>铜缆</span></div>
     <a class="open" href="../copper-propagation-delay-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="wireless">
@@ -309,43 +309,43 @@
     <div class="tool-tags"><span>RAID</span><span>存储</span><span>录像</span></div>
     <a class="open" href="../raid-storage-capacity-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="memory">
-    <div class="tool-icon">RC</div><h2>内存容量计算器</h2><p>规划台式机、NAS 和服务器内存：条数乘以单条容量、主板上限、利用率、剩余容量、多服务器合计，以及基本的虚拟机内存需求。</p>
+    <div class="tool-icon">RC</div><h2>内存容量计算器</h2><p>用内存条数量乘以单条容量，规划台式机、NAS 和服务器内存。对照 GB 与 GiB、主板上限、利用率、剩余容量、多服务器合计和基本虚拟机需求。</p>
     <div class="tool-tags"><span>内存</span><span>内存条</span><span>容量</span></div>
     <a class="open" href="../ram-capacity-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="memory">
-    <div class="tool-icon">MB</div><h2>内存带宽与通道计算器</h2><p>按传输速率、总线位宽和通道数计算 DDR 理论带宽，并估算传输时间与带宽利用率。</p>
+    <div class="tool-icon">MB</div><h2>内存带宽与通道计算器</h2><p>DDR 理论带宽等于传输速率乘以总线位宽再乘以通道数，然后除以 8。64 位总线、双通道的 DDR5-5600 是 89.60 GB/s。</p>
     <div class="tool-tags"><span>DDR</span><span>带宽</span><span>通道</span></div>
     <a class="open" href="../memory-bandwidth-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="memory">
-    <div class="tool-icon">RL</div><h2>内存延迟与 DDR 速率计算器</h2><p>把 CAS、tRCD、tRP 和 tRAS 换成纳秒，并把 DDR 的 MT/s 传输速率换成内存时钟 MHz。</p>
+    <div class="tool-icon">RL</div><h2>内存延迟与 DDR 速率计算器</h2><p>首字 CAS 延迟等于 CL 乘以 2000 再除以 MT/s 数据速率。DDR5-5600 的 CL40 是 14.29 ns，内存时钟是 2800 MHz。</p>
     <div class="tool-tags"><span>CAS</span><span>DDR5</span><span>延迟</span></div>
     <a class="open" href="../ram-latency-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="server">
-    <div class="tool-icon">SH</div><h2>服务器硬件规划</h2><p>用插槽、内存条、RAID 硬盘和估算的 IT 负载，评估一台服务器、NAS 或 NVR。</p>
+    <div class="tool-icon">SH</div><h2>服务器硬件规划</h2><p>用插槽、内存条、RAID 硬盘和估算的 IT 负载，评估一台服务器、NAS 或 NVR。同一页给出可用内存、可用容量、理论带宽、容错和电源余量。</p>
     <div class="tool-tags"><span>服务器</span><span>RAID</span><span>电力</span></div>
     <a class="open" href="../server-hardware-planner/zh/">打开工具</a>
    </article><article class="tool-card" data-category="memory">
-    <div class="tool-icon">VM</div><h2>虚拟机内存规划</h2><p>用你填写的预留规划虚拟机内存：可用内存、已分配内存、相对物理内存的超分比，以及不超分时的密度。</p>
+    <div class="tool-icon">VM</div><h2>虚拟机内存规划</h2><p>用物理内存和你填写的预留规划虚拟机内存。查看可用内存、已分配内存、相对物理内存的超分比，以及不超分时能放进多少台。</p>
     <div class="tool-tags"><span>虚拟机</span><span>超分</span><span>密度</span></div>
     <a class="open" href="../vm-memory-planner/zh/">打开工具</a>
    </article><article class="tool-card" data-category="memory">
-    <div class="tool-icon">SM</div><h2>服务器内存规划</h2><p>规划一台服务器的内存条插法：已装容量、按同一单条装满插槽的上限、空闲插槽、通道是否均匀，以及扣除你填写的预留后的可用内存。</p>
+    <div class="tool-icon">SM</div><h2>服务器内存规划</h2><p>用插槽、已装内存条、通道和你填写的预留，规划一台服务器的内存插法。查看已装容量、插满上限、空闲插槽和可用内存。不扣 ECC 开销。</p>
     <div class="tool-tags"><span>内存条</span><span>RDIMM</span><span>插槽</span></div>
     <a class="open" href="../server-memory-planner/zh/">打开工具</a>
    </article><article class="tool-card" data-category="memory">
-    <div class="tool-icon">MU</div><h2>内存利用率计算器</h2><p>把多台节点的已用内存和总内存加起来。查看每台利用率，以及集群已用、集群总量、集群利用率和剩余内存。</p>
+    <div class="tool-icon">MU</div><h2>内存利用率计算器</h2><p>填入多台节点的总内存和已用内存。查看每台利用率，以及集群已用、集群总量、集群利用率和剩余内存。</p>
     <div class="tool-tags"><span>利用率</span><span>集群</span><span>节点</span></div>
     <a class="open" href="../memory-utilization-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="memory">
-    <div class="tool-icon">MC</div><h2>内存成本计算器</h2><p>用总容量乘以你填入的单价。容量可以是条数乘以单条容量，也可以直接填总量。十进制 GB 和二进制 GiB 分开。不含税、折扣或货币换算。</p>
+    <div class="tool-icon">MC</div><h2>内存成本计算器</h2><p>容量可以按条数乘以单条容量填写，也可以直接填总量，再乘以你输入的单价。十进制 GB 和二进制 GiB 分开。不含税、折扣、市场价或货币换算。</p>
     <div class="tool-tags"><span>成本</span><span>GB</span><span>GiB</span></div>
     <a class="open" href="../memory-cost-calculator/zh/">打开工具</a>
    </article><article class="tool-card" data-category="memory">
-    <div class="tool-icon">DM</div><h2>数据库内存规划</h2><p>把缓冲池、其他缓存、连接数乘以每条连接内存，以及你填入的预留加在一起。如果再填可用服务器内存，可以看出剩余和需求是否放得下。没有数据库引擎预设。</p>
+    <div class="tool-icon">DM</div><h2>数据库内存规划</h2><p>把缓冲池、其他缓存、连接数乘以每条连接内存，以及你填入的预留加在一起。如果填写可用服务器内存，可以看到剩余以及需求是否放得下。十进制 GB 和二进制 GiB 分开。没有数据库引擎预设。</p>
     <div class="tool-tags"><span>缓冲池</span><span>连接</span><span>GB</span></div>
     <a class="open" href="../database-memory-planner/zh/">打开工具</a>
    </article><article class="tool-card" data-category="memory">
-    <div class="tool-icon">RK</div><h2>内存 Rank、DIMM 与通道配置</h2><p>按你填入的插槽数、内存条数、每条 rank 和通道数，计算空闲插槽、每通道内存条和每通道 rank。已装内存条不能被通道数整除时给出提示。</p>
+    <div class="tool-icon">RK</div><h2>内存 Rank、DIMM 与通道配置</h2><p>填写 DIMM 插槽、已装内存条、每条 rank 和通道数。可以看出空闲插槽；数量能整除时给出每通道内存条和每通道 rank。已装内存条在通道上不均匀时给出提示。没有厂商插法规则。</p>
     <div class="tool-tags"><span>Rank</span><span>DIMM</span><span>通道</span></div>
     <a class="open" href="../memory-rank-configuration/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
@@ -369,15 +369,15 @@
     <div class="tool-tags"><span>Pod</span><span>CIDR</span><span>节点</span></div>
     <a class="open" href="../kubernetes-pod-cidr-planner/zh/">打开工具</a>
    </article><article class="tool-card" data-category="network">
-    <div class="tool-icon">KS</div><h2>Kubernetes Service CIDR 规划</h2><p>按 2^(32−前缀)−2 计算可用服务地址，并用 Kubernetes 文档里的偏移划分静态段。可选的第二个 CIDR 和额外前缀会检查是否重叠。</p>
+    <div class="tool-icon">KS</div><h2>Kubernetes Service CIDR 规划</h2><p>IPv4 服务地址按 2^(32−前缀)−2 计算，再用 min(max(16, cidrSize/16), 256) 划分可用数量。第一个可用地址可以留给 kubernetes Service。可选 CIDR 会做重叠检查。不会连接集群。</p>
     <div class="tool-tags"><span>Service CIDR</span><span>ClusterIP</span><span>静态段</span></div>
     <a class="open" href="../kubernetes-service-cidr-planner/zh/">打开工具</a>
    </article><article class="tool-card" data-category="operations">
-    <div class="tool-icon">NC</div><h2>NETCONF RPC 生成</h2><p>按你选择的操作、数据存储和 XML 片段写出 RFC 6241 的 rpc 元素。文本留在浏览器里，不会发送。</p>
+    <div class="tool-icon">NC</div><h2>NETCONF RPC 生成</h2><p>为 RFC 6241 中的 get、get-config、edit-config、copy-config、lock、commit 以及其他基础操作生成 NETCONF rpc 元素。结果是留在浏览器里的 XML 文本。本页不建立会话。</p>
     <div class="tool-tags"><span>NETCONF</span><span>RFC 6241</span><span>RPC</span></div>
     <a class="open" href="../netconf-rpc-builder/zh/">打开工具</a>
    </article><article class="tool-card" data-category="operations">
-    <div class="tool-icon">RC</div><h2>RESTCONF 请求生成</h2><p>按你填入的方法、根路径、资源路径和媒体类型写出 HTTP/1.1 RESTCONF 请求。文本留在浏览器里，不会发送。</p>
+    <div class="tool-icon">RC</div><h2>RESTCONF 请求生成</h2><p>为 RESTCONF 资源写出一条 HTTP/1.1 请求。默认根路径 /restconf 和 example-jukebox 路径是 RFC 8040 里的示例。媒体类型是 application/yang-data+json 和 application/yang-data+xml。本页不发送请求。</p>
     <div class="tool-tags"><span>RESTCONF</span><span>RFC 8040</span><span>HTTP</span></div>
     <a class="open" href="../restconf-request-builder/zh/">打开工具</a>
    </article><article class="tool-card" data-category="server">
@@ -561,7 +561,7 @@
     <div class="tool-tags"><span>LACP</span><span>LAG</span><span>N-1</span></div>
     <a class="open" href="../lacp-member-failure-planner/zh/">打开工具</a>
    </article><article class="tool-card" data-category="memory">
-    <div class="tool-icon">KM</div><h2>Kubernetes 内存规划</h2><p>按一台节点的可分配内存、Pod 请求、Pod 限制和副本数，规划 Kubernetes 内存。</p>
+    <div class="tool-icon">KM</div><h2>Kubernetes 内存规划</h2><p>按一台 Kubernetes 节点的可分配内存、Pod 请求、Pod 限制和副本数做规划。查看请求是否放得下，以及限制是否超过可分配内存。</p>
     <div class="tool-tags"><span>Kubernetes</span><span>请求</span><span>限制</span><span>可分配内存</span></div>
     <a class="open" href="../kubernetes-memory-planner/zh/">打开工具</a>
    </article><!-- NEL_TOOL_GRID_END --></div><section class="content-section" data-nel-editorial-links><h2>相关页面</h2><p><a href="../network-asset-lifecycle-tracker/zh/">网络资产生命周期跟踪</a> · <a href="../oob-network-design-planner/zh/">带外网络设计工作坊</a></p></section>

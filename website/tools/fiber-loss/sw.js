@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-fiber-loss-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-a2cbc0cfbb5f";
+const CACHE = "nel-fiber-loss-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-6dd050f0bb5d";
 const CORE = [
   "./index.html",
   "./",

@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-dhcp-scope-capacity-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-b9fe794f6d38";
+const CACHE = "nel-dhcp-scope-capacity-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-c27ec62b4d65";
 const CORE = [
   "./",
   "./index.html",

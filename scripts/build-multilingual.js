@@ -189,7 +189,15 @@ function escapeHtml(value){
 }
 function shellCopy(locale,pack){return pack[locale.id]??pack.en}
 function decodeEntities(value){
- return String(value??"").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#0?39;|&apos;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\s+/g," ").trim();
+ return String(value??"").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#x0*27;|&#0*39;|&apos;/gi,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\s+/g," ").trim();
+}
+function metaContent(tag){
+ const source=String(tag||"");
+ const quoted=source.match(/\bcontent\s*=\s*"([^"]*)"/i)||source.match(/\bcontent\s*=\s*'([^']*)'/i);
+ return quoted?quoted[1]:"";
+}
+function findMetaTag(html,attr,value){
+ return [...String(html).matchAll(/<meta\b[^>]*>/gi)].map(match=>match[0]).find(tag=>new RegExp(`\\b${attr}\\s*=\\s*["']${value}["']`,"i").test(tag))||"";
 }
 function toolCopy(tool,locale){
  const translations=tool.translations||{};
@@ -202,6 +210,22 @@ function toolCopy(tool,locale){
   ||{};
 }
 const homeQuickIds=["fiber-loss","subnet-calculator","poe-power-budget-calculator","wifi-coverage-capacity-planner","pue-data-center-energy-efficiency","data-center-network-convergence-fabric-capacity-planner"];
+function localeToolPageFile(toolId,locale){
+ return locale.folder
+  ?path.join(siteRoot,"tools",toolId,locale.folder,"index.html")
+  :path.join(siteRoot,"tools",toolId,"index.html");
+}
+function pageToolCopy(tool,locale){
+ const file=localeToolPageFile(tool.id,locale);
+ if(!fs.existsSync(file))return null;
+ const html=fs.readFileSync(file,"utf8");
+ const h1=decodeEntities(((html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)||[])[1]||"").replace(/<[^>]+>/g,""));
+ const title=decodeEntities(((html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)||[])[1]||"")).replace(/\s*[|｜]\s*NetEngineerLab\s*$/,"");
+ const description=pageDescription(html);
+ const name=h1||title;
+ if(!name&&!description)return null;
+ return{name,description};
+}
 function renderToolCards(currentInfo,locale,mode){
  const currentUrl=urlForRoute(currentInfo.route,locale);
  const fallback=localeMap.get(localeConfig.fallbackLocale)||defaultLocale;
@@ -212,7 +236,13 @@ function renderToolCards(currentInfo,locale,mode){
   .filter(tool=>mode==="active"?tool.status==="active":mode==="planned"?tool.status==="planned":true)
   .filter(tool=>currentInfo.kind==="home"||locale.id===defaultLocale.id||Boolean(tool.translations?.[locale.catalogKey]||tool.translations?.[locale.id]));
  return tools.map(tool=>{
-  const copy=toolCopy(tool,locale);
+  const catalogCopy=toolCopy(tool,locale);
+  const localized=pageToolCopy(tool,locale);
+  const copy={
+   ...catalogCopy,
+   name:(localized&&localized.name)||catalogCopy.name,
+   description:(localized&&localized.description)||catalogCopy.description
+  };
   const active=tool.status==="active";
   const tags=(copy.tags||[]).map(tag=>`<span>${escapeHtml(tag)}</span>`).join("");
   const hasTranslation=Boolean(tool.translations?.[locale.catalogKey]||tool.translations?.[locale.id]);
@@ -278,8 +308,15 @@ function prerenderToolGrid(html,currentInfo,locale){
   const counts=visible.reduce((map,tool)=>{map[tool.category]=(map[tool.category]||0)+1;return map},{});
   html=html.replace(/<(b|span)\b([^>]*\bdata-category-count\s*=\s*["']([^"']+)["'][^>]*)>[\s\S]*?<\/\1>/gi,(whole,tag,attrs,category)=>`<${tag}${attrs}>${counts[category]||0}</${tag}>`);
  }
- const grid=html.match(/<div\b(?=[^>]*\bdata-(?:tool-grid|home-quick-grid)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?)[^>]*>/i);
+ const grid=html.match(/<div\b(?=[^>]*\bdata-(?:tool-grid|home-quick-grid)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?)[^>]*>/i)
+  ||(currentInfo.kind==="toolsDirectory"?html.match(/<div\b[^>]*\bclass=["'][^"']*\btool-grid\b[^"']*["'][^>]*>/i):null);
  if(!grid)return html;
+ if(currentInfo.kind==="toolsDirectory"&&!/\bdata-tool-grid\b/i.test(grid[0])){
+  const marked=grid[0].replace(/<div\b/i,'<div data-mode="all" data-tool-grid=""');
+  html=html.slice(0,grid.index)+marked+html.slice(grid.index+grid[0].length);
+  grid[0]=marked;
+  grid.index=html.indexOf(marked);
+ }
  const mode=grid[0].match(/\bdata-mode\s*=\s*["']([^"']+)["']/i)?.[1]||"all";
  const rendered=`<!-- NEL_TOOL_GRID_START -->${renderToolCards(currentInfo,locale,mode)}<!-- NEL_TOOL_GRID_END -->`;
  const marker=/<!-- NEL_TOOL_GRID_START -->[\s\S]*?<!-- NEL_TOOL_GRID_END -->/i;
@@ -288,8 +325,12 @@ function prerenderToolGrid(html,currentInfo,locale){
   const contentStart=grid.index+grid[0].length;
   const tail=html.slice(contentStart);
   const emptyClose=tail.match(/^(\s*)<\/div>/i);
-  if(!emptyClose)throw new Error(`Tool grid must be empty or contain NEL tool-grid markers: ${currentInfo.route}`);
-  html=html.slice(0,contentStart)+rendered+tail.slice(emptyClose[1].length);
+  if(emptyClose)html=html.slice(0,contentStart)+rendered+tail.slice(emptyClose[1].length);
+  else if(currentInfo.kind==="toolsDirectory"){
+   const filledClose=tail.match(/<\/article>\s*<\/div>/i);
+   if(!filledClose)throw new Error(`Tool grid must be empty or contain NEL tool-grid markers: ${currentInfo.route}`);
+   html=html.slice(0,contentStart)+rendered+tail.slice(filledClose.index+filledClose[0].length-("</div>".length));
+  }else throw new Error(`Tool grid must be empty or contain NEL tool-grid markers: ${currentInfo.route}`);
  }
  if(currentInfo.kind!=="toolsDirectory")return html;
  const localizedCatalog=toolCatalog.filter(tool=>locale.id===defaultLocale.id||Boolean(tool.translations?.[locale.catalogKey]||tool.translations?.[locale.id]));
@@ -538,14 +579,14 @@ function updateJsonLd(html,locale,canonical){
 }
 function ensureOpenGraphMeta(html,canonical){
  const title=decodeEntities(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]||"NetEngineerLab");
- const descriptionTag=(html.match(/<meta\b[^>]*\bname\s*=\s*["']description["'][^>]*>/i)||[])[0]||"";
- const description=decodeEntities(descriptionTag.match(/\bcontent\s*=\s*["']([^"']*)["']/i)?.[1]||"");
+ const description=decodeEntities(metaContent(findMetaTag(html,"name","description")));
  const ensure=(property,content)=>{
-  const pattern=new RegExp(`<meta\\b[^>]*\\bproperty\\s*=\\s*["']${property}["'][^>]*>`,"i");
-  if(pattern.test(html)){
-   html=html.replace(pattern,tag=>/\bcontent\s*=\s*["'][^"']*["']/i.test(tag)
-    ?tag.replace(/\bcontent\s*=\s*["'][^"']*["']/i,`content="${escapeHtml(content)}"`)
-    :tag.replace(/\s*\/?\s*>$/,` content="${escapeHtml(content)}">`));
+  const current=findMetaTag(html,"property",property);
+  if(current){
+   const next=/\bcontent\s*=\s*(["'])[\s\S]*?\1/i.test(current)
+    ?current.replace(/\bcontent\s*=\s*(["'])[\s\S]*?\1/i,`content="${escapeHtml(content)}"`)
+    :current.replace(/\s*\/?\s*>$/,` content="${escapeHtml(content)}">`);
+   html=html.replace(current,next);
   }else{
    html=html.replace(/<\/head>/i,`<meta property="${property}" content="${escapeHtml(content)}">\n</head>`);
   }
@@ -561,8 +602,7 @@ function ensureOpenGraphMeta(html,canonical){
 
 function ensureWebPageSchema(html,canonical,locale){
  const title=decodeEntities(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]||"NetEngineerLab");
- const descriptionTag=(html.match(/<meta\b[^>]*\bname\s*=\s*["']description["'][^>]*>/i)||[])[0]||"";
- const description=decodeEntities(descriptionTag.match(/\bcontent\s*=\s*["']([^"']*)["']/i)?.[1]||"");
+ const description=decodeEntities(metaContent(findMetaTag(html,"name","description")));
  const schema={
   "@context":"https://schema.org",
   "@type":"WebPage",

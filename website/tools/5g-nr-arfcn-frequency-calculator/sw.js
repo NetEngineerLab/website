@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-5g-nr-arfcn-frequency-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-3f7ca4531fdd";
+const CACHE = "nel-5g-nr-arfcn-frequency-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-560d7f96e09b";
 const CORE = [
   "./",
   "./index.html",
