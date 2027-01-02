@@ -22,11 +22,11 @@ module.exports = [
       "pathway-fill-calculator"
     ],
     title: L(
-      "PoE Power and Cabling | class watts, budget, drop | NetEngineerLab",
+      "PoE Power and Cabling: watts, budget, drop | NetEngineerLab",
       "PoE 供电与布线｜分级功率、预算、压降 | NetEngineerLab",
-      "Alimentación y cableado PoE | vatios, presupuesto, caída | NetEngineerLab",
-      "Daya dan pengkabelan PoE | watt kelas, anggaran, drop | NetEngineerLab",
-      "Alimentação e cabeamento PoE | watts, orçamento, queda | NetEngineerLab"
+      "Alimentación y cableado PoE: vatios, presupuesto | NetEngineerLab",
+      "Daya dan pengkabelan PoE: watt kelas, anggaran | NetEngineerLab",
+      "Alimentação e cabeamento PoE: watts, orçamento | NetEngineerLab"
     ),
     description: L(
       "Read the IEEE 802.3 class watts, then the switch budget, the cable voltage drop, and the copper channel loss.",
@@ -137,11 +137,11 @@ module.exports = [
       "switch-uplink-oversubscription-calculator"
     ],
     title: L(
-      "Data Center Fabric Capacity | Clos radix, oversubscription | NetEngineerLab",
+      "Data Center Fabric Capacity: Clos radix, oversub | NetEngineerLab",
       "数据中心 Fabric 容量｜Clos 基数、超订比 | NetEngineerLab",
-      "Capacidad del fabric | radix Clos, sobresuscripción | NetEngineerLab",
-      "Kapasitas fabric pusat data | radix Clos, oversubscription | NetEngineerLab",
-      "Capacidade do fabric | radix Clos, sobressubscrição | NetEngineerLab"
+      "Capacidad del fabric: radix Clos y oversub | NetEngineerLab",
+      "Kapasitas fabric pusat data: radix Clos | NetEngineerLab",
+      "Capacidade do fabric: radix Clos e oversub | NetEngineerLab"
     ),
     description: L(
       "Size a folded Clos from leaf and spine ports, then check fabric utilization and switch uplink oversubscription.",
@@ -252,10 +252,10 @@ module.exports = [
       "optical-power-budget"
     ],
     title: L(
-      "Optical Module Compatibility | OMA, lanes, form factor | NetEngineerLab",
+      "Optical Modules: OMA, Lanes and Form Factor | NetEngineerLab",
       "光模块兼容性｜OMA、通道、外形 | NetEngineerLab",
-      "Compatibilidad de módulos | OMA, carriles, formato | NetEngineerLab",
-      "Kompatibilitas modul optik | OMA, jalur, faktor bentuk | NetEngineerLab",
+      "Módulos ópticos: OMA, carriles y formato | NetEngineerLab",
+      "Kompatibilitas modul optik: OMA, jalur | NetEngineerLab",
       "Compatibilidade de módulos | OMA, vias, formato | NetEngineerLab"
     ),
     description: L(

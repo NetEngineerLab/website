@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-itu-e-model-mos-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-d733712654d8";
+const CACHE = "nel-itu-e-model-mos-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-89bf68c4eaea";
 const CORE = [
   "./",
   "./index.html",

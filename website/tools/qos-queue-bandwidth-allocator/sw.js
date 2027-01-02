@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-qos-queue-bandwidth-allocator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-c278de12e8f2";
+const CACHE = "nel-qos-queue-bandwidth-allocator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-a0264a80f30c";
 const CORE = [
   "./",
   "./index.html",

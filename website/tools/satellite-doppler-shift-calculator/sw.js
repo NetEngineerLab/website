@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-satellite-doppler-shift-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-f03f9e675e74";
+const CACHE = "nel-satellite-doppler-shift-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-d5d4a60181d2";
 const CORE = [
   "./",
   "./index.html",

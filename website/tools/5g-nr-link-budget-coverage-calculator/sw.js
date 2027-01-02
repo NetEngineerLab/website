@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-5g-nr-link-budget-coverage-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-1511fcffde9c";
+const CACHE = "nel-5g-nr-link-budget-coverage-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-8fbb57d31dfc";
 const CORE = [
   "./",
   "./index.html",

@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-ieee8023-pcs-lane-rate-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-db441b9ffa1a";
+const CACHE = "nel-ieee8023-pcs-lane-rate-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-ea2a51ad67a9";
 const CORE = [
   "./",
   "./index.html",

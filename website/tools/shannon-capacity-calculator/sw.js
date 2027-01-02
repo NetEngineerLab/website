@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-shannon-capacity-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-e4a4118d11e6";
+const CACHE = "nel-shannon-capacity-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-03b0ec9c24b8";
 const CORE = [
   "./",
   "./index.html",

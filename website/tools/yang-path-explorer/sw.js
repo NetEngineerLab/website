@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-yang-path-explorer-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-0b8989b72c15";
+const CACHE = "nel-yang-path-explorer-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-fc0ff542e4a0";
 const CORE = [
   "./",
   "./index.html",

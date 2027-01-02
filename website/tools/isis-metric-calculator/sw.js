@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-isis-metric-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-0f7a586088d7";
+const CACHE = "nel-isis-metric-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-9eca993f7bac";
 const CORE = [
   "./",
   "./index.html",

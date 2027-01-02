@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-firewall-throughput-sizing-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-2635b984b9ba";
+const CACHE = "nel-firewall-throughput-sizing-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-4b742809b494";
 const CORE = [
   "./",
   "./index.html",

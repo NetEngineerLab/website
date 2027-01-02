@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-rfc2697-srtcm-policer-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-42b4ee04dcdf";
+const CACHE = "nel-rfc2697-srtcm-policer-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-52ad92402aee";
 const CORE = [
   "./",
   "./index.html",

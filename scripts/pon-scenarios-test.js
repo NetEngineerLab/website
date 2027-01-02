@@ -70,7 +70,7 @@ for(const slug of ["poe-power-budget-calculator","pon-splitter-loss","onu-rx-pow
  const html=fs.readFileSync(path.join(ROOT,slug,folder,"index.html"),"utf8");
  const title=html.match(/<title>([^<]*)<\/title>/)[1];const desc=html.match(/<meta[^>]*name="description"[^>]*>/)[0].match(/content="([^"]*)"/)[1];
  const zh=folder==="zh/";
- assert.ok(title.length>=15&&title.length<=75,`${slug} ${folder} title length ${title.length}`);
+ assert.ok(title.length>=15&&title.length<=65,`${slug} ${folder} title length ${title.length}`);
  assert.ok(desc.length>=(zh?22:50)&&desc.length<=(zh?100:180),`${slug} ${folder} description length ${desc.length}`);
  assert.ok(!titles.has(title),`duplicate title ${title}`);titles.add(title);
  const og=html.match(/<meta[^>]*property="og:title"[^>]*>/)[0];assert.ok(og.includes(`content="${title.replace(/&/g,"&amp;")}"`),`${slug} ${folder} og:title`);

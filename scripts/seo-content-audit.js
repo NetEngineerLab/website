@@ -14,10 +14,10 @@ const warnings=[];
 
 const read=file=>fs.readFileSync(file,"utf8");
 const decode=value=>String(value||"")
-  .replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'")
+  .replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;|&apos;|&#x27;/gi,"'")
   .replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\s+/g," ").trim();
 const tags=(html,name)=>[...html.matchAll(new RegExp(`<${name}\\b[^>]*>`,"gi"))].map(match=>match[0]);
-const attr=(tag,name)=>decode(tag?.match(new RegExp(`\\b${name}\\s*=\\s*["']([^"']*)["']`,"i"))?.[1]);
+const attr=(tag,name)=>decode(tag?.match(new RegExp(`\\b${name}\\s*=\\s*(["'])(.*?)\\1`,"i"))?.[2]);
 const meta=(html,key,value)=>tags(html,"meta").filter(tag=>attr(tag,key).toLowerCase()===value.toLowerCase());
 const links=(html,rel)=>tags(html,"link").filter(tag=>attr(tag,"rel").toLowerCase().split(/\s+/).includes(rel));
 const textContent=html=>decode(html
@@ -207,7 +207,8 @@ for(const url of urls){
   }
   const descriptionMin=isZh?22:50;
   const descriptionMax=isZh?100:180;
-  if(title.length<15||title.length>75)warnings.push(`${rel}: title length ${title.length}`);
+  if(title.length<15)warnings.push(`${rel}: title length ${title.length}`);
+  if(title.length>65)errors.push(`${rel}: title length ${title.length}`);
   if(description.length<descriptionMin||description.length>descriptionMax)warnings.push(`${rel}: description length ${description.length}`);
   pages.push({url,rel,route:record.route,familyId:record.familyId,locale:record.locale.id,title,description,h1:h1s[0]||"",bodyLength,schemaCount});
 }
@@ -226,13 +227,17 @@ for(const page of pages.filter(item=>item.locale===defaultLocale.id)){
 }
 
 const duplicateDescriptions=new Map();
+const duplicateTitles=new Map();
 for(const page of pages){
   const key=`${page.locale}:${page.description.toLowerCase()}`;
-  if(!page.description)continue;
-  duplicateDescriptions.set(key,[...(duplicateDescriptions.get(key)||[]),page.rel]);
+  if(page.description)duplicateDescriptions.set(key,[...(duplicateDescriptions.get(key)||[]),page.rel]);
+  if(page.title)duplicateTitles.set(page.title,[...(duplicateTitles.get(page.title)||[]),page.rel]);
 }
 for(const duplicates of duplicateDescriptions.values()){
   if(duplicates.length>1)warnings.push(`duplicate meta description: ${duplicates.join(", ")}`);
+}
+for(const [title,duplicates] of duplicateTitles){
+  if(duplicates.length>1)errors.push(`duplicate title "${title}": ${duplicates.join(", ")}`);
 }
 
 const report={

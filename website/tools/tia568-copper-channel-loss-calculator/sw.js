@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-tia568-copper-channel-loss-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-08da1fac74c1";
+const CACHE = "nel-tia568-copper-channel-loss-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-af65d7ee5e3e";
 const CORE = [
   "./",
   "./index.html",

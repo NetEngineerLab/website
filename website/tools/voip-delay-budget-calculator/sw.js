@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-voip-delay-budget-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-e5fcbc5d50ca";
+const CACHE = "nel-voip-delay-budget-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-22f7dc263d1b";
 const CORE = [
   "./",
   "./index.html",

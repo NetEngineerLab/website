@@ -25,7 +25,7 @@ module.exports = [
       { kind: "topic", role: "return", route: "/topics/microwave-point-to-point-links/", locales: ["en", "zh"], anchors: { en: "Microwave point-to-point topic", zh: "微波点对点链路专题" } }
     ],
     en: {
-      title: "RF Fresnel Zone Clearance and FSPL Formula: 60% Rule | NetEngineerLab",
+      title: "RF Fresnel Clearance and FSPL: 60% Rule | NetEngineerLab",
       description: "Default 5 GHz, 10 km, 30 m antennas and a 10 m midpoint obstacle prints FSPL 126.42 dB, F1 12.25 m and 18.53 m clearance. Pass. Formula and calculator.",
       searchIntent: "calculate FSPL, first Fresnel radius, 60% clearance and Earth bulge for a microwave hop",
       h1: "How to check RF Fresnel clearance and FSPL",
@@ -150,7 +150,7 @@ module.exports = [
       { kind: "topic", role: "return", route: "/topics/memory-planning/", locales: ["en", "zh"], anchors: { en: "Server and memory planning topic", zh: "服务器与内存规划专题" } }
     ],
     en: {
-      title: "Kubernetes Memory Requests and Limits: Allocatable Fit Formula | NetEngineerLab",
+      title: "Kubernetes Memory Requests, Limits and Fit | NetEngineerLab",
       description: "Default 16 GiB node minus 2 GiB reserved leaves 14 GiB allocatable. Eight pods at 1 GiB request 8 GiB and fit at 57.14%. Formula, overcommit and calculator.",
       searchIntent: "check Kubernetes node allocatable memory against pod requests, limits and overcommit",
       h1: "How to check Kubernetes requests, limits and allocatable memory",
@@ -264,7 +264,7 @@ module.exports = [
       { kind: "topic", role: "return", route: "/topics/storage-iops-raid-performance/", locales: ["en", "zh"], anchors: { en: "Storage IOPS and RAID topic", zh: "存储 IOPS 与 RAID 专题" } }
     ],
     en: {
-      title: "RAID Write Penalty and Storage IOPS Formula: RAID 10 Example | NetEngineerLab",
+      title: "RAID Write Penalty and IOPS: RAID 10 | NetEngineerLab",
       description: "Default 4 drives, 200 IOPS, 75% read and RAID 10 penalty 2 prints 800 raw IOPS and 640 effective IOPS. Formula, media comparison and calculator.",
       searchIntent: "calculate RAID write penalty, effective IOPS and mixed read-write storage throughput",
       h1: "How to calculate RAID write penalty and storage IOPS",

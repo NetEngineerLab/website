@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-copper-propagation-delay-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-a054c4c01a81";
+const CACHE = "nel-copper-propagation-delay-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-995e06145c42";
 const CORE = [
   "./",
   "./index.html",

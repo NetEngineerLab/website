@@ -48,6 +48,12 @@ function publishesRoute(locale,route){
 function publishedLocalesFor(route,group){
  return [...activeLocales,...pilotLocales].filter(locale=>publishesRoute(locale,route)&&group.has(locale.id));
 }
+function xDefaultLocaleFor(route,group){
+ // Prefer the English canonical page. A locale-only guide still needs
+ // x-default, pointed at the published fallback rather than a missing URL.
+ if(group.has(defaultLocale.id))return defaultLocale;
+ return publishedLocalesFor(route,group)[0]||null;
+}
 function localePageExists(route,locale){
  const rel=fileForRoute(route,locale);
  const candidates=[rel];
@@ -1061,7 +1067,8 @@ function generateSitemap(groups){
    for(const alternate of publishedLocalesFor(record.route,group)){
     lines.push(`    <xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${localeConfig.siteUrl}${urlForRoute(record.route,alternate)}"/>`);
    }
-   if(group.has(defaultLocale.id))lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${localeConfig.siteUrl}${urlForRoute(record.route,defaultLocale)}"/>`);
+   const xDefault=xDefaultLocaleFor(record.route,group);
+   if(xDefault)lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${localeConfig.siteUrl}${urlForRoute(record.route,xDefault)}"/>`);
    lines.push(`    <changefreq>${record.changefreq}</changefreq>`);
    lines.push(`    <priority>${record.priority}</priority>`);
    lines.push("  </url>");
@@ -1377,7 +1384,8 @@ function build(){
     `<link rel="canonical" href="${escapeHtml(canonical)}">`
    ];
    seo.push(...available.map(item=>`<link rel="alternate" hreflang="${escapeHtml(item.hreflang)}" href="${escapeHtml(localeConfig.siteUrl+urlForRoute(record.info.route,item))}">`));
-   if(group.has(defaultLocale.id))seo.push(`<link rel="alternate" hreflang="x-default" href="${escapeHtml(localeConfig.siteUrl+urlForRoute(record.info.route,defaultLocale))}">`);
+   const shellDefault=xDefaultLocaleFor(record.info.route,group);
+   if(shellDefault)seo.push(`<link rel="alternate" hreflang="x-default" href="${escapeHtml(localeConfig.siteUrl+urlForRoute(record.info.route,shellDefault))}">`);
    shell=shell.replace(/<\/head>/i,seo.join("\n")+"\n</head>");
    const htmlTag=shell.match(/<html\b[^>]*>/i)?.[0]||"";
    const langOk=new RegExp(`\\blang\\s*=\\s*["']${locale.htmlLang.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}["']`,"i").test(htmlTag);
@@ -1434,7 +1442,8 @@ function build(){
   if(record.info.route!=="404.html"){
    seo.push(`<link rel="canonical" href="${escapeHtml(canonical)}">`);
    seo.push(...available.map(item=>`<link rel="alternate" hreflang="${escapeHtml(item.hreflang)}" href="${escapeHtml(localeConfig.siteUrl+urlForRoute(record.info.route,item))}">`));
-   if(group.has(defaultLocale.id))seo.push(`<link rel="alternate" hreflang="x-default" href="${escapeHtml(localeConfig.siteUrl+urlForRoute(record.info.route,defaultLocale))}">`);
+   const pageDefault=xDefaultLocaleFor(record.info.route,group);
+   if(pageDefault)seo.push(`<link rel="alternate" hreflang="x-default" href="${escapeHtml(localeConfig.siteUrl+urlForRoute(record.info.route,pageDefault))}">`);
   }
   if(record.info.route!=="404.html")html=ensureOpenGraphMeta(html,canonical);
   if(record.info.route!=="404.html")html=ensureWebPageSchema(html,canonical,locale);

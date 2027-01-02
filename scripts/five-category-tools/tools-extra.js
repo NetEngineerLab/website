@@ -21,11 +21,11 @@ module.exports = [
       "pt-br": "Planejador de capacidade de canais DWDM"
     },
     seo: {
-      en: "DWDM Channel Capacity Planner: Usable Capacity and Channels | NetEngineerLab",
+      en: "DWDM Channel Capacity: Usable Capacity, Channels | NetEngineerLab",
       zh: "DWDM 波道容量规划：可用容量与所需波道 | NetEngineerLab",
-      es: "Planificador de capacidad DWDM: capacidad útil y canales | NetEngineerLab",
-      id: "Perencana kapasitas kanal DWDM: kapasitas terpakai dan kanal | NetEngineerLab",
-      "pt-br": "Planejador de capacidade DWDM: capacidade útil e canais | NetEngineerLab"
+      es: "Capacidad DWDM: capacidad útil y canales | NetEngineerLab",
+      id: "Kapasitas kanal DWDM: kapasitas terpakai | NetEngineerLab",
+      "pt-br": "Capacidade DWDM: capacidade útil e canais | NetEngineerLab"
     },
     description: {
       en: "Turn a DWDM line system into total capacity, usable capacity at your fill limit, and the channel count a traffic demand needs.",
@@ -146,11 +146,11 @@ module.exports = [
       "pt-br": "Calculadora de BER Ethernet e duração de teste"
     },
     seo: {
-      en: "Ethernet BER and Test Duration Calculator: Bits, BER, Test Time | NetEngineerLab",
+      en: "Ethernet BER Test Time: Bits, BER, Duration | NetEngineerLab",
       zh: "以太网误码率与测试时长：比特数、BER、零误码时长 | NetEngineerLab",
-      es: "Calculadora de BER Ethernet: bits, BER y tiempo de prueba | NetEngineerLab",
+      es: "BER Ethernet: bits, BER y tiempo de prueba | NetEngineerLab",
       id: "Kalkulator BER Ethernet: bit, BER, dan waktu uji | NetEngineerLab",
-      "pt-br": "Calculadora de BER Ethernet: bits, BER e tempo de teste | NetEngineerLab"
+      "pt-br": "BER Ethernet: bits, BER e tempo de teste | NetEngineerLab"
     },
     description: {
       en: "Turn a line rate, a test duration and an error count into BER, and find how long a zero-error run must last to claim a target BER.",

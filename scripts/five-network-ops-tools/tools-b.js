@@ -37,11 +37,11 @@ module.exports = [
       "pt-br": "Calculadora de capacidade de polling SNMP"
     },
     seo: {
-      en: "SNMP Polling Capacity: OIDs per Cycle, Rate, Bandwidth, Daily Volume | NetEngineerLab",
+      en: "SNMP Polling Capacity: OIDs, Rate, Bandwidth | NetEngineerLab",
       zh: "SNMP 轮询容量：每周期 OID、速率、带宽与日流量 | NetEngineerLab",
-      es: "Capacidad de sondeo SNMP: OID por ciclo, tasa, ancho de banda y volumen diario | NetEngineerLab",
-      id: "Kapasitas polling SNMP: OID per siklus, laju, bandwidth, volume harian | NetEngineerLab",
-      "pt-br": "Capacidade de polling SNMP: OIDs por ciclo, taxa, banda e volume diário | NetEngineerLab"
+      es: "Sondeo SNMP: OID, tasa y volumen diario | NetEngineerLab",
+      id: "Polling SNMP: OID, laju, volume harian | NetEngineerLab",
+      "pt-br": "Polling SNMP: OIDs, taxa, banda e volume | NetEngineerLab"
     },
     description: {
       en: "Turn device count, items, OIDs, polling interval and bytes per OID into polling rate, bandwidth and daily SNMP volume.",
@@ -163,11 +163,11 @@ module.exports = [
       "pt-br": "Calculadora de capacidade de escopo DHCP"
     },
     seo: {
-      en: "DHCP Scope Capacity: Pool Size, Utilization, Lease Renewals | NetEngineerLab",
+      en: "DHCP Scope Capacity: Pool, Use, Renewals | NetEngineerLab",
       zh: "DHCP 地址池容量：可用池、利用率与租约续租 | NetEngineerLab",
-      es: "Capacidad de ámbito DHCP: tamaño del pool, utilización y renovaciones | NetEngineerLab",
-      id: "Kapasitas lingkup DHCP: ukuran kolam, utilisasi, dan pembaruan sewa | NetEngineerLab",
-      "pt-br": "Capacidade de escopo DHCP: tamanho do pool, utilização e renovações | NetEngineerLab"
+      es: "Ámbito DHCP: pool, uso y renovaciones | NetEngineerLab",
+      id: "Lingkup DHCP: kolam, utilisasi, sewa | NetEngineerLab",
+      "pt-br": "Escopo DHCP: pool, uso e renovações | NetEngineerLab"
     },
     description: {
       en: "Turn an IPv4 prefix, reserved addresses, peak clients, lease time and a utilization threshold into DHCP pool size and status.",
@@ -292,11 +292,11 @@ module.exports = [
       "pt-br": "Planejador de capacidade de failover WAN"
     },
     seo: {
-      en: "WAN Failover Capacity: Backup Utilization, Headroom, Critical Traffic | NetEngineerLab",
+      en: "WAN Failover Capacity: Backup, Headroom, Traffic | NetEngineerLab",
       zh: "广域网切换容量：备份利用率、余量与关键流量 | NetEngineerLab",
-      es: "Capacidad de conmutación WAN: utilización de respaldo, margen y tráfico crítico | NetEngineerLab",
-      id: "Kapasitas failover WAN: utilisasi cadangan, sisa, dan trafik kritis | NetEngineerLab",
-      "pt-br": "Capacidade de failover WAN: utilização do backup, folga e tráfego crítico | NetEngineerLab"
+      es: "Conmutación WAN: respaldo, margen, tráfico | NetEngineerLab",
+      id: "Failover WAN: cadangan, sisa, trafik kritis | NetEngineerLab",
+      "pt-br": "Failover WAN: backup, folga e tráfego crítico | NetEngineerLab"
     },
     description: {
       en: "Compare primary and backup WAN bandwidth with critical and bulk demand, and see whether failover keeps all traffic or only critical traffic inside the utilization cap.",

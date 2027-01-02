@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-edfa-ase-osnr-estimator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-8c54d9e24a25";
+const CACHE = "nel-edfa-ase-osnr-estimator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-7e3086b445c3";
 const CORE = [
   "./",
   "./index.html",

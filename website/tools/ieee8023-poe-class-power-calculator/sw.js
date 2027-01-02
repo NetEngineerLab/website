@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-ieee8023-poe-class-power-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-6e1adbb7b72a";
+const CACHE = "nel-ieee8023-poe-class-power-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-fff25043221e";
 const CORE = [
   "./",
   "./index.html",

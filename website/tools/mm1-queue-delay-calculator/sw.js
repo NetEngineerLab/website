@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-mm1-queue-delay-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-ddfd349d5b20";
+const CACHE = "nel-mm1-queue-delay-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-e109190601d7-6b178ce20594";
 const CORE = [
   "./",
   "./index.html",
