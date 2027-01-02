@@ -26,6 +26,7 @@ const{
 }=require("./lib/seo-resolver");
 const{repairPageLayout}=require("./lib/page-layout");
 const supplementalSlugs=require("./lib/supplemental-tool-slugs");
+const{isFrozenHtml}=require("./seo-observation-freeze");
 
 const packageRoot=path.resolve(__dirname,"..");
 const siteRoot=path.join(packageRoot,"website");
@@ -137,6 +138,7 @@ function isRootDirectoryRoute(route){return rootDirectoryRoutes.has(route)}
 
 function posix(value){return value.split(path.sep).join("/")}
 function writeFileWithRetry(file,data,encoding){
+ if(isFrozenHtml(file))return;
  const attempts=5;
  for(let attempt=0;attempt<attempts;attempt++){
   try{
@@ -152,19 +154,18 @@ function autoAdsSnippet(){
  const config=JSON.parse(fs.readFileSync(path.join(dataDir,"site-config.json"),"utf8"));
  const client=config.adsense&&config.adsense.client;
  if(!config.adsense||config.adsense.enabled!==true||!/^ca-pub-\d{10,20}$/.test(client||""))return "";
- // Consent defaults match analytics.js and run before the async Auto ads script,
- // so personalized ads stay denied until the cookie banner grants them.
- return `<meta name="google-adsense-account" content="${client}"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}" crossorigin="anonymous"></script>`;
+ // Consent defaults match analytics.js. adsense.js loads the official Auto ads
+ // library after first paint, so this head snippet stays non-blocking.
+ return `<meta name="google-adsense-account" content="${client}"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script>`;
 }
 function ensureAutoAds(html,snippet){
  if(!/<head[\s>]/i.test(html))return html;
- if(snippet&&html.includes(snippet))return html;
  html=html.replace(/<meta\b[^>]*\bname=["']google-adsense-account["'][^>]*>\s*/gi,"");
  html=html.replace(/<script\b[^>]*\bdata-nel-ads-consent\b[^>]*>[\s\S]*?<\/script>\s*/gi,"");
  html=html.replace(/<script\b[^>]*\bsrc=["']https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"']*["'][^>]*>\s*<\/script>\s*/gi,"");
  if(!snippet)return html;
  if(/<meta\b[^>]*\bcharset\b[^>]*>/i.test(html))return html.replace(/<meta\b[^>]*\bcharset\b[^>]*>/i,match=>`${match}${snippet}`);
- return html.replace(/<\/head(?![a-z])/i,`${snippet}</head>`);
+ return html.replace(/<\/head>/i,`${snippet}</head>`);
 }
 function injectAutoAds(){
  const snippet=autoAdsSnippet();
@@ -173,6 +174,7 @@ function injectAutoAds(){
   if(!file.endsWith(".html"))continue;
   const rel=posix(path.relative(siteRoot,file));
   if(rel==="design"||rel.startsWith("design/"))continue;
+  if(isFrozenHtml(file))continue;
   const before=fs.readFileSync(file,"utf8");
   const after=ensureAutoAds(before,snippet);
   if(after===before)continue;

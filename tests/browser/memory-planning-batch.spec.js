@@ -33,6 +33,7 @@ test.describe("Memory planning batch", () => {
       test(`${item.locale} ${viewport.width} vm, server and utilization`, async ({ page, context }) => {
         await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
         await page.setViewportSize(viewport);
+        await page.addInitScript(() => localStorage.setItem("nel_cookie_consent_v1", "false"));
 
         const vm = await page.goto(item.vm, { waitUntil: "load" });
         expect(vm.status()).toBeLessThan(400);

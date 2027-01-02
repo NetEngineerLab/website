@@ -8,6 +8,7 @@
  */
 const fs=require("fs");const path=require("path");
 const {stableFileHash}=require("./stable-text-hash");
+const {isFrozenHtml}=require("./seo-observation-freeze");
 const {refreshServiceWorkerCacheName}=require("./service-worker-precache");
 const {preserveAuthoredGraph}=require('./lib/tool-v3-navigation-preserve');
 const {deriveToolGraph,validateWorkflowRegistry}=require("./workflow-registry");
@@ -68,6 +69,7 @@ function replaceBlock(html,block){
  return html.replace(/<footer\b/i,`${block}\n<footer`);
 }
 function writeFileWithRetry(file,data,encoding){
+ if(isFrozenHtml(file))return;
  const attempts=5;
  for(let attempt=0;attempt<attempts;attempt++){
   try{

@@ -11,14 +11,27 @@
   const script=document.createElement("script");
   script.async=true;
   script.crossOrigin="anonymous";
+  script.fetchPriority="low";
   script.src=src;
   document.head.appendChild(script);
+ };
+ const loadAdsLate=()=>{
+  const start=()=>ensure();
+  const afterPaint=()=>{
+   requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+     if("requestIdleCallback" in window)requestIdleCallback(start,{timeout:2000});
+     else setTimeout(start,200);
+    });
+   });
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",afterPaint,{once:true});
+  else afterPaint();
  };
  const consented=()=>{
   try{return localStorage.getItem("nel_cookie_consent_v1")==="true";}catch(error){return false;}
  };
  const fill=()=>{
-  ensure();
   document.querySelectorAll("[data-ad-key]").forEach(holder=>{
    const slot=config.slots?.[holder.dataset.adKey];
    if(!/^(?!0+$)\d{6,20}$/.test(slot||""))return;
@@ -36,9 +49,10 @@
    try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(error){}
   });
  };
- // Auto ads is the head snippet. This loader only fills configured manual units,
- // and only after the same advertising consent the cookie banner records.
- ensure();
+ // Auto ads load after first paint. Manual units still wait for the same
+ // advertising consent the cookie banner records, including unfilled handling
+ // already provided by the official library and the shared collapse CSS.
+ loadAdsLate();
  if(consented())fill();
  else addEventListener("nel:consent-updated",event=>{if(event.detail&&event.detail.analytics)fill();});
 })();

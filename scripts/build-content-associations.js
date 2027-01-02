@@ -4,6 +4,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const {refreshServiceWorkerCacheName} = require("./service-worker-precache");
+const {isFrozenHtml} = require("./seo-observation-freeze");
 
 const root = path.resolve(__dirname, "..");
 const site = path.join(root, "website");
@@ -142,7 +143,7 @@ function applyPage(page) {
     const before = fs.readFileSync(file, "utf8");
     const links = linksFor(page, locale);
     const after = links.length ? insert(before, block(page, locale, links, existingHeading(before, page.id))) : removeBlock(before);
-    if (after !== before) fs.writeFileSync(file, after);
+    if (after !== before && !isFrozenHtml(file)) fs.writeFileSync(file, after);
     if (page.route.startsWith("/tools/")) touchedTools.add(page.route.split("/").filter(Boolean)[1]);
   }
   return touchedTools;
@@ -165,7 +166,7 @@ function rehomeGuideAssociations() {
     const nav = before.match(/<nav\b[^>]*\bclass=["'][^"']*\bnel-content-associations\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/);
     if (!nav) continue;
     const after = insert(before, nav[0]);
-    if (after !== before) {
+    if (after !== before && !isFrozenHtml(file)) {
       fs.writeFileSync(file, after);
       moved += 1;
     }
