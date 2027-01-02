@@ -6200,5 +6200,78 @@
         }
       }
     ]
+  },
+  {
+    "id": "ddr-mts-clock-conversion",
+    "schemaVersion": "2.1.0",
+    "status": "active",
+    "domain": "power-datacenter",
+    "primary": true,
+    "translations": {
+      "en": {
+        "name": "DDR transfer rate and I/O clock",
+        "description": "Convert MT/s to the I/O clock in MHz, then turn CAS cycles at that rate into nanoseconds."
+      },
+      "zh": {
+        "name": "DDR 传输速率与 I/O 时钟",
+        "description": "先把 MT/s 换成 I/O 时钟 MHz，再把该速率下的 CAS 周期换成纳秒。"
+      },
+      "es": {
+        "name": "Tasa de transferencia DDR y reloj de E/S",
+        "description": "Convierta MT/s al reloj de E/S en MHz y después pase los ciclos CAS de esa tasa a nanosegundos."
+      },
+      "id": {
+        "name": "Laju transfer DDR dan clock I/O",
+        "description": "Ubah MT/s menjadi clock I/O dalam MHz, lalu ubah siklus CAS pada laju itu menjadi nanodetik."
+      },
+      "ptBR": {
+        "name": "Taxa de transferência DDR e clock de E/S",
+        "description": "Converta MT/s para o clock de E/S em MHz e depois transforme os ciclos CAS dessa taxa em nanossegundos."
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "toolId": "mts-to-mhz-calculator",
+        "translations": {
+          "en": {
+            "action": "Convert MT/s to the I/O clock and PC rating"
+          },
+          "zh": {
+            "action": "把 MT/s 换成 I/O 时钟和 PC 标称"
+          },
+          "es": {
+            "action": "Convierta MT/s al reloj de E/S y a la calificación PC"
+          },
+          "id": {
+            "action": "Ubah MT/s menjadi clock I/O dan rating PC"
+          },
+          "ptBR": {
+            "action": "Converta MT/s para o clock de E/S e a classificação PC"
+          }
+        }
+      },
+      {
+        "order": 2,
+        "toolId": "ram-latency-calculator",
+        "translations": {
+          "en": {
+            "action": "Convert CAS cycles at this rate into nanoseconds"
+          },
+          "zh": {
+            "action": "把这个速率下的 CAS 周期换成纳秒"
+          },
+          "es": {
+            "action": "Convierta los ciclos CAS de esta tasa a nanosegundos"
+          },
+          "id": {
+            "action": "Ubah siklus CAS pada laju ini menjadi nanodetik"
+          },
+          "ptBR": {
+            "action": "Converta os ciclos CAS desta taxa em nanossegundos"
+          }
+        }
+      }
+    ]
   }
 ]

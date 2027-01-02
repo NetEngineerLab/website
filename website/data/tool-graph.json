@@ -3483,6 +3483,13 @@
           "total": 3,
           "previous": "memory-bandwidth-calculator",
           "next": null
+        },
+        {
+          "workflowId": "ddr-mts-clock-conversion",
+          "step": 2,
+          "total": 2,
+          "previous": "mts-to-mhz-calculator",
+          "next": null
         }
       ],
       "primaryWorkflow": "memory-planning",
@@ -6557,6 +6564,55 @@
       "primaryWorkflow": "kubernetes-memory-planning",
       "previous": null,
       "next": "ram-capacity-calculator"
+    },
+    "mts-to-mhz-calculator": {
+      "id": "mts-to-mhz-calculator",
+      "routes": {
+        "en": "/tools/mts-to-mhz-calculator/",
+        "zh-CN": "/tools/mts-to-mhz-calculator/zh/",
+        "es": "/tools/mts-to-mhz-calculator/es/",
+        "id": "/tools/mts-to-mhz-calculator/id/",
+        "pt-BR": "/tools/mts-to-mhz-calculator/pt-br/"
+      },
+      "translations": {
+        "en": {
+          "name": "MT/s to MHz Calculator",
+          "description": "Convert a DDR transfer rate in MT/s to the I/O clock in MHz, or reverse MHz to MT/s, then read PC rating, cycle time and peak GB/s."
+        },
+        "zh": {
+          "name": "MT/s 转 MHz 内存频率换算",
+          "description": "把 DDR 传输速率 MT/s 换成 I/O 时钟 MHz，或从 MHz 反推 MT/s，并读出 PC 标称、周期和峰值 GB/s。"
+        },
+        "es": {
+          "name": "Calculadora de MT/s a MHz",
+          "description": "Convierta la tasa DDR en MT/s al reloj de E/S en MHz, o invierta MHz a MT/s, y lea la calificación PC, el periodo y el pico en GB/s."
+        },
+        "id": {
+          "name": "Kalkulator MT/s ke MHz",
+          "description": "Ubah laju transfer DDR dalam MT/s menjadi clock I/O dalam MHz, atau balikkan MHz ke MT/s, lalu baca rating PC, periode, dan puncak GB/s."
+        },
+        "ptBR": {
+          "name": "Calculadora de MT/s para MHz",
+          "description": "Converta a taxa DDR em MT/s para o clock de E/S em MHz, ou inverta MHz para MT/s, e leia a classificação PC, o período e o pico em GB/s."
+        }
+      },
+      "related": [
+        "memory-bandwidth-calculator",
+        "ram-latency-calculator",
+        "memory-cost-calculator"
+      ],
+      "workflows": [
+        {
+          "workflowId": "ddr-mts-clock-conversion",
+          "step": 1,
+          "total": 2,
+          "previous": null,
+          "next": "ram-latency-calculator"
+        }
+      ],
+      "primaryWorkflow": "ddr-mts-clock-conversion",
+      "previous": null,
+      "next": "ram-latency-calculator"
     }
   },
   "workflows": {
@@ -12523,6 +12579,76 @@
             },
             "ptBR": {
               "action": "Dimensione os módulos físicos deste nó"
+            }
+          }
+        }
+      ]
+    },
+    "ddr-mts-clock-conversion": {
+      "id": "ddr-mts-clock-conversion",
+      "domain": "power-datacenter",
+      "translations": {
+        "en": {
+          "name": "DDR transfer rate and I/O clock",
+          "description": "Convert MT/s to the I/O clock in MHz, then turn CAS cycles at that rate into nanoseconds."
+        },
+        "zh": {
+          "name": "DDR 传输速率与 I/O 时钟",
+          "description": "先把 MT/s 换成 I/O 时钟 MHz，再把该速率下的 CAS 周期换成纳秒。"
+        },
+        "es": {
+          "name": "Tasa de transferencia DDR y reloj de E/S",
+          "description": "Convierta MT/s al reloj de E/S en MHz y después pase los ciclos CAS de esa tasa a nanosegundos."
+        },
+        "id": {
+          "name": "Laju transfer DDR dan clock I/O",
+          "description": "Ubah MT/s menjadi clock I/O dalam MHz, lalu ubah siklus CAS pada laju itu menjadi nanodetik."
+        },
+        "ptBR": {
+          "name": "Taxa de transferência DDR e clock de E/S",
+          "description": "Converta MT/s para o clock de E/S em MHz e depois transforme os ciclos CAS dessa taxa em nanossegundos."
+        }
+      },
+      "steps": [
+        {
+          "order": 1,
+          "toolId": "mts-to-mhz-calculator",
+          "translations": {
+            "en": {
+              "action": "Convert MT/s to the I/O clock and PC rating"
+            },
+            "zh": {
+              "action": "把 MT/s 换成 I/O 时钟和 PC 标称"
+            },
+            "es": {
+              "action": "Convierta MT/s al reloj de E/S y a la calificación PC"
+            },
+            "id": {
+              "action": "Ubah MT/s menjadi clock I/O dan rating PC"
+            },
+            "ptBR": {
+              "action": "Converta MT/s para o clock de E/S e a classificação PC"
+            }
+          }
+        },
+        {
+          "order": 2,
+          "toolId": "ram-latency-calculator",
+          "translations": {
+            "en": {
+              "action": "Convert CAS cycles at this rate into nanoseconds"
+            },
+            "zh": {
+              "action": "把这个速率下的 CAS 周期换成纳秒"
+            },
+            "es": {
+              "action": "Convierta los ciclos CAS de esta tasa a nanosegundos"
+            },
+            "id": {
+              "action": "Ubah siklus CAS pada laju ini menjadi nanodetik"
+            },
+            "ptBR": {
+              "action": "Converta os ciclos CAS desta taxa em nanossegundos"
             }
           }
         }
