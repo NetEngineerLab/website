@@ -47,7 +47,7 @@
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/tool-design-system.css?v=fbfd8fc05bdc">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=5445cf85ae7d">
-<script defer src="../../../data/locales.js?v=754dc78fa108"></script>
+<script defer src="../../../data/locales.js?v=2af5daf7e44b"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=b0639f6513fc"></script>
@@ -108,12 +108,13 @@
 <div class="blk faq" id="faq"><h2>问答</h2><details><summary>DDR5-5600 的 CL40 为什么等于 14.29 ns？</summary><p>40 × 2000 / 5600 = 14.2857… ns，显示为 14.29 ns。2000 来自每个时钟两次传输，并换算成纳秒。</p></details><details><summary>时钟为什么是 MT/s 的一半？</summary><p>MT/s 数的是传输次数。DDR 的内存时钟每两次传输走一拍。所以 DDR5-5600 的时钟是 2800 MHz。</p></details><details><summary>更低的 MT/s 会不会首字更短？</summary><p>会。DDR4-3200 CL16 是 10.00 ns。DDR5-5600 CL40 是 14.29 ns。DDR5-6000 CL30 又回到 10.00 ns。对照表就是为了直接比较这些套条。</p></details><details><summary>tRCD 和 tRP 用的是和 CAS 一样的时钟吗？</summary><p>是的。每个公布的周期数都乘以同一个 2000 / MT/s 纳秒。tRAS 通常长得多，是因为它的周期数更多，不是因为换了时钟。</p></details><details><summary>命令速率和 Gear Down 在哪里？</summary><p>它们不在这次换算里。1T 或 2T 命令速率以及 Gear Down 会增加控制器周期，CAS 公式没有计入。</p></details></div>
 <section class="blk" id="references"><h2>工程依据</h2><p><a class="std-chip" href="https://www.jedec.org/standards-documents/docs/jesd79-5" rel="noopener">JEDEC JESD79-5 — DDR5 SDRAM</a> · <a class="std-chip" href="https://www.jedec.org/standards-documents/docs/jesd79-4" rel="noopener">JEDEC JESD79-4 — DDR4 SDRAM</a> · <a class="std-chip" href="https://www.iso.org/standard/31897.html" rel="noopener">ISO/IEC 80000-13 — 二进制词头</a></p><p>内容复核：2026-12-06。这是规划估算。内存条标称、主板上限和时序以厂商规格书为准。</p></section>
 <nav class="nel-content-associations" aria-label="已核实的工程衔接"><h2>已核实的工程衔接</h2><ul><li><a href="../../memory-bandwidth-calculator/zh/">沿用这个 MT/s，读取理论带宽。</a></li><li><a href="../../ram-capacity-calculator/zh/">返回内存条和虚拟机的容量规划。</a></li><li><a href="../../raid-storage-capacity-calculator/zh/">计算这套内存旁边的硬盘容量。</a></li><li><a href="../../network-rack-power-cooling-calculator/zh/">服务器功耗确定之后，估算机柜电力。</a></li></ul></nav>
+<p>同一 MT/s 的 I/O 时钟和 PC 标称见 <a href="../../mts-to-mhz-calculator/zh/">MT/s 转 MHz 换算</a>。</p>
 <p class="hub-return">属于 <a href="../../../zh/topics/memory-planning/">服务器与内存规划</a> 专题。</p>
 <!-- NEL_TOOL_GRAPH_START -->
 <section class="content-section nel-tool-graph" id="nel-tool-graph" aria-labelledby="nel-tool-graph-title" data-tool-id="ram-latency-calculator" data-primary-workflow="memory-planning">
 <div class="section-heading"><div><p class="eyebrow">工程工作流</p><h2 id="nel-tool-graph-title">继续下一步工程任务</h2></div></div>
 <div class="nel-workflow-context"><div><span class="nel-workflow-kicker">当前流程</span><strong>内存容量、带宽与延迟</strong><p>先算出已装内存，再看这套内存的理论带宽和首字延迟。</p></div><div class="nel-workflow-step"><strong>步骤 3 / 3</strong><div class="nel-workflow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="3" aria-valuetext="步骤 3 / 3" aria-label="步骤 3 / 3"><span style="width:100%"></span></div></div></div><div class="nel-tool-graph-nav"><a class="nel-tool-graph-card" href="/tools/memory-bandwidth-calculator/zh/"><span class="nel-tool-graph-label">上一步</span><strong>内存带宽与通道计算器</strong><span class="nel-tool-graph-description">按传输速率、总线位宽和通道数计算 DDR 理论带宽，并估算传输时间与带宽利用率。</span></a><div class="nel-tool-graph-card is-muted"><span class="nel-tool-graph-label">下一步</span><strong>流程终点</strong></div></div>
-<h3 class="nel-tool-graph-subtitle">相关工具</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/memory-bandwidth-calculator/zh/"><strong>内存带宽与通道计算器</strong><span class="nel-tool-graph-description">按传输速率、总线位宽和通道数计算 DDR 理论带宽，并估算传输时间与带宽利用率。</span></a><a class="nel-tool-graph-card" href="/tools/ram-capacity-calculator/zh/"><strong>内存容量计算器</strong><span class="nel-tool-graph-description">规划台式机、NAS 和服务器内存：条数乘以单条容量、主板上限、利用率、剩余容量、多服务器合计，以及基本的虚拟机内存需求。</span></a><a class="nel-tool-graph-card" href="/tools/raid-storage-capacity-calculator/zh/"><strong>RAID 存储容量计算器</strong><span class="nel-tool-graph-description">计算 RAID 0/1/5/6/10/50/60 的可用容量、热备、文件系统预留和重建 URE 风险，或按摄像机码率与保留天数反推硬盘数量。</span></a><a class="nel-tool-graph-card" href="/tools/network-rack-power-cooling-calculator/zh/"><strong>网络机柜功耗与制冷量计算器</strong><span class="nel-tool-graph-description">计算机柜功耗、电流、制冷量、耗电量和电费。</span></a></div>
+<h3 class="nel-tool-graph-subtitle">相关工具</h3><div class="nel-tool-graph-related"><a class="nel-tool-graph-card" href="/tools/memory-bandwidth-calculator/zh/"><strong>内存带宽与通道计算器</strong><span class="nel-tool-graph-description">按传输速率、总线位宽和通道数计算 DDR 理论带宽，并估算传输时间与带宽利用率。</span></a><a class="nel-tool-graph-card" href="/tools/ram-capacity-calculator/zh/"><strong>内存容量计算器</strong><span class="nel-tool-graph-description">规划台式机、NAS 和服务器内存：条数乘以单条容量、主板上限、利用率、剩余容量、多服务器合计，以及基本的虚拟机内存需求。</span></a><a class="nel-tool-graph-card" href="/tools/raid-storage-capacity-calculator/zh/"><strong>RAID 存储容量计算器</strong><span class="nel-tool-graph-description">计算 RAID 0/1/5/6/10/50/60 的可用容量、热备、文件系统预留和重建 URE 风险，或按摄像机码率与保留天数反推硬盘数量。</span></a><a class="nel-tool-graph-card" href="/tools/network-rack-power-cooling-calculator/zh/"><strong>网络机柜功耗与制冷量计算器</strong><span class="nel-tool-graph-description">计算机柜功耗、电流、制冷量、耗电量和电费。</span></a></div><div class="nel-workflow-memberships"><span class="nel-workflow-memberships-label">同时用于</span><span class="nel-workflow-chip">DDR 传输速率与 I/O 时钟</span></div>
 </section>
 <!-- NEL_TOOL_GRAPH_END -->
 </div>
@@ -135,6 +136,6 @@
 <script src="../js/pwa.js"></script>
 <script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
 <script defer src="/assets/js/tool-shell-v1.9.9-04.js?v=ee9b24f19870"></script>
-<script defer src="/assets/js/result-workspace.js?v=9dca2ad7db2c"></script>
+<script defer src="/assets/js/result-workspace.js?v=462143f5bfe5"></script>
 </body>
 </html>

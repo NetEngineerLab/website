@@ -126,6 +126,7 @@ const calculationOutputs={
   ,"syslog-eps-storage-calculator":["#out-retentionGB .num","—"]
   ,"lacp-member-failure-planner":["#out-survivingGbps .num","—"]
   ,"kubernetes-memory-planner":["#totalRequest","—"]
+  ,"mts-to-mhz-calculator":["#outClock","—"]
 };
 const contentContracts={
   "fiber-loss":{

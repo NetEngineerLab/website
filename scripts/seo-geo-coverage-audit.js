@@ -71,6 +71,7 @@ const intentByTool=Object.freeze({
   "ram-capacity-calculator":"planning",
   "memory-bandwidth-calculator":"calculation",
   "ram-latency-calculator":"calculation",
+  "mts-to-mhz-calculator":"calculation",
   "ftth-cascade-splitter-topology-calculator":"planning",
   "raid-storage-capacity-calculator":"calculation",
   "server-hardware-planner":"planning",

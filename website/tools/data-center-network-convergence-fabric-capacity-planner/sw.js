@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-data-center-network-convergence-fabric-capacity-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-8bdea4ca2959-208dd7f45d78";
+const CACHE = "nel-data-center-network-convergence-fabric-capacity-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-2f2aae3e6c7b-a73927bf2d88";
 const CORE = [
   "./",
   "./index.html",
@@ -22,8 +22,8 @@ const CORE = [
   "../../assets/css/pilot-locale-toc.css?v=20261206toc",
   "../../assets/css/result-workspace.css?v=5258447fed29",
   "../../assets/css/mobile-field-ops.css?v=192defbf3dcc",
-  "../../assets/js/result-workspace.js?v=9dca2ad7db2c",
-  "../../data/locales.js?v=754dc78fa108",
+  "../../assets/js/result-workspace.js?v=462143f5bfe5",
+  "../../data/locales.js?v=2af5daf7e44b",
   "../../data/site-config.js?v=83744458e18b",
   "../../assets/css/locale-menu.css?v=7804394246fb",
   "../../assets/css/design-tokens.css?v=e0f36c1e464e",
