@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>办公 VLAN /24 与 DHCP 容量 | NetEngineerLab</title><meta name="description" content="默认 VLAN 规划 335 台主机、2 个 /24、利用率 65.9%。DHCP 默认 /24 地址池 244、利用率 73.7705%。附 /22 与 /21 的 VLSM 对照。"><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://netengineerlab.com/zh/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<meta property="og:title" content="办公 VLAN /24 与 DHCP 容量 | NetEngineerLab">
+<meta property="og:description" content="默认 VLAN 规划 335 台主机、2 个 /24、利用率 65.9%。DHCP 默认 /24 地址池 244、利用率 73.7705%。附 /22 与 /21 的 VLSM 对照。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="办公 VLAN /24 与 DHCP 容量 | NetEngineerLab">
+<meta name="twitter:description" content="默认 VLAN 规划 335 台主机、2 个 /24、利用率 65.9%。DHCP 默认 /24 地址池 244、利用率 73.7705%。附 /22 与 /21 的 VLSM 对照。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/zh/guides/office-vlan-slash24-dhcp-scope-capacity-case/#article","headline":"办公网 /24 VLAN 和 DHCP 地址池够不够","description":"默认 VLAN 规划 335 台主机、2 个 /24、利用率 65.9%。DHCP 默认 /24 地址池 244、利用率 73.7705%。附 /22 与 /21 的 VLSM 对照。","url":"https://netengineerlab.com/zh/guides/office-vlan-slash24-dhcp-scope-capacity-case/","inLanguage":"zh-CN","datePublished":"2027-01-02","dateModified":"2027-01-02","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/zh/guides/office-vlan-slash24-dhcp-scope-capacity-case/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"默认 VLAN 和 DHCP 容量是多少？","acceptedAnswer":{"@type":"Answer","text":"VLAN 默认规划主机 335，2 个 /24，利用率 65.9%，判定通过。DHCP 默认 /24、预留 10、峰值 180、租期 8 小时，地址池 244，利用率 73.7705%，空闲 64，每小时续租 45 次，判定通过。子网页默认打开 192.168.10.130/24，VLSM 默认打开 10.10.0.0/20。"}},{"@type":"Question","name":"办公需求放到 10.20.0.0/22 能否分完？","acceptedAnswer":{"@type":"Answer","text":"这是改过输入后的结果。用户得到 10.20.0.0/23 可用 510，无线 10.20.2.0/24 可用 254，语音 10.20.3.0/24 可用 254。服务器和管理返回 insufficient_space。已用 1024，剩余 0。"}},{"@type":"Question","name":"改到 10.20.0.0/21 后怎样分配？","acceptedAnswer":{"@type":"Answer","text":"这是改过输入后的结果。用户 /23，无线 /24，语音 /24，服务器 10.20.4.0/26 可用 62，管理 10.20.4.64/27 可用 30。已用 1120，剩余 928，利用率 54.69%。"}},{"@type":"Question","name":"VLAN 和 DHCP 改输入后的利用率是多少？","acceptedAnswer":{"@type":"Answer","text":"这是改过输入后的结果。VLAN 用户 500、每用户 0.2、基础设施 40、增长 15%、最大主机 200 时，736 主机，4 个 /24，利用率 72.4%，判定通过。VLAN 规划器不接受 /22 输入。DHCP /23、预留 20、峰值 420、租期 8 小时时，地址池 490，利用率 85.7143%，判定警告。语音 /24、预留 8、峰值 180、租期 24 小时时，利用率 73.1707%，续租 15 次/小时，判定通过。"}}],"@id":"https://netengineerlab.com/zh/guides/office-vlan-slash24-dhcp-scope-capacity-case/#faq"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"办公网 /24 VLAN 和 DHCP 地址池够不够","item":"https://netengineerlab.com/zh/guides/office-vlan-slash24-dhcp-scope-capacity-case/"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"办公 VLAN /24 与 DHCP 容量 | NetEngineerLab","url":"https://netengineerlab.com/zh/guides/office-vlan-slash24-dhcp-scope-capacity-case/","description":"默认 VLAN 规划 335 台主机、2 个 /24、利用率 65.9%。DHCP 默认 /24 地址池 244、利用率 73.7705%。附 /22 与 /21 的 VLSM 对照。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/zh/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=754dc78fa108"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../" aria-current="page">工程指南</a>
+      <a href="../../topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/office-vlan-slash24-dhcp-scope-capacity-case/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/guides/office-vlan-slash24-dhcp-scope-capacity-case/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/es/guides/office-vlan-slash24-dhcp-scope-capacity-case/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/id/guides/office-vlan-slash24-dhcp-scope-capacity-case/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/office-vlan-slash24-dhcp-scope-capacity-case/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">指南</a><span aria-hidden="true">›</span><span aria-current="page">办公网 /24 VLAN 和 DHCP 地址池够不够</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">地址规划</p><h1>办公网 /24 VLAN 和 DHCP 地址池够不够</h1><p class="guide-lead">先按主机数决定 VLAN 数量，再核每个地址池的峰值利用率。VLAN 容量规划器默认加载后得到规划主机 335、2 个 /24、利用率 65.9%，判定通过。DHCP 作用域计算器默认加载 /24、预留 10、峰值 180、租期 8 小时，地址池 244，利用率 73.7705%，空闲 64，每小时续租 45 次，判定通过。</p><div class="guide-meta"><span>VLAN 335 主机</span><span>2×/24，65.9%</span><span>DHCP 池 244</span><span>利用率 73.7705%</span></div></section><div class="guide-tool-link"><strong>VLAN 与 IP 容量规划器</strong><p>默认加载用户 180、每用户附加设备 0.35、基础设施 25、增长 25%、每 VLAN 最大主机 200、起始 VLAN 100。</p><a href="../../../tools/subnet-calculator/zh/">打开 VLAN 容量规划器</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="overview">默认加载结果与工程判断</h2>
+<p>办公网地址规划先核子网，再核虚拟局域网（VLAN）数量和动态主机配置协议（DHCP）地址池。子网计算器默认加载 IPv4 地址 192.168.10.130/24，网络地址 192.168.10.0，可用主机 254。可变长子网划分（VLSM）规划器默认加载 10.10.0.0/20。</p>
+<p>VLAN 规划器默认加载用户 180、每用户附加 0.35、基础设施 25、增长 25%、每 VLAN 最大主机 200。默认结果是规划主机 335、2 个 /24、利用率 65.9%，判定通过。DHCP 计算器默认加载 /24、预留 10、峰值客户端 180、租期 8 小时。默认结果是地址池 244、利用率 73.7705%、空闲 64、每小时续租 45 次，判定通过。这几组都是打开页面后的默认加载结果。</p>
+<h2 id="formula">核心公式与默认推导</h2>
+<p>VLAN 规划主机数等于用户乘以 1 加每用户附加设备，再加上基础设施，然后乘以 1 加增长比例，最后向上取整。VLAN 数量按规划主机除以每 VLAN 最大主机向上取整。利用率等于规划主机除以总可用地址。</p>
+<div class="guide-formula"><p>规划主机 = ceil((用户 × (1 + 每用户附加) + 基础设施) × (1 + 增长比例))</p></div>
+<div class="guide-formula"><p>VLAN 数 = ceil(规划主机 / 每 VLAN 最大主机)；利用率 = 规划主机 / (VLAN 数 × 每 VLAN 可用地址)</p></div>
+<div class="guide-formula"><p>DHCP 地址池 = 可用主机 − 预留；利用率 = 峰值客户端 / 地址池</p></div>
+<div class="guide-formula"><p>每小时续租次数 = 峰值客户端 / 租期小时 × 2</p></div>
+<p>默认加载按下面步骤代入。VLAN： (180 × 1.35 + 25) × 1.25 = 335，规划主机 335。335 / 200 向上取整为 2 个 VLAN。/24 可用 254，总可用 508，利用率 335 / 508 = 65.9%。DHCP：/24 可用 254，预留 10，地址池 244。利用率 180 / 244 = 73.7705%。空闲 244 − 180 = 64。续租按租期一半估算，180 / 8 × 2 = 45 次/小时。子网默认 192.168.10.130/24 的可用主机是 254。</p>
+<h2 id="case">改输入后的工程算例</h2>
+<p>下面各组都是改过输入后的结果。办公 VLSM 把基础网段改成 10.20.0.0/22，需求为用户 500、无线 250、语音 200、服务器 60、管理 30。用户分到 10.20.0.0/23，可用 510；无线分到 10.20.2.0/24，可用 254；语音分到 10.20.3.0/24，可用 254。随后服务器和管理网段因空间不足失败，错误码 insufficient_space。已用 1024，剩余 0。</p>
+<p>同一组需求改到 10.20.0.0/21 后可以放下：用户 /23，无线 /24，语音 /24，服务器 10.20.4.0/26 可用 62，管理 10.20.4.64/27 可用 30。已用 1120，剩余 928，利用率 54.69%。</p>
+<p>VLAN 规划器不接受 /22 作为输入。把用户改成 500、每用户附加 0.2、基础设施 40、增长 15%、每 VLAN 最大主机 200 后，规划主机 736，4 个 /24，利用率 72.4%，判定通过。</p>
+<p>DHCP 改成 /23、预留 20、峰值 420、租期 8 小时后，地址池 490，利用率 85.7143%，判定警告。语音网改成 /24、预留 8、峰值 180、租期 24 小时后，利用率 73.1707%，每小时续租 15 次，判定通过。</p>
+<h2 id="results">算例结果汇总</h2>
+<table><thead><tr><th>改输入后的项目</th><th>结果</th><th>判定</th></tr></thead><tbody>
+<tr><td>VLSM 10.20.0.0/22，用户 500 / 无线 250 / 语音 200 / 服务器 60 / 管理 30</td><td>用户 10.20.0.0/23 可用 510，无线 10.20.2.0/24 可用 254，语音 10.20.3.0/24 可用 254；服务器和管理 insufficient_space；已用 1024，剩余 0</td><td>失败</td></tr>
+<tr><td>同一需求改到 10.20.0.0/21</td><td>服务器 10.20.4.0/26 可用 62，管理 10.20.4.64/27 可用 30；已用 1120，剩余 928，利用率 54.69%</td><td>可分配</td></tr>
+<tr><td>VLAN 用户 500、附加 0.2、基础设施 40、增长 15%、最大主机 200</td><td>736 主机，4×/24，利用率 72.4%</td><td>通过</td></tr>
+<tr><td>DHCP /23，预留 20，峰值 420，租期 8 小时</td><td>地址池 490，利用率 85.7143%</td><td>警告</td></tr>
+<tr><td>DHCP 语音 /24，预留 8，峰值 180，租期 24 小时</td><td>利用率 73.1707%，续租 15 次/小时</td><td>通过</td></tr>
+</tbody></table>
+<p>/22 在分完用户、无线和语音后没有剩余空间。/21 可以放下全部五类网段。VLAN 736 主机判定通过。DHCP /23 利用率 85.7143% 判定警告。语音 /24 判定通过。</p>
+<h2 id="status">状态、告警与风险</h2>
+<p>VLAN 默认利用率 65.9%，判定通过。DHCP 默认利用率 73.7705%，判定通过。DHCP 利用率超过 80% 时给出警告，超过 90% 时失败风险更高。</p>
+<p>/22 只有 1024 个地址，用户 /23  already 占 512，无线和语音再各占 256，服务器和管理没有对齐空间。DHCP /23 峰值 420 时利用率 85.7143%，扩容或缩短租期前不要再叠加访客高峰。VLAN 页按主机上限拆 /24，不会自动改用 /22。</p>
+<h2 id="standards">标准与门限归属</h2>
+<p>RFC 1918 给出 10.0.0.0/8 和 192.168.0.0/16 私有地址，属于工程参考。/24 可用 254、/23 可用 510，来自 IPv4 前缀计算。</p>
+<p>VLAN 利用率 80% 通过门限、DHCP 利用率 80% 警告门限，都是计算器门限。办公网是否必须一人一地址，属于工程参考，要按终端清单另核。</p>
+<h2 id="boundary">适用边界</h2>
+<p>子网页回答单个前缀的网络地址和可用主机。VLSM 页回答一组需求如何切前缀。VLAN 页回答要几个同样大小的 VLAN。DHCP 页回答地址池利用率和续租频率。</p>
+<p>子网默认 192.168.10.130/24、VLSM 默认 10.10.0.0/20，与办公算例改成的 10.20.0.0/22 或 /21 是不同输入。VLAN 规划器不把 /22 当作输入。DHCP /24 默认结果不能直接套到 /23 峰值 420 的作用域上。</p>
+<div class="guide-tool-link"><strong>VLAN 与 IP 容量规划器</strong><p>默认 /24 结果只说明打开页面时的容量。办公算例要先在 VLSM 页改基础网段，再分别核 VLAN 主机数和 DHCP 峰值。/22 不够时改到 /21。</p><ul><li><a href="../../../tools/subnet-calculator/zh/">子网计算器</a></li><li><a href="../../../tools/vlan-ip-capacity-planner/zh/">VLAN 与 IP 容量规划器</a></li><li><a href="../../../tools/dhcp-scope-capacity-calculator/zh/">DHCP 作用域容量计算器</a></li></ul></div>
+<h2 id="faq">常见问题</h2><details><summary>默认 VLAN 和 DHCP 容量是多少？</summary><p>VLAN 默认规划主机 335，2 个 /24，利用率 65.9%，判定通过。DHCP 默认 /24、预留 10、峰值 180、租期 8 小时，地址池 244，利用率 73.7705%，空闲 64，每小时续租 45 次，判定通过。子网页默认打开 192.168.10.130/24，VLSM 默认打开 10.10.0.0/20。</p></details><details><summary>办公需求放到 10.20.0.0/22 能否分完？</summary><p>这是改过输入后的结果。用户得到 10.20.0.0/23 可用 510，无线 10.20.2.0/24 可用 254，语音 10.20.3.0/24 可用 254。服务器和管理返回 insufficient_space。已用 1024，剩余 0。</p></details><details><summary>改到 10.20.0.0/21 后怎样分配？</summary><p>这是改过输入后的结果。用户 /23，无线 /24，语音 /24，服务器 10.20.4.0/26 可用 62，管理 10.20.4.64/27 可用 30。已用 1120，剩余 928，利用率 54.69%。</p></details><details><summary>VLAN 和 DHCP 改输入后的利用率是多少？</summary><p>这是改过输入后的结果。VLAN 用户 500、每用户 0.2、基础设施 40、增长 15%、最大主机 200 时，736 主机，4 个 /24，利用率 72.4%，判定通过。VLAN 规划器不接受 /22 输入。DHCP /23、预留 20、峰值 420、租期 8 小时时，地址池 490，利用率 85.7143%，判定警告。语音 /24、预留 8、峰值 180、租期 24 小时时，利用率 73.1707%，续租 15 次/小时，判定通过。</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-office-vlan-slash24-dhcp-scope-capacity-case" aria-label="相关工程工具与指南"><h2 id="related">相关工程工具与指南</h2><ul><li><a href="../../../tools/subnet-calculator/zh/">用 VLSM 划分办公地址块</a></li><li><a href="../../../tools/vlan-ip-capacity-planner/zh/">地址划分后再统计 VLAN 主机数</a></li><li><a href="../../../tools/dhcp-scope-capacity-calculator/zh/">核对 DHCP 地址池利用率和租约负荷</a></li><li><a href="../subnet-calculator-guide/">先看 CIDR 可用主机数怎么算</a></li><li><a href="../vlan-ip-segmentation/">用较小的 VLAN 行对照利用率分档</a></li><li><a href="../../topics/ip-subnet-planning/">IP 与子网规划专题</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="本页"><strong>本页</strong><ul><li><a href="#overview">默认加载结果与工程判断</a></li><li><a href="#formula">核心公式与默认推导</a></li><li><a href="#case">改输入后的工程算例</a></li><li><a href="#results">算例结果汇总</a></li><li><a href="#status">状态、告警与风险</a></li><li><a href="#standards">标准与门限归属</a></li><li><a href="#boundary">适用边界</a></li><li><a href="#faq">常见问题</a></li><li><a href="#related">相关工程工具与指南</a></li></ul></aside></div><p class="hub-return">返回 <a href="../../topics/ip-subnet-planning/">IP 与子网规划专题</a>。</p></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="id" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>VLAN /24 kantor dan kapasitas DHCP | NetEngineerLab</title><meta name="description" content="VLAN muat bawaan 65.9% lolos. DHCP 73.7705% lolos. VLSM /22: users /23, wifi /24, voip /24, servers dan mgmt tanpa ruang. /21 muat."><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="id_ID"><meta property="og:url" content="https://netengineerlab.com/id/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<meta property="og:title" content="VLAN /24 kantor dan kapasitas DHCP | NetEngineerLab">
+<meta property="og:description" content="VLAN muat bawaan 65.9% lolos. DHCP 73.7705% lolos. VLSM /22: users /23, wifi /24, voip /24, servers dan mgmt tanpa ruang. /21 muat.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VLAN /24 kantor dan kapasitas DHCP | NetEngineerLab">
+<meta name="twitter:description" content="VLAN muat bawaan 65.9% lolos. DHCP 73.7705% lolos. VLSM /22: users /23, wifi /24, voip /24, servers dan mgmt tanpa ruang. /21 muat.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/id/guides/office-vlan-slash24-dhcp-scope-capacity-case/#article","headline":"Kapasitas VLAN /24 kantor dan scope DHCP","description":"VLAN muat bawaan 65.9% lolos. DHCP 73.7705% lolos. VLSM /22: users /23, wifi /24, voip /24, servers dan mgmt tanpa ruang. /21 muat.","url":"https://netengineerlab.com/id/guides/office-vlan-slash24-dhcp-scope-capacity-case/","inLanguage":"id","datePublished":"2027-01-02","dateModified":"2027-01-02","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/id/guides/office-vlan-slash24-dhcp-scope-capacity-case/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Berapa utilisasi VLAN dan DHCP muat bawaan?","acceptedAnswer":{"@type":"Answer","text":"VLAN 65.9% lolos. DHCP 73.7705% lolos."}},{"@type":"Question","name":"Apa hasil VLSM pada /22?","acceptedAnswer":{"@type":"Answer","text":"users /23, wifi /24, voip /24. servers dan mgmt insufficient_space. Alamat tersisa 0."}},{"@type":"Question","name":"Apakah /21 memuat rencana yang sama?","acceptedAnswer":{"@type":"Answer","text":"Ya. Terpakai 1120, tersisa 928, utilisasi 54.69%."}},{"@type":"Question","name":"Kapan DHCP memberi peringatan?","acceptedAnswer":{"@type":"Answer","text":"Masukan diubah /23 mencetak 85.7143% dan peringatan. VLAN 736 host pada 4×/24 = 72.4% lolos. VoIP sewa 24 jam = 73.1707% lolos."}}],"@id":"https://netengineerlab.com/id/guides/office-vlan-slash24-dhcp-scope-capacity-case/#faq"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Panduan","item":"https://netengineerlab.com/id/guides/"},{"@type":"ListItem","position":3,"name":"Kapasitas VLAN /24 kantor dan scope DHCP","item":"https://netengineerlab.com/id/guides/office-vlan-slash24-dhcp-scope-capacity-case/"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"VLAN /24 kantor dan kapasitas DHCP | NetEngineerLab","url":"https://netengineerlab.com/id/guides/office-vlan-slash24-dhcp-scope-capacity-case/","description":"VLAN muat bawaan 65.9% lolos. DHCP 73.7705% lolos. VLSM /22: users /23, wifi /24, voip /24, servers dan mgmt tanpa ruang. /21 muat.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/id/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=754dc78fa108"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../">Beranda</a>
+      <a href="../../../tools/id/">Alat</a>
+      <a href="../" aria-current="page">Panduan</a>
+      <a href="../../topics/">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/office-vlan-slash24-dhcp-scope-capacity-case/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/zh/guides/office-vlan-slash24-dhcp-scope-capacity-case/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/es/guides/office-vlan-slash24-dhcp-scope-capacity-case/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/id/guides/office-vlan-slash24-dhcp-scope-capacity-case/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/office-vlan-slash24-dhcp-scope-capacity-case/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Jejak navigasi"><a href="../../">Beranda</a><span aria-hidden="true">›</span><a href="../">Panduan</a><span aria-hidden="true">›</span><span aria-current="page">Kapasitas VLAN /24 kantor dan scope DHCP</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">Studi kasus subnet</p><h1>Kapasitas VLAN /24 kantor dan scope DHCP</h1><p class="guide-lead">Perencana VLAN terbuka pada 180 pengguna dan mencetak utilisasi 65.9%, lolos. Scope DHCP terbuka pada /24 dan mencetak 73.7705%, lolos. Kasus VLSM /22 dan /21 memakai masukan diubah pada kalkulator subnet.</p><div class="guide-meta"><span>VLAN 65.9%</span><span>DHCP 73.7705%</span><span>VLSM /22 sisa 0</span><span>/21 util 54.69%</span></div></section><div class="guide-tool-link"><strong>Perencana kapasitas VLAN dan IP</strong><p>Muat bawaan VLAN: 180 pengguna, 0.35 alamat per pengguna, 25 infrastruktur, tumbuh 25%, maks 200 host per VLAN, VLAN mulai 100. DHCP muat bawaan: /24, 10 cadangan, 180 klien, sewa 8 jam, ambang 80%.</p><a href="../../../tools/subnet-calculator/id/">Buka perencana kapasitas VLAN</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="overview">Ringkasan muat bawaan</h2>
+<p>Muat bawaan VLAN: 180 pengguna, 0.35, infrastruktur 25, pertumbuhan 25%, maksimum 200 host, VLAN mulai 100. Hasil utilisasi 65.9%, status lolos.</p>
+<p>Muat bawaan DHCP: prefiks /24, 10 alamat dicadangkan, 180 klien puncak, sewa 8 jam, ambang 80%. Hasil utilisasi 73.7705%, status lolos.</p>
+<p>Kalkulator subnet terbuka pada mode IPv4. Kasus VLSM ada di bagian skenario, bukan di muat bawaan.</p>
+<h2 id="formula">Rumus muat bawaan</h2>
+<p>VLAN merencanakan host dari pengguna, rasio alamat, infrastruktur, dan pertumbuhan, lalu memilih jumlah VLAN dan prefiks agar muat di bawah maksimum host. DHCP memakai host terpakai = 2^(32−prefiks) − 2, kolam = host terpakai − cadangan, utilisasi = klien puncak / kolam.</p>
+<div class="guide-formula"><p>Host VLAN terencana = ceil((pengguna × (1 + per pengguna) + infra) × (1 + tumbuh))</p></div>
+<div class="guide-formula"><p>Utilisasi VLAN = host terencana / total host terpakai</p></div>
+<div class="guide-formula"><p>Host DHCP /24 = 254; kolam = 254 − cadangan; utilisasi = puncak / kolam</p></div>
+<div class="guide-formula"><p>Muat bawaan VLAN: utilisasi 65.9%, lolos di bawah ambang 80%</p></div>
+<div class="guide-formula"><p>Muat bawaan DHCP: kolam 254 − 10 = 244; 180 / 244 = 73.7705%, lolos di bawah 80%</p></div>
+<p>VLSM memilih prefiks terkecil yang memuat host plus cadangan, lalu menempatkan blok terbesar lebih dulu. Jika sisa blok dasar habis, nama yang tidak muat mendapat insufficient_space.</p>
+<h2 id="case">Skenario kerja</h2>
+<p>Skenario kerja kantor. Semua baris berikut masukan diubah.</p>
+<p>VLSM pada /22: users mendapat /23, wifi /24, voip /24. servers dan mgmt insufficient_space. Alamat tersisa 0. Blok /22 habis setelah tiga subnet pertama.</p>
+<p>Blok yang sama pada /21 muat: terpakai 1120, tersisa 928, utilisasi 54.69%.</p>
+<p>VLAN yang diubah ke 736 host pada 4×/24: utilisasi 72.4%, lolos.</p>
+<p>DHCP yang diubah ke /23: utilisasi 85.7143%, peringatan karena di atas ambang 80%. Scope VoIP /24 dengan sewa 24 jam: 73.1707%, lolos.</p>
+<h2 id="results">Tabel hasil</h2>
+<table><thead><tr><th>Baris</th><th>Jenis masukan</th><th>Hasil</th><th>Status</th></tr></thead><tbody>
+<tr><td>VLAN</td><td>Muat bawaan</td><td>Utilisasi 65.9%</td><td>Lolos</td></tr>
+<tr><td>DHCP /24</td><td>Muat bawaan</td><td>Utilisasi 73.7705%</td><td>Lolos</td></tr>
+<tr><td>VLSM /22</td><td>Masukan diubah</td><td>users /23, wifi /24, voip /24; servers dan mgmt insufficient_space; sisa 0</td><td>Tidak muat</td></tr>
+<tr><td>VLSM /21</td><td>Masukan diubah</td><td>Terpakai 1120, sisa 928, util 54.69%</td><td>Muat</td></tr>
+<tr><td>VLAN 736 host, 4×/24</td><td>Masukan diubah</td><td>Utilisasi 72.4%</td><td>Lolos</td></tr>
+<tr><td>DHCP /23</td><td>Masukan diubah</td><td>Utilisasi 85.7143%</td><td>Peringatan</td></tr>
+<tr><td>DHCP VoIP sewa 24 jam</td><td>Masukan diubah</td><td>Utilisasi 73.1707%</td><td>Lolos</td></tr>
+</tbody></table>
+<h2 id="status">Status dan risiko</h2>
+<p>VLAN 65.9% dan DHCP 73.7705% lolos karena di bawah 80%. DHCP /23 85.7143% peringatan: kolam masih cukup untuk  klien puncak, tetapi di atas ambang.</p>
+<p>VLSM /22 gagal menempatkan servers dan mgmt. Sisa 0 berarti tidak ada blok bebas, bukan utilisasi DHCP. /21 menyelesaikan kelima nama dengan sisa 928 alamat.</p>
+<p>Sewa 24 jam pada VoIP tidak menaikkan utilisasi di atas ambang: 73.1707% tetap lolos. Sewa mengubah laju pembaruan, bukan ukuran kolam.</p>
+<h2 id="standards">Standar dan ambang</h2>
+<p>RFC 4632 memakai prefiks CIDR. /24 punya 254 host terpakai, /23 punya 510, /22 punya 1022, /21 punya 2046. VLSM memotong blok induk menjadi prefiks berbeda per fungsi.</p>
+<p>Ambang DHCP kalkulator pada kasus ini 80%. Di atas itu status peringatan selama klien puncak masih muat di kolam.</p>
+<h2 id="boundary">Batas perbandingan</h2>
+<p>/22 menampung users, wifi, dan voip, lalu berhenti. /21 menambah servers /26 dan mgmt /27, terpakai 1120, sisa 928, util 54.69%.</p>
+<p>VLAN 4×/24 pada 736 host 72.4% lolos, terpisah dari VLSM. DHCP /24 73.7705% lolos; memperlebar ke /23 pada kasus yang diubah justru 85.7143% peringatan karena klien puncak ikut naik.</p>
+<div class="guide-tool-link"><strong>Perencana kapasitas VLAN dan IP</strong><p>Susun VLSM di kalkulator subnet, lalu cocokkan utilisasi VLAN dan scope DHCP pada dua perencana itu.</p><ul><li><a href="../../../tools/subnet-calculator/id/">Rencanakan VLSM kantor</a></li><li><a href="../../../tools/vlan-ip-capacity-planner/id/">Hitung ulang kapasitas VLAN</a></li><li><a href="../../../tools/dhcp-scope-capacity-calculator/id/">Cek utilisasi scope DHCP</a></li></ul></div>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2><details><summary>Berapa utilisasi VLAN dan DHCP muat bawaan?</summary><p>VLAN 65.9% lolos. DHCP 73.7705% lolos.</p></details><details><summary>Apa hasil VLSM pada /22?</summary><p>users /23, wifi /24, voip /24. servers dan mgmt insufficient_space. Alamat tersisa 0.</p></details><details><summary>Apakah /21 memuat rencana yang sama?</summary><p>Ya. Terpakai 1120, tersisa 928, utilisasi 54.69%.</p></details><details><summary>Kapan DHCP memberi peringatan?</summary><p>Masukan diubah /23 mencetak 85.7143% dan peringatan. VLAN 736 host pada 4×/24 = 72.4% lolos. VoIP sewa 24 jam = 73.1707% lolos.</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-office-vlan-slash24-dhcp-scope-capacity-case" aria-label="Alat dan panduan rekayasa terkait"><h2 id="related">Alat dan panduan rekayasa terkait</h2><ul><li><a href="../../../tools/subnet-calculator/id/">Pecah prefiks kantor dengan VLSM</a></li><li><a href="../../../tools/vlan-ip-capacity-planner/id/">Hitung host VLAN setelah pemecahan prefiks</a></li><li><a href="../../../tools/dhcp-scope-capacity-calculator/id/">Periksa utilisasi kolam DHCP dan beban lease</a></li><li><a href="../subnet-calculator-guide/">Baca dulu hitungan host usable CIDR</a></li><li><a href="../vlan-ip-segmentation/">Bandingkan pita utilisasi VLAN</a></li><li><a href="../../topics/ip-subnet-planning/">Topik perencanaan IP dan subnet</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="Di halaman ini"><strong>Di halaman ini</strong><ul><li><a href="#overview">Ringkasan muat bawaan</a></li><li><a href="#formula">Rumus muat bawaan</a></li><li><a href="#case">Skenario kerja</a></li><li><a href="#results">Tabel hasil</a></li><li><a href="#status">Status dan risiko</a></li><li><a href="#standards">Standar dan ambang</a></li><li><a href="#boundary">Batas perbandingan</a></li><li><a href="#faq">Pertanyaan yang sering diajukan</a></li><li><a href="#related">Alat dan panduan rekayasa terkait</a></li></ul></aside></div><p class="hub-return">Bagian dari topik <a href="../../topics/ip-subnet-planning/">perencanaan IP dan subnet</a>.</p></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../about/">Tentang</a><a href="../../contact/">Kontak</a><a href="../../privacy/">Privasi</a><a href="../../terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>

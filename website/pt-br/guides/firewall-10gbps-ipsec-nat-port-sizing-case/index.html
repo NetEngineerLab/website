@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="pt-BR" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Firewall 10 Gbps: IPsec, NAT e portas | NetEngineerLab</title><meta name="description" content="Padrão: 13 Gbps, 3,3784 Mpps e 650000 sessões. NAT padrão 39,6825% aprovado. Failover WAN padrão aprovado; o caso alterado deixa folga −200."><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://netengineerlab.com/pt-br/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<meta property="og:title" content="Firewall 10 Gbps: IPsec, NAT e portas | NetEngineerLab">
+<meta property="og:description" content="Padrão: 13 Gbps, 3,3784 Mpps e 650000 sessões. NAT padrão 39,6825% aprovado. Failover WAN padrão aprovado; o caso alterado deixa folga −200.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Firewall 10 Gbps: IPsec, NAT e portas | NetEngineerLab">
+<meta name="twitter:description" content="Padrão: 13 Gbps, 3,3784 Mpps e 650000 sessões. NAT padrão 39,6825% aprovado. Failover WAN padrão aprovado; o caso alterado deixa folga −200.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/pt-br/guides/firewall-10gbps-ipsec-nat-port-sizing-case/#article","headline":"Dimensionamento de firewall 10 Gbps, NAT e failover WAN","description":"Padrão: 13 Gbps, 3,3784 Mpps e 650000 sessões. NAT padrão 39,6825% aprovado. Failover WAN padrão aprovado; o caso alterado deixa folga −200.","url":"https://netengineerlab.com/pt-br/guides/firewall-10gbps-ipsec-nat-port-sizing-case/","inLanguage":"pt-BR","datePublished":"2027-01-02","dateModified":"2027-01-02","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/pt-br/guides/firewall-10gbps-ipsec-nat-port-sizing-case/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O que o padrão aberto do firewall imprime?","acceptedAnswer":{"@type":"Answer","text":"Com 10 Gbps, 350 bytes, 500000 sessões, 50000 cps e 30% de folga, a página imprime 13 Gbps, 3,3784 Mpps, 4,3919 Mpps exigidos, 650000 sessões e 65000 cps."}},{"@type":"Question","name":"O que muda no caso de 4 Gbps?","acceptedAnswer":{"@type":"Answer","text":"A entrada alterada imprime 5,2 Gbps, 1,3514 Mpps, 1,7568 Mpps exigidos, 260000 sessões e 26000 cps."}},{"@type":"Question","name":"O NAT padrão e o NAT alterado esgotam o pool?","acceptedAnswer":{"@type":"Answer","text":"Não. O padrão imprime 39,6825% e aprovado. A entrada alterada imprime 79,3651% e continua aprovada."}},{"@type":"Question","name":"Quando o failover WAN gera aviso?","acceptedAnswer":{"@type":"Answer","text":"O padrão fica aprovado. A entrada alterada imprime folga −200 e aviso."}}],"@id":"https://netengineerlab.com/pt-br/guides/firewall-10gbps-ipsec-nat-port-sizing-case/#faq"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://netengineerlab.com/pt-br/guides/"},{"@type":"ListItem","position":3,"name":"Dimensionamento de firewall 10 Gbps, NAT e failover WAN","item":"https://netengineerlab.com/pt-br/guides/firewall-10gbps-ipsec-nat-port-sizing-case/"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Firewall 10 Gbps: IPsec, NAT e portas | NetEngineerLab","url":"https://netengineerlab.com/pt-br/guides/firewall-10gbps-ipsec-nat-port-sizing-case/","description":"Padrão: 13 Gbps, 3,3784 Mpps e 650000 sessões. NAT padrão 39,6825% aprovado. Failover WAN padrão aprovado; o caso alterado deixa folga −200.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/pt-br/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=754dc78fa108"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../">Início</a>
+      <a href="../../../tools/pt-br/">Ferramentas</a>
+      <a href="../" aria-current="page">Guias</a>
+      <a href="../../topics/">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/firewall-10gbps-ipsec-nat-port-sizing-case/" lang="en" hreflang="en"><span>English</span><small>Inglês</small></a><a class="language-option" role="menuitem" href="/zh/guides/firewall-10gbps-ipsec-nat-port-sizing-case/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinês simplificado</small></a><a class="language-option" role="menuitem" href="/es/guides/firewall-10gbps-ipsec-nat-port-sizing-case/" lang="es" hreflang="es"><span>Español</span><small>Espanhol</small></a><a class="language-option" role="menuitem" href="/id/guides/firewall-10gbps-ipsec-nat-port-sizing-case/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonésio</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/firewall-10gbps-ipsec-nat-port-sizing-case/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Trilha de navegação"><a href="../../">Início</a><span aria-hidden="true">›</span><a href="../">Guias</a><span aria-hidden="true">›</span><span aria-current="page">Dimensionamento de firewall 10 Gbps, NAT e failover WAN</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">FIREWALL</p><h1>Dimensionamento de firewall 10 Gbps, NAT e failover WAN</h1><p class="guide-lead">A calculadora de firewall abre com pico 10 Gbps, pacote médio 350 bytes, 500000 sessões, 50000 cps e folga 30%. Esse padrão imprime 13 Gbps exigidos, 3,3784 Mpps, 4,3919 Mpps exigidos, 650000 sessões e 65000 cps. NAT e WAN ficam em páginas próprias.</p><div class="guide-meta"><span>13 Gbps exigidos</span><span>3,3784 Mpps</span><span>NAT 39,6825%</span><span>WAN aprovado</span></div></section><div class="guide-tool-link"><strong>Calculadora de dimensionamento de firewall</strong><p>O padrão aberto é 10 Gbps, 350 bytes, 500000 sessões, 50000 cps e 30% de folga. Anote Gbps, Mpps, sessões e cps antes de reduzir o pico.</p><a href="../../../tools/firewall-throughput-sizing-calculator/pt-br/">Abrir a calculadora de firewall</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="overview">Números do padrão aberto</h2>
+<p>O padrão aberto do firewall usa pico 10 Gbps, pacote médio 350 bytes, 500000 sessões simultâneas, 50000 conexões por segundo e 30% de folga. A página imprime 13 Gbps exigidos, 3,3784 Mpps, 4,3919 Mpps exigidos, 650000 sessões e 65000 cps.</p>
+<p>O padrão aberto do NAT imprime utilização 39,6825% e estado aprovado. O padrão aberto do failover WAN imprime estado aprovado.</p>
+<h2 id="formula">Fórmula do padrão aberto</h2>
+<p>A taxa de pacotes divide o pico em bits pelo tamanho no fio. A página soma 20 bytes de overhead L1 aos 350 bytes, então o quadro no fio tem 370 bytes. A folga de 30% escala throughput, Mpps, sessões e cps.</p>
+<div class="guide-formula"><p>Mpps = 10 × 10^9 / (370 × 8) / 10^6 = 3,3784 Mpps</p></div>
+<div class="guide-formula"><p>Throughput exigido = 10 × 1,30 = 13 Gbps</p></div>
+<div class="guide-formula"><p>Mpps exigidos = 3,3784 × 1,30 = 4,3919 Mpps</p></div>
+<div class="guide-formula"><p>Sessões exigidas = 500000 × 1,30 = 650000; cps exigidos = 50000 × 1,30 = 65000</p></div>
+<p>O NAT padrão usa 2 IPs, 64512 portas por IP, 256 portas por instância, 200 instâncias e pico 128. A utilização impressa é 39,6825%.</p>
+<h2 id="case">Cenário de 4 Gbps, NAT e failover</h2>
+<p>A entrada alterada do firewall baixa o pico para 4 Gbps, as sessões para 200000 e os cps para 20000, com o mesmo pacote e a mesma folga. Imprime 5,2 Gbps exigidos, 1,3514 Mpps, 1,7568 Mpps exigidos, 260000 sessões e 26000 cps.</p>
+<p>A entrada alterada do NAT sobe IPs, portas por instância, instâncias e pico. A utilização impressa é 79,3651%, ainda aprovada.</p>
+<p>A entrada alterada do failover WAN sobe demanda e enlaces. A folga impressa é −200 e o estado vira aviso.</p>
+<h2 id="results">Tabela de resultados</h2>
+<table><thead><tr><th>Linha</th><th>Entrada</th><th>Resultado impresso</th></tr></thead><tbody>
+<tr><td>Firewall, padrão aberto</td><td>10 Gbps, 350 B, 500000 sessões, 50000 cps, 30%</td><td>13 Gbps; 3,3784 Mpps; 4,3919 Mpps; 650000 sessões; 65000 cps</td></tr>
+<tr><td>Firewall, entrada alterada</td><td>4 Gbps, 200000 sessões, 20000 cps</td><td>5,2 Gbps; 1,3514 / 1,7568 Mpps; 260000 / 26000</td></tr>
+<tr><td>NAT, padrão aberto</td><td>2 IPs, 200 instâncias</td><td>39,6825%; aprovado</td></tr>
+<tr><td>NAT, entrada alterada</td><td>4 IPs, 400 instâncias</td><td>79,3651%; aprovado</td></tr>
+<tr><td>WAN, padrão aberto</td><td>Primário 1000, backup 500</td><td>Aprovado</td></tr>
+<tr><td>WAN, entrada alterada</td><td>Demanda 1000 no backup 1000 com limiar</td><td>Folga −200; aviso</td></tr>
+</tbody></table>
+<h2 id="status">Estado, aviso e risco</h2>
+<p>O firewall padrão e o firewall alterado só dimensionam o que o equipamento precisa entregar. A página não escolhe o modelo; ela imprime Gbps, Mpps, sessões e cps com a folga.</p>
+<p>O NAT padrão e o NAT alterado ficam aprovados, mesmo com 79,3651% no caso maior. O failover WAN padrão aprova. O caso alterado avisa porque a folga fica em −200: o backup não cobre a demanda com o limiar informado.</p>
+<h2 id="standards">Normas e limiares</h2>
+<p>O overhead de 20 bytes cobre preâmbulo e intervalo entre quadros no cálculo de Mpps. IPsec e inspeção profunda não entram como um fator extra neste padrão; se o perfil real for menor, a folha do firewall substitui o pico informado.</p>
+<p>O pool NAT usa 64512 portas por IP, valor de planejamento da calculadora. O limiar WAN de 80% é entrada do padrão aberto.</p>
+<h2 id="boundary">Limite e comparação</h2>
+<p>13 Gbps de firewall não dizem se o pool NAT aguenta as sessões de saída. O NAT padrão está em 39,6825%. As duas contas ficam em páginas diferentes.</p>
+<p>Failover WAN também é outra pergunta: o padrão aprova, e a entrada alterada com folga −200 avisa. Um firewall folgado não salva um backup curto.</p>
+<div class="guide-tool-link"><strong>Calculadora de dimensionamento de firewall</strong><p>Dimensione o firewall com pico, pacote, sessões e cps. Confira portas NAT e folga do backup nas outras duas páginas.</p><ul><li><a href="../../../tools/firewall-throughput-sizing-calculator/pt-br/">Calculadora de dimensionamento de firewall</a></li><li><a href="../../../tools/cloud-nat-port-capacity-calculator/pt-br/">Calculadora de capacidade de portas NAT</a></li><li><a href="../../../tools/wan-failover-capacity-planner/pt-br/">Planejador de capacidade de failover WAN</a></li></ul></div>
+<h2 id="faq">Perguntas frequentes</h2><details><summary>O que o padrão aberto do firewall imprime?</summary><p>Com 10 Gbps, 350 bytes, 500000 sessões, 50000 cps e 30% de folga, a página imprime 13 Gbps, 3,3784 Mpps, 4,3919 Mpps exigidos, 650000 sessões e 65000 cps.</p></details><details><summary>O que muda no caso de 4 Gbps?</summary><p>A entrada alterada imprime 5,2 Gbps, 1,3514 Mpps, 1,7568 Mpps exigidos, 260000 sessões e 26000 cps.</p></details><details><summary>O NAT padrão e o NAT alterado esgotam o pool?</summary><p>Não. O padrão imprime 39,6825% e aprovado. A entrada alterada imprime 79,3651% e continua aprovada.</p></details><details><summary>Quando o failover WAN gera aviso?</summary><p>O padrão fica aprovado. A entrada alterada imprime folga −200 e aviso.</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-firewall-10gbps-ipsec-nat-port-sizing-case" aria-label="Ferramentas e guias de engenharia relacionados"><h2 id="related">Ferramentas e guias de engenharia relacionados</h2><ul><li><a href="../../../tools/firewall-throughput-sizing-calculator/pt-br/">Dimensione a vazao inspecionada com folga</a></li><li><a href="../../../tools/cloud-nat-port-capacity-calculator/pt-br/">Confira a utilizacao do pool de portas NAT</a></li><li><a href="../../../tools/wan-failover-capacity-planner/pt-br/">Confira a folga da WAN de backup</a></li><li><a href="../bandwidth-transfer-time-guide/">Separe o tempo da WAN dos Mpps do firewall</a></li><li><a href="../10tb-backup-1gbps-10gbps-transfer-time-case/">Compare uma janela WAN de 10 TB nas mesmas taxas</a></li><li><a href="../../topics/edge-firewall-nat-wan-failover/">Topico de firewall de borda e failover WAN</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="Nesta página"><strong>Nesta página</strong><ul><li><a href="#overview">Números do padrão aberto</a></li><li><a href="#formula">Fórmula do padrão aberto</a></li><li><a href="#case">Cenário de 4 Gbps, NAT e failover</a></li><li><a href="#results">Tabela de resultados</a></li><li><a href="#status">Estado, aviso e risco</a></li><li><a href="#standards">Normas e limiares</a></li><li><a href="#boundary">Limite e comparação</a></li><li><a href="#faq">Perguntas frequentes</a></li><li><a href="#related">Ferramentas e guias de engenharia relacionados</a></li></ul></aside></div><p class="hub-return">Parte do tópico de <a href="../../topics/edge-firewall-nat-wan-failover/">firewall de borda, NAT e failover WAN</a>.</p></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../about/">Sobre</a><a href="../../contact/">Contato</a><a href="../../privacy/">Privacidade</a><a href="../../terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>

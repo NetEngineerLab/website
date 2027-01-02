@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>防火墙 10G IPsec 与 NAT | NetEngineerLab</title><meta name="description" content="默认 10 Gbps、IMIX 350 B、30% 余量，所需吞吐 13 Gbps，包速率 3.3784 Mpps。NAT 默认利用率 39.6825%。附 4 Gbps 与故障切换对照。"><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://netengineerlab.com/zh/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<meta property="og:title" content="防火墙 10G IPsec 与 NAT | NetEngineerLab">
+<meta property="og:description" content="默认 10 Gbps、IMIX 350 B、30% 余量，所需吞吐 13 Gbps，包速率 3.3784 Mpps。NAT 默认利用率 39.6825%。附 4 Gbps 与故障切换对照。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="防火墙 10G IPsec 与 NAT | NetEngineerLab">
+<meta name="twitter:description" content="默认 10 Gbps、IMIX 350 B、30% 余量，所需吞吐 13 Gbps，包速率 3.3784 Mpps。NAT 默认利用率 39.6825%。附 4 Gbps 与故障切换对照。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/zh/guides/firewall-10gbps-ipsec-nat-port-sizing-case/#article","headline":"10 Gbps 防火墙、NAT 端口和 WAN 备份怎么一起核","description":"默认 10 Gbps、IMIX 350 B、30% 余量，所需吞吐 13 Gbps，包速率 3.3784 Mpps。NAT 默认利用率 39.6825%。附 4 Gbps 与故障切换对照。","url":"https://netengineerlab.com/zh/guides/firewall-10gbps-ipsec-nat-port-sizing-case/","inLanguage":"zh-CN","datePublished":"2027-01-02","dateModified":"2027-01-02","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/zh/guides/firewall-10gbps-ipsec-nat-port-sizing-case/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"默认 10 Gbps 防火墙需要按多大规格采购？","acceptedAnswer":{"@type":"Answer","text":"默认加载 10 Gbps、IMIX 350 B、会话 500000、新建 50000 cps、余量 30%。所需吞吐 13 Gbps，包速率 3.3784 Mpps，所需包速率 4.3919 Mpps，会话 650000，新建 65000 cps。"}},{"@type":"Question","name":"默认 NAT 和 WAN 结果是多少？","acceptedAnswer":{"@type":"Answer","text":"NAT 默认 2 个地址、256×200、峰值 128，端口池 129024，已分配 51200，利用率 39.6825%，判定通过。WAN 默认需求 350 Mbps，全部切到备用后利用率 70%，余量 50 Mbps，判定通过。"}},{"@type":"Question","name":"改成 4 Gbps 后防火墙规格是多少？","acceptedAnswer":{"@type":"Answer","text":"这是改过输入后的结果。4 Gbps、会话 200000、新建 20000、余量 30% 时，所需吞吐 5.2 Gbps，包速率 1.3514 Mpps，所需包速率 1.7568 Mpps，会话 260000，新建 26000 cps。规格书防火墙吞吐不是威胁检测吞吐，30% 是计算器余量。"}},{"@type":"Question","name":"NAT 利用率和 WAN 备份在改输入后怎样？","acceptedAnswer":{"@type":"Answer","text":"这是改过输入后的结果。NAT 4 地址、512×400、峰值 256 时，端口池 258048，已分配 204800，利用率 79.3651%，低于 80%，判定通过。WAN 主用 2000、备用 1000、关键 600、批量 400 时，需求 1000 Mbps，故障切换利用率 100%，余量 -200 Mbps，判定警告。"}}],"@id":"https://netengineerlab.com/zh/guides/firewall-10gbps-ipsec-nat-port-sizing-case/#faq"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"10 Gbps 防火墙、NAT 端口和 WAN 备份怎么一起核","item":"https://netengineerlab.com/zh/guides/firewall-10gbps-ipsec-nat-port-sizing-case/"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"防火墙 10G IPsec 与 NAT | NetEngineerLab","url":"https://netengineerlab.com/zh/guides/firewall-10gbps-ipsec-nat-port-sizing-case/","description":"默认 10 Gbps、IMIX 350 B、30% 余量，所需吞吐 13 Gbps，包速率 3.3784 Mpps。NAT 默认利用率 39.6825%。附 4 Gbps 与故障切换对照。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/zh/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=754dc78fa108"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../" aria-current="page">工程指南</a>
+      <a href="../../topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/firewall-10gbps-ipsec-nat-port-sizing-case/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/guides/firewall-10gbps-ipsec-nat-port-sizing-case/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/es/guides/firewall-10gbps-ipsec-nat-port-sizing-case/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/id/guides/firewall-10gbps-ipsec-nat-port-sizing-case/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/firewall-10gbps-ipsec-nat-port-sizing-case/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">指南</a><span aria-hidden="true">›</span><span aria-current="page">10 Gbps 防火墙、NAT 端口和 WAN 备份怎么一起核</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">边缘安全</p><h1>10 Gbps 防火墙、NAT 端口和 WAN 备份怎么一起核</h1><p class="guide-lead">先按峰值流量和包长估防火墙规格，再核 NAT 端口池和备份链路。防火墙规格计算器默认加载 10 Gbps、互联网混合包长（IMIX）350 B、并发会话 500000、新建 50000 cps、余量 30%。默认结果是所需吞吐 13 Gbps、包速率 3.3784 Mpps、所需包速率 4.3919 Mpps、会话 650000、新建 65000 cps。</p><div class="guide-meta"><span>所需 13 Gbps</span><span>3.3784 Mpps</span><span>NAT 利用率 39.6825%</span><span>故障切换余量 50</span></div></section><div class="guide-tool-link"><strong>防火墙吞吐规格计算器</strong><p>默认加载峰值 10 Gbps、平均包长 350 B、并发会话 500000、新建 50000 cps、余量 30%。</p><a href="../../../tools/firewall-throughput-sizing-calculator/zh/">打开防火墙吞吐规格计算器</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="overview">默认加载结果与工程判断</h2>
+<p>边缘出口先核防火墙吞吐和包速率，再核网络地址转换（NAT）端口和广域网（WAN）备份。防火墙计算器默认加载峰值 10 Gbps、平均包长 350 B、并发会话 500000、新建连接 50000 cps、余量 30%。默认结果是所需吞吐 13 Gbps，包速率 3.3784 Mpps，所需包速率 4.3919 Mpps，会话 650000，新建 65000 cps。</p>
+<p>云 NAT 端口计算器默认加载 2 个地址、每地址 64512 端口、每实例 256 端口、后端 200、峰值并发 128。默认结果是端口池 129024，已分配 51200，利用率 39.6825%，判定通过。WAN 故障切换规划器默认加载主用 1000 Mbps、备用 500 Mbps、关键业务 200 Mbps、批量 150 Mbps、门限 80%。默认结果是需求 350 Mbps，全部切到备用后利用率 70%，余量 50 Mbps，判定通过。这三组都是打开页面后的默认加载结果。互联网协议安全（IPsec）场景要把规格书吞吐和威胁检测吞吐分开读。</p>
+<h2 id="formula">核心公式与默认推导</h2>
+<p>防火墙页把三层包长加上 20 字节线速开销，得到线上字节。包速率等于峰值比特率除以线上比特数。所需吞吐、会话和新建连接都再乘以 1 加余量。</p>
+<div class="guide-formula"><p>线上字节 = 平均包长 + 20</p></div>
+<div class="guide-formula"><p>包速率 Mpps = 峰值 Gbps × 1000 / (线上字节 × 8)</p></div>
+<div class="guide-formula"><p>所需吞吐 = 峰值流量 × (1 + 余量)；所需会话、新建连接同样乘以 (1 + 余量)</p></div>
+<div class="guide-formula"><p>NAT 端口池 = 地址数 × 每地址端口；利用率 = 已分配端口 / 端口池</p></div>
+<div class="guide-formula"><p>WAN 需求 = 关键业务 + 批量；故障切换利用率 = 需求 / 备用带宽</p></div>
+<p>默认加载按下面步骤代入。线上字节 = 350 + 20 = 370。包速率 = 10 × 1000 / (370 × 8) = 3.3784 Mpps。所需吞吐 = 10 × 1.30 = 13 Gbps。所需包速率 = 3.3784 × 1.30 = 4.3919 Mpps。会话 500000 × 1.30 = 650000。新建 50000 × 1.30 = 65000。NAT 端口池 = 2 × 64512 = 129024，已分配 = 256 × 200 = 51200，利用率 39.6825%。WAN 需求 = 200 + 150 = 350 Mbps，备用 500 Mbps 时全部切换利用率 70%，余量 50 Mbps。</p>
+<h2 id="case">改输入后的工程算例</h2>
+<p>下面各组都是改过输入后的结果。防火墙改成 4 Gbps、会话 200000、新建 20000、余量仍 30% 后，所需吞吐 5.2 Gbps，包速率 1.3514 Mpps，所需包速率 1.7568 Mpps，会话 260000，新建 26000 cps。规格书上的防火墙吞吐不是威胁检测吞吐。这里的 30% 是计算器余量，不是厂商额定值。</p>
+<p>NAT 改成 4 个地址、每实例 512 端口、后端 400、峰值并发 256 后，端口池 258048，已分配 204800，利用率 79.3651%，低于 80%，判定通过。</p>
+<p>WAN 改成主用 2000 Mbps、备用 1000 Mbps、关键 600 Mbps、批量 400 Mbps 后，需求 1000 Mbps，全部切到备用后利用率 100%，余量 -200 Mbps，判定警告。</p>
+<h2 id="results">算例结果汇总</h2>
+<table><thead><tr><th>改输入后的项目</th><th>结果</th><th>判定</th></tr></thead><tbody>
+<tr><td>防火墙 4 Gbps / 200000 会话 / 20000 cps / 30%</td><td>所需 5.2 Gbps，1.3514 Mpps，所需 1.7568 Mpps，会话 260000，新建 26000</td><td>规格输入已加 30% 余量</td></tr>
+<tr><td>NAT 4 地址、512×400、峰值 256</td><td>端口池 258048，已分配 204800，利用率 79.3651%</td><td>通过，低于 80%</td></tr>
+<tr><td>WAN 2000/1000，关键 600，批量 400</td><td>需求 1000 Mbps，故障切换利用率 100%，余量 -200 Mbps</td><td>警告</td></tr>
+</tbody></table>
+<p>4 Gbps 防火墙算例给出所需 5.2 Gbps。NAT 利用率 79.3651% 仍判定通过。WAN 备份承接全部 1000 Mbps 需求时余量为负，判定警告。</p>
+<h2 id="status">状态、告警与风险</h2>
+<p>防火墙默认给出加过 30% 余量后的规格。NAT 默认利用率 39.6825%，判定通过。WAN 默认故障切换利用率 70%，余量 50 Mbps，判定通过。</p>
+<p>规格书防火墙吞吐通常对应大包或 IMIX，开启入侵防御或 IPsec 后可用吞吐会下降。NAT 利用率接近 80% 时，突发新建连接会先耗尽端口。备用链路只能承接 1000 Mbps 而需求也是 1000 Mbps 时，没有剩余突发空间，关键业务和批量业务会一起拥塞。</p>
+<h2 id="standards">标准与门限归属</h2>
+<p>IMIX 350 B 是常见测试混合包长，属于工程参考。防火墙页 30% 余量是计算器门限，用来把峰值放大成采购规格，不是厂商额定吞吐。</p>
+<p>NAT 页 80% 利用率是计算器通过门限。WAN 页 80% 门限同样是计算器输入。IPsec 和威胁检测后的实测吞吐要以设备测试报告为准，不能直接套用规格书防火墙吞吐。</p>
+<h2 id="boundary">适用边界</h2>
+<p>防火墙页回答吞吐、包速率、会话和新建连接的规格。NAT 页回答端口池利用率。WAN 页回答备份链路能否承接切过来的流量。三页要一起看，但不能互相替代。</p>
+<p>默认 10 Gbps 与改输入后的 4 Gbps 是不同规格。默认 NAT 2 地址与改输入后的 4 地址是不同端口池。默认备用 500 Mbps 与改输入后的 1000 Mbps 是不同故障切换结果。IPsec 隧道开销和加密性能要按设备实测另核。</p>
+<div class="guide-tool-link"><strong>防火墙吞吐规格计算器</strong><p>防火墙规格看完后，用 NAT 页核端口池，再用 WAN 页核备份链路。规格书吞吐要和威胁检测、IPsec 吞吐分开对照。</p><ul><li><a href="../../../tools/firewall-throughput-sizing-calculator/zh/">防火墙吞吐规格计算器</a></li><li><a href="../../../tools/cloud-nat-port-capacity-calculator/zh/">云 NAT 端口容量计算器</a></li><li><a href="../../../tools/wan-failover-capacity-planner/zh/">WAN 故障切换容量规划器</a></li></ul></div>
+<h2 id="faq">常见问题</h2><details><summary>默认 10 Gbps 防火墙需要按多大规格采购？</summary><p>默认加载 10 Gbps、IMIX 350 B、会话 500000、新建 50000 cps、余量 30%。所需吞吐 13 Gbps，包速率 3.3784 Mpps，所需包速率 4.3919 Mpps，会话 650000，新建 65000 cps。</p></details><details><summary>默认 NAT 和 WAN 结果是多少？</summary><p>NAT 默认 2 个地址、256×200、峰值 128，端口池 129024，已分配 51200，利用率 39.6825%，判定通过。WAN 默认需求 350 Mbps，全部切到备用后利用率 70%，余量 50 Mbps，判定通过。</p></details><details><summary>改成 4 Gbps 后防火墙规格是多少？</summary><p>这是改过输入后的结果。4 Gbps、会话 200000、新建 20000、余量 30% 时，所需吞吐 5.2 Gbps，包速率 1.3514 Mpps，所需包速率 1.7568 Mpps，会话 260000，新建 26000 cps。规格书防火墙吞吐不是威胁检测吞吐，30% 是计算器余量。</p></details><details><summary>NAT 利用率和 WAN 备份在改输入后怎样？</summary><p>这是改过输入后的结果。NAT 4 地址、512×400、峰值 256 时，端口池 258048，已分配 204800，利用率 79.3651%，低于 80%，判定通过。WAN 主用 2000、备用 1000、关键 600、批量 400 时，需求 1000 Mbps，故障切换利用率 100%，余量 -200 Mbps，判定警告。</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-firewall-10gbps-ipsec-nat-port-sizing-case" aria-label="相关工程工具与指南"><h2 id="related">相关工程工具与指南</h2><ul><li><a href="../../../tools/firewall-throughput-sizing-calculator/zh/">按检测吞吐和余量估算防火墙</a></li><li><a href="../../../tools/cloud-nat-port-capacity-calculator/zh/">核对 NAT 端口池利用率</a></li><li><a href="../../../tools/wan-failover-capacity-planner/zh/">核对切换后备份广域网余量</a></li><li><a href="../bandwidth-transfer-time-guide/">广域网传输时间不要和防火墙 Mpps 混算</a></li><li><a href="../10tb-backup-1gbps-10gbps-transfer-time-case/">用同样速率对照 10 TB 广域网窗口</a></li><li><a href="../../topics/edge-firewall-nat-wan-failover/">边缘防火墙与广域网切换专题</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="本页"><strong>本页</strong><ul><li><a href="#overview">默认加载结果与工程判断</a></li><li><a href="#formula">核心公式与默认推导</a></li><li><a href="#case">改输入后的工程算例</a></li><li><a href="#results">算例结果汇总</a></li><li><a href="#status">状态、告警与风险</a></li><li><a href="#standards">标准与门限归属</a></li><li><a href="#boundary">适用边界</a></li><li><a href="#faq">常见问题</a></li><li><a href="#related">相关工程工具与指南</a></li></ul></aside></div><p class="hub-return">返回 <a href="../../topics/edge-firewall-nat-wan-failover/">边缘防火墙与 WAN 专题</a>。</p></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>

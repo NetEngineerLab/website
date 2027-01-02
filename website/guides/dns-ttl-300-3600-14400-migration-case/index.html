@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>DNS TTL 300 3600 14400 Cutover Case | NetEngineerLab</title><meta name="description" content="Opened TTL 3600 to 300 leaves a 61 min worst wait. 14400 s is 4 h, and lowering it only 2 h ahead warns."><link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/css/site.css"><link rel="stylesheet" href="../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="en_US"><meta property="og:url" content="https://netengineerlab.com/guides/dns-ttl-300-3600-14400-migration-case/">
+<meta property="og:title" content="DNS TTL 300 3600 14400 Cutover Case | NetEngineerLab">
+<meta property="og:description" content="Opened TTL 3600 to 300 leaves a 61 min worst wait. 14400 s is 4 h, and lowering it only 2 h ahead warns.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DNS TTL 300 3600 14400 Cutover Case | NetEngineerLab">
+<meta name="twitter:description" content="Opened TTL 3600 to 300 leaves a 61 min worst wait. 14400 s is 4 h, and lowering it only 2 h ahead warns.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/guides/dns-ttl-300-3600-14400-migration-case/#article","headline":"DNS TTL 300, 3600 and 14400 cutover timing","description":"Opened TTL 3600 to 300 leaves a 61 min worst wait. 14400 s is 4 h, and lowering it only 2 h ahead warns.","url":"https://netengineerlab.com/guides/dns-ttl-300-3600-14400-migration-case/","inLanguage":"en","datePublished":"2027-01-02","dateModified":"2027-01-02","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/guides/dns-ttl-300-3600-14400-migration-case/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many minutes are 300, 3600 and 14400 DNS TTL seconds?","acceptedAnswer":{"@type":"Answer","text":"300 s is 5 min, 3600 s is 60 min or 1 h, and 14400 s is 240 min or 4 h."}},{"@type":"Question","name":"What worst wait does the opened 3600 s default print?","acceptedAnswer":{"@type":"Answer","text":"With new TTL 300 s and 60 s authoritative delay, remaining time is 60 min, typical wait is 31 min and worst wait is 61 min."}},{"@type":"Question","name":"Can a 14400 s TTL be lowered only 2 hours before cutover?","acceptedAnswer":{"@type":"Answer","text":"No. The changed 14400 s row lowered only 2 h ahead returns a warning because the old cache can still last 240 min."}},{"@type":"Question","name":"Does a shorter TTL finish the cutover by itself?","acceptedAnswer":{"@type":"Answer","text":"No. Lower the TTL, wait at least the old TTL, then change the record. One resolver expiry is not a network-wide cutover."}}],"@id":"https://netengineerlab.com/guides/dns-ttl-300-3600-14400-migration-case/#faq"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netengineerlab.com/"},{"@type":"ListItem","position":2,"name":"DNS TTL 300, 3600 and 14400 cutover timing","item":"https://netengineerlab.com/guides/dns-ttl-300-3600-14400-migration-case/"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../assets/css/site-shell.css?v=cfe5034132d8">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"DNS TTL 300 3600 14400 Cutover Case | NetEngineerLab","url":"https://netengineerlab.com/guides/dns-ttl-300-3600-14400-migration-case/","description":"Opened TTL 3600 to 300 leaves a 61 min worst wait. 14400 s is 4 h, and lowering it only 2 h ahead warns.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="en">
+<meta name="nel-route" content="guides/dns-ttl-300-3600-14400-migration-case/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="stylesheet" href="../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../data/locales.js?v=754dc78fa108"></script>
+<script defer src="../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Network Engineering Intelligence Platform</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../" aria-current="page">Guides</a>
+      <a href="../../topics/">Topics</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">English</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/dns-ttl-300-3600-14400-migration-case/" lang="en" hreflang="en" aria-current="page"><span>English</span><small>English</small></a><a class="language-option" role="menuitem" href="/zh/guides/dns-ttl-300-3600-14400-migration-case/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinese</small></a><a class="language-option" role="menuitem" href="/es/guides/dns-ttl-300-3600-14400-migration-case/" lang="es" hreflang="es"><span>Español</span><small>Spanish</small></a><a class="language-option" role="menuitem" href="/id/guides/dns-ttl-300-3600-14400-migration-case/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonesian</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/dns-ttl-300-3600-14400-migration-case/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Brazilian Portuguese</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">›</span><a href="../">Guides</a><span aria-hidden="true">›</span><span aria-current="page">DNS TTL 300, 3600 and 14400 cutover timing</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">DNS CASE</p><h1>DNS TTL 300, 3600 and 14400 cutover timing</h1><p class="guide-lead">A zero-downtime DNS cutover depends on the old TTL. The opened calculator uses 3600 s and prints a 61 min worst wait. A 14400 s record needs a longer lower-ahead window.</p><div class="guide-meta"><span>300 s = 5 min</span><span>3600 s = 1 h</span><span>14400 s = 4 h</span><span>Worst 61 min</span></div></section><div class="guide-tool-link"><strong>DNS TTL propagation calculator</strong><p>The page opens on old TTL 3600 s, new TTL 300 s and a 24 h lower-before window.</p><a href="../../tools/dns-ttl-propagation-calculator/">Open the DNS TTL propagation calculator</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="overview">Opened default</h2>
+<p>The Domain Name System (DNS) Time to Live (TTL) calculator opens on old TTL 3600 s, new TTL 300 s, elapsed 0, authoritative delay 60 s, lower-before 24 h and negative TTL 300 s. It prints remaining 60 min, typical 31 min, worst 61 min, stable after 5 min, queries from 24 to 288 per day and a 12× increase. The status is pass.</p>
+<h2 id="formula">Core formula</h2>
+<p>RFC 1035 stores TTL in seconds. Convert before you write a change window.</p><div class="guide-formula"><p>minutes = seconds / 60; hours = seconds / 3600</p></div><div class="guide-formula"><p>300 s = 5 min; 3600 s = 60 min = 1 h; 14400 s = 240 min = 4 h</p></div><p>On the opened default the old cache can last 3600 s. Adding the 60 s authoritative delay gives a worst wait of 61 min. Typical wait is half the old TTL plus the delay, 31 min. After the new record is published, resolvers that already fetched it can keep it for the new 300 s TTL, 5 min.</p>
+<h2 id="case">Cutover playbook</h2>
+<p>The migration case compares three old TTL values. If the record is already at 300 s, that is a changed input: remaining 5 min, typical 3.5 min, worst 6 min, query increase 1×, pass. If the old TTL is 14400 s and you lower it 24 h ahead, remaining is 240 min, typical 121 min, worst 241 min, queries rise from 6 to 288, a 48× increase, and the status is still pass. If that 14400 s TTL is lowered only 2 h ahead, the calculator warns that the lower step is too late.</p><p>A zero-downtime cutover lowers TTL first, waits at least the old TTL, then changes the address. Cache expiry is per resolver. One successful lookup after the change does not prove every resolver has expired the old answer.</p>
+<h2 id="results">Result summary</h2>
+<table><thead><tr><th>Old TTL</th><th>Lower ahead</th><th>Worst wait</th><th>Query increase</th><th>Status</th></tr></thead><tbody><tr><td>3600 s opened default</td><td>24 h</td><td>61 min</td><td>12×</td><td>pass</td></tr><tr><td>300 s changed</td><td>already low</td><td>6 min</td><td>1×</td><td>pass</td></tr><tr><td>14400 s changed</td><td>24 h</td><td>241 min</td><td>48×</td><td>pass</td></tr><tr><td>14400 s changed</td><td>2 h</td><td>241 min</td><td>48×</td><td>warning</td></tr></tbody></table><p>Conversion table: 300 s = 5 min = 1/12 h. 3600 s = 60 min = 1 h. 14400 s = 240 min = 4 h.</p>
+<h2 id="status">Status, warning and risk</h2>
+<p>Pass means the lower step happened far enough ahead of the cutover for the old TTL to expire. Warning means the lower step is too late, so some resolvers can still hold the old address after the change. The query increase is the cost of a shorter TTL. It is not a failure by itself.</p>
+<h2 id="standards">Standards and thresholds</h2>
+<p>RFC 1035 defines TTL as a 32-bit second count. The 24 h lower-before value and the pass/warning split are calculator planning rules. They are not a guarantee that every public resolver honors the published TTL.</p>
+<h2 id="boundary">Boundary comparison</h2>
+<p>A 300 s TTL shortens the stale window to minutes. A 14400 s TTL leaves a 4 h stale window unless it is lowered a full old-TTL interval before the change. Negative caching can hide a missing record for the negative TTL even after the positive record has moved.</p>
+<div class="guide-tool-link"><strong>DNS TTL propagation calculator</strong><p>Repeat the old TTL, new TTL and lower-before hours on the calculator before the address change.</p><ul><li><a href="../../tools/dns-ttl-propagation-calculator/">DNS TTL propagation calculator</a></li></ul></div>
+<h2 id="faq">Frequently asked questions</h2><details><summary>How many minutes are 300, 3600 and 14400 DNS TTL seconds?</summary><p>300 s is 5 min, 3600 s is 60 min or 1 h, and 14400 s is 240 min or 4 h.</p></details><details><summary>What worst wait does the opened 3600 s default print?</summary><p>With new TTL 300 s and 60 s authoritative delay, remaining time is 60 min, typical wait is 31 min and worst wait is 61 min.</p></details><details><summary>Can a 14400 s TTL be lowered only 2 hours before cutover?</summary><p>No. The changed 14400 s row lowered only 2 h ahead returns a warning because the old cache can still last 240 min.</p></details><details><summary>Does a shorter TTL finish the cutover by itself?</summary><p>No. Lower the TTL, wait at least the old TTL, then change the record. One resolver expiry is not a network-wide cutover.</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-dns-ttl-300-3600-14400-migration-case" aria-label="Related engineering tools and guides"><h2 id="related">Related engineering tools and guides</h2><ul><li><a href="../../tools/dns-ttl-propagation-calculator/">Repeat the TTL lower-ahead timing</a></li><li><a href="../dns-ttl-explained/">Convert TTL seconds before the cutover window</a></li><li><a href="../../topics/enterprise-dhcp-dns-ipam/">Enterprise DHCP and DNS topic</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#overview">Opened default</a></li><li><a href="#formula">Core formula</a></li><li><a href="#case">Cutover playbook</a></li><li><a href="#results">Result summary</a></li><li><a href="#status">Status, warning and risk</a></li><li><a href="#standards">Standards and thresholds</a></li><li><a href="#boundary">Boundary comparison</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related engineering tools and guides</a></li></ul></aside></div><p class="hub-return">Part of the <a href="../../topics/enterprise-dhcp-dns-ipam/">enterprise DHCP, DNS and IPAM</a> topic.</p></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Professional online tools for telecom and network engineers.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Footer navigation">
+      <a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>
