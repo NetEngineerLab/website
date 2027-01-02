@@ -43,10 +43,16 @@ function decodeEntities(value) {
   return String(value ?? "")
     .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&#x0*27;|&#0*39;|&apos;/gi, "'")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&nbsp;/g, " ");
+}
+
+function metaContent(tag) {
+  const source = String(tag || "");
+  const quoted = source.match(/\bcontent\s*=\s*"([^"]*)"/i) || source.match(/\bcontent\s*=\s*'([^']*)'/i);
+  return quoted ? quoted[1] : "";
 }
 
 function textContent(html) {
@@ -58,8 +64,9 @@ function pageTitle(html) {
 }
 
 function pageDescription(html) {
-  const tag = (String(html).match(/<meta\b[^>]*\bname\s*=\s*["']description["'][^>]*>/i) || [])[0] || "";
-  return decodeEntities((tag.match(/\bcontent\s*=\s*["']([^"']*)["']/i) || [])[1] || "");
+  const tags = [...String(html).matchAll(/<meta\b[^>]*>/gi)].map(match => match[0]);
+  const tag = tags.find(item => /\bname\s*=\s*["']description["']/i.test(item)) || "";
+  return decodeEntities(metaContent(tag));
 }
 
 function labelsFor(localeId) {
@@ -126,7 +133,7 @@ function ensureTwitter(html, imageUrl) {
   const title = pageTitle(html);
   const description = pageDescription(html);
   const imageTag = (html.match(/<meta\b[^>]*\bproperty\s*=\s*["']og:image["'][^>]*>/i) || [])[0] || "";
-  const image = decodeEntities((imageTag.match(/\bcontent\s*=\s*["']([^"']*)["']/i) || [])[1] || "") || imageUrl;
+  const image = decodeEntities(metaContent(imageTag)) || imageUrl;
   html = ensureMetaName(html, "twitter:card", "summary_large_image");
   html = ensureMetaName(html, "twitter:title", title);
   html = ensureMetaName(html, "twitter:description", description);
