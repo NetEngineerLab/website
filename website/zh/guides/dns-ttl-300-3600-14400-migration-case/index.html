@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>DNS TTL 300 与 14400 迁移 | NetEngineerLab</title><meta name="description" content="默认旧 TTL 3600 秒、新 TTL 300 秒、提前 24 小时降低，剩余 60 分钟，最坏 61 分钟，判定通过。附 14400 秒对照。"><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://netengineerlab.com/zh/guides/dns-ttl-300-3600-14400-migration-case/">
+<meta property="og:title" content="DNS TTL 300 与 14400 迁移 | NetEngineerLab">
+<meta property="og:description" content="默认旧 TTL 3600 秒、新 TTL 300 秒、提前 24 小时降低，剩余 60 分钟，最坏 61 分钟，判定通过。附 14400 秒对照。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DNS TTL 300 与 14400 迁移 | NetEngineerLab">
+<meta name="twitter:description" content="默认旧 TTL 3600 秒、新 TTL 300 秒、提前 24 小时降低，剩余 60 分钟，最坏 61 分钟，判定通过。附 14400 秒对照。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/zh/guides/dns-ttl-300-3600-14400-migration-case/#article","headline":"DNS TTL 从 3600、14400 迁到 300 要等多久","description":"默认旧 TTL 3600 秒、新 TTL 300 秒、提前 24 小时降低，剩余 60 分钟，最坏 61 分钟，判定通过。附 14400 秒对照。","url":"https://netengineerlab.com/zh/guides/dns-ttl-300-3600-14400-migration-case/","inLanguage":"zh-CN","datePublished":"2027-01-02","dateModified":"2027-01-02","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/zh/guides/dns-ttl-300-3600-14400-migration-case/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"默认把 TTL 从 3600 秒改到 300 秒，要等多久？","acceptedAnswer":{"@type":"Answer","text":"默认加载旧 TTL 3600 秒、新 TTL 300 秒、提前 24 小时降低。剩余 60 分钟，典型 31 分钟，最坏 61 分钟，查询从每天 24 次升到 288 次，增幅 12 倍，判定通过。"}},{"@type":"Question","name":"300 秒、3600 秒、14400 秒各是多长？","acceptedAnswer":{"@type":"Answer","text":"300 秒等于 5 分钟。3600 秒等于 60 分钟，也就是 1 小时。14400 秒等于 240 分钟，也就是 4 小时。RFC 1035 的 TTL 单位是秒。"}},{"@type":"Question","name":"旧 TTL 已经是 300 秒时，窗口还有多长？","acceptedAnswer":{"@type":"Answer","text":"这是改过输入后的结果。剩余 5 分钟，典型 3.5 分钟，最坏 6 分钟，判定通过。"}},{"@type":"Question","name":"14400 秒只提前 2 小时降低会怎样？","acceptedAnswer":{"@type":"Answer","text":"这是改过输入后的结果。剩余 240 分钟，典型 121 分钟，最坏 241 分钟。提前窗口短于旧 TTL，判定警告 lowerTtlTooLate。提前 24 小时降低时，同样的时间结果判定通过，查询增幅 48 倍。"}}],"@id":"https://netengineerlab.com/zh/guides/dns-ttl-300-3600-14400-migration-case/#faq"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"DNS TTL 从 3600、14400 迁到 300 要等多久","item":"https://netengineerlab.com/zh/guides/dns-ttl-300-3600-14400-migration-case/"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"DNS TTL 300 与 14400 迁移 | NetEngineerLab","url":"https://netengineerlab.com/zh/guides/dns-ttl-300-3600-14400-migration-case/","description":"默认旧 TTL 3600 秒、新 TTL 300 秒、提前 24 小时降低，剩余 60 分钟，最坏 61 分钟，判定通过。附 14400 秒对照。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="guides/dns-ttl-300-3600-14400-migration-case/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/zh/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=754dc78fa108"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../" aria-current="page">工程指南</a>
+      <a href="../../topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/dns-ttl-300-3600-14400-migration-case/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/guides/dns-ttl-300-3600-14400-migration-case/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/es/guides/dns-ttl-300-3600-14400-migration-case/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/id/guides/dns-ttl-300-3600-14400-migration-case/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/dns-ttl-300-3600-14400-migration-case/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">指南</a><span aria-hidden="true">›</span><span aria-current="page">DNS TTL 从 3600、14400 迁到 300 要等多久</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">域名解析</p><h1>DNS TTL 从 3600、14400 迁到 300 要等多久</h1><p class="guide-lead">先判断旧缓存还要停留多久，再决定切流窗口。DNS TTL 传播计算器默认加载旧 TTL 3600 秒、新 TTL 300 秒、提前 24 小时降低。默认结果是剩余 60 分钟、典型 31 分钟、最坏 61 分钟，查询从每天 24 次升到 288 次，增幅 12 倍，判定通过。</p><div class="guide-meta"><span>剩余 60 分钟</span><span>最坏 61 分钟</span><span>查询增幅 12 倍</span><span>新 TTL 300 秒</span></div></section><div class="guide-tool-link"><strong>DNS TTL 传播计算器</strong><p>默认加载旧 TTL 3600 秒、新 TTL 300 秒、已经过 0 秒、权威延迟 60 秒、提前降低 24 小时、否定 TTL 300 秒。</p><a href="../../../tools/dns-ttl-propagation-calculator/zh/">打开 DNS TTL 传播计算器</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="overview">默认加载结果与工程判断</h2>
+<p>域名系统（DNS）记录的生存时间（TTL）决定解析器可以缓存多久。计算器默认加载旧 TTL 3600 秒、新 TTL 300 秒、已经过 0 秒、权威延迟 60 秒、提前降低 24 小时、否定 TTL 300 秒。</p>
+<p>默认结果是剩余 60 分钟、典型完成 31 分钟、最坏完成 61 分钟。旧 TTL 下每天查询 24 次，新 TTL 下每天 288 次，查询增幅 12 倍，判定通过。300 秒等于 5 分钟，3600 秒等于 60 分钟也就是 1 小时，14400 秒等于 240 分钟也就是 4 小时。这些都是打开页面后的默认加载结果。</p>
+<h2 id="formula">核心公式与默认推导</h2>
+<p>剩余时间取旧 TTL 尚未走完的秒数，再换成小时。典型完成取剩余时间的一半，再加上权威延迟。最坏完成取剩余时间与否定 TTL 中的较大值，再加上权威延迟。查询次数按一天 86400 秒除以 TTL。</p>
+<div class="guide-formula"><p>剩余分钟 = max(旧 TTL − 已经过秒数, 0) / 60</p></div>
+<div class="guide-formula"><p>典型分钟 = 剩余分钟 × 0.5 + 权威延迟秒 / 60</p></div>
+<div class="guide-formula"><p>最坏分钟 = max(剩余秒, 否定 TTL 秒) / 60 + 权威延迟秒 / 60</p></div>
+<div class="guide-formula"><p>每天查询次数 = 86400 / TTL；增幅 = 新查询次数 / 旧查询次数</p></div>
+<p>默认加载按下面步骤代入。已经过 0 秒，剩余秒 = 3600，剩余分钟 = 60。典型分钟 = 60 × 0.5 + 60 / 60 = 31。最坏分钟 = max(3600, 300) / 60 + 1 = 61。旧查询 86400 / 3600 = 24，新查询 86400 / 300 = 288，增幅 288 / 24 = 12。提前降低 24 小时，大于旧 TTL 1 小时，因此不触发降低过晚告警，判定通过。</p>
+<h2 id="case">改输入后的工程算例</h2>
+<p>下面各组都是改过输入后的结果。若旧 TTL 已经降到 300 秒，新 TTL 仍为 300 秒，剩余 5 分钟，典型 3.5 分钟，最坏 6 分钟，判定通过。这说明切流前把 TTL 降到 5 分钟后，旧缓存窗口已经收窄。</p>
+<p>旧 TTL 改成 14400 秒、仍提前 24 小时降低时，剩余 240 分钟，典型 121 分钟，最坏 241 分钟，查询增幅 48 倍，判定通过。240 分钟就是 4 小时，切流窗口必须按这个剩余时间来留。</p>
+<p>旧 TTL 仍为 14400 秒、只提前 2 小时降低时，剩余、典型和最坏时间不变，仍是 240、121、241 分钟。提前窗口 2 小时小于旧 TTL 4 小时，计算器给出 lowerTtlTooLate 警告。这是改过输入后的结果。</p>
+<h2 id="results">算例结果汇总</h2>
+<table><thead><tr><th>改输入后的项目</th><th>剩余 / 典型 / 最坏</th><th>判定</th></tr></thead><tbody>
+<tr><td>旧 TTL 已是 300 秒</td><td>5 分钟 / 3.5 分钟 / 6 分钟</td><td>通过</td></tr>
+<tr><td>旧 TTL 14400 秒，提前 24 小时降低</td><td>240 分钟 / 121 分钟 / 241 分钟，查询增幅 48 倍</td><td>通过</td></tr>
+<tr><td>旧 TTL 14400 秒，只提前 2 小时降低</td><td>240 分钟 / 121 分钟 / 241 分钟</td><td>警告 lowerTtlTooLate</td></tr>
+</tbody></table>
+<p>旧 TTL 已降到 300 秒、以及 14400 秒且提前 24 小时降低，判定通过。14400 秒只提前 2 小时降低时判定警告。</p>
+<h2 id="status">状态、告警与风险</h2>
+<p>默认加载判定通过。提前降低的小时数乘以 3600 后若小于旧 TTL，计算器给出 lowerTtlTooLate 警告。新 TTL 小于 60 秒时，计算器给出权威查询过高警告。默认新 TTL 300 秒，不触发后一项。</p>
+<p>通过只说明按这组输入可以估出等待窗口。各解析器的缓存起点不同，最坏 61 分钟不是全网同一时刻切完。14400 秒记录若只提前 2 小时降低，旧的 4 小时缓存仍可能留到切流之后。</p>
+<h2 id="standards">标准与门限归属</h2>
+<p>RFC 1035 规定 TTL 字段以秒为单位。300 秒、3600 秒、14400 秒都按秒填入计算器。RFC 2308 说明否定应答的缓存，本页否定 TTL 默认 300 秒。</p>
+<p>lowerTtlTooLate 是计算器门限：提前降低窗口短于旧 TTL 即警告。业务是否必须使用 300 秒或 3600 秒，标准没有规定，属于工程参考。</p>
+<h2 id="boundary">适用边界</h2>
+<p>TTL 计算回答旧缓存还要等多久，以及查询次数会升多少。它不检查权威服务器是否已经发布新记录，也不代替切流后的解析抽测。</p>
+<p>默认 3600 秒与改输入后的 300 秒、14400 秒是不同窗口。把默认最坏 61 分钟套到仍为 14400 秒的记录上，会低估等待时间。否定缓存会让“记录不存在”的答案继续停留，要单独看否定 TTL。</p>
+<div class="guide-tool-link"><strong>DNS TTL 传播计算器</strong><p>默认 3600 秒窗口看完后，把旧 TTL 分别改成 300 秒和 14400 秒。14400 秒还要核对提前降低是 24 小时还是 2 小时，后者会触发降低过晚警告。</p><ul><li><a href="../../../tools/dns-ttl-propagation-calculator/zh/">DNS TTL 传播计算器</a></li></ul></div>
+<h2 id="faq">常见问题</h2><details><summary>默认把 TTL 从 3600 秒改到 300 秒，要等多久？</summary><p>默认加载旧 TTL 3600 秒、新 TTL 300 秒、提前 24 小时降低。剩余 60 分钟，典型 31 分钟，最坏 61 分钟，查询从每天 24 次升到 288 次，增幅 12 倍，判定通过。</p></details><details><summary>300 秒、3600 秒、14400 秒各是多长？</summary><p>300 秒等于 5 分钟。3600 秒等于 60 分钟，也就是 1 小时。14400 秒等于 240 分钟，也就是 4 小时。RFC 1035 的 TTL 单位是秒。</p></details><details><summary>旧 TTL 已经是 300 秒时，窗口还有多长？</summary><p>这是改过输入后的结果。剩余 5 分钟，典型 3.5 分钟，最坏 6 分钟，判定通过。</p></details><details><summary>14400 秒只提前 2 小时降低会怎样？</summary><p>这是改过输入后的结果。剩余 240 分钟，典型 121 分钟，最坏 241 分钟。提前窗口短于旧 TTL，判定警告 lowerTtlTooLate。提前 24 小时降低时，同样的时间结果判定通过，查询增幅 48 倍。</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-dns-ttl-300-3600-14400-migration-case" aria-label="相关工程工具与指南"><h2 id="related">相关工程工具与指南</h2><ul><li><a href="../../../tools/dns-ttl-propagation-calculator/zh/">按提前降低 TTL 的时间复算</a></li><li><a href="../dns-ttl-explained/">割接窗口之前先换算 TTL 秒数</a></li><li><a href="../../topics/enterprise-dhcp-dns-ipam/">企业 DHCP 与 DNS 专题</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="本页"><strong>本页</strong><ul><li><a href="#overview">默认加载结果与工程判断</a></li><li><a href="#formula">核心公式与默认推导</a></li><li><a href="#case">改输入后的工程算例</a></li><li><a href="#results">算例结果汇总</a></li><li><a href="#status">状态、告警与风险</a></li><li><a href="#standards">标准与门限归属</a></li><li><a href="#boundary">适用边界</a></li><li><a href="#faq">常见问题</a></li><li><a href="#related">相关工程工具与指南</a></li></ul></aside></div><p class="hub-return">返回 <a href="../../topics/enterprise-dhcp-dns-ipam/">企业 DHCP 与 DNS 专题</a>。</p></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>

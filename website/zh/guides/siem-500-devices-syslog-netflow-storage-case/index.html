@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>SIEM 500 台日志与流量存储 | NetEngineerLab</title><meta name="description" content="默认 50 台、每台 20 EPS，合计 1000 EPS，保留 0.7776 TB。改成 500 台后 syslog 保留 3.4214 TB。SNMP 500 台就是打开后的默认加载。"><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://netengineerlab.com/zh/guides/siem-500-devices-syslog-netflow-storage-case/">
+<meta property="og:title" content="SIEM 500 台日志与流量存储 | NetEngineerLab">
+<meta property="og:description" content="默认 50 台、每台 20 EPS，合计 1000 EPS，保留 0.7776 TB。改成 500 台后 syslog 保留 3.4214 TB。SNMP 500 台就是打开后的默认加载。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SIEM 500 台日志与流量存储 | NetEngineerLab">
+<meta name="twitter:description" content="默认 50 台、每台 20 EPS，合计 1000 EPS，保留 0.7776 TB。改成 500 台后 syslog 保留 3.4214 TB。SNMP 500 台就是打开后的默认加载。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/zh/guides/siem-500-devices-syslog-netflow-storage-case/#article","headline":"500 台设备的 syslog、NetFlow 和 SNMP 要留多少存储","description":"默认 50 台、每台 20 EPS，合计 1000 EPS，保留 0.7776 TB。改成 500 台后 syslog 保留 3.4214 TB。SNMP 500 台就是打开后的默认加载。","url":"https://netengineerlab.com/zh/guides/siem-500-devices-syslog-netflow-storage-case/","inLanguage":"zh-CN","datePublished":"2027-01-02","dateModified":"2027-01-02","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/zh/guides/siem-500-devices-syslog-netflow-storage-case/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"默认 syslog 的 EPS 和保留容量是多少？","acceptedAnswer":{"@type":"Answer","text":"默认加载 50 台、每台 20 EPS、消息 200 B、压缩比 2、保留 90 天。合计 1000 EPS，入口 1.6 Mbps，保留 0.7776 TB。"}},{"@type":"Question","name":"默认 NetFlow 和 SNMP 结果是多少？","acceptedAnswer":{"@type":"Answer","text":"NetFlow 默认 10000 fps、每条 48 B、保留 30 天，入口 3.84 Mbps，保留 0.62208 TB。SNMP 默认 500 台、每台 24 项、每项 8 个 OID、周期 60 秒、每 OID 80 B、窗口 70%，得到 96000 个 OID、1600 OID/s、所需 2285.7143 OID/s、1.024 Mbps、每天 11.0592 GB。"}},{"@type":"Question","name":"改成 500 台后 syslog 和 NetFlow 要留多少？","acceptedAnswer":{"@type":"Answer","text":"这是改过输入后的结果。syslog 500 台、每台 8 EPS、220 B、压缩比 2、保留 90 天时，合计 4000 EPS，入口 7.04 Mbps，保留 3.4214 TB。NetFlow 25000 fps、每条 64 B、保留 90 天时，入口 12.8 Mbps，保留 6.2208 TB。"}},{"@type":"Question","name":"SNMP 500 台是改过输入后的结果吗？","acceptedAnswer":{"@type":"Answer","text":"不是。SNMP 打开后的默认加载就是 500 台、每台 24 项、每项 8 个 OID、周期 60 秒、每 OID 80 B、窗口 70%。结果为 96000 个 OID、1600 OID/s、所需 2285.7143 OID/s、1.024 Mbps、每天 11.0592 GB。这组与 500 台算例使用同一组输入。"}}],"@id":"https://netengineerlab.com/zh/guides/siem-500-devices-syslog-netflow-storage-case/#faq"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"500 台设备的 syslog、NetFlow 和 SNMP 要留多少存储","item":"https://netengineerlab.com/zh/guides/siem-500-devices-syslog-netflow-storage-case/"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"SIEM 500 台日志与流量存储 | NetEngineerLab","url":"https://netengineerlab.com/zh/guides/siem-500-devices-syslog-netflow-storage-case/","description":"默认 50 台、每台 20 EPS，合计 1000 EPS，保留 0.7776 TB。改成 500 台后 syslog 保留 3.4214 TB。SNMP 500 台就是打开后的默认加载。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="guides/siem-500-devices-syslog-netflow-storage-case/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/zh/guides/siem-500-devices-syslog-netflow-storage-case/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/siem-500-devices-syslog-netflow-storage-case/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/siem-500-devices-syslog-netflow-storage-case/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/siem-500-devices-syslog-netflow-storage-case/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/siem-500-devices-syslog-netflow-storage-case/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/siem-500-devices-syslog-netflow-storage-case/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/siem-500-devices-syslog-netflow-storage-case/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=754dc78fa108"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../" aria-current="page">工程指南</a>
+      <a href="../../topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/siem-500-devices-syslog-netflow-storage-case/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/guides/siem-500-devices-syslog-netflow-storage-case/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/es/guides/siem-500-devices-syslog-netflow-storage-case/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/id/guides/siem-500-devices-syslog-netflow-storage-case/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/siem-500-devices-syslog-netflow-storage-case/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">指南</a><span aria-hidden="true">›</span><span aria-current="page">500 台设备的 syslog、NetFlow 和 SNMP 要留多少存储</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">安全监测</p><h1>500 台设备的 syslog、NetFlow 和 SNMP 要留多少存储</h1><p class="guide-lead">先按每秒事件数和保留天数估日志盘，再分流记录和轮询带宽。syslog 存储计算器默认加载 50 台、每台 20 EPS、消息 200 B、压缩比 2、保留 90 天。默认结果是 1000 EPS、1.6 Mbps、保留 0.7776 TB。</p><div class="guide-meta"><span>默认 1000 EPS</span><span>保留 0.7776 TB</span><span>500 台 4000 EPS</span><span>SNMP 为默认加载</span></div></section><div class="guide-tool-link"><strong>syslog EPS 存储计算器</strong><p>默认加载 50 台设备、每台 20 EPS、消息 200 B、压缩比 2、保留 90 天。</p><a href="../../../tools/syslog-eps-storage-calculator/zh/">打开 syslog EPS 存储计算器</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="overview">默认加载结果与工程判断</h2>
+<p>安全信息和事件管理（SIEM）平台先核系统日志（syslog）事件速率和保留容量，再核网络流（NetFlow）和简单网络管理协议（SNMP）轮询。syslog 计算器默认加载 50 台、每台 20 EPS、消息 200 B、压缩比 2、保留 90 天。默认结果是合计 1000 EPS、入口 1.6 Mbps、保留 0.7776 TB。</p>
+<p>NetFlow 计算器默认加载 10000 fps、每条记录 48 B、保留 30 天。默认结果是 3.84 Mbps、保留 0.62208 TB。SNMP 计算器默认加载 500 台、每台 24 项、每项 8 个对象标识（OID）、周期 60 秒、每 OID 80 B、窗口 70%。默认结果是 96000 个 OID、平均 1600 OID/s、所需 2285.7143 OID/s、带宽 1.024 Mbps、每天 11.0592 GB。这三组都是打开页面后的默认加载结果。</p>
+<h2 id="formula">核心公式与默认推导</h2>
+<p>syslog 合计 EPS 等于台数乘以每台 EPS。入口比特率等于 EPS 乘以消息字节再乘以 8。保留容量按压缩后的日增量乘以保留天数。</p>
+<div class="guide-formula"><p>合计 EPS = 台数 × 每台 EPS</p></div>
+<div class="guide-formula"><p>入口 Mbps = 合计 EPS × 消息字节 × 8 / 1,000,000</p></div>
+<div class="guide-formula"><p>日原始 GB = 入口 Mbps × 86400 / 8 / 1000；压缩后日增量 = 日原始 / 压缩比</p></div>
+<div class="guide-formula"><p>保留 TB = 压缩后日增量 GB × 保留天数 / 1000</p></div>
+<div class="guide-formula"><p>NetFlow Mbps = 每秒流记录 × 每条字节 × 8 / 1,000,000</p></div>
+<div class="guide-formula"><p>SNMP OID 总数 = 台数 × 每台项数 × 每项 OID；平均 OID/s = OID 总数 / 周期</p></div>
+<p>默认加载按下面步骤代入。syslog：50 × 20 = 1000 EPS。入口 = 1000 × 200 × 8 / 1,000,000 = 1.6 Mbps。日原始 17.28 GB，压缩后 8.64 GB，90 天保留 777.6 GB = 0.7776 TB。NetFlow：10000 × 48 × 8 / 1,000,000 = 3.84 Mbps，30 天保留 0.62208 TB。SNMP：500 × 24 × 8 = 96000 OID，96000 / 60 = 1600 OID/s，按 70% 窗口所需 1600 / 0.70 = 2285.7143 OID/s，带宽 1.024 Mbps，每天 11.0592 GB。</p>
+<h2 id="case">改输入后的工程算例</h2>
+<p>syslog 和 NetFlow 下面两组是改过输入后的结果。syslog 改成 500 台、每台 8 EPS、消息 220 B、压缩比 2、保留 90 天。合计 4000 EPS，入口 7.04 Mbps，保留 3.4214 TB。</p>
+<p>NetFlow 改成 25000 fps、每条 64 B、保留 90 天。入口 12.8 Mbps，保留 6.2208 TB。</p>
+<p>SNMP 的 500 台算例与打开页面后的默认加载使用同一组输入：500 台、每台 24 项、每项 8 个 OID、周期 60 秒、每 OID 80 B、窗口 70%。结果仍是 96000 个 OID、1600 OID/s、所需 2285.7143 OID/s、1.024 Mbps、每天 11.0592 GB。这一组是打开后的默认加载，不是改过输入后的结果。</p>
+<h2 id="results">算例结果汇总</h2>
+<table><thead><tr><th>项目</th><th>结果</th><th>输入性质</th></tr></thead><tbody>
+<tr><td>syslog 500 台×8 EPS、220 B、压缩 2、90 天</td><td>4000 EPS，7.04 Mbps，保留 3.4214 TB</td><td>改过输入后的结果</td></tr>
+<tr><td>NetFlow 25000 fps、64 B、90 天</td><td>12.8 Mbps，保留 6.2208 TB</td><td>改过输入后的结果</td></tr>
+<tr><td>SNMP 500 台、24 项、8 OID、60 s、80 B、窗口 70%</td><td>96000 OID，1600 OID/s，所需 2285.7143 OID/s，1.024 Mbps，每天 11.0592 GB</td><td>打开后的默认加载</td></tr>
+</tbody></table>
+<p>500 台 syslog 保留 3.4214 TB。NetFlow 90 天保留 6.2208 TB。SNMP 500 台结果与默认加载相同，每天 11.0592 GB。</p>
+<h2 id="status">状态、告警与风险</h2>
+<p>三台计算器在输入有效时给出容量和带宽。默认 syslog 保留 0.7776 TB，默认 NetFlow 保留 0.62208 TB，默认 SNMP 每天 11.0592 GB。</p>
+<p>500 台后 syslog 保留升到 3.4214 TB，NetFlow 升到 6.2208 TB，两者要分开规划磁盘。峰值 EPS 若高于平均值，入口带宽会先打满采集器。SNMP 所需 2285.7143 OID/s 高于平均 1600 OID/s，是因为轮询要在 70% 窗口内完成。压缩比 2 是输入假设，现场日志若接近明文，保留容量会接近未压缩值。</p>
+<h2 id="standards">标准与门限归属</h2>
+<p>RFC 5424 描述 syslog 协议。RFC 7011 描述 IP 流信息导出（IPFIX）。RFC 3411 描述 SNMP 管理框架。这些是工程参考，用来说明采集对象，不规定必须保留 90 天。</p>
+<p>压缩比、保留天数和 SNMP 70% 窗口是计算器输入或默认加载值。保留 90 天是否满足审计要求，属于工程参考，要按本单位日志制度另核。</p>
+<h2 id="boundary">适用边界</h2>
+<p>syslog 页回答事件速率、入口带宽和保留容量。NetFlow 页回答流记录带宽和保留容量。SNMP 页回答轮询 OID 速率和日数据量。三页容量要相加后才接近 SIEM 采集侧的存储需求。</p>
+<p>默认 50 台 syslog 与改输入后的 500 台是不同规模。默认 NetFlow 10000 fps、30 天与改输入后的 25000 fps、90 天也不同。SNMP 500 台就是默认加载，不要把它写成改过输入后的结果。索引、副本和检索热数据不在这三页公式内。</p>
+<div class="guide-tool-link"><strong>syslog EPS 存储计算器</strong><p>默认 50 台 syslog 看完后，把 500 台日志和 25000 fps 流记录分别代入。SNMP 500 台直接读取默认加载结果，三部分容量分开汇总。</p><ul><li><a href="../../../tools/syslog-eps-storage-calculator/zh/">syslog EPS 存储计算器</a></li><li><a href="../../../tools/netflow-ipfix-storage-calculator/zh/">NetFlow 与 IPFIX 存储计算器</a></li><li><a href="../../../tools/snmp-polling-capacity-calculator/zh/">SNMP 轮询容量计算器</a></li></ul></div>
+<h2 id="faq">常见问题</h2><details><summary>默认 syslog 的 EPS 和保留容量是多少？</summary><p>默认加载 50 台、每台 20 EPS、消息 200 B、压缩比 2、保留 90 天。合计 1000 EPS，入口 1.6 Mbps，保留 0.7776 TB。</p></details><details><summary>默认 NetFlow 和 SNMP 结果是多少？</summary><p>NetFlow 默认 10000 fps、每条 48 B、保留 30 天，入口 3.84 Mbps，保留 0.62208 TB。SNMP 默认 500 台、每台 24 项、每项 8 个 OID、周期 60 秒、每 OID 80 B、窗口 70%，得到 96000 个 OID、1600 OID/s、所需 2285.7143 OID/s、1.024 Mbps、每天 11.0592 GB。</p></details><details><summary>改成 500 台后 syslog 和 NetFlow 要留多少？</summary><p>这是改过输入后的结果。syslog 500 台、每台 8 EPS、220 B、压缩比 2、保留 90 天时，合计 4000 EPS，入口 7.04 Mbps，保留 3.4214 TB。NetFlow 25000 fps、每条 64 B、保留 90 天时，入口 12.8 Mbps，保留 6.2208 TB。</p></details><details><summary>SNMP 500 台是改过输入后的结果吗？</summary><p>不是。SNMP 打开后的默认加载就是 500 台、每台 24 项、每项 8 个 OID、周期 60 秒、每 OID 80 B、窗口 70%。结果为 96000 个 OID、1600 OID/s、所需 2285.7143 OID/s、1.024 Mbps、每天 11.0592 GB。这组与 500 台算例使用同一组输入。</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-siem-500-devices-syslog-netflow-storage-case" aria-label="相关工程工具与指南"><h2 id="related">相关工程工具与指南</h2><ul><li><a href="../../../tools/syslog-eps-storage-calculator/zh/">复算 Syslog EPS 和九十天保留</a></li><li><a href="../../../tools/netflow-ipfix-storage-calculator/zh/">估算九十天 NetFlow 与 IPFIX 存储</a></li><li><a href="../../../tools/snmp-polling-capacity-calculator/zh/">核对五百台设备的 SNMP 轮询速率</a></li><li><a href="../raid-write-penalty-storage-iops-guide/">RAID 写惩罚不要和日志保留混算</a></li><li><a href="../10tb-backup-1gbps-10gbps-transfer-time-case/">用广域网拷贝窗口对照保留容量</a></li><li><a href="../../topics/network-monitoring-observability/">网络监控专题</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="本页"><strong>本页</strong><ul><li><a href="#overview">默认加载结果与工程判断</a></li><li><a href="#formula">核心公式与默认推导</a></li><li><a href="#case">改输入后的工程算例</a></li><li><a href="#results">算例结果汇总</a></li><li><a href="#status">状态、告警与风险</a></li><li><a href="#standards">标准与门限归属</a></li><li><a href="#boundary">适用边界</a></li><li><a href="#faq">常见问题</a></li><li><a href="#related">相关工程工具与指南</a></li></ul></aside></div><p class="hub-return">返回 <a href="../../topics/network-monitoring-observability/">网络监控专题</a>。</p></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>

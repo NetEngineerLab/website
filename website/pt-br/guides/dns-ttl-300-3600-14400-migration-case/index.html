@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="pt-BR" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>TTL DNS 300, 3600 e 14400 na migração | NetEngineerLab</title><meta name="description" content="Padrão TTL 3600: restante 60 min, pior caso 61 min e aumento de consultas ×12. TTL 300 são 5 min; 14400 são 4 h. Baixar 14400 com 2 h gera aviso."><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://netengineerlab.com/pt-br/guides/dns-ttl-300-3600-14400-migration-case/">
+<meta property="og:title" content="TTL DNS 300, 3600 e 14400 na migração | NetEngineerLab">
+<meta property="og:description" content="Padrão TTL 3600: restante 60 min, pior caso 61 min e aumento de consultas ×12. TTL 300 são 5 min; 14400 são 4 h. Baixar 14400 com 2 h gera aviso.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TTL DNS 300, 3600 e 14400 na migração | NetEngineerLab">
+<meta name="twitter:description" content="Padrão TTL 3600: restante 60 min, pior caso 61 min e aumento de consultas ×12. TTL 300 são 5 min; 14400 são 4 h. Baixar 14400 com 2 h gera aviso.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/pt-br/guides/dns-ttl-300-3600-14400-migration-case/#article","headline":"Migração de TTL DNS: 300, 3600 e 14400 segundos","description":"Padrão TTL 3600: restante 60 min, pior caso 61 min e aumento de consultas ×12. TTL 300 são 5 min; 14400 são 4 h. Baixar 14400 com 2 h gera aviso.","url":"https://netengineerlab.com/pt-br/guides/dns-ttl-300-3600-14400-migration-case/","inLanguage":"pt-BR","datePublished":"2027-01-02","dateModified":"2027-01-02","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/pt-br/guides/dns-ttl-300-3600-14400-migration-case/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O que o padrão aberto da calculadora de TTL imprime?","acceptedAnswer":{"@type":"Answer","text":"Com TTL antigo 3600 s e TTL novo 300 s, a página imprime restante 60 min, típico 31 min, pior caso 61 min, consultas ×12 e estado aprovado."}},{"@type":"Question","name":"Quanto tempo são os TTL 300, 3600 e 14400?","acceptedAnswer":{"@type":"Answer","text":"TTL 300 s são 5 min, TTL 3600 s é 1 h e TTL 14400 s são 4 h. A RFC 1035 conta o TTL em segundos."}},{"@type":"Question","name":"O que muda se o TTL antigo já for 300 s?","acceptedAnswer":{"@type":"Answer","text":"Na entrada alterada o restante cai para 5 min e o pior caso para 6 min. O estado continua aprovado."}},{"@type":"Question","name":"Por que 14400 s com redução de 2 h gera aviso?","acceptedAnswer":{"@type":"Answer","text":"O restante continua 240 min e o pior caso 241 min, com consultas ×48. Duas horas não cobrem um cache de 4 h, então o estado vira aviso. Com redução 24 h antes, a mesma linha 14400 fica aprovada."}}],"@id":"https://netengineerlab.com/pt-br/guides/dns-ttl-300-3600-14400-migration-case/#faq"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://netengineerlab.com/pt-br/guides/"},{"@type":"ListItem","position":3,"name":"Migração de TTL DNS: 300, 3600 e 14400 segundos","item":"https://netengineerlab.com/pt-br/guides/dns-ttl-300-3600-14400-migration-case/"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"TTL DNS 300, 3600 e 14400 na migração | NetEngineerLab","url":"https://netengineerlab.com/pt-br/guides/dns-ttl-300-3600-14400-migration-case/","description":"Padrão TTL 3600: restante 60 min, pior caso 61 min e aumento de consultas ×12. TTL 300 são 5 min; 14400 são 4 h. Baixar 14400 com 2 h gera aviso.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="guides/dns-ttl-300-3600-14400-migration-case/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/pt-br/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=754dc78fa108"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../">Início</a>
+      <a href="../../../tools/pt-br/">Ferramentas</a>
+      <a href="../" aria-current="page">Guias</a>
+      <a href="../../topics/">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/dns-ttl-300-3600-14400-migration-case/" lang="en" hreflang="en"><span>English</span><small>Inglês</small></a><a class="language-option" role="menuitem" href="/zh/guides/dns-ttl-300-3600-14400-migration-case/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinês simplificado</small></a><a class="language-option" role="menuitem" href="/es/guides/dns-ttl-300-3600-14400-migration-case/" lang="es" hreflang="es"><span>Español</span><small>Espanhol</small></a><a class="language-option" role="menuitem" href="/id/guides/dns-ttl-300-3600-14400-migration-case/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonésio</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/dns-ttl-300-3600-14400-migration-case/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Trilha de navegação"><a href="../../">Início</a><span aria-hidden="true">›</span><a href="../">Guias</a><span aria-hidden="true">›</span><span aria-current="page">Migração de TTL DNS: 300, 3600 e 14400 segundos</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">DNS</p><h1>Migração de TTL DNS: 300, 3600 e 14400 segundos</h1><p class="guide-lead">A calculadora de TTL DNS abre com TTL antigo 3600 s, TTL novo 300 s, atraso autoritativo 60 s e redução 24 h antes da troca. Esse padrão imprime restante 60 min, típico 31 min, pior caso 61 min, aumento de consultas ×12 e estado aprovado.</p><div class="guide-meta"><span>TTL 3600 = 1 h</span><span>Pior caso 61 min</span><span>Consultas ×12</span><span>RFC 1035</span></div></section><div class="guide-tool-link"><strong>Calculadora de TTL e janela de DNS</strong><p>O padrão aberto usa TTL 3600, novo TTL 300, idade 0, atraso 60 s, redução 24 h antes e TTL negativo 300. Anote restante, pior caso e o fator de consultas antes de mudar o TTL.</p><a href="../../../tools/dns-ttl-propagation-calculator/pt-br/">Abrir a calculadora de TTL DNS</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="overview">Números do padrão aberto</h2>
+<p>O padrão aberto usa TTL antigo 3600 s, que equivale a 1 h, TTL novo 300 s, idade do cache 0, atraso autoritativo 60 s, redução 24 h antes da troca e TTL negativo 300 s.</p>
+<p>A página imprime restante 60 min, janela típica 31 min, pior caso 61 min, aumento de consultas ×12 e estado aprovado. TTL 300 s são 5 min. TTL 3600 s é 1 h. TTL 14400 s são 4 h.</p>
+<h2 id="formula">Fórmula do padrão aberto</h2>
+<p>Com idade 0, o restante é o próprio TTL antigo. A janela típica soma metade desse restante ao atraso autoritativo. O pior caso soma o maior valor entre o restante e o TTL negativo, mais o mesmo atraso. O fator de consultas compara 86400 / TTL novo com 86400 / TTL antigo.</p>
+<div class="guide-formula"><p>Restante = 3600 / 60 = 60 min</p></div>
+<div class="guide-formula"><p>Típico = 60 × 0,5 + 60/60 = 30 + 1 = 31 min</p></div>
+<div class="guide-formula"><p>Pior caso = max(60, 5) + 1 = 61 min</p></div>
+<div class="guide-formula"><p>Consultas antigas = 86400 / 3600 = 24 por dia; novas = 86400 / 300 = 288 por dia; fator = 288 / 24 = 12</p></div>
+<p>A redução 24 h antes cobre o TTL de 3600 s, então o estado fica aprovado.</p>
+<h2 id="case">Cenário de migração com 300 e 14400</h2>
+<p>A primeira entrada alterada baixa o TTL antigo para 300 s e mantém o TTL novo em 300 s. O restante cai para 5 min, o pior caso para 6 min e o estado continua aprovado.</p>
+<p>A segunda entrada alterada sobe o TTL antigo para 14400 s, ainda com redução 24 h antes. O restante vai a 240 min, o pior caso a 241 min, o fator de consultas a ×48 e o estado continua aprovado, porque 24 h cobrem as 4 h do TTL.</p>
+<p>A terceira entrada alterada mantém 14400 s, mas reduz o TTL só 2 h antes da troca. O restante continua 240 min e o pior caso 241 min, porém o estado vira aviso: 2 h não cobrem um cache de 4 h.</p>
+<h2 id="results">Tabela de resultados</h2>
+<table><thead><tr><th>Linha</th><th>TTL antigo</th><th>Restante</th><th>Pior caso</th><th>Consultas</th><th>Estado</th></tr></thead><tbody>
+<tr><td>Padrão aberto</td><td>3600 s = 1 h</td><td>60 min</td><td>61 min</td><td>×12</td><td>aprovado</td></tr>
+<tr><td>Entrada alterada</td><td>300 s = 5 min</td><td>5 min</td><td>6 min</td><td>—</td><td>aprovado</td></tr>
+<tr><td>Entrada alterada, redução 24 h</td><td>14400 s = 4 h</td><td>240 min</td><td>241 min</td><td>×48</td><td>aprovado</td></tr>
+<tr><td>Entrada alterada, redução 2 h</td><td>14400 s = 4 h</td><td>240 min</td><td>241 min</td><td>×48</td><td>aviso</td></tr>
+</tbody></table>
+<h2 id="status">Estado, aviso e risco</h2>
+<p>O padrão aberto e as linhas de 300 s e 14400 s com redução 24 h antes ficam aprovados. O aviso aparece quando 14400 s é reduzido só 2 h antes: caches antigos ainda podem servir o registro velho na janela da troca.</p>
+<p>O fator ×12 no padrão e ×48 no TTL 14400 descrevem a carga autoritativa depois que o TTL novo de 300 s entra em vigor. Esse fator não encurta o restante do cache antigo.</p>
+<h2 id="standards">Normas e limiares</h2>
+<p>A RFC 1035 define o TTL como um inteiro de 32 bits em segundos. 300 s = 5 min, 3600 s = 1 h e 14400 s = 4 h são só conversão de unidade.</p>
+<p>A calculadora trata a redução antecipada como regra de planejamento: se as horas informadas forem menores que o TTL antigo, o estado vira aviso. Isso não é um temporizador de sincronismo global.</p>
+<h2 id="boundary">Limite e comparação</h2>
+<p>O restante de 60 min no padrão aberto é o TTL que ainda pode viver num resolver que acabou de gravar o registro. Não é o tempo até o último resolver da Internet atualizar.</p>
+<p>Baixar o TTL para 300 s encurta a janela seguinte. Não apaga um cache de 14400 s que já estava gravado. Por isso a redução precisa começar antes, com folga maior que o TTL antigo.</p>
+<div class="guide-tool-link"><strong>Calculadora de TTL e janela de DNS</strong><p>Informe o TTL antigo real, o TTL novo e quantas horas antes a redução começa. A janela impressa vale para essas entradas.</p><ul><li><a href="../../../tools/dns-ttl-propagation-calculator/pt-br/">Calculadora de TTL DNS</a></li></ul></div>
+<h2 id="faq">Perguntas frequentes</h2><details><summary>O que o padrão aberto da calculadora de TTL imprime?</summary><p>Com TTL antigo 3600 s e TTL novo 300 s, a página imprime restante 60 min, típico 31 min, pior caso 61 min, consultas ×12 e estado aprovado.</p></details><details><summary>Quanto tempo são os TTL 300, 3600 e 14400?</summary><p>TTL 300 s são 5 min, TTL 3600 s é 1 h e TTL 14400 s são 4 h. A RFC 1035 conta o TTL em segundos.</p></details><details><summary>O que muda se o TTL antigo já for 300 s?</summary><p>Na entrada alterada o restante cai para 5 min e o pior caso para 6 min. O estado continua aprovado.</p></details><details><summary>Por que 14400 s com redução de 2 h gera aviso?</summary><p>O restante continua 240 min e o pior caso 241 min, com consultas ×48. Duas horas não cobrem um cache de 4 h, então o estado vira aviso. Com redução 24 h antes, a mesma linha 14400 fica aprovada.</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-dns-ttl-300-3600-14400-migration-case" aria-label="Ferramentas e guias de engenharia relacionados"><h2 id="related">Ferramentas e guias de engenharia relacionados</h2><ul><li><a href="../../../tools/dns-ttl-propagation-calculator/pt-br/">Repita o prazo para baixar o TTL</a></li><li><a href="../dns-ttl-explained/">Converta os segundos de TTL antes da janela</a></li><li><a href="../../topics/enterprise-dhcp-dns-ipam/">Topico de DHCP e DNS empresarial</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="Nesta página"><strong>Nesta página</strong><ul><li><a href="#overview">Números do padrão aberto</a></li><li><a href="#formula">Fórmula do padrão aberto</a></li><li><a href="#case">Cenário de migração com 300 e 14400</a></li><li><a href="#results">Tabela de resultados</a></li><li><a href="#status">Estado, aviso e risco</a></li><li><a href="#standards">Normas e limiares</a></li><li><a href="#boundary">Limite e comparação</a></li><li><a href="#faq">Perguntas frequentes</a></li><li><a href="#related">Ferramentas e guias de engenharia relacionados</a></li></ul></aside></div><p class="hub-return">Parte do tópico de <a href="../../topics/enterprise-dhcp-dns-ipam/">DHCP, DNS e IPAM corporativo</a>.</p></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../about/">Sobre</a><a href="../../contact/">Contato</a><a href="../../privacy/">Privacidade</a><a href="../../terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>
