@@ -21,6 +21,7 @@ test.describe("RAID storage capacity calculator", () => {
     for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       test(`${item.locale} ${viewport.width}x${viewport.height} forward and reverse modes`, async ({ page }) => {
         await page.setViewportSize(viewport);
+        await page.addInitScript(() => localStorage.setItem("nel_cookie_consent_v1", "false"));
         const response = await page.goto(item.path, { waitUntil: "load" });
         expect(response.status()).toBeLessThan(400);
         await ready(page);

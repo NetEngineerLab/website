@@ -24,6 +24,7 @@ test.describe("Kubernetes memory planner", () => {
     for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       test(`${item.locale} ${viewport.width} requests fit on the default node`, async ({ page }) => {
         await page.setViewportSize(viewport);
+        await page.addInitScript(() => localStorage.setItem("nel_cookie_consent_v1", "false"));
         const response = await page.goto(item.path, { waitUntil: "domcontentloaded" });
         expect(response.status()).toBeLessThan(400);
         await ready(page);

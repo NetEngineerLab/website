@@ -43,6 +43,7 @@ test.describe("Memory engineering calculators", () => {
     for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       test(`${item.locale} ${viewport.width} bandwidth, latency and capacity`, async ({ page }) => {
         await page.setViewportSize(viewport);
+        await page.addInitScript(() => localStorage.setItem("nel_cookie_consent_v1", "false"));
 
         const bandwidth = await page.goto(item.bandwidth, { waitUntil: "load" });
         expect(bandwidth.status()).toBeLessThan(400);
