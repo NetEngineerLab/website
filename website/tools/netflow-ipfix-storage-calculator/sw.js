@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-netflow-ipfix-storage-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-e00ac3caa050";
+const CACHE = "nel-netflow-ipfix-storage-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-f7de7163718f";
 const CORE = [
   "./",
   "./index.html",

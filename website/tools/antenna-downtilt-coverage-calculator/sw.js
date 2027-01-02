@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-antenna-downtilt-coverage-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-90619f667f92";
+const CACHE = "nel-antenna-downtilt-coverage-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-0272d9a39184";
 const CORE = [
   "./",
   "./index.html",

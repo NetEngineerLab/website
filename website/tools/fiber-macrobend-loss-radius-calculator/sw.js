@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-fiber-macrobend-loss-radius-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-2334fcc97739";
+const CACHE = "nel-fiber-macrobend-loss-radius-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-d56dfd1fed6a";
 const CORE = [
   "./",
   "./index.html",
