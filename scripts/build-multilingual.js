@@ -165,7 +165,7 @@ function ensureAutoAds(html,snippet){
  html=html.replace(/<script\b[^>]*\bsrc=["']https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"']*["'][^>]*>\s*<\/script>\s*/gi,"");
  if(!snippet)return html;
  if(/<meta\b[^>]*\bcharset\b[^>]*>/i.test(html))return html.replace(/<meta\b[^>]*\bcharset\b[^>]*>/i,match=>`${match}${snippet}`);
- return html.replace(/<\/head(?![a-z])/i,`${snippet}</head>`);
+ return html.replace(/<\/head>/i,`${snippet}</head>`);
 }
 function injectAutoAds(){
  const snippet=autoAdsSnippet();
