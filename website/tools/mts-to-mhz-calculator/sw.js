@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-mts-to-mhz-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-2f2aae3e6c7b-6d66fcd2eeba";
+"use strict";const CACHE = "nel-mts-to-mhz-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-2f2aae3e6c7b-d5a7e80f6bc3";
 const CORE = [
   "./",
   "./index.html",
