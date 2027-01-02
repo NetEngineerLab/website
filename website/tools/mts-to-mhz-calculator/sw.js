@@ -1,10 +1,10 @@
-"use strict";const CACHE = "nel-mts-to-mhz-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-2f2aae3e6c7b-96c086b79fb4";
+"use strict";const CACHE = "nel-mts-to-mhz-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-2f2aae3e6c7b-6d66fcd2eeba";
 const CORE = [
   "./",
   "./index.html",
   "./js/engine.js",
   "./js/app.js?v=f2374f36b9ae",
-  "./css/style.css?v=718ef6582a02",
+  "./css/style.css?v=0f3c4ca2a572",
   "./offline.html",
   "./manifest.webmanifest",
   "../../assets/css/mobile-branding.css?v=345784b6b020",
