@@ -26,7 +26,7 @@ const META = [
     slug: "gpon-1x32-splitter-20km-optical-budget-case",
     indexGroup: { en: "guides-optical", zh: "guides-optical", es: "guides-es-4", id: "guides-optical", "pt-br": "guides-optical" },
     relatedContent: ["/tools/optical-power-budget/", "/tools/pon-splitter-loss/", "/tools/onu-rx-power/", "/guides/pon-splitter-loss-guide/", "/topics/ftth-xgs-pon-upgrade/"],
-    sources: ["ITU-T G.984", "NetEngineerLab optical power budget calculator"],
+    sources: ["https://www.itu.int/rec/T-REC-G.984.2", "https://netengineerlab.com/tools/optical-power-budget/"],
     reciprocalTopics: ["/topics/ftth-xgs-pon-upgrade/"],
     associationLinks: [
       link("tool", "/tools/optical-power-budget/", anchors({ en: "Repeat the 20 km 1:32 power budget", zh: "按二十公里 1:32 复算光功率预算", es: "Repita el presupuesto optico de 20 km y 1:32", id: "Ulangi anggaran daya 20 km 1:32", "pt-br": "Repita o orcamento optico de 20 km e 1:32" })),
@@ -41,7 +41,7 @@ const META = [
     slug: "dns-ttl-300-3600-14400-migration-case",
     indexGroup: { en: "guides-ip", zh: "guides-ip", es: "guides-es-dns", id: "guides-ip", "pt-br": "guides-ip" },
     relatedContent: ["/tools/dns-ttl-propagation-calculator/", "/guides/dns-ttl-explained/", "/topics/enterprise-dhcp-dns-ipam/"],
-    sources: ["RFC 1035", "NetEngineerLab DNS TTL propagation calculator"],
+    sources: ["https://www.rfc-editor.org/rfc/rfc1035", "https://netengineerlab.com/tools/dns-ttl-propagation-calculator/"],
     reciprocalTopics: ["/topics/enterprise-dhcp-dns-ipam/"],
     exceptions: [
       { rule: "articleMinTools", reason: "Only the DNS TTL propagation calculator covers this cutover timing check." },
@@ -57,7 +57,7 @@ const META = [
     slug: "5g-nr-n78-100mhz-throughput-coverage-case",
     indexGroup: { en: "guides-wireless", zh: "guides-wireless", es: "guides-wireless", id: "guides-wireless", "pt-br": "guides-wireless" },
     relatedContent: ["/tools/5g-nr-throughput-calculator/", "/tools/5g-nr-link-budget-coverage-calculator/", "/tools/antenna-downtilt-coverage-calculator/", "/topics/5g-wireless-radio-planning/"],
-    sources: ["3GPP TS 38.306", "NetEngineerLab 5G NR calculators"],
+    sources: ["https://www.3gpp.org/ftp/Specs/archive/38_series/38.306/", "https://netengineerlab.com/tools/5g-nr-throughput-calculator/"],
     reciprocalTopics: ["/topics/5g-wireless-radio-planning/"],
     associationLinks: [
       link("tool", "/tools/5g-nr-throughput-calculator/", anchors({ en: "Repeat the 100 MHz peak-rate inputs", zh: "按 100 MHz 默认输入复算峰值", es: "Repita las entradas de pico de 100 MHz", id: "Ulangi masukan laju puncak 100 MHz", "pt-br": "Repita as entradas de pico de 100 MHz" })),
@@ -73,7 +73,7 @@ const META = [
     slug: "10tb-backup-1gbps-10gbps-transfer-time-case",
     indexGroup: { en: "guides-ip", zh: "guides-ip", es: "guides-es-ip", id: "guides-ip", "pt-br": "guides-ip" },
     relatedContent: ["/tools/bandwidth-calculator/", "/guides/backup-window-bandwidth/", "/guides/bandwidth-transfer-time-guide/", "/topics/throughput-channel-capacity/"],
-    sources: ["NetEngineerLab bandwidth calculator"],
+    sources: ["https://netengineerlab.com/tools/bandwidth-calculator/"],
     reciprocalTopics: [],
     exceptions: [
       { rule: "articleMinTools", reason: "Only the bandwidth calculator covers transfer time and required backup bandwidth." }
@@ -89,7 +89,7 @@ const META = [
     slug: "server-ddr5-memory-bandwidth-latency-case",
     indexGroup: { en: "guides-host-optical-checks", zh: "guides-host-optical-checks", es: "guides-host-optical-checks", id: "guides-host-optical-checks", "pt-br": "guides-host-optical-checks" },
     relatedContent: ["/tools/memory-bandwidth-calculator/", "/tools/ram-latency-calculator/", "/tools/memory-cost-calculator/", "/topics/memory-planning/"],
-    sources: ["JEDEC DDR5 timing", "NetEngineerLab memory calculators"],
+    sources: ["https://www.jedec.org/standards-documents/docs/jesd79-5c", "https://netengineerlab.com/tools/memory-bandwidth-calculator/"],
     reciprocalTopics: [],
     exceptions: [
       { rule: "articleMinArticles", locales: ["es", "id", "pt-br"], reason: "Only one host memory guide exists in Spanish, Indonesian and Brazilian Portuguese." }
@@ -107,7 +107,7 @@ const META = [
     slug: "firewall-10gbps-ipsec-nat-port-sizing-case",
     indexGroup: { en: "guides-ip", zh: "guides-ip", es: "guides-es-ip", id: "guides-ip", "pt-br": "guides-ip" },
     relatedContent: ["/tools/firewall-throughput-sizing-calculator/", "/tools/cloud-nat-port-capacity-calculator/", "/tools/wan-failover-capacity-planner/", "/topics/edge-firewall-nat-wan-failover/"],
-    sources: ["RFC 4301", "NetEngineerLab firewall, NAT and WAN calculators"],
+    sources: ["https://www.rfc-editor.org/rfc/rfc4301", "https://netengineerlab.com/tools/firewall-throughput-sizing-calculator/"],
     reciprocalTopics: ["/topics/edge-firewall-nat-wan-failover/"],
     associationLinks: [
       link("tool", "/tools/firewall-throughput-sizing-calculator/", anchors({ en: "Size inspected firewall throughput with headroom", zh: "按检测吞吐和余量估算防火墙", es: "Dimensione el caudal inspeccionado con holgura", id: "Ukur throughput firewall terinspeksi dengan cadangan", "pt-br": "Dimensione a vazao inspecionada com folga" })),
@@ -122,7 +122,7 @@ const META = [
     slug: "office-vlan-slash24-dhcp-scope-capacity-case",
     indexGroup: { en: "guides-ip", zh: "guides-ip", es: "guides-es-ip", id: "guides-ip", "pt-br": "guides-ip" },
     relatedContent: ["/tools/subnet-calculator/", "/tools/vlan-ip-capacity-planner/", "/tools/dhcp-scope-capacity-calculator/", "/guides/subnet-calculator-guide/", "/topics/ip-subnet-planning/"],
-    sources: ["RFC 4632", "NetEngineerLab subnet, VLAN and DHCP calculators"],
+    sources: ["https://www.rfc-editor.org/rfc/rfc4632", "https://netengineerlab.com/tools/subnet-calculator/"],
     reciprocalTopics: [],
     associationLinks: [
       link("tool", "/tools/subnet-calculator/", anchors({ en: "Split the office prefix with VLSM", zh: "用 VLSM 划分办公地址块", es: "Divida el prefijo de oficina con VLSM", id: "Pecah prefiks kantor dengan VLSM", "pt-br": "Divida o prefixo do escritorio com VLSM" })),
@@ -137,7 +137,7 @@ const META = [
     slug: "poe-plus-24-ap-camera-switch-budget-case",
     indexGroup: { en: "guides-ip", zh: "guides-ip", es: "guides-es-3", id: "guides-ip", "pt-br": "guides-ip" },
     relatedContent: ["/tools/poe-power-budget-calculator/", "/tools/ip-camera-network-planner/", "/guides/poe-switch-budget-16-versus-24-cameras/", "/topics/ip-camera-network-bandwidth-poe/"],
-    sources: ["IEEE 802.3at", "NetEngineerLab PoE and camera calculators"],
+    sources: ["https://standards.ieee.org/ieee/802.3at/4055/", "https://netengineerlab.com/tools/poe-power-budget-calculator/"],
     reciprocalTopics: [],
     associationLinks: [
       link("tool", "/tools/poe-power-budget-calculator/", anchors({ en: "Repeat the 24 access-point watt budget", zh: "复算 24 台接入点的功率预算", es: "Repita el presupuesto de 24 puntos de acceso", id: "Ulangi anggaran watt 24 titik akses", "pt-br": "Repita o orcamento de 24 pontos de acesso" })),
@@ -152,7 +152,7 @@ const META = [
     slug: "microwave-15km-18ghz-rain-fade-fresnel-case",
     indexGroup: { en: "guides-wireless", zh: "guides-wireless", es: "guides-wireless", id: "guides-wireless", "pt-br": "guides-wireless" },
     relatedContent: ["/tools/rf-fresnel-zone-fspl-calculator/", "/tools/microwave-rain-fade-availability-calculator/", "/guides/wireless-link-budget-fade-margin/", "/topics/microwave-point-to-point-links/"],
-    sources: ["ITU-R rain attenuation model", "NetEngineerLab Fresnel and rain calculators"],
+    sources: ["https://www.itu.int/rec/R-REC-P.838", "https://netengineerlab.com/tools/microwave-rain-fade-availability-calculator/"],
     reciprocalTopics: ["/topics/microwave-point-to-point-links/"],
     associationLinks: [
       link("tool", "/tools/rf-fresnel-zone-fspl-calculator/", anchors({ en: "Repeat FSPL and 60 percent Fresnel clearance", zh: "复算自由空间损耗和百分之六十菲涅尔净空", es: "Repita FSPL y la holgura Fresnel del 60 por ciento", id: "Ulangi FSPL dan clearance Fresnel 60 persen", "pt-br": "Repita FSPL e a folga de Fresnel de 60 por cento" })),
@@ -167,7 +167,7 @@ const META = [
     slug: "siem-500-devices-syslog-netflow-storage-case",
     indexGroup: { en: "guides-host-optical-checks", zh: "guides-host-optical-checks", es: "guides-host-optical-checks", id: "guides-host-optical-checks", "pt-br": "guides-host-optical-checks" },
     relatedContent: ["/tools/syslog-eps-storage-calculator/", "/tools/netflow-ipfix-storage-calculator/", "/tools/snmp-polling-capacity-calculator/", "/topics/storage-iops-raid-performance/"],
-    sources: ["RFC 5424", "RFC 7011", "NetEngineerLab syslog, NetFlow and SNMP calculators"],
+    sources: ["https://www.rfc-editor.org/rfc/rfc5424", "https://www.rfc-editor.org/rfc/rfc7011", "https://netengineerlab.com/tools/syslog-eps-storage-calculator/"],
     reciprocalTopics: ["/topics/storage-iops-raid-performance/"],
     exceptions: [
       { rule: "articleMinArticles", locales: ["es", "id", "pt-br"], reason: "No dedicated syslog or NetFlow guide exists yet in Spanish, Indonesian or Brazilian Portuguese." }
