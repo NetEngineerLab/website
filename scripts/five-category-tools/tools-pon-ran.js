@@ -21,11 +21,11 @@ module.exports = [
       "pt-br": "Calculadora de banda por usuário em uma porta PON"
     },
     seo: {
-      en: "PON Port Per-User Bandwidth Calculator: Average and Busy Hour | NetEngineerLab",
+      en: "PON Port Bandwidth per User: Average, Busy Hour | NetEngineerLab",
       zh: "PON 口用户带宽分配：平均带宽与忙时带宽 | NetEngineerLab",
-      es: "Ancho de banda por usuario en PON: media y hora punta | NetEngineerLab",
-      id: "Bandwidth per pengguna port PON: rata-rata dan jam sibuk | NetEngineerLab",
-      "pt-br": "Banda por usuário na porta PON: média e hora de pico | NetEngineerLab"
+      es: "PON por usuario: media y hora punta | NetEngineerLab",
+      id: "PON per pengguna: rata-rata, jam sibuk | NetEngineerLab",
+      "pt-br": "PON por usuário: média e hora de pico | NetEngineerLab"
     },
     description: {
       en: "Share one PON port's downstream rate across the homes that are actually connected, and again across the homes active in the busy hour.",
@@ -144,11 +144,11 @@ module.exports = [
       "pt-br": "Calculadora de banda de fronthaul RAN"
     },
     seo: {
-      en: "RAN Fronthaul Bandwidth Calculator: I/Q Rate and Interface Fit | NetEngineerLab",
+      en: "RAN Fronthaul Bandwidth: I/Q Rate, Interface Fit | NetEngineerLab",
       zh: "RAN 前传带宽：I/Q 速率与接口是否够用 | NetEngineerLab",
-      es: "Ancho de banda de fronthaul RAN: tasa I/Q y ajuste del interfaz | NetEngineerLab",
-      id: "Bandwidth fronthaul RAN: laju I/Q dan kecukupan antarmuka | NetEngineerLab",
-      "pt-br": "Banda de fronthaul RAN: taxa I/Q e ajuste da interface | NetEngineerLab"
+      es: "Fronthaul RAN: tasa I/Q e interfaz | NetEngineerLab",
+      id: "Fronthaul RAN: laju I/Q dan antarmuka | NetEngineerLab",
+      "pt-br": "Fronthaul RAN: taxa I/Q e interface | NetEngineerLab"
     },
     description: {
       en: "Size the bandwidth between a BBU/DU and an RRU/RU from sample rate, I/Q bits, antenna streams, control-word overhead and line coding, then compare it with the fronthaul interface.",

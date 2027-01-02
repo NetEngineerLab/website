@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-optical-dbm-mw-return-loss-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-fbee2c27a531";
+const CACHE = "nel-optical-dbm-mw-return-loss-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-c8ab8e2e03c0";
 const CORE = [
   "./",
   "./index.html",

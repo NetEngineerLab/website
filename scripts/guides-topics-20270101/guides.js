@@ -25,7 +25,7 @@ module.exports = [
       { kind: "topic", role: "return", route: "/topics/5g-wireless-radio-planning/", locales: ["en", "zh"], anchors: { en: "5G NR radio planning topic", zh: "5G NR 无线规划专题" } }
     ],
     en: {
-      title: "5G NR Throughput Formula: TS 38.306 Peak Rate, TDD Split | NetEngineerLab",
+      title: "5G NR Throughput: TS 38.306 Peak Rate | NetEngineerLab",
       description: "Default FR1 100 MHz, 30 kHz SCS, 4 layers and 256QAM prints 2337 Mbps peak downlink. With 70% TDD downlink the net rate is 1635.9 Mbps. Formula, overhead and calculator.",
       searchIntent: "calculate 5G NR peak throughput with the TS 38.306 formula, TDD split and FR1 overhead",
       h1: "How to calculate 5G NR peak throughput",

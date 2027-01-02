@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-roce-pfc-headroom-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-1282e51c185e";
+const CACHE = "nel-roce-pfc-headroom-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-98372e1902d7";
 const CORE = [
   "./",
   "./index.html",

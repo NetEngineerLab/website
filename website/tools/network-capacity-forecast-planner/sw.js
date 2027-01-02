@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-network-capacity-forecast-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-fbbc5527a1f5";
+const CACHE = "nel-network-capacity-forecast-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-d08da8a15ab2";
 const CORE = [
   "./index.html",
   "./",

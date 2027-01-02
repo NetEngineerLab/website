@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-interface-error-packet-loss-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-2e0d19240c87";
+const CACHE = "nel-interface-error-packet-loss-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-26a93f5274bf";
 const CORE = [
   "./",
   "./index.html",

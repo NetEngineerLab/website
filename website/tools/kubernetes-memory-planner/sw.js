@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-kubernetes-memory-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-4ce477ab8138";
+"use strict";const CACHE = "nel-kubernetes-memory-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-2c2effe26c0f";
 const CORE = [
   "./",
   "./index.html",

@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-syslog-eps-storage-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-9b813dab41c9";
+const CACHE = "nel-syslog-eps-storage-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-01c873f087ec";
 const CORE = [
   "./",
   "./index.html",

@@ -25,7 +25,7 @@ module.exports = [
       { kind: "topic", role: "return", route: "/topics/ftth-xgs-pon-upgrade/", locales: ["en", "zh"], anchors: { en: "FTTH XGS-PON upgrade topic", zh: "FTTH 升级到 XGS-PON 专题" } }
     ],
     en: {
-      title: "GPON and XGS-PON Coexistence Budget: WDM1r Margin Formula | NetEngineerLab",
+      title: "GPON/XGS-PON Coexistence: WDM1r Margin | NetEngineerLab",
       description: "Default C+, N2, WDM1r, 10 km and 1:32 prints GPON margin 5.4 dB and XGS-PON margin 3.7 dB. Class budgets, insertion loss and the live calculator.",
       searchIntent: "verify GPON and XGS-PON coexistence optical budget with WDM1r insertion loss",
       h1: "How to check a GPON and XGS-PON coexistence budget",

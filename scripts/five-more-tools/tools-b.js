@@ -29,11 +29,11 @@ module.exports = [
       "pt-br": "Planejador de capacidade de um enlace OTN"
     },
     seo: {
-      en: "OTN Link Capacity Planner: ODU0 Slots and Usable Capacity | NetEngineerLab",
+      en: "OTN Link Capacity Planner: ODU0 Slots, Capacity | NetEngineerLab",
       zh: "OTN 链路容量规划：ODU0 时隙与可用容量 | NetEngineerLab",
-      es: "Planificador de enlace OTN: intervalos ODU0 y capacidad útil | NetEngineerLab",
-      id: "Perencana link OTN: slot ODU0 dan kapasitas terpakai | NetEngineerLab",
-      "pt-br": "Planejador de enlace OTN: slots ODU0 e capacidade útil | NetEngineerLab"
+      es: "Enlace OTN: intervalos ODU0 y capacidad | NetEngineerLab",
+      id: "Link OTN: slot ODU0 dan kapasitas | NetEngineerLab",
+      "pt-br": "Enlace OTN: slots ODU0 e capacidade | NetEngineerLab"
     },
     description: {
       en: "Turn an OTN link's ODU0 slots into total and usable capacity, and count the slots a demand occupies. This is a planning estimate.",
@@ -153,11 +153,11 @@ module.exports = [
       "pt-br": "Explorador de caminhos YANG"
     },
     seo: {
-      en: "YANG Path Explorer: YANG Path and RESTCONF Data Path | NetEngineerLab",
+      en: "YANG Path Explorer: YANG and RESTCONF Path | NetEngineerLab",
       zh: "YANG 路径查询：YANG 路径与 RESTCONF 数据路径 | NetEngineerLab",
-      es: "Explorador de rutas YANG: ruta YANG y ruta de datos RESTCONF | NetEngineerLab",
-      id: "Penjelajah jalur YANG: jalur YANG dan jalur data RESTCONF | NetEngineerLab",
-      "pt-br": "Explorador de caminhos YANG: caminho YANG e caminho de dados RESTCONF | NetEngineerLab"
+      es: "Rutas YANG y ruta de datos RESTCONF | NetEngineerLab",
+      id: "Jalur YANG dan data RESTCONF | NetEngineerLab",
+      "pt-br": "Caminhos YANG e dados RESTCONF | NetEngineerLab"
     },
     description: {
       en: "Arrange a module name and data nodes into a YANG path and the matching RESTCONF data resource path. The text stays in the browser.",
@@ -270,11 +270,11 @@ module.exports = [
       "pt-br": "Planejador de capacidade de portas PON da OLT"
     },
     seo: {
-      en: "OLT PON Port Capacity Planner: Ports for the Planned Users | NetEngineerLab",
+      en: "OLT PON Port Capacity Planner: Ports for Users | NetEngineerLab",
       zh: "OLT PON 口容量规划：规划用户所需 PON 口 | NetEngineerLab",
-      es: "Planificador de puertos PON del OLT: puertos para los usuarios previstos | NetEngineerLab",
-      id: "Perencana port PON OLT: port untuk pengguna yang direncanakan | NetEngineerLab",
-      "pt-br": "Planejador de portas PON da OLT: portas para os usuários previstos | NetEngineerLab"
+      es: "Puertos PON del OLT para usuarios previstos | NetEngineerLab",
+      id: "Port PON OLT untuk pengguna terencana | NetEngineerLab",
+      "pt-br": "Portas PON da OLT para usuários previstos | NetEngineerLab"
     },
     description: {
       en: "Count how many PON ports an OLT needs for a planned user count, from the split ratio, the take rate and a port reserve.",

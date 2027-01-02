@@ -29,9 +29,9 @@ module.exports = [
       "pt-br": "Calculadora de armazenamento NetFlow e IPFIX"
     },
     seo: {
-      en: "NetFlow IPFIX Storage Calculator: Bandwidth and Retention | NetEngineerLab",
+      en: "NetFlow IPFIX Storage: Bandwidth and Retention | NetEngineerLab",
       zh: "NetFlow 与 IPFIX 存储：采集带宽与保留容量 | NetEngineerLab",
-      es: "Almacenamiento NetFlow e IPFIX: ancho y retención | NetEngineerLab",
+      es: "NetFlow e IPFIX: ancho y retención | NetEngineerLab",
       id: "Penyimpanan NetFlow IPFIX: bandwidth dan retensi | NetEngineerLab",
       "pt-br": "Armazenamento NetFlow e IPFIX: banda e retenção | NetEngineerLab"
     },
@@ -153,11 +153,11 @@ module.exports = [
       "pt-br": "Calculadora de EPS syslog e retenção de logs"
     },
     seo: {
-      en: "Syslog EPS Storage Calculator: Ingest Bandwidth and Retention | NetEngineerLab",
+      en: "Syslog EPS Storage Calculator: Ingest, Retention | NetEngineerLab",
       zh: "Syslog EPS 存储：采集带宽与日志保留 | NetEngineerLab",
-      es: "Almacenamiento syslog EPS: ancho de ingesta y retención | NetEngineerLab",
-      id: "Penyimpanan EPS syslog: bandwidth ingest dan retensi | NetEngineerLab",
-      "pt-br": "Armazenamento EPS syslog: banda de ingestão e retenção | NetEngineerLab"
+      es: "Syslog EPS: ingesta y retención | NetEngineerLab",
+      id: "EPS syslog: ingest dan retensi | NetEngineerLab",
+      "pt-br": "EPS syslog: ingestão e retenção | NetEngineerLab"
     },
     description: {
       en: "Turn device count, events per second and message size into cluster EPS, ingest bandwidth, daily log volume and retention storage.",
@@ -273,11 +273,11 @@ module.exports = [
       "pt-br": "Planejador de falha de membros LACP"
     },
     seo: {
-      en: "LACP Member Failure Planner: Surviving Capacity and Utilization | NetEngineerLab",
+      en: "LACP Member Failure: Capacity and Utilization | NetEngineerLab",
       zh: "LACP 成员故障规划：幸存容量与利用率 | NetEngineerLab",
-      es: "Planificador LACP: capacidad superviviente y utilización | NetEngineerLab",
+      es: "LACP: capacidad superviviente y uso | NetEngineerLab",
       id: "Perencana LACP: kapasitas tersisa dan utilisasi | NetEngineerLab",
-      "pt-br": "Planejador LACP: capacidade sobrevivente e utilização | NetEngineerLab"
+      "pt-br": "LACP: capacidade sobrevivente e uso | NetEngineerLab"
     },
     description: {
       en: "Compare LAG capacity before and after member failures, then check utilization against a planning threshold. Hash imbalance can reduce real balance.",

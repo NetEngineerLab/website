@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-dwdm-channel-capacity-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-3a7a3a35948b";
+const CACHE = "nel-dwdm-channel-capacity-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-9c6b845bf4bc";
 const CORE = [
   "./",
   "./index.html",

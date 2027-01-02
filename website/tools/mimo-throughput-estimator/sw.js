@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-mimo-throughput-estimator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-a8e24153c8a1";
+const CACHE = "nel-mimo-throughput-estimator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-5ccd0d0dc075";
 const CORE = [
   "./",
   "./index.html",

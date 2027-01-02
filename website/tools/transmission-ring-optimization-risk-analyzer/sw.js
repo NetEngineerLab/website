@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-transmission-ring-optimization-risk-analyzer-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-2fcaebaa8a09";
+"use strict";const CACHE = "nel-transmission-ring-optimization-risk-analyzer-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-592ab7f44834";
 const CORE = [
   "./",
   "./index.html",

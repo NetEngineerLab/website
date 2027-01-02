@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-route-summarization-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-362e96aaeab3";
+const CACHE = "nel-route-summarization-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-2d062bf78c16";
 const CORE = [
   "./",
   "./index.html",

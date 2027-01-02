@@ -116,8 +116,10 @@ for(const record of records){
    const expected=config.siteUrl+urlFor(record.info.route,alt);
    if(linkHref(html,"alternate",alt.hreflang)!==expected)errors.push(`${record.rel}: hreflang ${alt.hreflang} mismatch`);
   }
-  if(group.has(defaultLocale.id)){
-   const expected=config.siteUrl+urlFor(record.info.route,defaultLocale);
+  const published=config.locales.filter(publishedHere);
+  const xDefaultLocale=group.has(defaultLocale.id)?defaultLocale:published[0];
+  if(xDefaultLocale){
+   const expected=config.siteUrl+urlFor(record.info.route,xDefaultLocale);
    if(linkHref(html,"alternate","x-default")!==expected)errors.push(`${record.rel}: x-default mismatch`);
   }
  }

@@ -36,11 +36,11 @@ module.exports = [
       "pt-br": "Planejador de banda das portas de NIC"
     },
     seo: {
-      en: "Server NIC Port Bandwidth Planner: Ports, Usable Bandwidth, Demand | NetEngineerLab",
+      en: "Server NIC Ports: Usable Bandwidth and Demand | NetEngineerLab",
       zh: "服务器网卡端口带宽规划：端口数、可用带宽与业务需求 | NetEngineerLab",
-      es: "Planificador de puertos NIC: puertos, banda útil y demanda | NetEngineerLab",
-      id: "Perencana bandwidth port NIC: port, bandwidth terpakai, kebutuhan | NetEngineerLab",
-      "pt-br": "Planejador de portas NIC: portas, banda útil e demanda | NetEngineerLab"
+      es: "Puertos NIC: banda útil y demanda | NetEngineerLab",
+      id: "Bandwidth port NIC: terpakai dan kebutuhan | NetEngineerLab",
+      "pt-br": "Portas NIC: banda útil e demanda | NetEngineerLab"
     },
     description: {
       en: "Add up the ports on a server's NICs, apply a utilization cap, and see how many ports a traffic demand needs.",
@@ -157,11 +157,11 @@ module.exports = [
       "pt-br": "Calculadora de taxa de erros e perda de pacotes"
     },
     seo: {
-      en: "Interface Error and Packet Loss Rate Calculator: Percent and ppm | NetEngineerLab",
+      en: "Interface Error and Packet Loss Rate Calculator | NetEngineerLab",
       zh: "接口错包与丢包率：百分比与 ppm | NetEngineerLab",
-      es: "Tasa de errores y pérdida de paquetes: porcentaje y ppm | NetEngineerLab",
-      id: "Tingkat galat dan kehilangan paket: persen dan ppm | NetEngineerLab",
-      "pt-br": "Taxa de erros e perda de pacotes: percentual e ppm | NetEngineerLab"
+      es: "Errores y pérdida de paquetes: % y ppm | NetEngineerLab",
+      id: "Galat dan kehilangan paket: % dan ppm | NetEngineerLab",
+      "pt-br": "Erros e perda de pacotes: % e ppm | NetEngineerLab"
     },
     description: {
       en: "Turn interface packet counters into an error rate and a loss rate, each shown as a percent and as ppm.",

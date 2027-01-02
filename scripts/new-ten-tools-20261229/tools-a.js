@@ -33,11 +33,11 @@ module.exports = [
     hero: L("ROUTING METRIC", "路由度量", "MÉTRICA DE ENCAMINAMIENTO", "METRIK PERUTEAN", "MÉTRICA DE ROTEAMENTO"),
     name: L("IS-IS Metric Calculator", "IS-IS 度量计算器", "Calculadora de métrica IS-IS", "Kalkulator metrik IS-IS", "Calculadora de métrica IS-IS"),
     seo: L(
-      "IS-IS Metric Calculator: Narrow and Wide Path Metric | NetEngineerLab",
+      "IS-IS Metric Calculator: Narrow and Wide Metric | NetEngineerLab",
       "IS-IS 度量计算器：窄度量与宽度量路径和 | NetEngineerLab",
-      "Calculadora de métrica IS-IS: métrica estrecha y ancha | NetEngineerLab",
+      "Métrica IS-IS: estrecha y ancha | NetEngineerLab",
       "Kalkulator metrik IS-IS: metrik sempit dan lebar | NetEngineerLab",
-      "Calculadora de métrica IS-IS: métrica estreita e larga | NetEngineerLab"
+      "Métrica IS-IS: estreita e larga | NetEngineerLab"
     ),
     description: L(
       "Add IS-IS hop metrics into a path metric and check the ISO 10589 narrow limit or the RFC 5305 wide limit.",
@@ -126,11 +126,11 @@ module.exports = [
     hero: L("SATELLITE DELAY", "卫星时延", "RETARDO DE SATÉLITE", "TUNDA SATELIT", "ATRASO DE SATÉLITE"),
     name: L("Satellite Propagation Delay Calculator", "卫星传播时延计算器", "Calculadora de retardo de propagación por satélite", "Kalkulator tunda propagasi satelit", "Calculadora de atraso de propagação por satélite"),
     seo: L(
-      "Satellite Propagation Delay: Slant Range and One-Way | NetEngineerLab",
+      "Satellite Delay: Slant Range and One-Way Time | NetEngineerLab",
       "卫星传播时延计算器：斜距与单程时延 | NetEngineerLab",
-      "Retardo de satélite: distancia oblicua y retardo de ida | NetEngineerLab",
+      "Satélite: distancia oblicua y retardo | NetEngineerLab",
       "Tunda satelit: jarak miring dan tunda satu arah | NetEngineerLab",
-      "Atraso de satélite: distância oblíqua e atraso de ida | NetEngineerLab"
+      "Satélite: distância oblíqua e atraso | NetEngineerLab"
     ),
     description: L(
       "Turn satellite altitude and elevation into slant range, one-way delay and round-trip delay.",

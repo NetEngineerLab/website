@@ -1,4 +1,4 @@
-"use strict";const CACHE = "nel-gpu-cluster-network-bandwidth-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-09a77f2e4d0b";
+"use strict";const CACHE = "nel-gpu-cluster-network-bandwidth-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-708e96ecf19d";
 const CORE = [
   "./",
   "./index.html",

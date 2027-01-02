@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-wan-failover-capacity-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-8b74a2101054";
+const CACHE = "nel-wan-failover-capacity-planner-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-531179549b1f";
 const CORE = [
   "./",
   "./index.html",

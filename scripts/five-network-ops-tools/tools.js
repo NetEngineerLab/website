@@ -37,11 +37,11 @@ module.exports = [
       "pt-br": "Calculadora de vazão e sessões de firewall"
     },
     seo: {
-      en: "Firewall Throughput Sizing: Headroom, Packet Rate, Sessions, CPS | NetEngineerLab",
+      en: "Firewall Throughput Sizing: Headroom, PPS | NetEngineerLab",
       zh: "防火墙吞吐选型：余量、包速率、会话与每秒新建连接 | NetEngineerLab",
-      es: "Dimensionado de cortafuegos: margen, tasa de paquetes, sesiones y CPS | NetEngineerLab",
-      id: "Ukuran throughput firewall: cadangan, laju paket, sesi, dan CPS | NetEngineerLab",
-      "pt-br": "Dimensionamento de firewall: folga, taxa de pacotes, sessões e CPS | NetEngineerLab"
+      es: "Cortafuegos: margen, paquetes, sesiones, CPS | NetEngineerLab",
+      id: "Throughput firewall: cadangan, sesi, CPS | NetEngineerLab",
+      "pt-br": "Firewall: folga, pacotes, sessões e CPS | NetEngineerLab"
     },
     description: {
       en: "Turn peak bandwidth, average frame size, sessions, new connections per second and a headroom factor into the firewall capacity those figures require.",
@@ -163,11 +163,11 @@ module.exports = [
       "pt-br": "Calculadora de capacidade de portas NAT na nuvem"
     },
     seo: {
-      en: "Cloud NAT Port Capacity: Pool, Allocation, SNAT Exhaustion | NetEngineerLab",
+      en: "Cloud NAT Port Capacity: Pool, SNAT Exhaustion | NetEngineerLab",
       zh: "云 NAT 端口容量：端口池、分配利用率与 SNAT 耗尽 | NetEngineerLab",
-      es: "Capacidad de puertos NAT: pool, asignación y agotamiento SNAT | NetEngineerLab",
-      id: "Kapasitas port NAT awan: kolam, alokasi, dan kehabisan SNAT | NetEngineerLab",
-      "pt-br": "Capacidade de portas NAT: pool, alocação e esgotamento SNAT | NetEngineerLab"
+      es: "Puertos NAT: pool, asignación y agotamiento SNAT | NetEngineerLab",
+      id: "Port NAT awan: kolam, alokasi, SNAT | NetEngineerLab",
+      "pt-br": "Portas NAT: pool, alocação e SNAT | NetEngineerLab"
     },
     description: {
       en: "Count the SNAT port pool from NAT addresses and ports per address, then see how many backend instances the chosen allocation supports.",

@@ -131,11 +131,11 @@ const TOOLS = [
       "pt-br": "Planejador de CPU e vCPU para virtualização de servidores"
     },
     seo: {
-      en: "Server Virtualization CPU and vCPU Planner: Logical CPUs, vCPUs, VM Count | NetEngineerLab",
+      en: "Server CPU and vCPU Planner: CPUs, vCPUs, VMs | NetEngineerLab",
       zh: "服务器虚拟化 CPU 与 vCPU 规划：逻辑 CPU、可分配 vCPU、虚拟机数量 | NetEngineerLab",
-      es: "Planificador de CPU y vCPU: CPUs lógicas, vCPU y VMs | NetEngineerLab",
-      id: "Perencana CPU dan vCPU server: CPU logis, vCPU, jumlah VM | NetEngineerLab",
-      "pt-br": "Planejador de CPU e vCPU: CPUs lógicas, vCPU e VMs | NetEngineerLab"
+      es: "CPU y vCPU: lógicas, vCPU y VMs | NetEngineerLab",
+      id: "CPU dan vCPU: logis, vCPU, jumlah VM | NetEngineerLab",
+      "pt-br": "CPU e vCPU: lógicas, vCPU e VMs | NetEngineerLab"
     },
     description: {
       en: "See how many virtual machines one host can carry from sockets, cores, threads, a host reserve and the vCPU oversubscription ratio.",

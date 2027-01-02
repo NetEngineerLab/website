@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "nel-erlang-b-blocking-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-7fe87b23f94b";
+const CACHE = "nel-erlang-b-blocking-calculator-locale-v1.9.9-04-p0-p1-correctness-consent-offline-scoped-v2-1b2d48757518-86a387dc74df";
 const CORE = [
   "./",
   "./index.html",

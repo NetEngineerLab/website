@@ -15,11 +15,11 @@ module.exports = [
       "acl-generator-validator"
     ],
     title: L(
-      "Firewall Sizing, Cloud NAT Ports and WAN Failover | NetEngineerLab",
+      "Firewall, Cloud NAT, WAN Failover | NetEngineerLab",
       "防火墙容量、云 NAT 端口与 WAN 故障切换 | NetEngineerLab",
-      "Dimensionado de firewall, puertos NAT y failover WAN | NetEngineerLab",
-      "Ukuran firewall, port NAT cloud, dan failover WAN | NetEngineerLab",
-      "Dimensionamento de firewall, portas NAT e failover WAN | NetEngineerLab"
+      "Firewall, puertos NAT y failover WAN | NetEngineerLab",
+      "Firewall, port NAT cloud, dan failover WAN | NetEngineerLab",
+      "Firewall, portas NAT e failover WAN | NetEngineerLab"
     ),
     description: L(
       "Size firewall throughput and sessions, count cloud NAT ports, check WAN failover capacity, then validate the ACL that the new path will use.",
@@ -290,11 +290,11 @@ module.exports = [
     ],
     guideSlug: "raid-write-penalty-storage-iops-guide",
     title: L(
-      "RAID Write Penalty, Storage IOPS and Log Retention | NetEngineerLab",
+      "RAID Write Penalty, Storage IOPS and Logs | NetEngineerLab",
       "RAID 写惩罚、存储 IOPS 与日志保留容量 | NetEngineerLab",
-      "Penalización de escritura RAID, IOPS y retención de logs | NetEngineerLab",
-      "Penalti tulis RAID, IOPS penyimpanan, dan retensi log | NetEngineerLab",
-      "Penalidade de escrita RAID, IOPS e retenção de logs | NetEngineerLab"
+      "RAID, IOPS de almacenamiento y retención | NetEngineerLab",
+      "RAID, IOPS penyimpanan, dan retensi log | NetEngineerLab",
+      "RAID, IOPS de armazenamento e retenção de logs | NetEngineerLab"
     ),
     description: L(
       "Apply the RAID write penalty to random IOPS, then check usable RAID capacity and NetFlow or syslog retention storage.",

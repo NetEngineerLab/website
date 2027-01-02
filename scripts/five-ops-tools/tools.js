@@ -29,10 +29,10 @@ module.exports = [
       "pt-br": "Planejador de IOPS e vazão de armazenamento"
     },
     seo: {
-      en: "Server Storage IOPS Planner: RAID Penalty and Throughput | NetEngineerLab",
+      en: "Server Storage IOPS: RAID Penalty, Throughput | NetEngineerLab",
       zh: "服务器存储 IOPS 规划：RAID 写惩罚与吞吐 | NetEngineerLab",
-      es: "Planificador de IOPS: penalización RAID y rendimiento | NetEngineerLab",
-      id: "Perencana IOPS penyimpanan: penalti RAID dan throughput | NetEngineerLab",
+      es: "IOPS: penalización RAID y rendimiento | NetEngineerLab",
+      id: "IOPS penyimpanan: penalti RAID dan throughput | NetEngineerLab",
       "pt-br": "Planejador de IOPS: penalidade RAID e vazão | NetEngineerLab"
     },
     description: {
@@ -156,11 +156,11 @@ module.exports = [
       "pt-br": "Estimador de vazão MIMO"
     },
     seo: {
-      en: "MIMO Throughput Estimator: PHY Rate, Streams, Spectral Efficiency | NetEngineerLab",
+      en: "MIMO Throughput: PHY Rate, Streams, Efficiency | NetEngineerLab",
       zh: "MIMO 吞吐估算：物理层速率、空间流与频谱效率 | NetEngineerLab",
-      es: "Estimador MIMO: tasa PHY, flujos y eficiencia espectral | NetEngineerLab",
-      id: "Estimator MIMO: laju PHY, aliran, dan efisiensi spektrum | NetEngineerLab",
-      "pt-br": "Estimador MIMO: taxa PHY, fluxos e eficiência espectral | NetEngineerLab"
+      es: "MIMO: tasa PHY, flujos y eficiencia | NetEngineerLab",
+      id: "MIMO: laju PHY, aliran, dan efisiensi | NetEngineerLab",
+      "pt-br": "MIMO: taxa PHY, fluxos e eficiência | NetEngineerLab"
     },
     description: {
       en: "Estimate a MIMO PHY bit rate from bandwidth, modulation, code rate, spatial streams and a planning efficiency factor. This is not the Shannon limit.",
