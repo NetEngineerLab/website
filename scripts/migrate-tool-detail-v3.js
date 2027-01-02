@@ -2,11 +2,12 @@
 "use strict";
 const fs=require('fs'),path=require('path');
 const {stableFileHash}=require('./stable-text-hash');
+const {isFrozenHtml}=require('./seo-observation-freeze');
 const D=require('./lib/tool-v3-dom');
 const roles=require('./lib/tool-v3-component-roles');
 const managedFingerprintPaths=new Set(require('./lib/tool-v3-approved-script-revisions.json').deploymentPaths);
 const root=path.resolve(__dirname,'..');
-function write(file,html){for(let attempt=0;;attempt++)try{fs.writeFileSync(file,html);return;}catch(error){if(attempt>=8)throw error;Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,40);}}
+function write(file,html){if(isFrozenHtml(file))return;for(let attempt=0;;attempt++)try{fs.writeFileSync(file,html);return;}catch(error){if(attempt>=8)throw error;Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,40);}}
 const preserved=new Set(['optical-power-budget']);
 const slugs=[...new Set([...require('../src/registry/tool-registry.json').filter(t=>t.status==='active').map(t=>t.id),...require('./lib/supplemental-tool-slugs')])];
 const labels={en:['On this page','Engineering workflow','About & applicability','How it’s calculated','Status rules','Component check','FAQ','Recent calculations','Official references','Content review','PON toolkit'],zh:['本页导航','工程工作流','关于与适用范围','计算方法','状态规则','分项核对','问答','最近计算','官方依据','内容复核','PON 工具组'],es:['En esta página','Flujo de ingeniería','Acerca de y aplicabilidad','Cómo se calcula','Reglas de estado','Comprobación de componentes','Preguntas frecuentes','Cálculos recientes','Referencias oficiales','Revisión de contenido','Kit PON'],id:['Di halaman ini','Alur kerja rekayasa','Tentang dan penerapan','Cara perhitungannya','Aturan status','Pemeriksaan komponen','Tanya jawab','Perhitungan terbaru','Referensi resmi','Tinjauan konten','Perangkat PON'],'pt-br':['Nesta página','Fluxo de engenharia','Sobre e aplicabilidade','Como é calculado','Regras de status','Verificação de componentes','Perguntas frequentes','Cálculos recentes','Referências oficiais','Revisão de conteúdo','Kit PON']};

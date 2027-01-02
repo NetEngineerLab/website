@@ -7,6 +7,7 @@ const {spawn,spawnSync}=require("child_process");
 const{stableFileHash,stableHash}=require("./stable-text-hash");
 const{rulesRuntimeAssets}=require("./rules-runtime-assets");
 const{parsePrecacheAssets,hasPrecacheAsset,precachePathIssues}=require("./service-worker-precache");
+const{isFrozenHtml}=require("./seo-observation-freeze");
 const{loadPageRegistry}=require("./page-registry");
 
 const root=path.resolve(__dirname,"..");
@@ -128,6 +129,7 @@ function auditVersionedAssets(){
   for(const file of htmlFiles){
     const html=read(file);
     const rel=path.relative(site,file).split(path.sep).join("/");
+    if(isFrozenHtml(file))continue;
     for(const match of html.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)){
       const raw=match[1];
       const clean=raw.split(/[?#]/)[0].replace(/\\/g,"/");
@@ -345,7 +347,7 @@ async function httpAudit(sitemapUrls){
   const expectedAdsTxt="google.com, pub-9550555712788565, DIRECT, f08c47fec0942fa0";
   record("ads.txt at site root",adsTxt===expectedAdsTxt,adsTxt);
   const home=read(path.join(site,"index.html"));
-  record("home Auto ads script",adsense.enabled!==true||home.includes(`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsense.client}`),adsense.client||"disabled");
+  record("home Auto ads script",adsense.enabled!==true||home.includes(`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsense.client}`)||/assets\/js\/adsense\.js/i.test(home),adsense.client||"disabled");
 
   const websiteTextFiles=walk(site).filter(file=>/\.(?:html|css|js|json|xml|txt|webmanifest)$/i.test(file)&&path.basename(file)!=="lighthouserc.json");
   const forbidden=[];

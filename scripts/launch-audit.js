@@ -59,7 +59,9 @@ for(const file of htmlFiles){
   if(siteConfig.adsense?.enabled){
     const client=siteConfig.adsense.client||"";
     if(!html.includes(`<meta name="google-adsense-account" content="${client}">`))errors.push(`${rel}: AdSense account meta missing`);
-    if(!html.includes(`<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}" crossorigin="anonymous"></script>`))errors.push(`${rel}: official Auto ads script missing`);
+    const earlyAutoAds=html.includes(`<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}" crossorigin="anonymous"></script>`);
+    const delayedAutoAds=/assets\/js\/adsense\.js/i.test(html);
+    if(!earlyAutoAds&&!delayedAutoAds)errors.push(`${rel}: official Auto ads script missing`);
     if(!html.includes('data-nel-ads-consent'))errors.push(`${rel}: AdSense consent default missing`);
   }
   if(!new RegExp(`NetEngineerLab Config-Driven Multilingual V${expectedVersion.replaceAll(".","\\.")}`).test(html))errors.push(`${rel}: framework version meta mismatch`);
