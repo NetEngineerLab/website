@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>GPON 20 km 1:32 光预算核算 | NetEngineerLab</title><meta name="description" content="默认加载 C+、10 km、1:8+1:8，物理损耗 25.8 dB，余量 3.2 dB。改成 20 km 与 1:32 后余量 3.4 dB。附公式与计算器。"><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://netengineerlab.com/zh/guides/gpon-1x32-splitter-20km-optical-budget-case/">
+<meta property="og:title" content="GPON 20 km 1:32 光预算核算 | NetEngineerLab">
+<meta property="og:description" content="默认加载 C+、10 km、1:8+1:8，物理损耗 25.8 dB，余量 3.2 dB。改成 20 km 与 1:32 后余量 3.4 dB。附公式与计算器。">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GPON 20 km 1:32 光预算核算 | NetEngineerLab">
+<meta name="twitter:description" content="默认加载 C+、10 km、1:8+1:8，物理损耗 25.8 dB，余量 3.2 dB。改成 20 km 与 1:32 后余量 3.4 dB。附公式与计算器。">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/zh/guides/gpon-1x32-splitter-20km-optical-budget-case/#article","headline":"GPON 20 km、1:32 分光的光功率预算怎么核","description":"默认加载 C+、10 km、1:8+1:8，物理损耗 25.8 dB，余量 3.2 dB。改成 20 km 与 1:32 后余量 3.4 dB。附公式与计算器。","url":"https://netengineerlab.com/zh/guides/gpon-1x32-splitter-20km-optical-budget-case/","inLanguage":"zh-CN","datePublished":"2027-01-02","dateModified":"2027-01-02","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/zh/guides/gpon-1x32-splitter-20km-optical-budget-case/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"默认加载的 C+、10 km 线路余量是多少？","acceptedAnswer":{"@type":"Answer","text":"默认加载 C+、10 km、0.30 dB/km、1:8+1:8。物理损耗 25.8 dB，设计损耗 28.8 dB，余量 3.2 dB，接收功率 -22.8 dBm，判定健康。"}},{"@type":"Question","name":"改成 20 km 和 1:32 后还能保持健康吗？","acceptedAnswer":{"@type":"Answer","text":"这是改过输入后的结果。光纤 6.0 dB，熔接 0.8 dB，连接器 1.8 dB，分光 17.0 dB，物理损耗 25.6 dB，设计损耗 28.6 dB，余量 3.4 dB，接收功率 -22.6 dBm，判定健康。"}},{"@type":"Question","name":"1:4 加 1:8 为什么会警告？","acceptedAnswer":{"@type":"Answer","text":"光功率预算页按 7.0 + 10.5 代入时，物理损耗 26.1 dB，设计损耗 29.1 dB，余量 2.9 dB，低于 3 dB，判定警告。分光计算器 1:4 插损是 7.2 dB，改成 7.2 + 10.5 后余量 2.7 dB，同样警告。"}},{"@type":"Question","name":"ONU 实测 -24.6 dBm 说明什么？","acceptedAnswer":{"@type":"Answer","text":"模型模式按发射 3 dBm、20 km、1:32 计算，模型损耗 25.6 dB，预期接收 -22.6 dBm。实测 -24.6 dBm 相对预期偏差 -2 dB，额外损耗 2 dB，灵敏度余量 3.4 dB，判定健康。"}}],"@id":"https://netengineerlab.com/zh/guides/gpon-1x32-splitter-20km-optical-budget-case/#faq"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://netengineerlab.com/zh/"},{"@type":"ListItem","position":2,"name":"GPON 20 km、1:32 分光的光功率预算怎么核","item":"https://netengineerlab.com/zh/guides/gpon-1x32-splitter-20km-optical-budget-case/"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"GPON 20 km 1:32 光预算核算 | NetEngineerLab","url":"https://netengineerlab.com/zh/guides/gpon-1x32-splitter-20km-optical-budget-case/","description":"默认加载 C+、10 km、1:8+1:8，物理损耗 25.8 dB，余量 3.2 dB。改成 20 km 与 1:32 后余量 3.4 dB。附公式与计算器。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/zh/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="zh">
+<meta name="nel-route" content="guides/gpon-1x32-splitter-20km-optical-budget-case/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/zh/guides/gpon-1x32-splitter-20km-optical-budget-case/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/gpon-1x32-splitter-20km-optical-budget-case/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/gpon-1x32-splitter-20km-optical-budget-case/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/gpon-1x32-splitter-20km-optical-budget-case/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/gpon-1x32-splitter-20km-optical-budget-case/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/gpon-1x32-splitter-20km-optical-budget-case/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/gpon-1x32-splitter-20km-optical-budget-case/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=754dc78fa108"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>网络工程师智能工具平台</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="打开导航菜单"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../../tools/zh/">工具中心</a>
+      <a href="../" aria-current="page">工程指南</a>
+      <a href="../../topics/">专题</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">简体中文</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/gpon-1x32-splitter-20km-optical-budget-case/" lang="en" hreflang="en"><span>English</span><small>英语</small></a><a class="language-option" role="menuitem" href="/zh/guides/gpon-1x32-splitter-20km-optical-budget-case/" lang="zh-CN" hreflang="zh-CN" aria-current="page"><span>简体中文</span><small>简体中文</small></a><a class="language-option" role="menuitem" href="/es/guides/gpon-1x32-splitter-20km-optical-budget-case/" lang="es" hreflang="es"><span>Español</span><small>西班牙语</small></a><a class="language-option" role="menuitem" href="/id/guides/gpon-1x32-splitter-20km-optical-budget-case/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>印尼语</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/gpon-1x32-splitter-20km-optical-budget-case/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>巴西葡萄牙语</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="面包屑"><a href="../../">首页</a><span aria-hidden="true">›</span><a href="../">指南</a><span aria-hidden="true">›</span><span aria-current="page">GPON 20 km、1:32 分光的光功率预算怎么核</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">光纤接入</p><h1>GPON 20 km、1:32 分光的光功率预算怎么核</h1><p class="guide-lead">先看余量是否还在 3 dB 以上，再把光纤、熔接、连接器和分光损耗加总。光功率预算计算器默认加载 C+、10 km、0.30 dB/km、两级 1:8 分光。默认结果是物理损耗 25.8 dB、设计损耗 28.8 dB、余量 3.2 dB、接收功率 -22.8 dBm，判定健康。</p><div class="guide-meta"><span>默认余量 3.2 dB</span><span>默认 Rx -22.8 dBm</span><span>C+ 预算 32 dB</span><span>1:8+1:8</span></div></section><div class="guide-tool-link"><strong>光功率预算计算器</strong><p>默认加载 C+、发射 3 dBm、灵敏度 -30 dBm、路径代价 1 dB、10 km、0.30 dB/km、熔接 6×0.1 dB、连接器 4×0.3 dB、分光 10.5+10.5 dB、工程余量 3 dB。</p><a href="../../../tools/optical-power-budget/zh/">打开光功率预算计算器</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="overview">默认加载结果与工程判断</h2>
+<p>吉比特无源光网络（GPON）线路先看设计损耗相对等级预算还剩多少。光功率预算计算器默认加载 C+、最小发射 3 dBm、最大发射 7 dBm、灵敏度 -30 dBm、过载 -8 dBm、路径代价 1 dB、10 km、0.30 dB/km、熔接 6 处、连接器 4 处、一级 1:8 加二级 1:8、工程余量 3 dB。</p>
+<p>默认结果是光纤 3.0 dB、熔接 0.6 dB、连接器 1.2 dB、分光 21.0 dB、物理损耗 25.8 dB、设计损耗 28.8 dB、余量 3.2 dB、接收功率 -22.8 dBm，判定健康。光网络单元（ONU）收光计算器默认按实测模式，实测 -18 dBm、灵敏度 -27 dBm，灵敏度余量 9 dB，判定健康。这两组都是打开页面后的默认加载结果。</p>
+<h2 id="formula">核心公式与默认推导</h2>
+<p>物理损耗把光纤、熔接、连接器和分光加在一起。设计损耗再加工程余量。等级预算等于最小发射减去灵敏度，再减去路径代价。余量等于等级预算减去设计损耗。接收功率等于最小发射减去物理损耗。</p>
+<div class="guide-formula"><p>物理损耗 = 距离 × 衰减系数 + 熔接数 × 单点熔接 + 连接器数 × 单点连接器 + 各级分光损耗</p></div>
+<div class="guide-formula"><p>设计损耗 = 物理损耗 + 工程余量</p></div>
+<div class="guide-formula"><p>等级预算 = 最小发射 − 灵敏度 − 路径代价；余量 = 等级预算 − 设计损耗</p></div>
+<div class="guide-formula"><p>接收功率 = 最小发射 − 物理损耗</p></div>
+<p>默认加载按下面步骤代入。光纤 10 × 0.30 = 3.0 dB。熔接 6 × 0.1 = 0.6 dB。连接器 4 × 0.3 = 1.2 dB。分光 10.5 + 10.5 = 21.0 dB。物理损耗 3.0 + 0.6 + 1.2 + 21.0 = 25.8 dB。设计损耗 25.8 + 3 = 28.8 dB。C+ 默认等级预算 3 − (−30) − 1 = 32 dB。余量 32 − 28.8 = 3.2 dB。接收功率 3 − 25.8 = -22.8 dBm。</p>
+<p>ONU 默认实测模式只比较读数和灵敏度：灵敏度余量 = -18 − (−27) = 9 dB。过载门限默认 -8 dBm，过载余量 10 dB。</p>
+<h2 id="case">改输入后的工程算例</h2>
+<p>下面各组都是改过输入后的结果。把距离改成 20 km、分光改成一级 1:32（17.0 dB）、熔接改成 8 处、连接器改成 6 处，其余仍按 C+。光纤 20 × 0.30 = 6.0 dB，熔接 8 × 0.1 = 0.8 dB，连接器 6 × 0.3 = 1.8 dB，分光 17.0 dB。物理损耗 6.0 + 0.8 + 1.8 + 17.0 = 25.6 dB，设计损耗 28.6 dB，余量 3.4 dB，接收功率 -22.6 dBm，判定健康。国际电信联盟电信标准化部门建议书 G.984（ITU-T G.984）C+ 预算按 32 dB 计。</p>
+<p>同一条 20 km 线路改成两级分光 1:4（7.0 dB）加 1:8（10.5 dB）后，分光合计 17.5 dB，物理损耗 26.1 dB，设计损耗 29.1 dB，余量 2.9 dB。余量低于 3 dB，判定警告。这是改过输入后的结果。</p>
+<p>PON 分光损耗计算器里，1:4 插损按 7.2 dB，不是光功率预算页上的 7.0 dB。把分光改成 7.2 + 10.5 后，物理损耗 26.3 dB，设计损耗 29.3 dB，余量 2.7 dB，判定警告。这是改过输入后的结果。</p>
+<p>同一条 20 km、1:32 线路改成 B+：发射 1.5 dBm、灵敏度 -28 dBm、路径代价 0.5 dB。物理损耗仍是 25.6 dB，设计损耗 28.6 dB，等级预算 29 dB，余量 0.4 dB，判定警告。这是改过输入后的结果。</p>
+<p>ONU 收光改成模型模式：发射 3 dBm、20 km、1:32、实测 -24.6 dBm。模型损耗 25.6 dB，预期接收 -22.6 dBm，偏差 -2 dB，额外损耗 2 dB，灵敏度余量 3.4 dB，判定健康。这是改过输入后的结果。</p>
+<h2 id="results">算例结果汇总</h2>
+<table><thead><tr><th>改输入后的项目</th><th>结果</th><th>判定</th></tr></thead><tbody>
+<tr><td>20 km、1:32、8 熔接、6 连接器</td><td>物理 25.6 dB，设计 28.6 dB，余量 3.4 dB，Rx -22.6 dBm</td><td>健康</td></tr>
+<tr><td>20 km、1:4（7.0）+ 1:8（10.5）</td><td>物理 26.1 dB，设计 29.1 dB，余量 2.9 dB</td><td>警告</td></tr>
+<tr><td>分光计算器 7.2 + 10.5</td><td>物理 26.3 dB，设计 29.3 dB，余量 2.7 dB</td><td>警告</td></tr>
+<tr><td>同线路改 B+（1.5 / -28 / 0.5）</td><td>余量 0.4 dB</td><td>警告</td></tr>
+<tr><td>ONU 模型：Tx 3、20 km、1:32、实测 -24.6</td><td>模型损耗 25.6 dB，预期 Rx -22.6 dBm，偏差 -2 dB，额外 2 dB，灵敏度余量 3.4 dB</td><td>健康</td></tr>
+</tbody></table>
+<p>20 km、1:32 的 C+ 算例判定健康。两级分光把余量压到 3 dB 以下后判定警告。B+ 余量 0.4 dB 同样判定警告。ONU 模型算例判定健康。</p>
+<h2 id="status">状态、告警与风险</h2>
+<p>默认加载判定健康，因为余量 3.2 dB 不低于计算器 3 dB 门限，接收功率也落在灵敏度和过载窗口内。余量小于 3 dB、灵敏度余量小于 3 dB 或过载余量小于 3 dB 时，计算器给出警告。余量为负，或接收功率越过灵敏度、过载边界时，判定失败。</p>
+<p>20 km、1:32 的 C+ 算例余量 3.4 dB，仍判定健康。改成 1:4 加 1:8 后余量 2.9 dB，警告来自余量门限，物理链路仍高于灵敏度。B+ 余量只剩 0.4 dB，现场熔接波动就可能把接收功率推近灵敏度。ONU 实测比模型低 2 dB 时，先查额外接头和弯曲，再决定是否改分光。</p>
+<h2 id="standards">标准与门限归属</h2>
+<p>ITU-T G.984.2 给出 GPON 等级预算：B+ 为 28 dB，C+ 为 32 dB。本页 C+ 默认加载得到的 32 dB 等级预算，与该标准 C+ 预算一致，属于工程参考，同时也是计算器按发射、灵敏度和路径代价算出的带宽。</p>
+<p>余量 3 dB、灵敏度余量 3 dB、过载余量 3 dB 是计算器判定健康与警告的门限，不是 G.984 单独写出的现场验收值。分光计算器 1:4 取 7.2 dB、光功率预算页 1:4 取 7.0 dB，两页插损表不同，复算时要按所用页面的插损代入。</p>
+<h2 id="boundary">适用边界</h2>
+<p>光功率预算回答设计损耗相对等级预算还剩多少。它不代替 OTDR 曲线，也不代替 ONU 面板上的实测收光。ONU 收光计算器在实测模式只比较读数和灵敏度；模型模式才把距离、分光和接头代入。</p>
+<p>默认 10 km、1:8+1:8 与改输入后的 20 km、1:32 是两组不同输入。把默认余量 3.2 dB 直接套到 20 km 线路上，会漏掉光纤加长和分光改档。波长相关衰减、活动连接器老化和施工弯曲要按现场规格另核。</p>
+<div class="guide-tool-link"><strong>光功率预算计算器</strong><p>先在光功率预算页核对默认 10 km 结果，再把 20 km、1:32 和两级分光分别代入。分光插损以分光损耗页的 7.2 dB 为准时，余量按 2.7 dB 读。ONU 实测与模型偏差单独看收光页。</p><ul><li><a href="../../../tools/optical-power-budget/zh/">光功率预算计算器</a></li><li><a href="../../../tools/pon-splitter-loss/zh/">PON 分光损耗计算器</a></li><li><a href="../../../tools/onu-rx-power/zh/">ONU 收光功率计算器</a></li></ul></div>
+<h2 id="faq">常见问题</h2><details><summary>默认加载的 C+、10 km 线路余量是多少？</summary><p>默认加载 C+、10 km、0.30 dB/km、1:8+1:8。物理损耗 25.8 dB，设计损耗 28.8 dB，余量 3.2 dB，接收功率 -22.8 dBm，判定健康。</p></details><details><summary>改成 20 km 和 1:32 后还能保持健康吗？</summary><p>这是改过输入后的结果。光纤 6.0 dB，熔接 0.8 dB，连接器 1.8 dB，分光 17.0 dB，物理损耗 25.6 dB，设计损耗 28.6 dB，余量 3.4 dB，接收功率 -22.6 dBm，判定健康。</p></details><details><summary>1:4 加 1:8 为什么会警告？</summary><p>光功率预算页按 7.0 + 10.5 代入时，物理损耗 26.1 dB，设计损耗 29.1 dB，余量 2.9 dB，低于 3 dB，判定警告。分光计算器 1:4 插损是 7.2 dB，改成 7.2 + 10.5 后余量 2.7 dB，同样警告。</p></details><details><summary>ONU 实测 -24.6 dBm 说明什么？</summary><p>模型模式按发射 3 dBm、20 km、1:32 计算，模型损耗 25.6 dB，预期接收 -22.6 dBm。实测 -24.6 dBm 相对预期偏差 -2 dB，额外损耗 2 dB，灵敏度余量 3.4 dB，判定健康。</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-gpon-1x32-splitter-20km-optical-budget-case" aria-label="相关工程工具与指南"><h2 id="related">相关工程工具与指南</h2><ul><li><a href="../../../tools/optical-power-budget/zh/">按二十公里 1:32 复算光功率预算</a></li><li><a href="../../../tools/pon-splitter-loss/zh/">核对 1:32 与级联插入损耗</a></li><li><a href="../../../tools/onu-rx-power/zh/">对照模型算出的 ONU 接收功率</a></li><li><a href="../pon-splitter-loss-guide/">理想分光损耗和规划插入损耗分开看</a></li><li><a href="../onu-rx-power-troubleshooting/">ONU 接收诊断按单独清单核对</a></li><li><a href="../../topics/ftth-xgs-pon-upgrade/">FTTH 共存与升级专题</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="本页"><strong>本页</strong><ul><li><a href="#overview">默认加载结果与工程判断</a></li><li><a href="#formula">核心公式与默认推导</a></li><li><a href="#case">改输入后的工程算例</a></li><li><a href="#results">算例结果汇总</a></li><li><a href="#status">状态、告警与风险</a></li><li><a href="#standards">标准与门限归属</a></li><li><a href="#boundary">适用边界</a></li><li><a href="#faq">常见问题</a></li><li><a href="#related">相关工程工具与指南</a></li></ul></aside></div><p class="hub-return">返回 <a href="../../topics/ftth-xgs-pon-upgrade/">FTTH 升级专题</a>。</p></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>面向通信与网络工程师的专业在线工具平台。</p></div>
+    <nav class="site-shell-footer-links" aria-label="页脚导航">
+      <a href="../../about/">关于</a><a href="../../contact/">联系</a><a href="../../privacy/">隐私政策</a><a href="../../terms/">使用条款</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>

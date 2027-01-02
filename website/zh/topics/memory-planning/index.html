@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
 <link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
 <link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
-<script defer src="../../../data/locales.js?v=82812e30c666"></script>
+<script defer src="../../../data/locales.js?v=754dc78fa108"></script>
 <script defer src="../../../data/site-config.js?v=83744458e18b"></script>
 <script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
 <script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
@@ -108,6 +108,7 @@
   <p>系统预留 16 GB、业务预留 32 GB 之后，可用内存为 384 − 16 − 32 = 336 GB。18 台虚拟机、每台 16 GB，分配量为 18 × 16 = 288 GB，可以放进 336 GB 而不超分。相对 384 GB 物理内存的超分比是 288 / 384 = 0.75。不超分时的密度是 21 台。</p>
   <p>DDR4-3200、64 位总线、同样的 8 个通道，理论带宽为 3200 × 64 × 8 / 8 = 204800 MB/s，即 204.8 GB/s。3200 MT/s 上的 CL16 为 16 × 2000 / 3200 = 10 ns，内存时钟为 1600 MHz。套条的 tRCD、tRP 和 tRAS 仍要另行填入。传输速率更高，并不单独意味着纳秒时延更低。</p>
   <h2 id="host-nic">宿主机 CPU 和网卡端口</h2><p>内存核对之后，同一台宿主机还要再看两步。要由插槽、核心、线程、预留和 vCPU 超分比得到能放的整台虚拟机数量时，打开 vCPU 规划。要按利用率上限看出一笔业务占几个网卡端口时，打开网卡端口规划。CPU 够放虚拟机，不等于网卡端口带宽也够。</p><p>填写顺序和两页结果怎么读：<a href="../../guides/server-vcpu-and-nic-ports/">服务器 CPU 与网卡端口</a>。</p><h2 id="calculators">每一项核对打开对应计算器</h2>
+<p>DDR5 通道数量、CAS 纳秒和每 GB 成本：<a href="../../guides/server-ddr5-memory-bandwidth-latency-case/">服务器 DDR5 带宽与时延案例</a>。</p>
   <div class="guide-related-grid">
     <a href="../../../tools/ram-capacity-calculator/zh/"><strong>内存容量计算器</strong><br>条数乘以单条容量、主板上限，以及仍空着的容量。</a>
     <a href="../../../tools/memory-bandwidth-calculator/zh/"><strong>内存带宽与通道计算器</strong><br>用传输速率、总线位宽和通道数得到理论 GB/s。</a>

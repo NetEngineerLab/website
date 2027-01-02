@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="id" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Migrasi TTL DNS 300, 3600, 14400 | NetEngineerLab</title><meta name="description" content="Muat bawaan TTL 3600 ke 300: sisa 60 menit, tipikal 31, terburuk 61, kueri x12, lolos. TTL 14400 yang diturunkan 2 jam memberi peringatan."><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="id_ID"><meta property="og:url" content="https://netengineerlab.com/id/guides/dns-ttl-300-3600-14400-migration-case/">
+<meta property="og:title" content="Migrasi TTL DNS 300, 3600, 14400 | NetEngineerLab">
+<meta property="og:description" content="Muat bawaan TTL 3600 ke 300: sisa 60 menit, tipikal 31, terburuk 61, kueri x12, lolos. TTL 14400 yang diturunkan 2 jam memberi peringatan.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Migrasi TTL DNS 300, 3600, 14400 | NetEngineerLab">
+<meta name="twitter:description" content="Muat bawaan TTL 3600 ke 300: sisa 60 menit, tipikal 31, terburuk 61, kueri x12, lolos. TTL 14400 yang diturunkan 2 jam memberi peringatan.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/id/guides/dns-ttl-300-3600-14400-migration-case/#article","headline":"Migrasi TTL DNS 300, 3600, dan 14400 detik","description":"Muat bawaan TTL 3600 ke 300: sisa 60 menit, tipikal 31, terburuk 61, kueri x12, lolos. TTL 14400 yang diturunkan 2 jam memberi peringatan.","url":"https://netengineerlab.com/id/guides/dns-ttl-300-3600-14400-migration-case/","inLanguage":"id","datePublished":"2027-01-02","dateModified":"2027-01-02","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/id/guides/dns-ttl-300-3600-14400-migration-case/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Berapa sisa cache pada muat bawaan TTL 3600 ke 300?","acceptedAnswer":{"@type":"Answer","text":"Muat bawaan mencetak sisa 60 menit, tipikal 31 menit, terburuk 61 menit, kenaikan kueri x12, status lolos."}},{"@type":"Question","name":"Berapa menit TTL 300, 3600, dan 14400?","acceptedAnswer":{"@type":"Answer","text":"300 detik = 5 menit. 3600 detik = 1 jam. 14400 detik = 4 jam. RFC 1035 menyimpan TTL dalam detik."}},{"@type":"Question","name":"Apa hasil jika TTL sudah 300 sebelum migrasi?","acceptedAnswer":{"@type":"Answer","text":"Masukan diubah TTL 300 mencetak sisa 5 menit dan terburuk 6 menit. Status lolos."}},{"@type":"Question","name":"Mengapa TTL 14400 yang diturunkan 2 jam memberi peringatan?","acceptedAnswer":{"@type":"Answer","text":"TTL 14400 adalah 4 jam. Menurunkan hanya 2 jam sebelumnya lebih pendek dari TTL lama, jadi kalkulator memberi peringatan. Jika diturunkan 24 jam sebelumnya, sisa 240 menit, terburuk 241, x48, lolos."}}],"@id":"https://netengineerlab.com/id/guides/dns-ttl-300-3600-14400-migration-case/#faq"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Panduan","item":"https://netengineerlab.com/id/guides/"},{"@type":"ListItem","position":3,"name":"Migrasi TTL DNS 300, 3600, dan 14400 detik","item":"https://netengineerlab.com/id/guides/dns-ttl-300-3600-14400-migration-case/"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Migrasi TTL DNS 300, 3600, 14400 | NetEngineerLab","url":"https://netengineerlab.com/id/guides/dns-ttl-300-3600-14400-migration-case/","description":"Muat bawaan TTL 3600 ke 300: sisa 60 menit, tipikal 31, terburuk 61, kueri x12, lolos. TTL 14400 yang diturunkan 2 jam memberi peringatan.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="guides/dns-ttl-300-3600-14400-migration-case/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/id/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/dns-ttl-300-3600-14400-migration-case/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=754dc78fa108"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../">Beranda</a>
+      <a href="../../../tools/id/">Alat</a>
+      <a href="../" aria-current="page">Panduan</a>
+      <a href="../../topics/">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/dns-ttl-300-3600-14400-migration-case/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/zh/guides/dns-ttl-300-3600-14400-migration-case/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/es/guides/dns-ttl-300-3600-14400-migration-case/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/id/guides/dns-ttl-300-3600-14400-migration-case/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/dns-ttl-300-3600-14400-migration-case/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Jejak navigasi"><a href="../../">Beranda</a><span aria-hidden="true">›</span><a href="../">Panduan</a><span aria-hidden="true">›</span><span aria-current="page">Migrasi TTL DNS 300, 3600, dan 14400 detik</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">Studi kasus DNS</p><h1>Migrasi TTL DNS 300, 3600, dan 14400 detik</h1><p class="guide-lead">Kalkulator propagasi TTL terbuka pada TTL lama 3600 detik dan TTL baru 300 detik. Muat bawaan mencetak sisa 60 menit, tipikal 31 menit, terburuk 61 menit, kenaikan kueri x12, status lolos. 300 detik = 5 menit, 3600 = 1 jam, 14400 = 4 jam.</p><div class="guide-meta"><span>TTL 3600 → 300</span><span>sisa 60 menit</span><span>terburuk 61 menit</span><span>x12 lolos</span></div></section><div class="guide-tool-link"><strong>Kalkulator propagasi TTL DNS</strong><p>Muat bawaan: TTL lama 3600, TTL baru 300, elapsed 0, tunda otoritatif 60 detik, turunkan 24 jam sebelumnya, TTL negatif 300.</p><a href="../../../tools/dns-ttl-propagation-calculator/id/">Buka kalkulator TTL DNS</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="overview">Ringkasan muat bawaan</h2>
+<p>Muat bawaan: TTL lama 3600 detik, TTL baru 300 detik, waktu berjalan 0, tunda otoritatif 60 detik, TTL diturunkan 24 jam sebelum potong, TTL negatif 300 detik.</p>
+<p>Hasil muat bawaan: sisa 60 menit, tipikal 31 menit, terburuk 61 menit, kenaikan kueri x12, status lolos. Konversi: 300 detik = 5 menit, 3600 detik = 1 jam, 14400 detik = 4 jam.</p>
+<h2 id="formula">Rumus muat bawaan</h2>
+<p>Sisa cache adalah TTL lama dikurangi waktu berjalan, dalam menit. Tipikal memakai setengah sisa plus tunda otoritatif. Terburuk memakai nilai lebih besar antara sisa dan TTL negatif, plus tunda otoritatif. Kenaikan kueri membandingkan 86400/TTL baru terhadap 86400/TTL lama.</p>
+<div class="guide-formula"><p>Sisa menit = max(TTL lama − elapsed, 0) / 60</p></div>
+<div class="guide-formula"><p>Tipikal menit = (sisa detik × 0.5 + tunda otoritatif) / 60</p></div>
+<div class="guide-formula"><p>Terburuk menit = (max(sisa detik, TTL negatif) + tunda otoritatif) / 60</p></div>
+<div class="guide-formula"><p>Kenaikan kueri = (86400 / TTL baru) / (86400 / TTL lama)</p></div>
+<div class="guide-formula"><p>Muat bawaan: sisa 3600 / 60 = 60 menit</p></div>
+<div class="guide-formula"><p>Tipikal (3600 × 0.5 + 60) / 60 = 31 menit; terburuk (3600 + 60) / 60 = 61 menit</p></div>
+<div class="guide-formula"><p>Kueri lama 86400 / 3600 = 24 per hari; kueri baru 86400 / 300 = 288; kenaikan 288 / 24 = 12</p></div>
+<p>RFC 1035 mendefinisikan TTL sebagai hitungan detik pada record. Jendela di atas adalah sisa cache resolver, bukan jam potong serentak di seluruh internet.</p>
+<h2 id="case">Skenario kerja</h2>
+<p>Skenario kerja membandingkan tiga TTL lama sebelum potong ke 300 detik. Semua baris di bawah adalah masukan diubah, kecuali jika disebut muat bawaan.</p>
+<p>TTL 300 yang sudah dipakai sebelum migrasi: sisa 5 menit, terburuk 6 menit, lolos. Cache lama sudah pendek, jadi jendela tunggu tinggal satu TTL plus tunda.</p>
+<p>TTL 14400 yang diturunkan 24 jam sebelumnya: sisa 240 menit, terburuk 241 menit, kenaikan kueri x48, lolos. 240 menit = 4 jam, sama dengan TTL 14400.</p>
+<p>TTL 14400 yang baru diturunkan 2 jam sebelum potong: status peringatan. 2 jam lebih pendek dari TTL lama 4 jam, jadi sebagian resolver masih memegang record lama saat jendela ubah dimulai.</p>
+<h2 id="results">Tabel hasil</h2>
+<table><thead><tr><th>Baris</th><th>Jenis masukan</th><th>Hasil</th><th>Status</th></tr></thead><tbody>
+<tr><td>TTL 3600 → 300, turunkan 24 jam</td><td>Muat bawaan</td><td>Sisa 60, tipikal 31, terburuk 61, kueri x12</td><td>Lolos</td></tr>
+<tr><td>TTL 300 → 300</td><td>Masukan diubah</td><td>Sisa 5 menit, terburuk 6 menit</td><td>Lolos</td></tr>
+<tr><td>TTL 14400 → 300, turunkan 24 jam</td><td>Masukan diubah</td><td>Sisa 240, terburuk 241, kueri x48</td><td>Lolos</td></tr>
+<tr><td>TTL 14400 → 300, turunkan 2 jam</td><td>Masukan diubah</td><td>TTL lama 4 jam, jendela turun hanya 2 jam</td><td>Peringatan</td></tr>
+</tbody></table>
+<h2 id="status">Status dan risiko</h2>
+<p>Lolos berarti TTL sudah diturunkan lebih awal dari TTL lama, dan TTL baru tidak di bawah 60 detik. Muat bawaan lolos dengan sisa 60 menit dan terburuk 61 menit.</p>
+<p>Peringatan pada TTL 14400 yang diturunkan 2 jam sebelumnya bukan karena rumus sisa berubah. Sisa cache 14400 tetap 240 menit. Yang gagal adalah jadwal: 2 jam tidak menutup 4 jam TTL lama.</p>
+<p>Kenaikan x12 atau x48 adalah beban kueri ke otoritatif setelah TTL baru aktif. Itu angka perencanaan resolver, bukan bukti bahwa semua cache sudah kosong.</p>
+<h2 id="standards">Standar dan ambang</h2>
+<p>RFC 1035 menetapkan TTL record dalam detik. 300, 3600, dan 14400 adalah nilai operasional yang sama, hanya beda satuan tampilan: 5 menit, 1 jam, 4 jam.</p>
+<p>Kalkulator menandai peringatan jika jam penurunan TTL lebih kecil dari TTL lama. Ambang itu yang memisahkan baris 24 jam (lolos) dari baris 2 jam (peringatan) pada TTL 14400.</p>
+<h2 id="boundary">Batas perbandingan</h2>
+<p>TTL 300 memberi sisa 5 menit. TTL 3600 memberi sisa 60 menit. TTL 14400 memberi sisa 240 menit. Semakin panjang TTL lama, semakin lama resolver boleh menyimpan jawaban sebelum potong.</p>
+<p>Menurunkan TTL 24 jam sebelumnya membuat ketiga baris lolos. Menurunkan TTL 14400 hanya 2 jam sebelumnya membuat peringatan, meskipun TTL baru tetap 300.</p>
+<p>Propagasi TTL tidak mengukur kesehatan DHCP atau IPAM. Itu topik terpisah di hub DHCP dan DNS.</p>
+<div class="guide-tool-link"><strong>Kalkulator propagasi TTL DNS</strong><p>Masukkan TTL lama, TTL baru, dan jam penurunan pada kalkulator yang sama sebelum jendela potong.</p><ul><li><a href="../../../tools/dns-ttl-propagation-calculator/id/">Hitung ulang jendela TTL DNS</a></li></ul></div>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2><details><summary>Berapa sisa cache pada muat bawaan TTL 3600 ke 300?</summary><p>Muat bawaan mencetak sisa 60 menit, tipikal 31 menit, terburuk 61 menit, kenaikan kueri x12, status lolos.</p></details><details><summary>Berapa menit TTL 300, 3600, dan 14400?</summary><p>300 detik = 5 menit. 3600 detik = 1 jam. 14400 detik = 4 jam. RFC 1035 menyimpan TTL dalam detik.</p></details><details><summary>Apa hasil jika TTL sudah 300 sebelum migrasi?</summary><p>Masukan diubah TTL 300 mencetak sisa 5 menit dan terburuk 6 menit. Status lolos.</p></details><details><summary>Mengapa TTL 14400 yang diturunkan 2 jam memberi peringatan?</summary><p>TTL 14400 adalah 4 jam. Menurunkan hanya 2 jam sebelumnya lebih pendek dari TTL lama, jadi kalkulator memberi peringatan. Jika diturunkan 24 jam sebelumnya, sisa 240 menit, terburuk 241, x48, lolos.</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-dns-ttl-300-3600-14400-migration-case" aria-label="Alat dan panduan rekayasa terkait"><h2 id="related">Alat dan panduan rekayasa terkait</h2><ul><li><a href="../../../tools/dns-ttl-propagation-calculator/id/">Ulangi waktu penurunan TTL lebih awal</a></li><li><a href="../dns-ttl-explained/">Ubah detik TTL sebelum jendela cutover</a></li><li><a href="../../topics/enterprise-dhcp-dns-ipam/">Topik DHCP dan DNS perusahaan</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="Di halaman ini"><strong>Di halaman ini</strong><ul><li><a href="#overview">Ringkasan muat bawaan</a></li><li><a href="#formula">Rumus muat bawaan</a></li><li><a href="#case">Skenario kerja</a></li><li><a href="#results">Tabel hasil</a></li><li><a href="#status">Status dan risiko</a></li><li><a href="#standards">Standar dan ambang</a></li><li><a href="#boundary">Batas perbandingan</a></li><li><a href="#faq">Pertanyaan yang sering diajukan</a></li><li><a href="#related">Alat dan panduan rekayasa terkait</a></li></ul></aside></div><p class="hub-return">Bagian dari topik <a href="../../topics/enterprise-dhcp-dns-ipam/">lingkup DHCP perusahaan, TTL DNS, dan perencanaan IPv6/NAT</a>.</p></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../about/">Tentang</a><a href="../../contact/">Kontak</a><a href="../../privacy/">Privasi</a><a href="../../terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>

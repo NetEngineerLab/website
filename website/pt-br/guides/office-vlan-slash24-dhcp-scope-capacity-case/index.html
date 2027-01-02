@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="pt-BR" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>VLAN /24 no escritório: DHCP e VLSM | NetEngineerLab</title><meta name="description" content="VLAN padrão 65,9% aprovado. DHCP 73,7705% aprovado. No VLSM /22, users fica /23 e servers e mgmt ficam sem espaço. O /21 usa 1120 e sobram 928."><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://netengineerlab.com/pt-br/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<meta property="og:title" content="VLAN /24 no escritório: DHCP e VLSM | NetEngineerLab">
+<meta property="og:description" content="VLAN padrão 65,9% aprovado. DHCP 73,7705% aprovado. No VLSM /22, users fica /23 e servers e mgmt ficam sem espaço. O /21 usa 1120 e sobram 928.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VLAN /24 no escritório: DHCP e VLSM | NetEngineerLab">
+<meta name="twitter:description" content="VLAN padrão 65,9% aprovado. DHCP 73,7705% aprovado. No VLSM /22, users fica /23 e servers e mgmt ficam sem espaço. O /21 usa 1120 e sobram 928.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/pt-br/guides/office-vlan-slash24-dhcp-scope-capacity-case/#article","headline":"Capacidade de VLAN /24, VLSM e escopo DHCP no escritório","description":"VLAN padrão 65,9% aprovado. DHCP 73,7705% aprovado. No VLSM /22, users fica /23 e servers e mgmt ficam sem espaço. O /21 usa 1120 e sobram 928.","url":"https://netengineerlab.com/pt-br/guides/office-vlan-slash24-dhcp-scope-capacity-case/","inLanguage":"pt-BR","datePublished":"2027-01-02","dateModified":"2027-01-02","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/pt-br/guides/office-vlan-slash24-dhcp-scope-capacity-case/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O que o padrão aberto da VLAN imprime?","acceptedAnswer":{"@type":"Answer","text":"Com 180 usuários, 0,35 extra, 25 de infraestrutura e 25% de crescimento, a página imprime 335 hosts, 2 VLANs /24, utilização 65,9% e estado aprovado."}},{"@type":"Question","name":"O /22 do escritório comporta servers e mgmt?","acceptedAnswer":{"@type":"Answer","text":"Não. No VLSM /22, users fica /23, wifi /24 e voip /24. Servers e mgmt ficam insufficient_space e o restante é 0."}},{"@type":"Question","name":"O /21 resolve o mesmo VLSM?","acceptedAnswer":{"@type":"Answer","text":"Sim. A base /21 usa 1120 endereços, deixa 928 restantes e imprime utilização 54,69%."}},{"@type":"Question","name":"Quando o DHCP gera aviso?","acceptedAnswer":{"@type":"Answer","text":"O padrão /24 imprime 73,7705% e aprovado. O /23 alterado imprime 85,7143% e aviso. O VoIP com lease de 24 h imprime 73,1707% e aprovado."}}],"@id":"https://netengineerlab.com/pt-br/guides/office-vlan-slash24-dhcp-scope-capacity-case/#faq"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://netengineerlab.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://netengineerlab.com/pt-br/guides/"},{"@type":"ListItem","position":3,"name":"Capacidade de VLAN /24, VLSM e escopo DHCP no escritório","item":"https://netengineerlab.com/pt-br/guides/office-vlan-slash24-dhcp-scope-capacity-case/"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"VLAN /24 no escritório: DHCP e VLSM | NetEngineerLab","url":"https://netengineerlab.com/pt-br/guides/office-vlan-slash24-dhcp-scope-capacity-case/","description":"VLAN padrão 65,9% aprovado. DHCP 73,7705% aprovado. No VLSM /22, users fica /23 e servers e mgmt ficam sem espaço. O /21 usa 1120 e sobram 928.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/pt-br/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="pt-BR">
+<meta name="nel-route" content="guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/pt-br/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/office-vlan-slash24-dhcp-scope-capacity-case/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=754dc78fa108"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Plataforma de inteligência para engenharia de redes</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Abrir navegação"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navegação principal">
+      <a href="../../">Início</a>
+      <a href="../../../tools/pt-br/">Ferramentas</a>
+      <a href="../" aria-current="page">Guias</a>
+      <a href="../../topics/">Tópicos</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português do Brasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Português do Brasil</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/office-vlan-slash24-dhcp-scope-capacity-case/" lang="en" hreflang="en"><span>English</span><small>Inglês</small></a><a class="language-option" role="menuitem" href="/zh/guides/office-vlan-slash24-dhcp-scope-capacity-case/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Chinês simplificado</small></a><a class="language-option" role="menuitem" href="/es/guides/office-vlan-slash24-dhcp-scope-capacity-case/" lang="es" hreflang="es"><span>Español</span><small>Espanhol</small></a><a class="language-option" role="menuitem" href="/id/guides/office-vlan-slash24-dhcp-scope-capacity-case/" lang="id" hreflang="id"><span>Bahasa Indonesia</span><small>Indonésio</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/office-vlan-slash24-dhcp-scope-capacity-case/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span>Português do Brasil</span><small>Português do Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Trilha de navegação"><a href="../../">Início</a><span aria-hidden="true">›</span><a href="../">Guias</a><span aria-hidden="true">›</span><span aria-current="page">Capacidade de VLAN /24, VLSM e escopo DHCP no escritório</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">SUB-REDE</p><h1>Capacidade de VLAN /24, VLSM e escopo DHCP no escritório</h1><p class="guide-lead">O planejador de VLAN abre com 180 usuários, 0,35 dispositivo extra por usuário, 25 de infraestrutura, 25% de crescimento e teto de 200 hosts. Esse padrão imprime utilização 65,9% e estado aprovado. VLSM e DHCP entram nas calculadoras próprias.</p><div class="guide-meta"><span>VLAN 65,9%</span><span>DHCP 73,7705%</span><span>VLSM /22 sem espaço</span><span>/21 com 54,69%</span></div></section><div class="guide-tool-link"><strong>Planejador de capacidade de VLAN e IP</strong><p>O padrão aberto da VLAN imprime 65,9% e aprovado. O VLSM /22 e o escopo DHCP são contas separadas, com os próprios padrões.</p><a href="../../../tools/subnet-calculator/pt-br/">Abrir o planejador de VLAN e IP</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="overview">Números do padrão aberto</h2>
+<p>O padrão aberto da VLAN usa 180 usuários, 0,35 extra por usuário, 25 de infraestrutura, 25% de crescimento, máximo 200 hosts por VLAN e VLAN inicial 100. A página imprime 335 hosts planejados, 2 VLANs /24 e utilização 65,9%, com estado aprovado.</p>
+<p>O padrão aberto do DHCP usa prefixo /24, 10 reservas, 180 clientes no pico, lease de 8 h e limiar 80%. Imprime pool 244, utilização 73,7705%, 64 livres e estado aprovado.</p>
+<p>A calculadora de sub-rede abre no modo IPv4. O VLSM do escritório é um cenário trabalhado, não o padrão aberto dessa página.</p>
+<h2 id="formula">Fórmula do padrão aberto</h2>
+<p>Os hosts planejados somam usuários, extras e infraestrutura, depois aplicam o crescimento. A quantidade de VLANs sobe até caber no teto de hosts. A utilização divide os hosts planejados pelos endereços úteis.</p>
+<div class="guide-formula"><p>Hosts = teto de (180 × 1,35 + 25) × 1,25 = 335</p></div>
+<div class="guide-formula"><p>2 VLANs /24 oferecem 254 × 2 = 508 úteis; utilização = 335 / 508 = 65,9%</p></div>
+<div class="guide-formula"><p>DHCP /24: 254 úteis − 10 reservas = pool 244; 180 / 244 = 73,7705%</p></div>
+<p>65,9% e 73,7705% ficam abaixo do limiar de 80% usado nessas páginas, então o padrão aberto aprova as duas contas.</p>
+<h2 id="case">Cenário VLSM /22, VLAN maior e DHCP /23</h2>
+<p>O VLSM alterado parte de um /22 de escritório com users, wifi, voip, servers e mgmt. Users recebe /23, wifi /24 e voip /24. Servers e mgmt ficam insufficient_space e o restante é 0.</p>
+<p>O mesmo pedido num /21 cabe: usados 1120, restantes 928, utilização 54,69%.</p>
+<p>A VLAN alterada planeja 736 hosts em 4 × /24 e imprime utilização 72,4%, ainda aprovada. O DHCP alterado em /23 imprime 85,7143% e aviso. O escopo VoIP alterado, /24 com lease de 24 h, imprime 73,1707% e aprovado.</p>
+<h2 id="results">Tabela de resultados</h2>
+<table><thead><tr><th>Linha</th><th>Entrada</th><th>Resultado impresso</th></tr></thead><tbody>
+<tr><td>VLAN, padrão aberto</td><td>180 usuários, 25% crescimento, teto 200</td><td>335 hosts; 2 × /24; 65,9%; aprovado</td></tr>
+<tr><td>VLAN, entrada alterada</td><td>736 hosts</td><td>4 × /24; 72,4%; aprovado</td></tr>
+<tr><td>DHCP, padrão aberto</td><td>/24, 10 reservas, 180 clientes, 8 h</td><td>73,7705%; aprovado</td></tr>
+<tr><td>DHCP, entrada alterada</td><td>/23, 20 reservas, 420 clientes</td><td>85,7143%; aviso</td></tr>
+<tr><td>DHCP VoIP, entrada alterada</td><td>/24, lease 24 h</td><td>73,1707%; aprovado</td></tr>
+<tr><td>VLSM, entrada alterada</td><td>Base /22</td><td>users /23; wifi /24; voip /24; servers e mgmt insufficient_space; restante 0</td></tr>
+<tr><td>VLSM, entrada alterada</td><td>Base /21</td><td>Usados 1120; restantes 928; 54,69%</td></tr>
+</tbody></table>
+<h2 id="status">Estado, aviso e risco</h2>
+<p>VLAN padrão 65,9% e VLAN alterada 72,4% ficam aprovadas. DHCP padrão 73,7705% e VoIP 73,1707% também. O /23 com 85,7143% passa do limiar 80% e gera aviso, mesmo com 70 endereços livres.</p>
+<p>No /22 o risco é de espaço, não de percentual: servers e mgmt nem entram, e o restante fica 0. O /21 resolve o mesmo pedido com 54,69%.</p>
+<h2 id="standards">Normas e limiares</h2>
+<p>Um /24 tem 256 endereços e 254 hosts úteis depois de rede e broadcast. Um /23 tem 512 e 510 úteis. Um /22 tem 1024 endereços; um /21 tem 2048.</p>
+<p>O limiar 80% do DHCP e o teto de hosts da VLAN são entradas de planejamento. Troque o prefixo ou o pool quando a utilização passar desse teto.</p>
+<h2 id="boundary">Limite e comparação</h2>
+<p>A utilização 65,9% da VLAN não substitui o VLSM. Um escritório pode caber em 2 × /24 no planejador e ainda assim estourar um /22 quando users, wifi, voip, servers e mgmt pedem blocos alinhados.</p>
+<p>O DHCP /24 padrão aprova com 73,7705%. Isso não prova que o /23 do caso alterado cabe no mesmo limiar: 85,7143% gera aviso.</p>
+<div class="guide-tool-link"><strong>Planejador de capacidade de VLAN e IP</strong><p>Feche o prefixo no VLSM, a quantidade de VLANs no planejador e o pool no escopo DHCP. As três contas usam o mesmo escritório e perguntas diferentes.</p><ul><li><a href="../../../tools/subnet-calculator/pt-br/">Calculadora de sub-rede IPv4</a></li><li><a href="../../../tools/vlan-ip-capacity-planner/pt-br/">Planejador de capacidade de VLAN e IP</a></li><li><a href="../../../tools/dhcp-scope-capacity-calculator/pt-br/">Calculadora de capacidade de escopo DHCP</a></li></ul></div>
+<h2 id="faq">Perguntas frequentes</h2><details><summary>O que o padrão aberto da VLAN imprime?</summary><p>Com 180 usuários, 0,35 extra, 25 de infraestrutura e 25% de crescimento, a página imprime 335 hosts, 2 VLANs /24, utilização 65,9% e estado aprovado.</p></details><details><summary>O /22 do escritório comporta servers e mgmt?</summary><p>Não. No VLSM /22, users fica /23, wifi /24 e voip /24. Servers e mgmt ficam insufficient_space e o restante é 0.</p></details><details><summary>O /21 resolve o mesmo VLSM?</summary><p>Sim. A base /21 usa 1120 endereços, deixa 928 restantes e imprime utilização 54,69%.</p></details><details><summary>Quando o DHCP gera aviso?</summary><p>O padrão /24 imprime 73,7705% e aprovado. O /23 alterado imprime 85,7143% e aviso. O VoIP com lease de 24 h imprime 73,1707% e aprovado.</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-office-vlan-slash24-dhcp-scope-capacity-case" aria-label="Ferramentas e guias de engenharia relacionados"><h2 id="related">Ferramentas e guias de engenharia relacionados</h2><ul><li><a href="../../../tools/subnet-calculator/pt-br/">Divida o prefixo do escritorio com VLSM</a></li><li><a href="../../../tools/vlan-ip-capacity-planner/pt-br/">Conte hosts de VLAN depois da divisao</a></li><li><a href="../../../tools/dhcp-scope-capacity-calculator/pt-br/">Confira a utilizacao do pool DHCP</a></li><li><a href="../subnet-calculator-guide/">Leia primeiro a contagem de hosts uteis CIDR</a></li><li><a href="../vlan-ip-segmentation/">Compare as faixas de utilizacao de VLAN</a></li><li><a href="../../topics/ip-subnet-planning/">Topico de planejamento de IP e sub-rede</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="Nesta página"><strong>Nesta página</strong><ul><li><a href="#overview">Números do padrão aberto</a></li><li><a href="#formula">Fórmula do padrão aberto</a></li><li><a href="#case">Cenário VLSM /22, VLAN maior e DHCP /23</a></li><li><a href="#results">Tabela de resultados</a></li><li><a href="#status">Estado, aviso e risco</a></li><li><a href="#standards">Normas e limiares</a></li><li><a href="#boundary">Limite e comparação</a></li><li><a href="#faq">Perguntas frequentes</a></li><li><a href="#related">Ferramentas e guias de engenharia relacionados</a></li></ul></aside></div><p class="hub-return">Parte do tópico de <a href="../../topics/ip-subnet-planning/">planejamento de sub-redes IP</a>.</p></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Ferramentas profissionais online para engenheiros de telecomunicações e redes.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navegação do rodapé">
+      <a href="../../about/">Sobre</a><a href="../../contact/">Contato</a><a href="../../privacy/">Privacidade</a><a href="../../terms/">Termos</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>

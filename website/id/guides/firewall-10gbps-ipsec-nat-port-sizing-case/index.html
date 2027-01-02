@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="id" dir="ltr"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9550555712788565"><script data-nel-ads-consent>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9550555712788565" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Firewall 10 Gbps IPsec NAT port | NetEngineerLab</title><meta name="description" content="Muat bawaan firewall: wajib 13 Gbps, 3.3784 Mpps, 650000 sesi. NAT 39.6825% lolos. WAN muat bawaan lolos. Cadangan WAN diubah -200, peringatan."><link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/guide.css?v=c1ccd0f51d77"><meta property="og:type" content="article">
+<meta property="og:locale" content="id_ID"><meta property="og:url" content="https://netengineerlab.com/id/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<meta property="og:title" content="Firewall 10 Gbps IPsec NAT port | NetEngineerLab">
+<meta property="og:description" content="Muat bawaan firewall: wajib 13 Gbps, 3.3784 Mpps, 650000 sesi. NAT 39.6825% lolos. WAN muat bawaan lolos. Cadangan WAN diubah -200, peringatan.">
+<meta property="og:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Firewall 10 Gbps IPsec NAT port | NetEngineerLab">
+<meta name="twitter:description" content="Muat bawaan firewall: wajib 13 Gbps, 3.3784 Mpps, 650000 sesi. NAT 39.6825% lolos. WAN muat bawaan lolos. Cadangan WAN diubah -200, peringatan.">
+<meta name="twitter:image" content="https://netengineerlab.com/assets/images/og-netengineerlab.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json" data-nel-schema="tech-article">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://netengineerlab.com/id/guides/firewall-10gbps-ipsec-nat-port-sizing-case/#article","headline":"Ukuran firewall 10 Gbps, NAT, dan failover WAN","description":"Muat bawaan firewall: wajib 13 Gbps, 3.3784 Mpps, 650000 sesi. NAT 39.6825% lolos. WAN muat bawaan lolos. Cadangan WAN diubah -200, peringatan.","url":"https://netengineerlab.com/id/guides/firewall-10gbps-ipsec-nat-port-sizing-case/","inLanguage":"id","datePublished":"2027-01-02","dateModified":"2027-01-02","proficiencyLevel":"Expert","author":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"},"publisher":{"@type":"Organization","name":"NetEngineerLab","url":"https://netengineerlab.com/id/","logo":{"@type":"ImageObject","url":"https://netengineerlab.com/assets/images/og-netengineerlab.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://netengineerlab.com/id/guides/firewall-10gbps-ipsec-nat-port-sizing-case/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Berapa kebutuhan muat bawaan firewall 10 Gbps?","acceptedAnswer":{"@type":"Answer","text":"Kebutuhan 13 Gbps, 3.3784 Mpps, kebutuhan 4.3919 Mpps, 650000 sesi, 65000 cps."}},{"@type":"Question","name":"Berapa utilisasi NAT muat bawaan?","acceptedAnswer":{"@type":"Answer","text":"39.6825%, status lolos. WAN muat bawaan juga lolos."}},{"@type":"Question","name":"Apa hasil firewall yang diubah ke 4 Gbps?","acceptedAnswer":{"@type":"Answer","text":"Kebutuhan 5.2 Gbps, 1.3514 Mpps, kebutuhan 1.7568 Mpps, 260000 sesi, 26000 cps."}},{"@type":"Question","name":"Kapan WAN memberi peringatan?","acceptedAnswer":{"@type":"Answer","text":"Masukan diubah mencetak cadangan -200 dan status peringatan. NAT yang diubah 79.3651% masih lolos."}}],"@id":"https://netengineerlab.com/id/guides/firewall-10gbps-ipsec-nat-port-sizing-case/#faq"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://netengineerlab.com/id/"},{"@type":"ListItem","position":2,"name":"Panduan","item":"https://netengineerlab.com/id/guides/"},{"@type":"ListItem","position":3,"name":"Ukuran firewall 10 Gbps, NAT, dan failover WAN","item":"https://netengineerlab.com/id/guides/firewall-10gbps-ipsec-nat-port-sizing-case/"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2f2c8ab643e6">
+<link rel="stylesheet" href="../../../assets/css/design-tokens.css?v=e0f36c1e464e">
+<link rel="stylesheet" href="../../../assets/css/site-shell.css?v=cfe5034132d8">
+<script type="application/ld+json" data-nel-schema="webpage">{"@context":"https://schema.org","@type":"WebPage","name":"Firewall 10 Gbps IPsec NAT port | NetEngineerLab","url":"https://netengineerlab.com/id/guides/firewall-10gbps-ipsec-nat-port-sizing-case/","description":"Muat bawaan firewall: wajib 13 Gbps, 3.3784 Mpps, 650000 sesi. NAT 39.6825% lolos. WAN muat bawaan lolos. Cadangan WAN diubah -200, peringatan.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"NetEngineerLab","url":"https://netengineerlab.com/id/"}}</script>
+<meta name="nel-framework" content="NetEngineerLab Config-Driven Multilingual V1.9.9-04-p0-p1-correctness-consent-offline">
+<meta name="nel-locale" content="id">
+<meta name="nel-route" content="guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<meta name="nel-available-locales" content="en,zh,es,id,pt-BR">
+<link rel="canonical" href="https://netengineerlab.com/id/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="alternate" hreflang="en" href="https://netengineerlab.com/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="alternate" hreflang="zh-CN" href="https://netengineerlab.com/zh/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="alternate" hreflang="es" href="https://netengineerlab.com/es/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="alternate" hreflang="id" href="https://netengineerlab.com/id/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="alternate" hreflang="pt-BR" href="https://netengineerlab.com/pt-br/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="alternate" hreflang="x-default" href="https://netengineerlab.com/guides/firewall-10gbps-ipsec-nat-port-sizing-case/">
+<link rel="stylesheet" href="../../../assets/css/locale-menu.css?v=7804394246fb">
+<script defer src="../../../data/locales.js?v=754dc78fa108"></script>
+<script defer src="../../../data/site-config.js?v=83744458e18b"></script>
+<script defer src="../../../assets/js/analytics.js?v=1156b7864023"></script>
+<script defer src="../../../assets/js/adsense.js?v=55f27581dc4a"></script>
+<script defer src="../../../assets/js/site.js?v=3a8a80d18714"></script>
+</head><body>
+<!-- NEL_HEADER_START -->
+<header class="site-header site-shell-header" data-nav-open="false">
+  <div class="site-shell-header-inner">
+    <a class="site-shell-brand brand" href="../../">
+      <img src="../../../assets/images/logo.svg" alt="" width="42" height="42">
+      <span><strong>NetEngineerLab</strong><small>Platform kecerdasan untuk rekayasa jaringan</small></span>
+    </a>
+    <button class="site-shell-menu-toggle" type="button" aria-controls="site-shell-nav" aria-expanded="false" aria-label="Buka navigasi"><span aria-hidden="true"></span></button>
+    <nav id="site-shell-nav" class="site-shell-nav nel-global-nav" aria-label="Navigasi utama">
+      <a href="../../">Beranda</a>
+      <a href="../../../tools/id/">Alat</a>
+      <a href="../" aria-current="page">Panduan</a>
+      <a href="../../topics/">Topik</a>
+    </nav>
+    <div class="site-shell-actions">
+      <!-- NEL_LANGUAGE_MENU_START --><div class="language-menu" data-language-menu data-open="false"><button class="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa: Bahasa Indonesia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3.1a15.7 15.7 0 0 0-1.4-3.4A8.1 8.1 0 0 1 18.9 8ZM12 4c.9 1.1 1.6 2.4 2 4h-4c.4-1.6 1.1-2.9 2-4ZM4.3 14a8.4 8.4 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3.1a15.7 15.7 0 0 0 1.4 3.4A8.1 8.1 0 0 1 5.1 16Zm3.1-8H5.1a8.1 8.1 0 0 1 4.5-3.4A15.7 15.7 0 0 0 8.2 8ZM12 20c-.9-1.1-1.6-2.4-2-4h4c-.4 1.6-1.1 2.9-2 4Zm2.4-.6a15.7 15.7 0 0 0 1.4-3.4h3.1a8.1 8.1 0 0 1-4.5 3.4ZM16.3 14a14 14 0 0 0 0-4h3.4a8.4 8.4 0 0 1 0 4h-3.4ZM9.7 10h4.6a12 12 0 0 1 0 4H9.7a12 12 0 0 1 0-4Z"/></svg><span class="language-current">Bahasa Indonesia</span><span class="language-caret" aria-hidden="true">▾</span></button><div class="language-options" role="menu" hidden><a class="language-option" role="menuitem" href="/guides/firewall-10gbps-ipsec-nat-port-sizing-case/" lang="en" hreflang="en"><span>English</span><small>Inggris</small></a><a class="language-option" role="menuitem" href="/zh/guides/firewall-10gbps-ipsec-nat-port-sizing-case/" lang="zh-CN" hreflang="zh-CN"><span>简体中文</span><small>Tionghoa Sederhana</small></a><a class="language-option" role="menuitem" href="/es/guides/firewall-10gbps-ipsec-nat-port-sizing-case/" lang="es" hreflang="es"><span>Español</span><small>Spanyol</small></a><a class="language-option" role="menuitem" href="/id/guides/firewall-10gbps-ipsec-nat-port-sizing-case/" lang="id" hreflang="id" aria-current="page"><span>Bahasa Indonesia</span><small>Bahasa Indonesia</small></a><a class="language-option" role="menuitem" href="/pt-br/guides/firewall-10gbps-ipsec-nat-port-sizing-case/" lang="pt-BR" hreflang="pt-BR"><span>Português do Brasil</span><small>Portugis Brasil</small></a></div></div><!-- NEL_LANGUAGE_MENU_END -->
+      <div class="site-shell-context-action"></div>
+    </div>
+  </div>
+</header>
+<!-- NEL_HEADER_END --><nav class="guide-breadcrumb" aria-label="Jejak navigasi"><a href="../../">Beranda</a><span aria-hidden="true">›</span><a href="../">Panduan</a><span aria-hidden="true">›</span><span aria-current="page">Ukuran firewall 10 Gbps, NAT, dan failover WAN</span></nav><main class="guide-shell" id="main"><section class="guide-hero"><p class="eyebrow">Studi kasus firewall</p><h1>Ukuran firewall 10 Gbps, NAT, dan failover WAN</h1><p class="guide-lead">Kalkulator ukuran firewall terbuka pada puncak 10 Gbps, paket rata 350 byte, 500000 sesi, 50000 cps, cadangan 30%. Muat bawaan mencetak kebutuhan 13 Gbps, 3.3784 Mpps, kebutuhan 4.3919 Mpps, 650000 sesi, 65000 cps. NAT dan WAN dibaca di formulir terpisah.</p><div class="guide-meta"><span>wajib 13 Gbps</span><span>3.3784 Mpps</span><span>650000 sesi</span><span>NAT 39.6825%</span></div></section><div class="guide-tool-link"><strong>Kalkulator ukuran throughput firewall</strong><p>Muat bawaan: puncak 10 Gbps, paket 350 byte, 500000 sesi bersamaan, 50000 cps, cadangan 30%. Overhead L1 20 byte.</p><a href="../../../tools/firewall-throughput-sizing-calculator/id/">Buka kalkulator ukuran firewall</a></div><div class="guide-layout"><article class="guide-article">
+<h2 id="overview">Ringkasan muat bawaan</h2>
+<p>Muat bawaan firewall: puncak 10 Gbps, paket rata 350 byte, 500000 sesi, 50000 koneksi per detik, cadangan 30%. Hasil: kebutuhan 13 Gbps, laju paket 3.3784 Mpps, kebutuhan 4.3919 Mpps, 650000 sesi, 65000 cps.</p>
+<p>Muat bawaan NAT: utilisasi alokasi 39.6825%, lolos. Muat bawaan WAN: status lolos.</p>
+<h2 id="formula">Rumus muat bawaan</h2>
+<p>Kebutuhan throughput = puncak × (1 + cadangan). Laju paket memakai ukuran paket plus overhead L1 20 byte. Sesi dan cps juga dikali cadangan yang sama.</p>
+<div class="guide-formula"><p>Kebutuhan Gbps = puncak Gbps × (1 + cadangan)</p></div>
+<div class="guide-formula"><p>Byte kawat = ukuran paket + 20</p></div>
+<div class="guide-formula"><p>Mpps = (puncak Gbps × 10^9) / (byte kawat × 8) / 10^6</p></div>
+<div class="guide-formula"><p>Kebutuhan Mpps = Mpps × (1 + cadangan); sesi wajib = sesi × (1 + cadangan); cps wajib = cps × (1 + cadangan)</p></div>
+<div class="guide-formula"><p>Muat bawaan: 10 × 1.30 = 13 Gbps; byte kawat 350 + 20 = 370</p></div>
+<div class="guide-formula"><p>3.3784 Mpps; kebutuhan 4.3919 Mpps; sesi 650000; cps 65000</p></div>
+<p>NAT membandingkan port yang dialokasikan terhadap kolam port. WAN membandingkan permintaan terhadap tautan cadangan setelah failover.</p>
+<h2 id="case">Skenario kerja</h2>
+<p>Skenario kerja menurunkan beban firewall dan menaikkan tekanan NAT serta WAN. Semua baris berikut masukan diubah.</p>
+<p>Firewall puncak 4 Gbps, 200000 sesi, 20000 cps, cadangan tetap 30%: kebutuhan 5.2 Gbps, 1.3514 Mpps, kebutuhan 1.7568 Mpps, 260000 sesi, 26000 cps.</p>
+<p>NAT yang diubah: utilisasi 79.3651%, masih lolos. Kolam lebih penuh, belum habis.</p>
+<p>WAN yang diubah: cadangan kapasitas -200, status peringatan. Tautan cadangan tidak menutup permintaan setelah failover.</p>
+<h2 id="results">Tabel hasil</h2>
+<table><thead><tr><th>Baris</th><th>Jenis masukan</th><th>Hasil</th><th>Status</th></tr></thead><tbody>
+<tr><td>Firewall 10 Gbps</td><td>Muat bawaan</td><td>Wajib 13 Gbps, 3.3784 Mpps, wajib 4.3919 Mpps, 650000 sesi, 65000 cps</td><td>—</td></tr>
+<tr><td>NAT</td><td>Muat bawaan</td><td>Utilisasi 39.6825%</td><td>Lolos</td></tr>
+<tr><td>WAN failover</td><td>Muat bawaan</td><td>Kapasitas cadangan menutup permintaan</td><td>Lolos</td></tr>
+<tr><td>Firewall 4 Gbps</td><td>Masukan diubah</td><td>Wajib 5.2 Gbps, 1.3514 / 1.7568 Mpps, 260000 sesi, 26000 cps</td><td>—</td></tr>
+<tr><td>NAT diubah</td><td>Masukan diubah</td><td>Utilisasi 79.3651%</td><td>Lolos</td></tr>
+<tr><td>WAN diubah</td><td>Masukan diubah</td><td>Cadangan -200</td><td>Peringatan</td></tr>
+</tbody></table>
+<h2 id="status">Status dan risiko</h2>
+<p>Firewall 10 Gbps dengan cadangan 30% meminta kotak 13 Gbps dan 4.3919 Mpps. Lembar data yang hanya menulis 10 Gbps tanpa Mpps bisa gagal pada paket 350 byte.</p>
+<p>NAT 39.6825% dan 79.3651% keduanya lolos. Lolos bukan berarti longgar: 79% sudah dekat penuh.</p>
+<p>WAN muat bawaan lolos. WAN yang diubah dengan cadangan -200 peringatan: failover menaruh lebih banyak trafik daripada kapasitas tautan cadangan.</p>
+<h2 id="standards">Standar dan ambang</h2>
+<p>Overhead L1 20 byte pada kalkulator adalah 7 byte preamble + 1 byte SFD + 12 byte celah antar-frame IEEE 802.3. Paket 350 byte menjadi 370 byte di kawat.</p>
+<p>IPsec menambah header di luar angka throughput firewall ini. Setelah ukuran 13 Gbps, cek juga bahwa terowongan tidak menurunkan MTU efektif di bawah asumsi paket 350 byte.</p>
+<h2 id="boundary">Batas perbandingan</h2>
+<p>Turun dari 10 Gbps ke 4 Gbps memotong kebutuhan dari 13 ke 5.2 Gbps dan sesi dari 650000 ke 260000. Cadangan 30% tetap sama.</p>
+<p>NAT dan WAN tidak memakai rumus Mpps firewall. Kolam port 79.3651% bisa lolos sementara WAN cadangan -200 sudah peringatan. Ketiga pemeriksaan harus lulus bersama.</p>
+<div class="guide-tool-link"><strong>Kalkulator ukuran throughput firewall</strong><p>Isi puncak, paket, sesi, dan cps di kalkulator firewall, lalu cek NAT dan WAN pada dua perencana terpisah.</p><ul><li><a href="../../../tools/firewall-throughput-sizing-calculator/id/">Hitung ulang Gbps dan Mpps firewall</a></li><li><a href="../../../tools/cloud-nat-port-capacity-calculator/id/">Cek kolam port NAT</a></li><li><a href="../../../tools/wan-failover-capacity-planner/id/">Cek kapasitas failover WAN</a></li></ul></div>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2><details><summary>Berapa kebutuhan muat bawaan firewall 10 Gbps?</summary><p>Kebutuhan 13 Gbps, 3.3784 Mpps, kebutuhan 4.3919 Mpps, 650000 sesi, 65000 cps.</p></details><details><summary>Berapa utilisasi NAT muat bawaan?</summary><p>39.6825%, status lolos. WAN muat bawaan juga lolos.</p></details><details><summary>Apa hasil firewall yang diubah ke 4 Gbps?</summary><p>Kebutuhan 5.2 Gbps, 1.3514 Mpps, kebutuhan 1.7568 Mpps, 260000 sesi, 26000 cps.</p></details><details><summary>Kapan WAN memberi peringatan?</summary><p>Masukan diubah mencetak cadangan -200 dan status peringatan. NAT yang diubah 79.3651% masih lolos.</p></details>
+<!-- NEL_CONTENT_ASSOCIATIONS_START -->
+<nav class="nel-content-associations" data-association-id="guide-firewall-10gbps-ipsec-nat-port-sizing-case" aria-label="Alat dan panduan rekayasa terkait"><h2 id="related">Alat dan panduan rekayasa terkait</h2><ul><li><a href="../../../tools/firewall-throughput-sizing-calculator/id/">Ukur throughput firewall terinspeksi dengan cadangan</a></li><li><a href="../../../tools/cloud-nat-port-capacity-calculator/id/">Periksa utilisasi kolam port NAT</a></li><li><a href="../../../tools/wan-failover-capacity-planner/id/">Periksa cadangan WAN setelah failover</a></li><li><a href="../bandwidth-transfer-time-guide/">Pisahkan waktu transfer WAN dari Mpps firewall</a></li><li><a href="../10tb-backup-1gbps-10gbps-transfer-time-case/">Bandingkan jendela WAN 10 TB pada laju yang sama</a></li><li><a href="../../topics/edge-firewall-nat-wan-failover/">Topik firewall tepi dan failover WAN</a></li></ul></nav>
+<!-- NEL_CONTENT_ASSOCIATIONS_END -->
+</article><aside class="guide-toc guide-related-side" aria-label="Di halaman ini"><strong>Di halaman ini</strong><ul><li><a href="#overview">Ringkasan muat bawaan</a></li><li><a href="#formula">Rumus muat bawaan</a></li><li><a href="#case">Skenario kerja</a></li><li><a href="#results">Tabel hasil</a></li><li><a href="#status">Status dan risiko</a></li><li><a href="#standards">Standar dan ambang</a></li><li><a href="#boundary">Batas perbandingan</a></li><li><a href="#faq">Pertanyaan yang sering diajukan</a></li><li><a href="#related">Alat dan panduan rekayasa terkait</a></li></ul></aside></div><p class="hub-return">Bagian dari topik <a href="../../topics/edge-firewall-nat-wan-failover/">ukuran firewall tepi, port NAT cloud, dan kapasitas failover WAN</a>.</p></main><!-- NEL_FOOTER_START -->
+<footer class="site-shell-footer">
+  <div class="site-shell-footer-inner">
+    <div class="site-shell-footer-brand"><strong>NetEngineerLab</strong><p>Alat daring profesional untuk insinyur telekomunikasi dan jaringan.</p></div>
+    <nav class="site-shell-footer-links" aria-label="Navigasi kaki halaman">
+      <a href="../../about/">Tentang</a><a href="../../contact/">Kontak</a><a href="../../privacy/">Privasi</a><a href="../../terms/">Ketentuan</a>
+    </nav>
+    <p class="site-shell-copyright">© 2026 NetEngineerLab.com</p>
+  </div>
+</footer>
+<!-- NEL_FOOTER_END -->
+<script src="/assets/js/cookie-consent.js?v=a60243da0fb7"></script>
+</body></html>
